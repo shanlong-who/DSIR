@@ -116,6 +116,7 @@ test_that("ordinary tables use exact boundary joins and return standard ggplots"
   metadata <- dsir_metadata(p)
   expect_identical(metadata$layout, "map")
   expect_identical(metadata$boundaries$origin, "user_supplied")
+  expect_output(print(metadata), "Boundary source  user_supplied", fixed = TRUE)
   expect_null(metadata$boundaries$sources)
   expect_identical(metadata$selection$keys, values$code)
   expect_identical(metadata$selection$value_column, "rate")

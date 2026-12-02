@@ -94,7 +94,7 @@ as_dsir_data <- function(x) {
 #' identities, dimension values and coverage describe the current rows;
 #' provenance and input counts describe the original conversion input.
 #'
-#' @param x A download, directory or cleaned result carrying DSIR metadata,
+#' @param x A download, directory, query result or cleaned result carrying DSIR metadata,
 #'   a [dsir_data][as_dsir_data] object, or one of the bundled
 #'   [gho_catalog], [sdg_catalog] and [ghe_catalog] datasets.
 #' @return A named list. For an analysis object it contains `schema_version`,
@@ -105,6 +105,8 @@ as_dsir_data <- function(x) {
 #'   Catalog metadata includes its snapshot version, package build version
 #'   and source-specific retrieval records. `current` describes the supplied
 #'   table; source record counts describe the complete bundled snapshot.
+#'   The console shows a summary. Access any field with `$` or use
+#'   `print(dsir_metadata(x), full = TRUE)` to display the complete list.
 #' @section Retrieval metadata:
 #' Raw downloads and directories carry acquisition records. GHO and SDG
 #' observation downloads also carry cleaning records unless `clean = FALSE`.
@@ -181,13 +183,64 @@ dsir_metadata <- function(x) {
     metadata$current <- list(rows = nrow(x), columns = ncol(x))
   } else if (isTRUE(metadata$layout %in% c("retrieval", "cleaning"))) {
     metadata$current <- if (is.data.frame(x)) list(rows = nrow(x), columns = ncol(x)) else list(length = length(x))
-  } else if (identical(metadata$layout, "map") && inherits(x, "ggplot")) {
-    # Map metadata describes creation, not later changes to layers or scales.
-    return(metadata)
-  } else {
+  } else if (!(identical(metadata$layout, "map") && inherits(x, "ggplot"))) {
     cli::cli_abort("{.arg x} must carry supported DSIR data, catalog or retrieval metadata.")
   }
-  metadata
+  structure(metadata, class = "dsir_metadata")
+}
+
+#' @export
+print.dsir_metadata <- function(x, ..., full = FALSE) {
+  .dsi_check_flag(full, "full")
+  if (full) {
+    print(unclass(x), ...)
+    return(invisible(x))
+  }
+
+  line <- function(label, values) {
+    values <- unique(as.character(values))
+    values <- values[!is.na(values) & nzchar(values)]
+    if (length(values)) {
+      cat("  ", label, "  ", paste(utils::head(values, 5L), collapse = ", "),
+        if (length(values) > 5L) paste0(" (", length(values) - 5L, " more)"), "\n", sep = "")
+    }
+  }
+  data <- if (x$layout == "map") x$data else x
+  query <- data$query
+  report <- data$result
+  sources <- data$sources
+  provenance <- data$provenance$retrieval
+
+  cat("DSIR metadata - ", gsub("_", " ", x$kind %||% x$layout), "\n", sep = "")
+  line("Source", toupper(data$source %||% data$current$sources %||% data$provenance$sources))
+  line("Backend", sources$backend %||% provenance$backend)
+  line("Retrieved (UTC)", sources$retrieved_at %||% provenance$retrieved)
+  line("Retrieval", sources$retrieval_status)
+  line("Catalog", x$catalog_name)
+  line("Snapshot version", x$catalog_version)
+  line("Indicator", query$indicator %||% data$indicators$id)
+  line("Cause", query$cause)
+  line("Series or measure", query$series %||% query$measure)
+  line("Dimension", query$dimension)
+  line("Areas", query$area %||% x$selection$keys %||% data$current$countries)
+  line("Selected years", query$year %||% x$selection$year)
+  line("From year", query$year_from)
+  line("To year", query$year_to)
+  if (length(data$current$years)) {
+    line("Observed years", paste(unique(range(data$current$years)), collapse = " to "))
+  }
+  line("Rows", x$selection$rows %||% data$current$rows)
+  if (identical(data$kind, "dimensions")) line("Values", data$current$length)
+  if (identical(data$kind, "count")) line("Observations", sources$record_count)
+  complete <- if (isTRUE(report$complete)) "complete" else if (isFALSE(report$complete)) "incomplete"
+  line("Result", paste(c(report$status, complete), collapse = ", "))
+  line("Boundary source", x$boundaries$origin)
+  line("Coordinate snapshot (UTC)", x$boundaries$snapshot_dates)
+  if (identical(data$processing$semantics, "needs_review")) {
+    line("Fields to review", data$processing$review_columns)
+  }
+  cat("Use print(..., full = TRUE) for the full record.\n")
+  invisible(x)
 }
 
 

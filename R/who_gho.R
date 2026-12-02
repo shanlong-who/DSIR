@@ -27,16 +27,27 @@
     }
     attr(out, 'who_provenance') <- provenance
   }
+  args$requested_backend <- config$backend
+  args$actual_backend <- actual
+  args$fallback_reason <- selection$fallback_reason
   if (operation %in% c('data', 'indicators', 'dimensions')) {
-    args$requested_backend <- config$backend
-    args$actual_backend <- actual
-    args$fallback_reason <- selection$fallback_reason
     endpoint <- if (operation == 'indicators') {
       if (actual == 'legacy') 'https://ghoapi.azureedge.net/api/Indicator' else
         paste0(config$base, '/DATA_/IND_DIRECTORY_WIDE')
     } else NA_character_
     out <- .dsi_result(out, 'gho', if (operation == 'data') 'observations' else operation,
       query = args, backend = actual, endpoint = endpoint)
+  } else if (config$backend == 'auto' && operation %in% c('count', 'has_data')) {
+    verified <- !is.na(out)
+    status <- if (!verified) 'failed' else if (out) 'success' else 'empty'
+    count <- if (operation == 'count') as.numeric(out) else NA_real_
+    out <- .dsi_record(out, 'gho', actual, NA_character_, kind = operation,
+      query = args, status = status, complete = verified, record_count = count,
+      retrieval_status = if (verified) 'live' else 'not_retrieved')
+  }
+  if (operation %in% c('dimensions', 'count', 'has_data') &&
+      !is.null(attr(out, 'dsir_metadata', exact = TRUE))) {
+    class(out) <- 'dsir_gho_query'
   }
   out
 }

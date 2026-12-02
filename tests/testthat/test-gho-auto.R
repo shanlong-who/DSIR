@@ -149,6 +149,9 @@ test_that('filtered empty selections and partial coverage never switch providers
     exists <- gho_has_data('X', area = 'PHL', year_from = 2099)
     expect_identical(as.integer(count), 0L)
     expect_identical(as.logical(exists), FALSE)
+    expect_output(print(count), '0 observations', fixed = TRUE)
+    expect_output(print(exists), 'No matching observations.', fixed = TRUE)
+    expect_identical(dsir_metadata(count)$result$status, 'empty')
   })
   httr2::with_mocked_responses(function(req) {
     urls <<- c(urls, req$url); auto_response(req)
@@ -159,6 +162,29 @@ test_that('filtered empty selections and partial coverage never switch providers
     expect_equal(out$Provider, 'xmart')
   })
   expect_false(any(startsWith(urls, 'https://ghoapi.azureedge.net/')))
+})
+
+test_that('automatic scalar queries print the result and keep their native types', {
+  auto_fixture()
+  httr2::with_mocked_responses(auto_response, {
+    count <- gho_count('X', area = 'PHL')
+    exists <- gho_has_data('X', area = 'PHL')
+    expect_type(count, 'integer')
+    expect_type(exists, 'logical')
+    expect_identical(as.integer(count), 1L)
+    expect_true(isTRUE(exists))
+    expect_identical(count + 2L, 3L)
+    expect_identical(count > 0L, TRUE)
+    expect_identical(log(count), 0)
+    expect_identical(!exists, FALSE)
+    expect_identical(capture.output(print(count)), c(
+      'GHO count for X (xmart)', 'Area PHL', '1 observation'))
+    expect_identical(capture.output(print(exists)), c(
+      'GHO availability for X (xmart)', 'Area PHL', 'Observations available.'))
+    expect_equal(dsir_metadata(count)$sources$record_count, 1)
+    expect_identical(dsir_metadata(exists)$query$actual_backend, 'xmart')
+    expect_true(is.na(dsir_metadata(exists)$sources$record_count))
+  })
 })
 
 test_that('directory failures and unsupported routes never qualify as absence', {
@@ -295,6 +321,8 @@ test_that('failed legacy fallback remains failed and never starts a loop', {
   }, {
     out <- suppressWarnings(gho_count('X'))
     expect_true(is.na(out))
+    expect_output(print(out), 'Could not verify the result.', fixed = TRUE)
+    expect_identical(dsir_metadata(out)$result$status, 'failed')
     expect_equal(attr(out, 'who_provenance')$backend, 'legacy')
     expect_equal(attr(out, 'who_provenance')$fallback_reason, 'directory_not_listed')
   })

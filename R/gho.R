@@ -202,6 +202,8 @@ gho_data <- function(indicator, spatial_type = NULL, area = NULL, year_from = NU
 #' * `NA` if the request fails (network failure, unreachable host,
 #'   or the indicator code does not exist and the server returns an
 #'   HTTP error). A warning is emitted in the failure case.
+#' With automatic backend selection, the console shows a short availability
+#' summary. Use [dsir_metadata()] for its query and backend record.
 #' @seealso [gho_data()], [gho_count()], [gho_coverage()].
 #' @export
 #'
@@ -230,6 +232,8 @@ gho_has_data <- function(indicator, spatial_type = NULL, area = NULL, year_from 
 #' @return An integer scalar — the number of observations the
 #'   server would return for the same filter via [gho_data()].
 #'   Returns `NA_integer_` (with a warning) if the request fails.
+#'   With automatic backend selection, the console shows the count and
+#'   actual backend. Use [dsir_metadata()] for the query record.
 #' @seealso [gho_data()], [gho_has_data()], [gho_coverage()].
 #' @export
 #'
@@ -322,7 +326,9 @@ gho_coverage <- function(indicator, spatial_type = "country", area = NULL, year_
 #'
 #' @return A character vector of unique, sorted dimension values,
 #'   or an empty character vector when the service is unreachable
-#'   or the dimension is missing.
+#'   or the dimension is missing. The console display shows the codes
+#'   and their selection. Use [dsir_metadata()] for the full retrieval
+#'   record or `as.character()` for the codes alone.
 #' @seealso [gho_data()], [gho_indicators()].
 #' @export
 #'
@@ -336,6 +342,47 @@ gho_dimensions <- function(indicator, dimension = "SpatialDimType", backend = NU
   .who_gho("dimensions", indicator = indicator, dimension = dimension, backend = backend)
 }
 
+#' @export
+print.dsir_gho_query <- function(x, ...) {
+  metadata <- attr(x, "dsir_metadata", exact = TRUE)
+  query <- metadata$query
+  title <- switch(metadata$kind,
+    dimensions = paste("dimension", query$dimension),
+    count = "count",
+    has_data = "availability"
+  )
+  cat("GHO ", title, " for ", query$indicator, " (", query$actual_backend, ")\n", sep = "")
+  if (length(query$area)) {
+    cat(ngettext(length(query$area), "Area", "Areas"), " ",
+      paste(utils::head(query$area, 5L), collapse = ", "),
+      if (length(query$area) > 5L) ", ...", "\n", sep = "")
+  }
+  if (metadata$kind == "dimensions") {
+    if (length(x)) print(as.character(x), ...) else cat("No dimension values returned.\n")
+  } else if (is.na(x)) {
+    cat("Could not verify the result.\n")
+  } else if (metadata$kind == "count") {
+    count <- as.integer(x)
+    cat(paste(format(count, big.mark = ","), ngettext(count, "observation", "observations")),
+      "\n", sep = "")
+  } else {
+    cat(if (x) "Observations available.\n" else "No matching observations.\n")
+  }
+  invisible(x)
+}
+
+#' @export
+Ops.dsir_gho_query <- function(e1, e2) {
+  if (inherits(e1, "dsir_gho_query")) e1 <- as.vector(e1)
+  if (!missing(e2) && inherits(e2, "dsir_gho_query")) e2 <- as.vector(e2)
+  NextMethod()
+}
+
+#' @export
+Math.dsir_gho_query <- function(x, ...) {
+  x <- as.vector(x)
+  NextMethod()
+}
 
 #' @noRd
 .gho_indicator_catalog <- function(backend = NULL) {

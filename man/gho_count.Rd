@@ -61,6 +61,8 @@ changing it. Use the same backend for discovery and retrieval.}
 An integer scalar — the number of observations the
 server would return for the same filter via \code{\link[=gho_data]{gho_data()}}.
 Returns \code{NA_integer_} (with a warning) if the request fails.
+With automatic backend selection, the console shows the count and
+actual backend. Use \code{\link[=dsir_metadata]{dsir_metadata()}} for the query record.
 }
 \description{
 Sends a \verb{$top=0&$count=true} request to the WHO GHO OData API,

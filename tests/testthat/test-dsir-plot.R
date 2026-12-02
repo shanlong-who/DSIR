@@ -39,6 +39,28 @@ test_that("comparisons use one common year with no implicit latest selection", {
   expect_error(plot(x, type = "compare", year = c(2022, 2023)), "one common year")
 })
 
+test_that("trend axes show whole years for short and long ranges", {
+  raw <- plot_test_raw()[1:4, ]
+  raw$TimeDim <- 2021:2024
+  x <- gho_clean(raw)
+  p <- plot(x, type = "trend", year = 2022:2024)
+  axis <- ggplot2::ggplot_build(p)$layout$panel_params[[1L]]$x
+  expect_equal(axis$get_breaks(), 2022:2024)
+  expect_identical(axis$get_labels(), as.character(2022:2024))
+
+  p <- plot(x, type = "trend", year = 2024)
+  axis <- ggplot2::ggplot_build(p)$layout$panel_params[[1L]]$x
+  expect_identical(axis$get_labels(), "2024")
+
+  raw$TimeDim <- c(1950L, 1970L, 2000L, 2024L)
+  p <- plot(gho_clean(raw), type = "trend")
+  axis <- ggplot2::ggplot_build(p)$layout$panel_params[[1L]]$x
+  breaks <- stats::na.omit(axis$get_breaks())
+  expect_gt(length(breaks), 1L)
+  expect_lt(length(breaks), 10L)
+  expect_true(all(breaks == trunc(breaks)))
+})
+
 test_that("repel is an opt-in logical argument", {
   x <- gho_clean(plot_test_raw())
   p <- plot(x, year = 2023)

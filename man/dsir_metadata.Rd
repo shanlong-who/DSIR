@@ -7,7 +7,7 @@
 dsir_metadata(x)
 }
 \arguments{
-\item{x}{A download, directory or cleaned result carrying DSIR metadata,
+\item{x}{A download, directory, query result or cleaned result carrying DSIR metadata,
 a \link[=as_dsir_data]{dsir_data} object, or one of the bundled
 \link{gho_catalog}, \link{sdg_catalog} and \link{ghe_catalog} datasets.}
 }
@@ -20,6 +20,8 @@ definitions. Read \code{processing$semantics} before interpreting them.
 Catalog metadata includes its snapshot version, package build version
 and source-specific retrieval records. \code{current} describes the supplied
 table; source record counts describe the complete bundled snapshot.
+The console shows a summary. Access any field with \code{$} or use
+\code{print(dsir_metadata(x), full = TRUE)} to display the complete list.
 }
 \description{
 Reads metadata without network requests. For \code{dsir_data}, indicator

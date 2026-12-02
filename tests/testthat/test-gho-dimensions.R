@@ -48,6 +48,11 @@ test_that("gho_dimensions returns sorted unique values of the requested column",
     expect_equal(as.character(out), c("COUNTRY", "REGION"))
     expect_equal(dsir_metadata(out)$sources$record_count, 4)
     expect_equal(dsir_metadata(out)$current$length, 2L)
+    printed <- capture.output(returned <- withVisible(print(out)))
+    expect_identical(printed[1L], "GHO dimension SpatialDimType for X (legacy)")
+    expect_match(paste(printed[-1L], collapse = " "), "COUNTRY.*REGION")
+    expect_false(any(grepl("dsir_metadata|who_provenance", printed)))
+    expect_identical(returned, list(value = out, visible = FALSE))
   })
 })
 
@@ -75,6 +80,7 @@ test_that("gho_dimensions returns empty character when dimension column is missi
     out <- gho_dimensions("X")  # default dimension = SpatialDimType
     expect_type(out, "character")
     expect_length(out, 0L)
+    expect_output(print(out), "No dimension values returned", fixed = TRUE)
   })
 })
 

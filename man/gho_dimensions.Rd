@@ -25,7 +25,9 @@ changing it. Use the same backend for discovery and retrieval.}
 \value{
 A character vector of unique, sorted dimension values,
 or an empty character vector when the service is unreachable
-or the dimension is missing.
+or the dimension is missing. The console display shows the codes
+and their selection. Use \code{\link[=dsir_metadata]{dsir_metadata()}} for the full retrieval
+record or \code{as.character()} for the codes alone.
 }
 \description{
 Returns the unique values of a given dimension across all

@@ -23,6 +23,16 @@ test_that("legacy observations and empty selections preserve metadata through cl
     expect_identical(metadata$query$area, "PHL")
     expect_identical(metadata$query$actual_backend, "legacy")
     expect_identical(metadata$result$status, "success")
+    expect_true(is.list(metadata))
+    short <- paste(capture.output(print(metadata)), collapse = "\n")
+    expect_match(short, "Source  GHO")
+    expect_match(short, "Backend  legacy")
+    expect_match(short, "Indicator  EXAMPLE")
+    expect_match(short, "Areas  PHL")
+    expect_match(short, "Result  success, complete")
+    expect_false(grepl("$sources", short, fixed = TRUE))
+    expect_identical(capture.output(print(metadata, full = TRUE)),
+      capture.output(print(unclass(metadata))))
     clean <- gho_clean(raw, keep_dimensions = TRUE, keep_metadata = TRUE)
     expect_acquisition_preserved(clean, raw)
     expect_identical(dsir_metadata(clean)$provenance$retrieval, attr(raw, "who_provenance"))
@@ -42,6 +52,13 @@ test_that("legacy observations and empty selections preserve metadata through cl
     expect_true(is.na(dsir_metadata(raw)$sources$retrieved_at))
     expect_identical(dsir_metadata(gho_clean(raw))$result$status, "failed")
   })
+})
+
+test_that("metadata summaries identify bundled catalogs and retain named sections", {
+  metadata <- dsir_metadata(gho_catalog)
+  expect_output(print(metadata), "Catalog  gho_catalog", fixed = TRUE)
+  expect_output(print(metadata), "Snapshot version", fixed = TRUE)
+  expect_identical(metadata$sources, attr(gho_catalog, "dsir_metadata")$sources)
 })
 
 test_that("catalog searches retain acquisition counts and historical fallback dates", {

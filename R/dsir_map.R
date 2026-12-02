@@ -177,7 +177,7 @@ dsir_map <- function(data, value = "value_num", country = "iso3", year = NULL,
   keys <- .dsi_map_keys(data[[country]], "Analysis")
   if (anyDuplicated(keys)) cli::cli_abort("Duplicate analysis keys; select one observation per area before mapping.")
   recorded <- attr(data, "dsir_metadata", exact = TRUE)
-  metadata <- if (is.null(recorded)) list() else dsir_metadata(data)
+  metadata <- if (is.null(recorded)) list() else unclass(dsir_metadata(data))
   plain <- .dsi_data_plain(data)
   context.data <- plain
   # An ordinary table's `id` can be an area/row key, not an indicator code.

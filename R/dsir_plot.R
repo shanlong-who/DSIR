@@ -185,7 +185,19 @@ plot.dsir_data <- function(x, y = NULL, ..., type = c("auto", "trend", "compare"
     if (nrow(lines)) p <- p + ggplot2::geom_line(data = lines, linewidth = 0.6)
     if (interval) p <- p + ggplot2::geom_linerange(data = ranges,
       ggplot2::aes(ymin = .data$low, ymax = .data$high), linewidth = 0.4)
-    p <- p + ggplot2::geom_point(size = 2) + ggplot2::labs(x = "Year", y = context$unit)
+    p <- p + ggplot2::geom_point(size = 2) +
+      ggplot2::scale_x_continuous(
+        breaks = function(limits) {
+          years <- c(ceiling(limits[1L]), floor(limits[2L]))
+          span <- diff(years)
+          if (span < 0) return(integer())
+          if (span <= 4) return(seq.int(years[1L], years[2L]))
+          pretty(years)
+        },
+        minor_breaks = NULL,
+        labels = function(year) sprintf("%.0f", year)
+      ) +
+      ggplot2::labs(x = "Year", y = context$unit)
   } else {
     p <- ggplot2::ggplot(points, ggplot2::aes(x = .data$.dsir_position, y = .data$value_num,
       colour = .data$.dsir_group, group = .data$.dsir_group))
