@@ -137,13 +137,16 @@ by WHO.
 
 Package updates
 
-## New in DSIR 0.15.0
+## New in DSIR 0.15.2
 
-gho_data() and sdg_data() now return cleaned indicator tables by
-default. Use clean = FALSE for the original provider columns.
+Check country and year coverage before comparing indicators. Save and
+compare GHO, GHE and SDG snapshots to see what changed between extracts.
 
-Use summary() to inspect population breakdowns. After you select
-observations, plot() chooses a trend or a same-year comparison.
+Label the last estimate in each trend and move labels apart. Draw a
+point map using the published WHO ADM0 centre coordinates.
+
+[Build a country trend matrix
+→](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.md)
 
 The person behind the project
 
@@ -161,15 +164,14 @@ Start with the package
 
 ## Getting started
 
-Install the released package from CRAN. For the development version, use
-GitHub.
+Install DSIR 0.15.2 from GitHub or version 0.15.0 from CRAN.
 
 ``` r
 
-# Released version
+# CRAN version 0.15.0
 install.packages("DSIR")
 
-# Development version (optional)
+# GitHub version 0.15.2
 # install.packages("remotes")
 # remotes::install_github("shanlong-who/DSIR")
 
@@ -178,10 +180,11 @@ install.packages("DSIR")
 library(DSIR)
 ```
 
-[CRAN Package →](https://CRAN.R-project.org/package=DSIR) [Function
-Reference →](https://shanlong-who.github.io/DSIR/reference/index.md)
-[Tutorials / Articles
-→](https://shanlong-who.github.io/DSIR/articles/index.md) [Full
+[Beginner function guide
+→](https://shanlong-who.github.io/DSIR/articles/function-guide.md) [CRAN
+Package →](https://CRAN.R-project.org/package=DSIR) [Function Reference
+→](https://shanlong-who.github.io/DSIR/reference/index.md) [Tutorials /
+Articles →](https://shanlong-who.github.io/DSIR/articles/index.md) [Full
 Technical Overview
 →](https://shanlong-who.github.io/DSIR/articles/technical-overview.md)
 [GitHub Repository & Technical README
@@ -192,8 +195,8 @@ Technical Overview
 
 ## Experimental data objects and discovery catalogs
 
-Cleaned observations, dimension summaries, automatic plots and offline
-discovery catalogs.
+Cleaned observations, dimension summaries, automatic plots with optional
+value labels and offline discovery catalogs.
 
 - [`as_dsir_data()`](https://shanlong-who.github.io/DSIR/reference/as_dsir_data.md)
   [`print(`*`<dsir_data>`*`)`](https://shanlong-who.github.io/DSIR/reference/as_dsir_data.md)
@@ -201,6 +204,8 @@ discovery catalogs.
   : Explicitly Create an Experimental DSIR Data Object
 - [`dsir_metadata()`](https://shanlong-who.github.io/DSIR/reference/dsir_metadata.md)
   : Inspect DSIR Data, Catalog and Retrieval Metadata
+- [`dsir_check_coverage()`](https://shanlong-who.github.io/DSIR/reference/dsir_check_coverage.md)
+  : Check Country and Year Coverage Before Comparing Estimates
 - [`plot(`*`<dsir_data>`*`)`](https://shanlong-who.github.io/DSIR/reference/plot.dsir_data.md)
   : Plot a Cleaned DSIR Indicator
 - [`gho_catalog`](https://shanlong-who.github.io/DSIR/reference/gho_catalog.md)
@@ -342,18 +347,24 @@ Small mathematical and data helpers.
 - [`snapshot()`](https://shanlong-who.github.io/DSIR/reference/snapshot.md)
   : Snapshot an Expensive Expression to a Local File
 - [`data_snapshot()`](https://shanlong-who.github.io/DSIR/reference/data_snapshot.md)
-  : Save GHO Observations as an Auditable Data Snapshot
+  : Save Global Health Observations as an Auditable Data Snapshot
 - [`compare_snapshots()`](https://shanlong-who.github.io/DSIR/reference/compare_snapshots.md)
-  : Compare Two Local GHO Data Snapshots
+  : Compare Two Local Global Health Data Snapshots
 
 # Articles
 
 ### All vignettes
 
-- [Auditable GHO data
+- [Reviewing a country indicator trend
+  matrix](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.md):
+
+- [Auditable global health data
   snapshots](https://shanlong-who.github.io/DSIR/articles/data-snapshots.md):
 
 - [DSIR](https://shanlong-who.github.io/DSIR/articles/DSIR.md):
+
+- [DSIR function guide for
+  beginners](https://shanlong-who.github.io/DSIR/articles/function-guide.md):
 
 - [WHO xMart and Global Health
   Estimates](https://shanlong-who.github.io/DSIR/articles/ghe-xmart.md):

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Auditable GHO data snapshots • DSIR</title>
+<title>Auditable global health data snapshots • DSIR</title>
 <!-- favicons --><link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -14,9 +14,13 @@
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<meta property="og:title" content="Auditable GHO data snapshots">
+<meta property="og:title" content="Auditable global health data snapshots">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/articles/data-snapshots.html">
+<link rel="alternate" hreflang="en" href="https://shanlong-who.github.io/DSIR/articles/data-snapshots.html">
+<link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/articles/data-snapshots.html">
+<link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/articles/data-snapshots.html">
+<link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/articles/data-snapshots.html">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -26,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -41,7 +45,8 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutorials" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutorials</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-tutorials">
-<li><a class="dropdown-item" href="../articles/DSIR.html">Getting started with DSIR</a></li>
+<li><a class="dropdown-item" href="../articles/function-guide.html">Beginner function guide</a></li>
+    <li><a class="dropdown-item" href="../articles/DSIR.html">Getting started with DSIR</a></li>
     <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart and Global Health Estimates</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Visualizing indicators</a></li>
     <li><a class="dropdown-item" href="../articles/index.html">All tutorials</a></li>
@@ -54,8 +59,8 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-language" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Language</button>
   <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdown-language">
 <li><a class="dropdown-item" href="data-snapshots.html" lang="en" hreflang="en" aria-current="true">English</a></li>
-    <li><a class="dropdown-item" href="../zh/articles/index.html" lang="zh-CN" hreflang="zh-CN">简体中文 · 教程</a></li>
-    <li><a class="dropdown-item" href="../fr/articles/index.html" lang="fr" hreflang="fr">Français · Tutoriels</a></li>
+    <li><a class="dropdown-item" href="../zh/articles/data-snapshots.html" lang="zh-CN" hreflang="zh-CN">简体中文</a></li>
+    <li><a class="dropdown-item" href="../fr/articles/data-snapshots.html" lang="fr" hreflang="fr">Français</a></li>
   </ul>
 </li>
 <li class="nav-item"><form class="form-inline" role="search">
@@ -74,7 +79,7 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>Auditable GHO data snapshots</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Auditable global health data snapshots</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/data-snapshots.Rmd" class="external-link"><code>vignettes/data-snapshots.Rmd</code></a></small>
@@ -85,10 +90,9 @@
     
 <p><code><a href="../reference/data_snapshot.html">data_snapshot()</a></code> records an extract that you already
 have. <code><a href="../reference/compare_snapshots.html">compare_snapshots()</a></code> compares two such extracts
-without calling an API. The first snapshot schema supports one GHO
-indicator and one backend. It does not schedule queries, maintain a
-database or automatically rebuild reports. The existing
-<code><a href="../reference/snapshot.html">snapshot()</a></code> function remains an expression cache.</p>
+without calling an API. Each snapshot covers one GHO or SDG indicator,
+or one GHE cause, from one backend. The existing <code><a href="../reference/snapshot.html">snapshot()</a></code>
+function caches an expression.</p>
 <p>The <a href="https://www.who.int/data/gho/info/gho-odata-api" class="external-link">WHO
 OData guide</a> describes dimension and time filters. These helpers
 retain the supplied extract rather than fetching another view of the
@@ -256,6 +260,25 @@ are exact even when numeric values are within tolerance. Absolute change
 means signed <code>new - old</code>. Relative change is
 <code>(new - old) / old</code>, and is NA for zero/missing old values or
 non-finite calculations.</p>
+</div>
+<div class="section level2">
+<h2 id="save-ghe-and-sdg-extracts">Save GHE and SDG extracts<a class="anchor" aria-label="anchor" href="#save-ghe-and-sdg-extracts"></a>
+</h2>
+<p>Request the same selection when creating the next snapshot. GHE keys
+include cause, measure, sex and age. SDG keys include the exact series,
+M49 area, reported period and named dimensions. The original provider
+columns stay in the saved table.</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">ghe</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ghe_data.html">ghe_data</a></span><span class="op">(</span><span class="st">"PHL"</span>, year <span class="op">=</span> <span class="fl">2021</span>, sex <span class="op">=</span> <span class="st">"TOTAL"</span>, age <span class="op">=</span> <span class="st">"TOTAL"</span>,</span>
+<span>  cause <span class="op">=</span> <span class="fl">0</span>, measure <span class="op">=</span> <span class="st">"deaths"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/data_snapshot.html">data_snapshot</a></span><span class="op">(</span><span class="va">ghe</span>, file <span class="op">=</span> <span class="st">"snapshots/ghe-old.rds"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">sdg</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_data.html">sdg_data</a></span><span class="op">(</span><span class="st">"3.6.1"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year_from <span class="op">=</span> <span class="fl">2021</span>, year_to <span class="op">=</span> <span class="fl">2021</span>,</span>
+<span>  clean <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/data_snapshot.html">data_snapshot</a></span><span class="op">(</span><span class="va">sdg</span>, file <span class="op">=</span> <span class="st">"snapshots/sdg-old.rds"</span><span class="op">)</span></span></code></pre></div>
+<p>A complete retrieval with typed observation columns can record an
+empty selection. If an empty response has no observation schema, the
+snapshot cannot establish matching keys and stops with an error.</p>
 </div>
 <div class="section level2">
 <h2 id="four-different-times-and-decisions-about-reports">Four different times and decisions about reports<a class="anchor" aria-label="anchor" href="#four-different-times-and-decisions-about-reports"></a>

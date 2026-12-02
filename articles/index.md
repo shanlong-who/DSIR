@@ -2,10 +2,16 @@
 
 ### All vignettes
 
-- [Auditable GHO data
+- [Reviewing a country indicator trend
+  matrix](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.md):
+
+- [Auditable global health data
   snapshots](https://shanlong-who.github.io/DSIR/articles/data-snapshots.md):
 
 - [DSIR](https://shanlong-who.github.io/DSIR/articles/DSIR.md):
+
+- [DSIR function guide for
+  beginners](https://shanlong-who.github.io/DSIR/articles/function-guide.md):
 
 - [WHO xMart and Global Health
   Estimates](https://shanlong-who.github.io/DSIR/articles/ghe-xmart.md):

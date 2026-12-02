@@ -137,13 +137,16 @@ by WHO.
 
 Package updates
 
-## New in DSIR 0.15.0
+## New in DSIR 0.15.2
 
-gho_data() and sdg_data() now return cleaned indicator tables by
-default. Use clean = FALSE for the original provider columns.
+Check country and year coverage before comparing indicators. Save and
+compare GHO, GHE and SDG snapshots to see what changed between extracts.
 
-Use summary() to inspect population breakdowns. After you select
-observations, plot() chooses a trend or a same-year comparison.
+Label the last estimate in each trend and move labels apart. Draw a
+point map using the published WHO ADM0 centre coordinates.
+
+[Build a country trend matrix
+→](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.md)
 
 The person behind the project
 
@@ -161,15 +164,14 @@ Start with the package
 
 ## Getting started
 
-Install the released package from CRAN. For the development version, use
-GitHub.
+Install DSIR 0.15.2 from GitHub or version 0.15.0 from CRAN.
 
 ``` r
 
-# Released version
+# CRAN version 0.15.0
 install.packages("DSIR")
 
-# Development version (optional)
+# GitHub version 0.15.2
 # install.packages("remotes")
 # remotes::install_github("shanlong-who/DSIR")
 
@@ -178,10 +180,11 @@ install.packages("DSIR")
 library(DSIR)
 ```
 
-[CRAN Package →](https://CRAN.R-project.org/package=DSIR) [Function
-Reference →](https://shanlong-who.github.io/DSIR/reference/index.md)
-[Tutorials / Articles
-→](https://shanlong-who.github.io/DSIR/articles/index.md) [Full
+[Beginner function guide
+→](https://shanlong-who.github.io/DSIR/articles/function-guide.md) [CRAN
+Package →](https://CRAN.R-project.org/package=DSIR) [Function Reference
+→](https://shanlong-who.github.io/DSIR/reference/index.md) [Tutorials /
+Articles →](https://shanlong-who.github.io/DSIR/articles/index.md) [Full
 Technical Overview
 →](https://shanlong-who.github.io/DSIR/articles/technical-overview.md)
 [GitHub Repository & Technical README

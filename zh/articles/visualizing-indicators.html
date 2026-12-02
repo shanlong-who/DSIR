@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -45,7 +45,8 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown--" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">教程</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown--">
-<li><a class="dropdown-item" href="../articles/DSIR.html">DSIR 入门</a></li>
+<li><a class="dropdown-item" href="../articles/function-guide.html">入门与函数指南</a></li>
+    <li><a class="dropdown-item" href="../articles/DSIR.html">DSIR 入门</a></li>
     <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart 与全球卫生估计</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">卫生指标可视化</a></li>
     <li><a class="dropdown-item" href="../articles/index.html">全部教程</a></li>
@@ -199,6 +200,10 @@ ggplot。原始数据提供的上下界显示为区间，不假定置信水平�
 指定列名。例如，按性别展示各国趋势可使用 <code>group = "dim1"</code> 和
 <code>facet = "iso3"</code>。如果清洗时省略了取值不一致的维度，需要使用保留选项重新清洗。绘图相关字段变更后若标记为
 <code>needs_review</code>，应先核查，再使用显式 ggplot 映射。</p>
+<p>使用 <code>repel = TRUE</code>
+添加可自动避让附近标签和数据点的数值标签。此选项需要可选的 ggrepel
+包。趋势图中，<code>label_last = TRUE</code>
+只标注每条序列最后一个有限估计值。两个选项可以一起使用。</p>
 </div>
 <div class="section level2">
 <h2 id="带区间的趋势线">带区间的趋势线<a class="anchor" aria-label="anchor" href="#%E5%B8%A6%E5%8C%BA%E9%97%B4%E7%9A%84%E8%B6%8B%E5%8A%BF%E7%BA%BF"></a>

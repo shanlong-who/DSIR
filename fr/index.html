@@ -33,7 +33,7 @@
 
     <a class="navbar-brand me-2" href="index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -48,7 +48,8 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutoriels" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutoriels</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-tutoriels">
-<li><a class="dropdown-item" href="articles/DSIR.html">Premiers pas avec DSIR</a></li>
+<li><a class="dropdown-item" href="articles/function-guide.html">Guide des fonctions pour débuter</a></li>
+    <li><a class="dropdown-item" href="articles/DSIR.html">Premiers pas avec DSIR</a></li>
     <li><a class="dropdown-item" href="articles/ghe-xmart.html">WHO xMart et estimations sanitaires mondiales</a></li>
     <li><a class="dropdown-item" href="articles/visualizing-indicators.html">Visualiser les indicateurs</a></li>
     <li><a class="dropdown-item" href="articles/index.html">Tous les tutoriels</a></li>
@@ -266,14 +267,15 @@ Il s’agit d’utilisations possibles du package, sans affirmation d’une adop
 Mises à jour du package
 </p>
 <h2 id="development-roadmap">
-Nouveautés de DSIR 0.15.0
+Nouveautés de DSIR 0.15.2
 </h2>
 <p>
-gho_data() et sdg_data() renvoient désormais des tables d’indicateurs nettoyées par défaut. Utilisez clean = FALSE pour obtenir les colonnes d’origine.
+Vérifiez les données disponibles par pays et par année avant de comparer les indicateurs. Enregistrez et comparez des instantanés GHO, GHE et ODD pour repérer les changements entre deux extractions.
 </p>
 <p class="dsi-small">
-Utilisez summary() pour examiner les groupes de population. Après sélection des observations, plot() choisit une tendance ou une comparaison pour une même année.
+Étiquetez la dernière estimation de chaque série et espacez les étiquettes. Tracez une carte de points à partir des coordonnées centrales ADM0 publiées par l’OMS.
 </p>
+<a href="articles/country-trend-matrix.html">Créer une matrice des tendances par pays <span aria-hidden="true">→</span></a>
 </section><section class="dsi-developer" aria-labelledby="developer"><p class="dsi-eyebrow">
 La personne à l’origine du projet
 </p>
@@ -297,14 +299,14 @@ Prendre le package en main
 Premiers pas
 </h2>
 <p>
-Installez la version publiée depuis le CRAN. Pour la version de développement, utilisez GitHub.
+Installez DSIR 0.15.2 depuis GitHub ou la version 0.15.0 depuis le CRAN.
 </p>
 <div class="dsi-install" aria-label="Commandes d'installation dans R">
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Released version</span></span>
+<code class="sourceCode R"><span><span class="co"># Version CRAN 0.15.0</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Development version (optional)</span></span>
+<span><span class="co"># GitHub version 0.15.2</span></span>
 <span><span class="co"># install.packages("remotes")</span></span>
 <span><span class="co"># remotes::install_github("shanlong-who/DSIR")</span></span>
 <span></span>
@@ -313,7 +315,7 @@ Installez la version publiée depuis le CRAN. Pour la version de développement,
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
-<nav class="dsi-resource-links" aria-label="Documentation et ressources du package"><a href="https://CRAN.R-project.org/package=DSIR" class="external-link">Package sur CRAN <span aria-hidden="true">→</span></a> <a href="../reference/index.html" hreflang="en">Référence des fonctions <span aria-hidden="true">→</span><span class="dsi-english-label"> (anglais)</span></a> <a href="articles/index.html">Tutoriels et articles <span aria-hidden="true">→</span></a> <a href="../articles/technical-overview.html" hreflang="en">Présentation technique complète <span aria-hidden="true">→</span><span class="dsi-english-label"> (anglais)</span></a> <a href="https://github.com/shanlong-who/DSIR#readme" class="external-link">Dépôt GitHub et README technique <span aria-hidden="true">→</span></a> <a href="../news/index.html" hreflang="en">Notes de version <span aria-hidden="true">→</span><span class="dsi-english-label"> (anglais)</span></a>
+<nav class="dsi-resource-links" aria-label="Documentation et ressources du package"><a href="articles/function-guide.html">Guide des fonctions pour débuter <span aria-hidden="true">→</span></a> <a href="https://CRAN.R-project.org/package=DSIR" class="external-link">Package sur CRAN <span aria-hidden="true">→</span></a> <a href="../reference/index.html" hreflang="en">Référence des fonctions <span aria-hidden="true">→</span><span class="dsi-english-label"> (anglais)</span></a> <a href="articles/index.html">Tutoriels et articles <span aria-hidden="true">→</span></a> <a href="../articles/technical-overview.html" hreflang="en">Présentation technique complète <span aria-hidden="true">→</span><span class="dsi-english-label"> (anglais)</span></a> <a href="https://github.com/shanlong-who/DSIR#readme" class="external-link">Dépôt GitHub et README technique <span aria-hidden="true">→</span></a> <a href="../news/index.html" hreflang="en">Notes de version <span aria-hidden="true">→</span><span class="dsi-english-label"> (anglais)</span></a>
 </nav></section>
 </div>
   </main><aside class="col-md-3"></aside>

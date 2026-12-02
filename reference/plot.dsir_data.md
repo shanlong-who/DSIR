@@ -17,7 +17,9 @@ plot(
   year = NULL,
   group = NULL,
   facet = NULL,
-  interval = FALSE
+  interval = FALSE,
+  repel = FALSE,
+  label_last = FALSE
 )
 ```
 
@@ -74,6 +76,19 @@ plot(
   assumed. Incomplete bounds are omitted with a warning; invalid bounds
   cause an error.
 
+- repel:
+
+  Logical, default `FALSE`. Use the optional `ggrepel` package to label
+  plotted estimates with their values and move labels away from nearby
+  labels and points. Crowded plots may omit some labels.
+
+- label_last:
+
+  Logical, default `FALSE`. For trends, label the last finite plotted
+  estimate of each series, including within facets. Use with
+  `repel = TRUE` to move only these labels away from nearby labels and
+  points.
+
 ## Value
 
 A standard ggplot object using
@@ -117,5 +132,9 @@ raw <- tibble::tibble(
 )
 data.clean <- gho_clean(raw)
 plot(data.clean, type = "trend")
+plot(data.clean, type = "trend", label_last = TRUE)
 plot(data.clean, type = "compare", year = 2023)
+if (requireNamespace("ggrepel", quietly = TRUE)) {
+  plot(data.clean, type = "compare", year = 2023, repel = TRUE)
+}
 ```

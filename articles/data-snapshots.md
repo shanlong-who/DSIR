@@ -1,14 +1,13 @@
-# Auditable GHO data snapshots
+# Auditable global health data snapshots
 
 [`data_snapshot()`](https://shanlong-who.github.io/DSIR/reference/data_snapshot.md)
 records an extract that you already have.
 [`compare_snapshots()`](https://shanlong-who.github.io/DSIR/reference/compare_snapshots.md)
-compares two such extracts without calling an API. The first snapshot
-schema supports one GHO indicator and one backend. It does not schedule
-queries, maintain a database or automatically rebuild reports. The
+compares two such extracts without calling an API. Each snapshot covers
+one GHO or SDG indicator, or one GHE cause, from one backend. The
 existing
 [`snapshot()`](https://shanlong-who.github.io/DSIR/reference/snapshot.md)
-function remains an expression cache.
+function caches an expression.
 
 The [WHO OData guide](https://www.who.int/data/gho/info/gho-odata-api)
 describes dimension and time filters. These helpers retain the supplied
@@ -193,6 +192,28 @@ deliberately ignores the note change. Character display strings are
 exact even when numeric values are within tolerance. Absolute change
 means signed `new - old`. Relative change is `(new - old) / old`, and is
 NA for zero/missing old values or non-finite calculations.
+
+## Save GHE and SDG extracts
+
+Request the same selection when creating the next snapshot. GHE keys
+include cause, measure, sex and age. SDG keys include the exact series,
+M49 area, reported period and named dimensions. The original provider
+columns stay in the saved table.
+
+``` r
+
+ghe <- ghe_data("PHL", year = 2021, sex = "TOTAL", age = "TOTAL",
+  cause = 0, measure = "deaths")
+data_snapshot(ghe, file = "snapshots/ghe-old.rds")
+
+sdg <- sdg_data("3.6.1", area = "PHL", year_from = 2021, year_to = 2021,
+  clean = FALSE)
+data_snapshot(sdg, file = "snapshots/sdg-old.rds")
+```
+
+A complete retrieval with typed observation columns can record an empty
+selection. If an empty response has no observation schema, the snapshot
+cannot establish matching keys and stops with an error.
 
 ## Four different times and decisions about reports
 

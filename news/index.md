@@ -1,7 +1,24 @@
 # Changelog
 
-## DSIR (development version)
+## DSIR 0.15.2 (2026-12-02)
 
+- Add
+  [`dsir_check_coverage()`](https://shanlong-who.github.io/DSIR/reference/dsir_check_coverage.md)
+  to screen country and year selections before comparison, with explicit
+  statuses for absent, missing, failed or incomparable observations. A
+  vignette shows how to build a country trend matrix.
+- Extend
+  [`data_snapshot()`](https://shanlong-who.github.io/DSIR/reference/data_snapshot.md)
+  and
+  [`compare_snapshots()`](https://shanlong-who.github.io/DSIR/reference/compare_snapshots.md)
+  to raw SDG and GHE observations, with source-specific keys and
+  recorded query scope.
+- Add `repel = TRUE` to
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for DSIR
+  trends and comparisons. The optional ggrepel package places value
+  labels away from nearby labels and points. `label_last = TRUE` labels
+  only the last finite estimate of each trend series, with or without
+  repulsion.
 - Add `dsir_map(type = "point")` for WHO ADM0 centre coordinates. The
   map and its message report the coordinate snapshot dates and the
   unverified WHO GIS release status. Western Pacific coordinates outside

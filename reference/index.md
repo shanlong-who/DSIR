@@ -2,8 +2,8 @@
 
 ## Experimental data objects and discovery catalogs
 
-Cleaned observations, dimension summaries, automatic plots and offline
-discovery catalogs.
+Cleaned observations, dimension summaries, automatic plots with optional
+value labels and offline discovery catalogs.
 
 - [`as_dsir_data()`](https://shanlong-who.github.io/DSIR/reference/as_dsir_data.md)
   [`print(`*`<dsir_data>`*`)`](https://shanlong-who.github.io/DSIR/reference/as_dsir_data.md)
@@ -11,6 +11,8 @@ discovery catalogs.
   : Explicitly Create an Experimental DSIR Data Object
 - [`dsir_metadata()`](https://shanlong-who.github.io/DSIR/reference/dsir_metadata.md)
   : Inspect DSIR Data, Catalog and Retrieval Metadata
+- [`dsir_check_coverage()`](https://shanlong-who.github.io/DSIR/reference/dsir_check_coverage.md)
+  : Check Country and Year Coverage Before Comparing Estimates
 - [`plot(`*`<dsir_data>`*`)`](https://shanlong-who.github.io/DSIR/reference/plot.dsir_data.md)
   : Plot a Cleaned DSIR Indicator
 - [`gho_catalog`](https://shanlong-who.github.io/DSIR/reference/gho_catalog.md)
@@ -152,6 +154,6 @@ Small mathematical and data helpers.
 - [`snapshot()`](https://shanlong-who.github.io/DSIR/reference/snapshot.md)
   : Snapshot an Expensive Expression to a Local File
 - [`data_snapshot()`](https://shanlong-who.github.io/DSIR/reference/data_snapshot.md)
-  : Save GHO Observations as an Auditable Data Snapshot
+  : Save Global Health Observations as an Auditable Data Snapshot
 - [`compare_snapshots()`](https://shanlong-who.github.io/DSIR/reference/compare_snapshots.md)
-  : Compare Two Local GHO Data Snapshots
+  : Compare Two Local Global Health Data Snapshots

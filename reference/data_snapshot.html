@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Save GHO Observations as an Auditable Data Snapshot — data_snapshot • DSIR</title>
+<title>Save Global Health Observations as an Auditable Data Snapshot — data_snapshot • DSIR</title>
 <!-- favicons --><link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -14,11 +14,11 @@
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<meta property="og:title" content="Save GHO Observations as an Auditable Data Snapshot — data_snapshot">
-<meta name="description" content="Wraps an already retrieved GHO data frame with its identity, query context
+<meta property="og:title" content="Save Global Health Observations as an Auditable Data Snapshot — data_snapshot">
+<meta name="description" content="Wraps an already retrieved GHO, GHE or SDG table with its identity, query context
 and creation time. It makes no network requests and never fills, rounds,
 aggregates or otherwise changes observations.">
-<meta property="og:description" content="Wraps an already retrieved GHO data frame with its identity, query context
+<meta property="og:description" content="Wraps an already retrieved GHO, GHE or SDG table with its identity, query context
 and creation time. It makes no network requests and never fills, rounds,
 aggregates or otherwise changes observations.">
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/logo.png">
@@ -33,7 +33,7 @@ aggregates or otherwise changes observations.">
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -48,7 +48,8 @@ aggregates or otherwise changes observations.">
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutorials" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutorials</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-tutorials">
-<li><a class="dropdown-item" href="../articles/DSIR.html">Getting started with DSIR</a></li>
+<li><a class="dropdown-item" href="../articles/function-guide.html">Beginner function guide</a></li>
+    <li><a class="dropdown-item" href="../articles/DSIR.html">Getting started with DSIR</a></li>
     <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart and Global Health Estimates</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Visualizing indicators</a></li>
     <li><a class="dropdown-item" href="../articles/index.html">All tutorials</a></li>
@@ -77,13 +78,13 @@ aggregates or otherwise changes observations.">
 </nav><div class="container template-reference-topic">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>Save GHO Observations as an Auditable Data Snapshot</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Save Global Health Observations as an Auditable Data Snapshot</h1>
       <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/R/data_snapshot.R" class="external-link"><code>R/data_snapshot.R</code></a></small>
       <div class="d-none name"><code>data_snapshot.Rd</code></div>
     </div>
 
     <div class="ref-description section level2">
-    <p>Wraps an already retrieved GHO data frame with its identity, query context
+    <p>Wraps an already retrieved GHO, GHE or SDG table with its identity, query context
 and creation time. It makes no network requests and never fills, rounds,
 aggregates or otherwise changes observations.</p>
     </div>
@@ -114,8 +115,9 @@ aggregates or otherwise changes observations.</p>
 </dt>
 <dd><p>A data frame returned by <code><a href="gho_data.html">gho_data()</a></code> with <code>clean = FALSE</code>, or by
 <code>gho_clean(..., keep_dimensions = TRUE, keep_metadata = TRUE)</code>.
-The default 15-column cleaned output has insufficient identity context.
-The first schema supports one GHO indicator and one backend per snapshot.</p></dd>
+The default 15-column GHO output has insufficient identity context.
+For GHE use <code><a href="ghe_data.html">ghe_data()</a></code>. For SDG use <code><a href="sdg_data.html">sdg_data()</a></code> with <code>clean = FALSE</code>.
+Each snapshot contains one indicator or GHE cause from one backend.</p></dd>
 
 
 <dt id="arg-file">file<a class="anchor" aria-label="anchor" href="#arg-file"></a>
@@ -126,21 +128,21 @@ needed. With <code>NULL</code>, return an in-memory snapshot without writing a f
 
 <dt id="arg-source">source<a class="anchor" aria-label="anchor" href="#arg-source"></a>
 </dt>
-<dd><p>Optional source identifier. Currently only <code>"gho"</code> is
-supported. Recorded source information must agree with this argument.</p></dd>
+<dd><p>Optional source identifier, one of <code>"gho"</code>, <code>"ghe"</code> or
+<code>"sdg"</code>. It must agree with the observation layout and recorded origin.</p></dd>
 
 
 <dt id="arg-indicator">indicator<a class="anchor" aria-label="anchor" href="#arg-indicator"></a>
 </dt>
-<dd><p>Optional indicator code, normally read from the data.
+<dd><p>Optional indicator or GHE cause code, normally read from the data.
 Supply it for an explicitly declared, empty selection.</p></dd>
 
 
 <dt id="arg-backend">backend<a class="anchor" aria-label="anchor" href="#arg-backend"></a>
 </dt>
-<dd><p>Optional <code>"legacy"</code> or <code>"xmart"</code>, normally read from
-<code>Provider</code> / <code>provider</code> or <code>who_provenance</code>. Session options are never
-used to guess an imported data frame's origin.</p></dd>
+<dd><p>Optional backend identifier: <code>"legacy"</code> or <code>"xmart"</code> for
+GHO, <code>"xmart"</code> for GHE and <code>"unsdg"</code> for SDG. Session options are
+never used to guess an imported table's origin.</p></dd>
 
 
 <dt id="arg-scope">scope<a class="anchor" aria-label="anchor" href="#arg-scope"></a>
@@ -149,14 +151,14 @@ used to guess an imported data frame's origin.</p></dd>
 and any local filtering, for example
 <code>list(area = "PHL", year_from = 2020, year_to = NULL)</code>. Names and sets of
 values are canonicalized for comparison. With <code>NULL</code>, use the recorded
-request URL or xMart table/filter from a complete DSIR retrieval whose
-recorded row count still matches <code>data</code>. After local subsetting, supply
+request identity and selection from a complete DSIR retrieval whose
+recorded observation count still matches <code>data</code>. After local subsetting, supply
 an explicit scope; do not infer query limits from observed coverage.</p></dd>
 
 
 <dt id="arg-key">key<a class="anchor" aria-label="anchor" href="#arg-key"></a>
 </dt>
-<dd><p>Optional additional semantic identity columns. Required GHO
+<dd><p>Optional additional semantic identity columns. Required source
 identity and dimension columns are always included. This argument can
 resolve a genuinely additional dimension, not hide duplicate observations.</p></dd>
 
@@ -197,13 +199,21 @@ is identity; xMart's free-text source provenance is metadata. Row numbers,
 service record IDs and modification timestamps are not matching keys.
 Duplicate keys, untyped active dimensions and missing core identifiers
 are errors. An inactive dimension may have both type and code missing.</p>
+<p>GHE identity includes country, year, sex, age, cause and measure, with the
+unit required. SDG identity includes indicator, series, M49 area, native
+period and all named dimensions. SDG dimensions and attributes are
+exposed as <code>dim_*</code> and <code>attr_*</code> columns for comparison. The original
+display value and derived numeric value (<code>value_num</code>) are compared separately.
+The original SDG table in the snapshot keeps its nested columns intact.
+If a source returns an empty table without its observation schema, the
+query alone cannot establish keys and the snapshot is rejected.</p>
 <p>Four different times must remain separate:</p>
 <ul>
 <li><p>Source modification time: a provider-reported field, if supplied.
 <code>Date</code> / <code>updated</code> is preserved verbatim. Its presence does not establish
 an authoritative observation revision time; xMart system commits can
 reflect processing.</p></li>
-<li><p>Retrieval time: the original DSIR <code>who_provenance$retrieved</code> string
+<li><p>Retrieval time: the original DSIR acquisition record
 (recorded in UTC by the clients), or <code>NA</code> when unavailable.</p></li>
 <li><p>Snapshot creation time: when this wrapper was made, explicitly UTC.</p></li>
 <li><p>Latest observation year: a property of the data, never an update time.</p></li>

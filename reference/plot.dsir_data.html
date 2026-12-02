@@ -31,7 +31,7 @@ dsir_data object. All checks and plotting are offline.">
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,7 +46,8 @@ dsir_data object. All checks and plotting are offline.">
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutorials" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutorials</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-tutorials">
-<li><a class="dropdown-item" href="../articles/DSIR.html">Getting started with DSIR</a></li>
+<li><a class="dropdown-item" href="../articles/function-guide.html">Beginner function guide</a></li>
+    <li><a class="dropdown-item" href="../articles/DSIR.html">Getting started with DSIR</a></li>
     <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart and Global Health Estimates</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Visualizing indicators</a></li>
     <li><a class="dropdown-item" href="../articles/index.html">All tutorials</a></li>
@@ -98,7 +99,9 @@ dsir_data object. All checks and plotting are offline.">
 <span>  year <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  group <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  facet <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  interval <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  interval <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  repel <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  label_last <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -164,6 +167,21 @@ Default <code>FALSE</code>. No intervals are calculated, and no confidence level
 is assumed. Incomplete bounds are omitted with a warning; invalid bounds
 cause an error.</p></dd>
 
+
+<dt id="arg-repel">repel<a class="anchor" aria-label="anchor" href="#arg-repel"></a>
+</dt>
+<dd><p>Logical, default <code>FALSE</code>. Use the optional <code>ggrepel</code> package
+to label plotted estimates with their values and move labels away from
+nearby labels and points. Crowded plots may omit some labels.</p></dd>
+
+
+<dt id="arg-label-last">label_last<a class="anchor" aria-label="anchor" href="#arg-label-last"></a>
+</dt>
+<dd><p>Logical, default <code>FALSE</code>. For trends, label the last
+finite plotted estimate of each series, including within facets.
+Use with <code>repel = TRUE</code> to move only these labels away from nearby
+labels and points.</p></dd>
+
 </dl>
 </div>
     <div class="section level2">
@@ -206,7 +224,11 @@ missing years. Known non-annual or truncated time periods are rejected.</p>
 <span><span class="op">)</span></span>
 <span><span class="va">data.clean</span> <span class="op">&lt;-</span> <span class="fu"><a href="gho_clean.html">gho_clean</a></span><span class="op">(</span><span class="va">raw</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">data.clean</span>, type <span class="op">=</span> <span class="st">"trend"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">data.clean</span>, type <span class="op">=</span> <span class="st">"compare"</span>, year <span class="op">=</span> <span class="fl">2023</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">data.clean</span>, type <span class="op">=</span> <span class="st">"trend"</span>, label_last <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">data.clean</span>, type <span class="op">=</span> <span class="st">"compare"</span>, year <span class="op">=</span> <span class="fl">2023</span><span class="op">)</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"ggrepel"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">data.clean</span>, type <span class="op">=</span> <span class="st">"compare"</span>, year <span class="op">=</span> <span class="fl">2023</span>, repel <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

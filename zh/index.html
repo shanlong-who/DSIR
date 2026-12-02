@@ -33,7 +33,7 @@
 
     <a class="navbar-brand me-2" href="index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -48,7 +48,8 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown--" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">教程</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown--">
-<li><a class="dropdown-item" href="articles/DSIR.html">DSIR 入门</a></li>
+<li><a class="dropdown-item" href="articles/function-guide.html">入门与函数指南</a></li>
+    <li><a class="dropdown-item" href="articles/DSIR.html">DSIR 入门</a></li>
     <li><a class="dropdown-item" href="articles/ghe-xmart.html">WHO xMart 与全球卫生估计</a></li>
     <li><a class="dropdown-item" href="articles/visualizing-indicators.html">卫生指标可视化</a></li>
     <li><a class="dropdown-item" href="articles/index.html">全部教程</a></li>
@@ -266,14 +267,15 @@ DSIR 将常用的全球卫生数据源与分析工具整合到一套连贯的 R 
 版本更新
 </p>
 <h2 id="development-roadmap">
-DSIR 0.15.0 新功能
+DSIR 0.15.2 新功能
 </h2>
 <p>
-gho_data() 和 sdg_data() 现在默认返回清洗后的指标表。如需数据提供方的原始列，请指定 clean = FALSE。
+比较指标前，先检查各国各年的数据覆盖情况。保存并比较 GHO、GHE 和 SDG 数据快照，查看两次取数之间的变化。
 </p>
 <p class="dsi-small">
-用 summary() 查看人群分层。选定观测后，plot() 会根据数据绘制趋势图或同年比较图。
+为每条趋势线的最后一个估计值添加标签，并自动避让。使用 WHO 发布的 ADM0 中心经纬度绘制点图。
 </p>
+<a href="articles/country-trend-matrix.html">制作国家趋势矩阵 <span aria-hidden="true">→</span></a>
 </section><section class="dsi-developer" aria-labelledby="developer"><p class="dsi-eyebrow">
 项目维护者
 </p>
@@ -297,14 +299,14 @@ DSIR 是由个人维护的开源项目，并非 WHO 官方软件产品，也未�
 快速入门
 </h2>
 <p>
-从 CRAN 安装正式版。如需开发版，请从 GitHub 安装。
+可从 GitHub 安装 DSIR 0.15.2，或从 CRAN 安装 0.15.0。
 </p>
 <div class="dsi-install" aria-label="R 安装命令">
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Released version</span></span>
+<code class="sourceCode R"><span><span class="co"># CRAN 版本 0.15.0</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Development version (optional)</span></span>
+<span><span class="co"># GitHub version 0.15.2</span></span>
 <span><span class="co"># install.packages("remotes")</span></span>
 <span><span class="co"># remotes::install_github("shanlong-who/DSIR")</span></span>
 <span></span>
@@ -313,7 +315,7 @@ DSIR 是由个人维护的开源项目，并非 WHO 官方软件产品，也未�
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
-<nav class="dsi-resource-links" aria-label="文档与 R 包资源"><a href="https://CRAN.R-project.org/package=DSIR" class="external-link">CRAN 页面 <span aria-hidden="true">→</span></a> <a href="../reference/index.html" hreflang="en">函数参考 <span aria-hidden="true">→</span><span class="dsi-english-label"> (英文)</span></a> <a href="articles/index.html">教程与文章 <span aria-hidden="true">→</span></a> <a href="../articles/technical-overview.html" hreflang="en">完整技术概览 <span aria-hidden="true">→</span><span class="dsi-english-label"> (英文)</span></a> <a href="https://github.com/shanlong-who/DSIR#readme" class="external-link">GitHub 仓库与技术 README <span aria-hidden="true">→</span></a> <a href="../news/index.html" hreflang="en">版本更新记录 <span aria-hidden="true">→</span><span class="dsi-english-label"> (英文)</span></a>
+<nav class="dsi-resource-links" aria-label="文档与 R 包资源"><a href="articles/function-guide.html">R 初学者的函数指南 <span aria-hidden="true">→</span></a> <a href="https://CRAN.R-project.org/package=DSIR" class="external-link">CRAN 页面 <span aria-hidden="true">→</span></a> <a href="../reference/index.html" hreflang="en">函数参考 <span aria-hidden="true">→</span><span class="dsi-english-label"> (英文)</span></a> <a href="articles/index.html">教程与文章 <span aria-hidden="true">→</span></a> <a href="../articles/technical-overview.html" hreflang="en">完整技术概览 <span aria-hidden="true">→</span><span class="dsi-english-label"> (英文)</span></a> <a href="https://github.com/shanlong-who/DSIR#readme" class="external-link">GitHub 仓库与技术 README <span aria-hidden="true">→</span></a> <a href="../news/index.html" hreflang="en">版本更新记录 <span aria-hidden="true">→</span><span class="dsi-english-label"> (英文)</span></a>
 </nav></section>
 </div>
   </main><aside class="col-md-3"></aside>

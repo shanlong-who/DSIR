@@ -1,8 +1,8 @@
-# Save GHO Observations as an Auditable Data Snapshot
+# Save Global Health Observations as an Auditable Data Snapshot
 
-Wraps an already retrieved GHO data frame with its identity, query
-context and creation time. It makes no network requests and never fills,
-rounds, aggregates or otherwise changes observations.
+Wraps an already retrieved GHO, GHE or SDG table with its identity,
+query context and creation time. It makes no network requests and never
+fills, rounds, aggregates or otherwise changes observations.
 
 ## Usage
 
@@ -28,9 +28,13 @@ data_snapshot(
   [`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md)
   with `clean = FALSE`, or by
   `gho_clean(..., keep_dimensions = TRUE, keep_metadata = TRUE)`. The
-  default 15-column cleaned output has insufficient identity context.
-  The first schema supports one GHO indicator and one backend per
-  snapshot.
+  default 15-column GHO output has insufficient identity context. For
+  GHE use
+  [`ghe_data()`](https://shanlong-who.github.io/DSIR/reference/ghe_data.md).
+  For SDG use
+  [`sdg_data()`](https://shanlong-who.github.io/DSIR/reference/sdg_data.md)
+  with `clean = FALSE`. Each snapshot contains one indicator or GHE
+  cause from one backend.
 
 - file:
 
@@ -39,19 +43,19 @@ data_snapshot(
 
 - source:
 
-  Optional source identifier. Currently only `"gho"` is supported.
-  Recorded source information must agree with this argument.
+  Optional source identifier, one of `"gho"`, `"ghe"` or `"sdg"`. It
+  must agree with the observation layout and recorded origin.
 
 - indicator:
 
-  Optional indicator code, normally read from the data. Supply it for an
-  explicitly declared, empty selection.
+  Optional indicator or GHE cause code, normally read from the data.
+  Supply it for an explicitly declared, empty selection.
 
 - backend:
 
-  Optional `"legacy"` or `"xmart"`, normally read from `Provider` /
-  `provider` or `who_provenance`. Session options are never used to
-  guess an imported data frame's origin.
+  Optional backend identifier: `"legacy"` or `"xmart"` for GHO,
+  `"xmart"` for GHE and `"unsdg"` for SDG. Session options are never
+  used to guess an imported table's origin.
 
 - scope:
 
@@ -59,16 +63,17 @@ data_snapshot(
   local filtering, for example
   `list(area = "PHL", year_from = 2020, year_to = NULL)`. Names and sets
   of values are canonicalized for comparison. With `NULL`, use the
-  recorded request URL or xMart table/filter from a complete DSIR
-  retrieval whose recorded row count still matches `data`. After local
+  recorded request identity and selection from a complete DSIR retrieval
+  whose recorded observation count still matches `data`. After local
   subsetting, supply an explicit scope; do not infer query limits from
   observed coverage.
 
 - key:
 
-  Optional additional semantic identity columns. Required GHO identity
-  and dimension columns are always included. This argument can resolve a
-  genuinely additional dimension, not hide duplicate observations.
+  Optional additional semantic identity columns. Required source
+  identity and dimension columns are always included. This argument can
+  resolve a genuinely additional dimension, not hide duplicate
+  observations.
 
 - value_fields:
 
@@ -107,6 +112,16 @@ are not matching keys. Duplicate keys, untyped active dimensions and
 missing core identifiers are errors. An inactive dimension may have both
 type and code missing.
 
+GHE identity includes country, year, sex, age, cause and measure, with
+the unit required. SDG identity includes indicator, series, M49 area,
+native period and all named dimensions. SDG dimensions and attributes
+are exposed as `dim_*` and `attr_*` columns for comparison. The original
+display value and derived numeric value (`value_num`) are compared
+separately. The original SDG table in the snapshot keeps its nested
+columns intact. If a source returns an empty table without its
+observation schema, the query alone cannot establish keys and the
+snapshot is rejected.
+
 Four different times must remain separate:
 
 - Source modification time: a provider-reported field, if supplied.
@@ -114,8 +129,8 @@ Four different times must remain separate:
   establish an authoritative observation revision time; xMart system
   commits can reflect processing.
 
-- Retrieval time: the original DSIR `who_provenance$retrieved` string
-  (recorded in UTC by the clients), or `NA` when unavailable.
+- Retrieval time: the original DSIR acquisition record (recorded in UTC
+  by the clients), or `NA` when unavailable.
 
 - Snapshot creation time: when this wrapper was made, explicitly UTC.
 

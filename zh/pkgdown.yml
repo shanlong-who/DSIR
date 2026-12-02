@@ -2,10 +2,13 @@ pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
+  country-trend-matrix: country-trend-matrix.html
+  data-snapshots: data-snapshots.html
   DSIR: DSIR.html
+  function-guide: function-guide.html
   ghe-xmart: ghe-xmart.html
   visualizing-indicators: visualizing-indicators.html
-last_built: 2026-11-27T12:18Z
+last_built: 2026-12-02T12:53Z
 urls:
   reference: https://shanlong-who.github.io/DSIR/zh/reference
   article: https://shanlong-who.github.io/DSIR/zh/articles

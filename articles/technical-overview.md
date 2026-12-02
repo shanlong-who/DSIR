@@ -25,18 +25,26 @@ Documentation: <https://shanlong-who.github.io/DSIR/>
 
 ## Installation
 
-DSIR 0.15.0 was published on
-[CRAN](https://CRAN.R-project.org/package=DSIR) on 23 November 2026.
+DSIR 0.15.2 is available from
+[GitHub](https://github.com/shanlong-who/DSIR). The current
+[CRAN](https://CRAN.R-project.org/package=DSIR) version is 0.15.0.
 
 ``` r
 
 # Current CRAN release
 install.packages("DSIR")
 
-# Current GitHub version
+# GitHub version 0.15.2
 # install.packages("remotes")
 # remotes::install_github("shanlong-who/DSIR")
 ```
+
+New to R? Start with the function guide and make your first chart.
+[English](https://shanlong-who.github.io/DSIR/articles/function-guide.html)
+·
+[简体中文](https://shanlong-who.github.io/DSIR/zh/articles/function-guide.html)
+·
+[Français](https://shanlong-who.github.io/DSIR/fr/articles/function-guide.html)
 
 ## Experimental data objects and offline catalogs
 
@@ -136,6 +144,7 @@ population stratum, use the experimental plot method:
 
 plot(data.clean, country = "PHL")
 plot(data.clean, year = 2023, interval = TRUE)
+plot(data.clean, year = 2023, repel = TRUE)
 
 # Keep the relevant named dimensions when cleaning.
 plot(data.clean, type = "trend", country = c("PHL", "LAO"),
@@ -149,6 +158,10 @@ countries and sex both vary over time, choose `facet = "iso3"` to
 compare sexes within countries, or `group = "iso3"` to compare countries
 within each sex. The remaining mapping is filled and reported. With
 multiple remaining choices, select or filter the dimensions explicitly.
+Set `repel = TRUE` to add value labels that move away from nearby labels
+and points. This option requires the suggested ggrepel package. For
+trends, `label_last = TRUE` limits labels to the last finite point of
+each series.
 
 Each call returns a standard ggplot using a DSIR theme. Comparisons
 require one common year. Mixed units, unresolved strata and duplicate
@@ -159,6 +172,15 @@ without an assumed confidence level. Trends break at missing estimates
 and gaps greater than one year. Changed plot-relevant fields need
 review; use explicit ggplot mappings for derived analyses outside this
 initial contract.
+
+Use
+[`dsir_check_coverage()`](https://shanlong-who.github.io/DSIR/reference/dsir_check_coverage.md)
+to screen each requested country and year before a comparison. It keeps
+true zeros, missing values, verified absences, request failures and rows
+needing review distinct. Pass the original cleaned result with detailed
+dimensions and metadata. See the [country trend matrix
+tutorial](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.html)
+for a reproducible workflow.
 
 Three offline datasets support discovery without API calls:
 
@@ -508,8 +530,8 @@ ggpie(df, "region", "countries", .offset = 1.2)
 
 **[`data_snapshot()`](https://shanlong-who.github.io/DSIR/reference/data_snapshot.md)
 /
-[`compare_snapshots()`](https://shanlong-who.github.io/DSIR/reference/compare_snapshots.md)
-(development)** — save complete GHO observations and query context to a
+[`compare_snapshots()`](https://shanlong-who.github.io/DSIR/reference/compare_snapshots.md)**
+— save complete GHO, GHE or SDG observations and query context to a
 local RDS file, then compare two extracts offline. Matching uses the
 full geographical, temporal and dimension key. Incompatible backends,
 query scopes or unit/measure definitions stop the comparison; value
@@ -531,10 +553,12 @@ result$modified
 
 Existing files are protected by default. For locally filtered or
 imported data, declare the complete `scope`; raw GHO data are preferred
-to the default 15-column cleaned output. A provider timestamp, retrieval
-time, UTC snapshot creation time and latest observation year are
-different concepts. Differences between extracts do not establish when
-or why WHO revised data. See the [offline snapshot
+to the default 15-column cleaned output. For GHE use
+[`ghe_data()`](https://shanlong-who.github.io/DSIR/reference/ghe_data.md)
+directly, and for SDG use `sdg_data(..., clean = FALSE)`. A provider
+timestamp, retrieval time, UTC snapshot creation time and latest
+observation year are different concepts. Differences between extracts do
+not establish when or why WHO revised data. See the [offline snapshot
 tutorial](https://shanlong-who.github.io/DSIR/articles/vignettes/data-snapshots.Rmd)
 for a reproducible simulation and the full comparison contract. The
 existing

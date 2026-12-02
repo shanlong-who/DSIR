@@ -1,0 +1,231 @@
+# DSIR function guide for beginners
+
+Start with a small example. Then use the tables to find a function for
+your task. A function name is followed by parentheses. Inside the
+parentheses, write an argument such as `area = "PHL"` to select the
+Philippines. Quotation marks tell R that `"PHL"` is text.
+
+## Your first chart
+
+1.  Open R or the Console tab in RStudio. Run the installation lines
+    once to install the GitHub version. Run
+    [`library(DSIR)`](https://github.com/shanlong-who/DSIR) each time
+    you start a new R session. A line beginning with `#` is a comment.
+
+``` r
+
+install.packages("remotes")
+remotes::install_github("shanlong-who/DSIR")
+library(DSIR)
+```
+
+2.  Copy the whole block below into the Console. The numbers are made up
+    for practice. After installation you can run this block without an
+    internet connection. The arrow `<-` saves a result under a name.
+
+``` r
+
+library(DSIR)
+
+practice <- data.frame(
+  IndicatorCode = "EXAMPLE",
+  IndicatorName = "Example vaccination coverage",
+  SpatialDim = "PHL",
+  TimeDim = 2022:2024,
+  TimeDimType = "YEAR",
+  NumericValue = c(72, 77, 81),
+  Unit = "percent"
+)
+
+clean <- gho_clean(practice, keep_metadata = TRUE)
+print(clean)
+```
+
+    ## <dsir_data> EXAMPLE | gho | not recorded
+    ## Coverage: 1 location | Years: 2022-2024
+    ## # A tibble: 3 × 29
+    ##   source id      indicator    location iso3  location_name  year value value_num
+    ##   <chr>  <chr>   <chr>        <chr>    <chr> <chr>         <int> <chr>     <dbl>
+    ## 1 gho    EXAMPLE Example vac… PHL      PHL   Philippines    2022 NA           72
+    ## 2 gho    EXAMPLE Example vac… PHL      PHL   Philippines    2023 NA           77
+    ## 3 gho    EXAMPLE Example vac… PHL      PHL   Philippines    2024 NA           81
+    ## # ℹ 20 more variables: low <dbl>, high <dbl>, series <chr>, dim1 <chr>,
+    ## #   dim2 <chr>, dim3 <chr>, provider <chr>, observation_id <chr>,
+    ## #   spatial_type <chr>, time_type <chr>, data_source_type <chr>,
+    ## #   data_source <chr>, updated <chr>, parent_location <chr>,
+    ## #   parent_location_name <chr>, time_detail <chr>, time_start <chr>,
+    ## #   time_end <chr>, footnotes <list>, unit <chr>
+
+``` r
+
+summary(clean)
+```
+
+    ## <dsir_data summary> 3 rows; 29 columns
+    ## Current coverage: 1 countries; 1 locations; 3 years
+    ## Year range: 2022-2024 
+    ## State: as_supplied | Metadata: as_supplied 
+    ## Current indicators and series:
+    ## # A tibble: 1 × 6
+    ##   source provider id      series indicator                    unit   
+    ##   <chr>  <chr>    <chr>   <chr>  <chr>                        <chr>  
+    ## 1 gho    NA       EXAMPLE NA     Example vaccination coverage percent
+    ## Missing values by column:
+    ## # A tibble: 29 × 2
+    ##    column        n_missing
+    ##    <chr>             <int>
+    ##  1 source                0
+    ##  2 id                    0
+    ##  3 indicator             0
+    ##  4 location              0
+    ##  5 iso3                  0
+    ##  6 location_name         0
+    ##  7 year                  0
+    ##  8 value                 3
+    ##  9 value_num             0
+    ## 10 low                   3
+    ## # ℹ 19 more rows
+    ## Non-finite numeric values: 0
+
+``` r
+
+chart <- plot(clean, type = "trend")
+chart
+```
+
+![](function-guide_files/figure-html/first-chart-1.png)
+
+The table contains one row per year.
+[`summary()`](https://rdrr.io/r/base/summary.html) describes its
+coverage and missing values. RStudio shows the chart in the Plots tab.
+
+3.  Save the chart when you are happy with it.
+    [`getwd()`](https://rdrr.io/r/base/getwd.html) shows the folder
+    where R saved the file.
+
+``` r
+
+ggplot2::ggsave("coverage.png", chart, width = 6.5, height = 4)
+getwd()
+```
+
+4.  When you are ready, try real data. This step needs an internet
+    connection. `MCV2` is the GHO code for second-dose measles vaccine
+    coverage. The argument `area` takes country codes, and `year_from`
+    and `year_to` set the year range.
+
+``` r
+
+mcv2 <- gho_data("MCV2", area = "PHL", year_from = 2022, year_to = 2024,
+  keep_dimensions = TRUE, keep_metadata = TRUE)
+summary(mcv2)
+plot(mcv2, type = "trend", label_last = TRUE)
+```
+
+Use
+[`?gho_data`](https://shanlong-who.github.io/DSIR/reference/gho_data.md)
+in the Console to see the full help for that function. If R cannot find
+a DSIR function, run
+[`library(DSIR)`](https://github.com/shanlong-who/DSIR) and check
+`packageVersion("DSIR")`. The examples below use version 0.15.2. For a
+full reporting workflow, see the [country trend matrix
+tutorial](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.md).
+
+## Find and download WHO GHO data
+
+**GHO** stands for the WHO Global Health Observatory. Look up the
+indicator code first, then select countries, years and any population
+breakdown you need. The data functions in this section use the internet.
+
+| Function | What it does and how to use it |
+|----|----|
+| [`gho_indicators()`](https://shanlong-who.github.io/DSIR/reference/gho_indicators.md) | Finds indicators by keyword. Try `gho_indicators(search = "measles")` and use the returned indicator code. |
+| [`gho_dimensions()`](https://shanlong-who.github.io/DSIR/reference/gho_dimensions.md) | Lists available values for a dimension of an indicator. Try `gho_dimensions("MCV2", dimension = "SpatialDimType")`. |
+| [`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md) | Downloads observations. Supply the indicator, `area` and year range. Set `clean = FALSE` for provider columns. The first-download example above shows how to retain breakdowns and source details. |
+| [`gho_clean()`](https://shanlong-who.github.io/DSIR/reference/gho_clean.md) | Standardizes a GHO table you already have. Use `gho_clean(raw, keep_dimensions = TRUE, keep_metadata = TRUE)` to retain extra detail. |
+| [`gho_has_data()`](https://shanlong-who.github.io/DSIR/reference/gho_has_data.md) | Checks whether a selection has records. Try `gho_has_data("MCV2", area = "PHL", year_from = 2024)`. An unsuccessful request returns `NA`. |
+| [`gho_count()`](https://shanlong-who.github.io/DSIR/reference/gho_count.md) | Counts matching records. Try `gho_count("MCV2", area = "PHL")`. Counts can include multiple strata per year. |
+| [`gho_coverage()`](https://shanlong-who.github.io/DSIR/reference/gho_coverage.md) | Gives the first and last available year and record count by area. Try `gho_coverage("MCV2", area = c("PHL", "LAO"))`. |
+| [`gho_last_updated()`](https://shanlong-who.github.io/DSIR/reference/gho_last_updated.md) | Checks the update time the provider reports. Try `gho_last_updated("MCV2", diagnostics = TRUE)` to inspect the result and its status. |
+
+## Find and download WHO mortality and burden estimates
+
+**GHE** stands for WHO Global Health Estimates. Select a cause, measure,
+sex, age group, year and country before comparing estimates.
+
+| Function | What it does and how to use it |
+|----|----|
+| [`ghe_causes()`](https://shanlong-who.github.io/DSIR/reference/ghe_causes.md) | Finds GHE causes. Try `ghe_causes(search = "diabetes")` and read the cause code. |
+| [`ghe_dimensions()`](https://shanlong-who.github.io/DSIR/reference/ghe_dimensions.md) | Lists choices for one dimension. Try `ghe_dimensions("measure")` to see which measures you can request. |
+| [`ghe_data()`](https://shanlong-who.github.io/DSIR/reference/ghe_data.md) | Downloads estimates. Try `ghe_data("PHL", year = 2021, sex = "TOTAL", age = "TOTAL", cause = 0, measure = "deaths")`. Cause 0 means all causes. |
+| [`ghe_coverage()`](https://shanlong-who.github.io/DSIR/reference/ghe_coverage.md) | Summarizes the years available for the selected cause and population group. Try `ghe_coverage("PHL", sex = "TOTAL", age = "TOTAL", cause = 0)`. |
+| [`ghe_clean()`](https://shanlong-who.github.io/DSIR/reference/ghe_clean.md) | Puts a GHE result into the standard DSIR format. Use `ghe_clean(estimates, keep_dimensions = TRUE)` to keep fields such as sex, age and unit. |
+
+## Find and download UN SDG data
+
+**SDG** stands for Sustainable Development Goals. An indicator can have
+several series. A series code identifies the specific set of
+observations to download.
+
+| Function | What it does and how to use it |
+|----|----|
+| [`sdg_goals()`](https://shanlong-who.github.io/DSIR/reference/sdg_goals.md) | Lists the goals. Set `include_children = TRUE` to include their targets. |
+| [`sdg_targets()`](https://shanlong-who.github.io/DSIR/reference/sdg_targets.md) | Lists targets. Set `include_children = TRUE` to include their indicators. |
+| [`sdg_indicators()`](https://shanlong-who.github.io/DSIR/reference/sdg_indicators.md) | Finds indicators. Try `sdg_indicators(search = "mortality")`. |
+| [`sdg_areas()`](https://shanlong-who.github.io/DSIR/reference/sdg_areas.md) | Lists valid geographic area codes from the UN. Call it without arguments. |
+| [`sdg_dimensions()`](https://shanlong-who.github.io/DSIR/reference/sdg_dimensions.md) | Looks up dimension codes and labels. Use `sdg_dimensions("3.6.1", include_attributes = TRUE)` to also see attribute codes. |
+| [`sdg_coverage()`](https://shanlong-who.github.io/DSIR/reference/sdg_coverage.md) | Shows the available years and counts by area and series. Try `sdg_coverage("3.6.1", area = "PHL")` to choose a series. |
+| [`sdg_data()`](https://shanlong-who.github.io/DSIR/reference/sdg_data.md) | Downloads observations. Use `sdg_data("3.6.1", area = "PHL", series = "SH_STA_TRAF")` for the road traffic death rate. Use ISO3 or UN M49 area codes in a single query. |
+| [`sdg_clean()`](https://shanlong-who.github.io/DSIR/reference/sdg_clean.md) | Standardizes an existing raw SDG table. Set `keep_dimensions = TRUE` and `keep_metadata = TRUE` to retain strata and attributes. |
+| [`sdg_last_updated()`](https://shanlong-who.github.io/DSIR/reference/sdg_last_updated.md) | Checks the provider’s database-wide update timestamp. Call it without arguments. An individual series may follow a different update schedule. |
+
+## Check and organize your data
+
+| Function | What it does and how to use it |
+|----|----|
+| [`as_dsir_data()`](https://shanlong-who.github.io/DSIR/reference/as_dsir_data.md) | Converts a table that already has the cleaned DSIR columns into an object that supports the methods below. Use `as_dsir_data(table)` after checking its column names and types. |
+| [`bind_indicators()`](https://shanlong-who.github.io/DSIR/reference/bind_indicators.md) | Stacks cleaned tables row by row. Use `bind_indicators(a, b)`. Check each indicator and unit before comparing values. |
+| [`dsir_metadata()`](https://shanlong-who.github.io/DSIR/reference/dsir_metadata.md) | Shows recorded source, query and cleaning details when available. Try `dsir_metadata(mcv2)$sources` after downloading the example. |
+| [`dsir_check_coverage()`](https://shanlong-who.github.io/DSIR/reference/dsir_check_coverage.md) | Checks each requested country and year. Try `dsir_check_coverage(mcv2, "PHL", 2022:2024)`. It distinguishes a usable value, a missing value, no matching row, a failed request and a cell that needs review. |
+| [`print()`](https://rdrr.io/r/base/print.html) | Previews the cleaned table and its context. Try `print(clean)` or type the table name on its own. |
+| [`summary()`](https://rdrr.io/r/base/summary.html) | Describes coverage, population breakdowns and missing values. Try `summary(clean)`. |
+| [`iso3_to_m49()`](https://shanlong-who.github.io/DSIR/reference/iso3_to_m49.md) | Converts a three-letter country code into a UN M49 code. Try `iso3_to_m49("PHL")`. |
+| [`m49_to_iso3()`](https://shanlong-who.github.io/DSIR/reference/m49_to_iso3.md) | Converts a UN M49 code into a country code. Try `m49_to_iso3("608")`. |
+| [`iso3_to_region()`](https://shanlong-who.github.io/DSIR/reference/iso3_to_region.md) | Looks up the WHO region for a country code. Try `iso3_to_region("PHL", long = TRUE)` for the full name. |
+
+DSIR also includes tables you can open without downloading data.
+`who_countries` has country names and codes. `wpro_cty`, `afro_cty`,
+`amro_cty`, `emro_cty`, `euro_cty`, `searo_cty` and `pic_cty` supply
+regional selections. `gho_catalog`, `ghe_catalog` and `sdg_catalog` are
+dated code directories. `who_std_pop` supplies age-standardization
+weights.
+
+## Calculate health measures
+
+| Function | What it does and how to use it |
+|----|----|
+| [`aarr()`](https://shanlong-who.github.io/DSIR/reference/aarr.md) | Estimates the average annual rate of reduction from matching `year` and `value` vectors. Try `aarr(2022:2024, c(90, 85, 80), method = "endpoint")`. Multiply the returned fraction by 100 to express it as a percentage. |
+| [`age_standardize()`](https://shanlong-who.github.io/DSIR/reference/age_standardize.md) | Calculates a directly standardized rate. Supply event `count`, population `pop` and standard weights `stdpop` for the same age groups in the same order. Set `per` for the rate scale and `ci = TRUE` for an interval. |
+| [`life_table()`](https://shanlong-who.github.io/DSIR/reference/life_table.md) | Builds a period life table from the lower bounds of age groups `age` and their death rates `mx` per person-year. Set `sex` if needed. The `ex` column gives remaining life expectancy. |
+| [`geomean()`](https://shanlong-who.github.io/DSIR/reference/geomean.md) | Calculates a geometric mean. Try `geomean(c(0.6, 0.8, 0.95))`. Set `w` for optional weights. |
+
+## Make charts, maps and report tables
+
+| Function | What it does and how to use it |
+|----|----|
+| [`plot()`](https://rdrr.io/r/graphics/plot.default.html) | Plots DSIR observations. Use `type = "trend"` for changes over time or `type = "compare", year = 2024` for a common year. Use `repel = TRUE` for value labels that move apart and `label_last = TRUE` to label only trend endpoints. |
+| [`dsir_map()`](https://shanlong-who.github.io/DSIR/reference/dsir_map.md) | Maps one estimate per country for a common year. Try `dsir_map(mcv2, year = 2024, type = "point", download = "allow")`. This requires the optional sf package. The point locations come from WHO ADM0. |
+| [`theme_dsi()`](https://shanlong-who.github.io/DSIR/reference/theme_dsi.md) | Applies the DSIR style to a ggplot. Add `+ theme_dsi(base_size = 12)` to your plot. |
+| [`theme_dsi_facet()`](https://shanlong-who.github.io/DSIR/reference/theme_dsi_facet.md) | Styles plots split into panels. Add `+ theme_dsi_facet()` to a faceted plot. Set `base_size` to adjust text size. |
+| [`ggpie()`](https://shanlong-who.github.io/DSIR/reference/ggpie.md) | Makes a pie chart. Use `ggpie(table, "category", "value")` with your column names. Set `.label = FALSE` to hide slice labels. |
+| [`scale_x_dsi_col()`](https://shanlong-who.github.io/DSIR/reference/scale_dsi_col.md) | Aligns horizontal bars with the axis when x is numeric. Add `+ scale_x_dsi_col()` to your ggplot. |
+| [`scale_y_dsi_col()`](https://shanlong-who.github.io/DSIR/reference/scale_dsi_col.md) | Aligns vertical bars with the axis when y is numeric. Add `+ scale_y_dsi_col()` to your ggplot. |
+| [`dsi_flextable_defaults()`](https://shanlong-who.github.io/DSIR/reference/dsi_flextable_defaults.md) | Sets DSIR formatting defaults for new flextables in the current R session. Call `dsi_flextable_defaults(font_size = 11)` before creating your table. |
+
+## Save data and track changes
+
+| Function | What it does and how to use it |
+|----|----|
+| [`snapshot()`](https://shanlong-who.github.io/DSIR/reference/snapshot.md) | Caches the result of an expression in a local RDS file. Try `snapshot(1:3, "practice.rds")`. Use `refresh = TRUE` to run the expression again. |
+| [`data_snapshot()`](https://shanlong-who.github.io/DSIR/reference/data_snapshot.md) | Saves an extract and its query context for audit. Use `data_snapshot(raw, file = "old.rds")` with raw GHO or SDG observations, or the output from [`ghe_data()`](https://shanlong-who.github.io/DSIR/reference/ghe_data.md). |
+| [`compare_snapshots()`](https://shanlong-who.github.io/DSIR/reference/compare_snapshots.md) | Compares saved extracts with the same source and query selection. Use `compare_snapshots("old.rds", "new.rds")` to find added, removed and revised records. |
