@@ -2,7 +2,7 @@
 % Please edit documentation in R/compare_snapshots.R
 \name{compare_snapshots}
 \alias{compare_snapshots}
-\title{Compare Two Local GHO Data Snapshots}
+\title{Compare Two Local Global Health Data Snapshots}
 \usage{
 compare_snapshots(old, new, fields = NULL, tolerance = 0)
 }
@@ -48,9 +48,10 @@ removals, value changes and metadata changes. Everything runs offline.
 }
 \details{
 Comparison stops when source, backend, indicator, layout, origin, query
-scope, key columns or value definitions differ. Changes in the available
-unit or measure-family codes also stop comparison: these can change the
-meaning of a quantity. Equal scope is necessary, not sufficient proof of
+scope, key columns or value definitions differ. Changes to unit or measure
+family at the same observation coordinates also stop comparison. For GHO,
+observed unit and measure code sets must also agree. Equal scope is necessary,
+not sufficient proof of
 scientific comparability. Imported data and local subsets require an
 explicit, honest scope declaration when making their snapshots.
 
@@ -61,6 +62,9 @@ compatible. Other incompatible field types cause an actionable error.
 Missing optional metadata columns are compared as missing values, with
 their schema differences reported separately. List-column note order is
 retained; NULL, an empty vector and a scalar NA denote an absent note.
+For SDG snapshots, nested dimensions and attributes are exposed for
+matching and comparison. The \code{added}, \code{removed}, \code{unchanged} and
+\code{modified$old} / \code{modified$new} tables retain the supplied data layout.
 
 A matched observation is \code{modified} when at least one selected field
 changes. \code{value_changed} concerns selected \code{value_fields}; other selected

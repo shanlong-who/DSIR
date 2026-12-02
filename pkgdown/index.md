@@ -104,9 +104,10 @@
 <div class="dsi-section dsi-about-grid">
 <section class="dsi-roadmap" aria-labelledby="development-roadmap">
 <p class="dsi-eyebrow">Package updates</p>
-<h2 id="development-roadmap">New in DSIR 0.15.0</h2>
-<p>gho_data() and sdg_data() now return cleaned indicator tables by default. Use clean = FALSE for the original provider columns.</p>
-<p class="dsi-small">Use summary() to inspect population breakdowns. After you select observations, plot() chooses a trend or a same-year comparison.</p>
+<h2 id="development-roadmap">New in DSIR 0.15.2</h2>
+<p>Check country and year coverage before comparing indicators. Save and compare GHO, GHE and SDG snapshots to see what changed between extracts.</p>
+<p class="dsi-small">Label the last estimate in each trend and move labels apart. Draw a point map using the published WHO ADM0 centre coordinates.</p>
+<a href="articles/country-trend-matrix.html">Build a country trend matrix <span aria-hidden="true">&rarr;</span></a>
 </section>
 <section class="dsi-developer" aria-labelledby="developer">
 <p class="dsi-eyebrow">The person behind the project</p>
@@ -121,14 +122,14 @@
 <div>
 <p class="dsi-eyebrow">Start with the package</p>
 <h2 id="getting-started">Getting started</h2>
-<p>Install the released package from CRAN. For the development version, use GitHub.</p>
+<p>Install DSIR 0.15.2 from GitHub or version 0.15.0 from CRAN.</p>
 <div class="dsi-install" aria-label="R installation commands">
 
 ```r
-# Released version
+# CRAN version 0.15.0
 install.packages("DSIR")
 
-# Development version (optional)
+# GitHub version 0.15.2
 # install.packages("remotes")
 # remotes::install_github("shanlong-who/DSIR")
 
@@ -140,6 +141,7 @@ library(DSIR)
 </div>
 </div>
 <nav class="dsi-resource-links" aria-label="Documentation and package resources">
+<a href="articles/function-guide.html">Beginner function guide <span aria-hidden="true">&rarr;</span></a>
 <a href="https://CRAN.R-project.org/package=DSIR">CRAN Package <span aria-hidden="true">&rarr;</span></a>
 <a href="reference/index.html">Function Reference <span aria-hidden="true">&rarr;</span></a>
 <a href="articles/index.html">Tutorials / Articles <span aria-hidden="true">&rarr;</span></a>

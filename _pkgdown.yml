@@ -50,6 +50,8 @@ navbar:
     articles:
       text: Tutorials
       menu:
+      - text: Beginner function guide
+        href: articles/function-guide.html
       - text: Getting started with DSIR
         href: articles/DSIR.html
       - text: WHO xMart and Global Health Estimates
@@ -63,10 +65,11 @@ navbar:
       href: news/index.html
 reference:
 - title: Experimental data objects and discovery catalogs
-  desc: Cleaned observations, dimension summaries, automatic plots and offline discovery catalogs.
+  desc: Cleaned observations, dimension summaries, automatic plots with optional value labels and offline discovery catalogs.
   contents:
   - as_dsir_data
   - dsir_metadata
+  - dsir_check_coverage
   - plot.dsir_data
   - gho_catalog
   - sdg_catalog

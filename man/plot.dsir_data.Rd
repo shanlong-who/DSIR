@@ -13,7 +13,9 @@
   year = NULL,
   group = NULL,
   facet = NULL,
-  interval = FALSE
+  interval = FALSE,
+  repel = FALSE,
+  label_last = FALSE
 )
 }
 \arguments{
@@ -46,6 +48,15 @@ vary, specify which one to group or facet. Automatic mappings are reported.}
 Default \code{FALSE}. No intervals are calculated, and no confidence level
 is assumed. Incomplete bounds are omitted with a warning; invalid bounds
 cause an error.}
+
+\item{repel}{Logical, default \code{FALSE}. Use the optional \code{ggrepel} package
+to label plotted estimates with their values and move labels away from
+nearby labels and points. Crowded plots may omit some labels.}
+
+\item{label_last}{Logical, default \code{FALSE}. For trends, label the last
+finite plotted estimate of each series, including within facets.
+Use with \code{repel = TRUE} to move only these labels away from nearby
+labels and points.}
 }
 \value{
 A standard ggplot object using \code{\link[=theme_dsi]{theme_dsi()}} or \code{\link[=theme_dsi_facet]{theme_dsi_facet()}}.
@@ -86,5 +97,9 @@ raw <- tibble::tibble(
 )
 data.clean <- gho_clean(raw)
 plot(data.clean, type = "trend")
+plot(data.clean, type = "trend", label_last = TRUE)
 plot(data.clean, type = "compare", year = 2023)
+if (requireNamespace("ggrepel", quietly = TRUE)) {
+  plot(data.clean, type = "compare", year = 2023, repel = TRUE)
+}
 }

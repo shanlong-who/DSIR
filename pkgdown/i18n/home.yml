@@ -166,15 +166,18 @@
 - en: Package updates
   zh: 版本更新
   fr: Mises à jour du package
-- en: New in DSIR 0.15.0
-  zh: DSIR 0.15.0 新功能
-  fr: Nouveautés de DSIR 0.15.0
-- en: gho_data() and sdg_data() now return cleaned indicator tables by default. Use clean = FALSE for the original provider columns.
-  zh: gho_data() 和 sdg_data() 现在默认返回清洗后的指标表。如需数据提供方的原始列，请指定 clean = FALSE。
-  fr: gho_data() et sdg_data() renvoient désormais des tables d’indicateurs nettoyées par défaut. Utilisez clean = FALSE pour obtenir les colonnes d’origine.
-- en: Use summary() to inspect population breakdowns. After you select observations, plot() chooses a trend or a same-year comparison.
-  zh: 用 summary() 查看人群分层。选定观测后，plot() 会根据数据绘制趋势图或同年比较图。
-  fr: Utilisez summary() pour examiner les groupes de population. Après sélection des observations, plot() choisit une tendance ou une comparaison pour une même année.
+- en: New in DSIR 0.15.2
+  zh: DSIR 0.15.2 新功能
+  fr: Nouveautés de DSIR 0.15.2
+- en: Check country and year coverage before comparing indicators. Save and compare GHO, GHE and SDG snapshots to see what changed between extracts.
+  zh: 比较指标前，先检查各国各年的数据覆盖情况。保存并比较 GHO、GHE 和 SDG 数据快照，查看两次取数之间的变化。
+  fr: Vérifiez les données disponibles par pays et par année avant de comparer les indicateurs. Enregistrez et comparez des instantanés GHO, GHE et ODD pour repérer les changements entre deux extractions.
+- en: Label the last estimate in each trend and move labels apart. Draw a point map using the published WHO ADM0 centre coordinates.
+  zh: 为每条趋势线的最后一个估计值添加标签，并自动避让。使用 WHO 发布的 ADM0 中心经纬度绘制点图。
+  fr: Étiquetez la dernière estimation de chaque série et espacez les étiquettes. Tracez une carte de points à partir des coordonnées centrales ADM0 publiées par l’OMS.
+- en: Build a country trend matrix
+  zh: 制作国家趋势矩阵
+  fr: Créer une matrice des tendances par pays
 - en: The person behind the project
   zh: 项目维护者
   fr: La personne à l'origine du projet
@@ -199,15 +202,18 @@
 - en: Getting started
   zh: 快速入门
   fr: Premiers pas
-- en: Install the released package from CRAN. For the development version, use GitHub.
-  zh: 从 CRAN 安装正式版。如需开发版，请从 GitHub 安装。
-  fr: Installez la version publiée depuis le CRAN. Pour la version de développement, utilisez GitHub.
+- en: Install DSIR 0.15.2 from GitHub or version 0.15.0 from CRAN.
+  zh: 可从 GitHub 安装 DSIR 0.15.2，或从 CRAN 安装 0.15.0。
+  fr: Installez DSIR 0.15.2 depuis GitHub ou la version 0.15.0 depuis le CRAN.
 - en: R installation commands
   zh: R 安装命令
   fr: Commandes d'installation dans R
 - en: Documentation and package resources
   zh: 文档与 R 包资源
   fr: Documentation et ressources du package
+- en: Beginner function guide
+  zh: R 初学者的函数指南
+  fr: Guide des fonctions pour débuter
 - en: CRAN Package
   zh: CRAN 页面
   fr: Package sur CRAN

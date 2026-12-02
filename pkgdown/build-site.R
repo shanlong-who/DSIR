@@ -9,6 +9,9 @@ library(fs)
 library(withr)
 source("pkgdown/site-sources.R")
 
+translated_articles <- c("DSIR", "ghe-xmart", "visualizing-indicators",
+  "function-guide", "country-trend-matrix", "data-snapshots")
+
 read_utf8 <- function(path) {
   readLines(path, warn = FALSE, encoding = "UTF-8")
 }
@@ -41,6 +44,11 @@ assemble_article <- function(template, source) {
   unlist(result, use.names = FALSE)
 }
 
+guide_functions <- function(root = ".") {
+  exports <- grep("^export\\(", read_utf8(file.path(root, "NAMESPACE")), value = TRUE)
+  sort(c(sub("^export\\(([^)]+)\\)$", "\\1", exports), "plot", "print", "summary"))
+}
+
 check_translations <- function(root = ".") {
   manifest <- read_yaml(file.path(root, "pkgdown/i18n/sources.yml"))
   for (source in names(manifest)) {
@@ -50,10 +58,20 @@ check_translations <- function(root = ".") {
     }
   }
   for (language in c("zh", "fr")) {
-    for (article in c("DSIR", "ghe-xmart", "visualizing-indicators")) {
+    for (article in translated_articles) {
       assemble_article(file.path(root, "pkgdown/i18n", language,
                                  paste0(article, ".md")),
                        file.path(root, "vignettes", paste0(article, ".Rmd")))
+    }
+  }
+  guides <- c(file.path(root, "vignettes/function-guide.Rmd"),
+    file.path(root, "pkgdown/i18n", c("zh", "fr"), "function-guide.md"))
+  for (guide in guides) {
+    pattern <- "^\\| `([a-z0-9_.]+)\\(\\)` \\|"
+    rows <- grep(pattern, read_utf8(guide), value = TRUE)
+    functions <- sort(sub(paste0(pattern, ".*$"), "\\1", rows))
+    if (!identical(functions, guide_functions(root))) {
+      stop("Each public function must appear once in the guide: ", guide)
     }
   }
   invisible(TRUE)
@@ -73,8 +91,8 @@ translate_home <- function(root, language) {
   text
 }
 
-translated_pages <- c("index.html", "articles/index.html", "articles/DSIR.html",
-                      "articles/ghe-xmart.html", "articles/visualizing-indicators.html")
+translated_pages <- c("index.html", "articles/index.html",
+  paste0("articles/", translated_articles, ".html"))
 
 relative_link <- function(target, current) {
   as.character(path_rel(target, start = path_dir(current)))
@@ -203,7 +221,7 @@ build_multilingual_site <- function(root = ".", destination = "docs", build.engl
     file_copy(path(root, "pkgdown/extra.css"), path(stage, "pkgdown/extra.css"))
     dir_copy(path(root, "pkgdown/favicon"), path(stage, "pkgdown/favicon"))
     writeLines(translate_home(root, language), path(stage, "pkgdown/index.md"), useBytes = TRUE)
-    for (article in c("DSIR", "ghe-xmart", "visualizing-indicators")) {
+    for (article in translated_articles) {
       content <- assemble_article(path(root, "pkgdown/i18n", language, paste0(article, ".md")),
                                   path(root, "vignettes", paste0(article, ".Rmd")))
       writeLines(content, path(stage, "vignettes", paste0(article, ".Rmd")), useBytes = TRUE)
@@ -226,7 +244,7 @@ build_multilingual_site <- function(root = ".", destination = "docs", build.engl
     }
     local.config$articles <- list(list(title = local.labels$tutorials,
                                       navbar = NULL,
-                                      contents = c("DSIR", "ghe-xmart", "visualizing-indicators")))
+                                      contents = translated_articles))
     write_yaml(local.config, path(stage, "_pkgdown.yml"))
     render_locale <- function() {
       init_site(stage)

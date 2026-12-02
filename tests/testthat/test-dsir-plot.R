@@ -39,6 +39,55 @@ test_that("comparisons use one common year with no implicit latest selection", {
   expect_error(plot(x, type = "compare", year = c(2022, 2023)), "one common year")
 })
 
+test_that("repel is an opt-in logical argument", {
+  x <- gho_clean(plot_test_raw())
+  p <- plot(x, year = 2023)
+  plain <- plot(x, year = 2023, repel = FALSE)
+  expect_length(p$layers, 1L)
+  expect_identical(ggplot2::layer_data(plain), ggplot2::layer_data(p))
+  expect_error(plot(x, repel = NA), "repel")
+  expect_error(plot(x, repel = "TRUE"), "repel")
+})
+
+test_that("repelled values are attached to the plotted points and panels", {
+  skip_if_not_installed("ggrepel")
+  raw <- plot_test_raw()
+  raw$NumericValue[[2L]] <- NA_real_
+  x <- gho_clean(raw)
+  expect_warning(trend <- plot(x, facet = "iso3", repel = TRUE), "Omitting 1")
+  comparison <- plot(x, year = 2023, interval = TRUE, repel = TRUE)
+
+  for (p in list(trend, comparison)) {
+    n <- length(p$layers)
+    expect_s3_class(p$layers[[n]]$geom, "GeomTextRepel")
+    expect_false(p$layers[[n]]$show.legend)
+    built <- ggplot2::ggplot_build(p)$data
+    values <- built[[n]]
+    points <- built[[n - 1L]]
+    expect_equal(values$label, points$y)
+    expect_equal(values$x, points$x)
+    expect_identical(values$PANEL, points$PANEL)
+  }
+})
+
+test_that("trend endpoint labels use the last finite estimate per series", {
+  raw <- plot_test_raw()
+  raw$NumericValue[4L] <- NA_real_
+  raw$TimeDim[3L] <- 2025L
+  x <- gho_clean(raw)
+  expect_warning(p <- plot(x, facet = "iso3", label_last = TRUE), "Omitting 1")
+  built <- ggplot2::layer_data(p, length(p$layers))
+  expect_equal(sort(built$x), c(2023, 2025))
+  expect_equal(sort(as.numeric(built$label)), c(10, 12))
+  expect_equal(length(unique(built$PANEL)), 2L)
+  expect_error(plot(x, year = 2023, label_last = TRUE), "requires a trend")
+  skip_if_not_installed("ggrepel")
+  expect_warning(p <- plot(x, facet = "iso3", label_last = TRUE, repel = TRUE), "Omitting 1")
+  built <- ggplot2::layer_data(p, length(p$layers))
+  expect_equal(sum(nzchar(built$label)), 2L)
+  expect_equal(nrow(built), sum(is.finite(raw$NumericValue)))
+})
+
 test_that("identified strata are mapped and ambiguous choices are reported", {
   raw <- plot_test_raw()
   raw$Dim1 <- rep(c("SEX_MLE", "SEX_FMLE"), each = 4)

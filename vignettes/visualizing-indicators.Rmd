@@ -130,6 +130,11 @@ series/measure and unit; filter other strata or specify column names with
 recleaning with the retention flags. Changes to plot-relevant fields marked
 `needs_review` require explicit ggplot mappings after review.
 
+Use `repel = TRUE` to add value labels that move away from nearby labels
+and points. This option uses the suggested ggrepel package. For a trend,
+`label_last = TRUE` labels only the last finite estimate of each series.
+The two options can be used together.
+
 ## Trend lines with a confidence band
 
 `low` and `high` map directly onto `geom_ribbon()`. Filter to a single

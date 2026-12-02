@@ -1,30 +1,31 @@
-#' Save GHO Observations as an Auditable Data Snapshot
+#' Save Global Health Observations as an Auditable Data Snapshot
 #'
-#' Wraps an already retrieved GHO data frame with its identity, query context
+#' Wraps an already retrieved GHO, GHE or SDG table with its identity, query context
 #' and creation time. It makes no network requests and never fills, rounds,
 #' aggregates or otherwise changes observations.
 #'
 #' @param data A data frame returned by [gho_data()] with `clean = FALSE`, or by
 #'   `gho_clean(..., keep_dimensions = TRUE, keep_metadata = TRUE)`.
-#'   The default 15-column cleaned output has insufficient identity context.
-#'   The first schema supports one GHO indicator and one backend per snapshot.
+#'   The default 15-column GHO output has insufficient identity context.
+#'   For GHE use [ghe_data()]. For SDG use [sdg_data()] with `clean = FALSE`.
+#'   Each snapshot contains one indicator or GHE cause from one backend.
 #' @param file Optional local RDS path. Parent directories are created as
 #'   needed. With `NULL`, return an in-memory snapshot without writing a file.
-#' @param source Optional source identifier. Currently only `"gho"` is
-#'   supported. Recorded source information must agree with this argument.
-#' @param indicator Optional indicator code, normally read from the data.
+#' @param source Optional source identifier, one of `"gho"`, `"ghe"` or
+#'   `"sdg"`. It must agree with the observation layout and recorded origin.
+#' @param indicator Optional indicator or GHE cause code, normally read from the data.
 #'   Supply it for an explicitly declared, empty selection.
-#' @param backend Optional `"legacy"` or `"xmart"`, normally read from
-#'   `Provider` / `provider` or `who_provenance`. Session options are never
-#'   used to guess an imported data frame's origin.
+#' @param backend Optional backend identifier: `"legacy"` or `"xmart"` for
+#'   GHO, `"xmart"` for GHE and `"unsdg"` for SDG. Session options are
+#'   never used to guess an imported table's origin.
 #' @param scope Optional, non-empty named list describing the complete query
 #'   and any local filtering, for example
 #'   `list(area = "PHL", year_from = 2020, year_to = NULL)`. Names and sets of
 #'   values are canonicalized for comparison. With `NULL`, use the recorded
-#'   request URL or xMart table/filter from a complete DSIR retrieval whose
-#'   recorded row count still matches `data`. After local subsetting, supply
+#'   request identity and selection from a complete DSIR retrieval whose
+#'   recorded observation count still matches `data`. After local subsetting, supply
 #'   an explicit scope; do not infer query limits from observed coverage.
-#' @param key Optional additional semantic identity columns. Required GHO
+#' @param key Optional additional semantic identity columns. Required source
 #'   identity and dimension columns are always included. This argument can
 #'   resolve a genuinely additional dimension, not hide duplicate observations.
 #' @param value_fields Optional fields classified as values. Defaults to
@@ -50,12 +51,21 @@
 #' Duplicate keys, untyped active dimensions and missing core identifiers
 #' are errors. An inactive dimension may have both type and code missing.
 #'
+#' GHE identity includes country, year, sex, age, cause and measure, with the
+#' unit required. SDG identity includes indicator, series, M49 area, native
+#' period and all named dimensions. SDG dimensions and attributes are
+#' exposed as `dim_*` and `attr_*` columns for comparison. The original
+#' display value and derived numeric value (`value_num`) are compared separately.
+#' The original SDG table in the snapshot keeps its nested columns intact.
+#' If a source returns an empty table without its observation schema, the
+#' query alone cannot establish keys and the snapshot is rejected.
+#'
 #' Four different times must remain separate:
 #' * Source modification time: a provider-reported field, if supplied.
 #'   `Date` / `updated` is preserved verbatim. Its presence does not establish
 #'   an authoritative observation revision time; xMart system commits can
 #'   reflect processing.
-#' * Retrieval time: the original DSIR `who_provenance$retrieved` string
+#' * Retrieval time: the original DSIR acquisition record
 #'   (recorded in UTC by the clients), or `NA` when unavailable.
 #' * Snapshot creation time: when this wrapper was made, explicitly UTC.
 #' * Latest observation year: a property of the data, never an update time.
@@ -138,6 +148,9 @@ data_snapshot <- function(data, file = NULL, source = NULL, indicator = NULL,
   }
   .dsi_snapshot_frame(data)
   layout <- .dsi_snapshot_layout(data)
+  source <- .dsi_snapshot_identity(source,
+    c(sub("_.*$", "", layout), data[["source"]][layout != "sdg_raw"],
+      attr(data, "dsir_metadata", exact = TRUE)$source), "source")
   provenance <- attr(data, "who_provenance", exact = TRUE)
   if (is.null(provenance)) provenance <- list()
   if (!is.list(provenance) || is.data.frame(provenance)) {
@@ -150,27 +163,47 @@ data_snapshot <- function(data, file = NULL, source = NULL, indicator = NULL,
   for (field in intersect(c("base_url", "table", "query_url", "filter"), names(provenance))) {
     .dsi_snapshot_scalar(provenance[[field]], field)
   }
-  source_values <- if ("source" %in% names(data)) data$source else character()
-  source <- .dsi_snapshot_identity(source, source_values, "source", "gho")
-  if (source != "gho") cli::cli_abort("Data snapshots currently support GHO only.")
+  acquisition <- attr(data, "dsir_metadata", exact = TRUE)
+  if (isFALSE(acquisition$result$complete) ||
+      any(acquisition$result$status %in% c("failed", "invalid", "incomplete", "partial"))) {
+    cli::cli_abort("The retrieval is marked incomplete; do not snapshot a failed download.")
+  }
   provider <- intersect(c("Provider", "provider"), names(data))
   if (length(provider) && is.null(backend) &&
       any(vapply(data[provider], function(x) any(is.na(x) | !nzchar(trimws(as.character(x)))), logical(1)))) {
     cli::cli_abort("Missing recorded backend codes; supply an explicit {.arg backend} only if all rows have that origin.")
   }
-  backend_values <- c(unlist(data[provider], use.names = FALSE), provenance$backend)
-  backend <- .dsi_snapshot_identity(backend, backend_values, "backend")
-  if (!backend %in% c("legacy", "xmart")) {
-    cli::cli_abort("{.arg backend} must be the recorded legacy or xmart origin.")
+  backends <- .dsi_snapshot_backends(source)
+  backend_values <- c(unlist(data[provider], use.names = FALSE),
+    provenance$backend, acquisition$sources$backend)
+  backend <- .dsi_snapshot_identity(backend, backend_values, "backend",
+    if (length(backends) == 1L) backends)
+  if (!backend %in% backends) cli::cli_abort("Unsupported snapshot source or backend.")
+  comparison <- .dsi_snapshot_view(data, layout)
+  recorded_code <- if (source == "ghe") acquisition$query$cause else acquisition$query$indicator
+  indicator <- .dsi_snapshot_identity(indicator,
+    comparison[[.dsi_snapshot_code_field(layout)]], "indicator",
+    if (source != "gho" && !nrow(comparison) && length(recorded_code) == 1L) as.character(recorded_code))
+  if (source != "gho" && length(recorded_code) && !indicator %in% as.character(recorded_code)) {
+    cli::cli_abort("The observation code does not match the recorded query.")
   }
-  code_field <- if (layout == "gho_raw") "IndicatorCode" else "id"
-  indicator <- .dsi_snapshot_identity(indicator, data[[code_field]], "indicator")
-  definition <- .dsi_snapshot_definition(data, layout, backend, key, value_fields)
-  .dsi_snapshot_check_keys(data, definition$key, layout, backend)
+  definition <- .dsi_snapshot_definition(comparison, layout, backend, key, value_fields)
+  .dsi_snapshot_check_keys(comparison, definition$key, layout, backend)
   if (!is.null(provenance$complete) && !isTRUE(provenance$complete)) {
     cli::cli_abort("The retrieval is marked incomplete; do not snapshot a failed download.")
   }
-  if (is.null(scope)) {
+  if (is.null(scope) && source != "gho") {
+    if (!identical(acquisition$kind, "observations") || !isTRUE(acquisition$result$complete) ||
+        !isTRUE(acquisition$result$rows == nrow(data)) || !length(acquisition$query)) {
+      cli::cli_abort("Query scope cannot be verified; supply the explicit query and local filters in {.arg scope}.")
+    }
+    query <- acquisition$query
+    if (source == "sdg") {
+      query[c("area", "page_size", "local_filters")] <- NULL
+      if (!is.null(query$area_codes)) query$area_codes <- as.integer(query$area_codes)
+    }
+    scope <- list(kind = "recorded", query = .dsi_snapshot_scope(query))
+  } else if (is.null(scope)) {
     if (!isTRUE(provenance$complete) || !identical(as.numeric(provenance$rows), as.numeric(nrow(data)))) {
       cli::cli_abort(c("Query scope cannot be verified from this data frame.",
         "i" = "Supply {.arg scope} with the full query and local filters. A recorded row count must match the supplied frame."))
@@ -189,6 +222,12 @@ data_snapshot <- function(data, file = NULL, source = NULL, indicator = NULL,
     scope <- list(kind = "declared", query = .dsi_snapshot_scope(scope))
   }
   origin <- provenance[intersect(c("base_url", "table"), names(provenance))]
+  if (source != "gho" && length(acquisition$sources$endpoint)) {
+    origin$endpoint <- sort(unique(acquisition$sources$endpoint))
+    provenance$retrieved <- .dsi_snapshot_identity(NULL,
+      acquisition$sources$retrieved_at, "retrieved_at", NA_character_)
+    provenance$acquisition <- acquisition
+  }
   if (length(origin)) origin <- origin[order(names(origin))]
   created_at <- Sys.time()
   attr(created_at, "tzone") <- "UTC"
@@ -293,13 +332,13 @@ data_snapshot <- function(data, file = NULL, source = NULL, indicator = NULL,
 .dsi_snapshot_frame <- function(data) {
   if (!is.data.frame(data) || !ncol(data) || is.null(names(data)) ||
       anyNA(names(data)) || any(!nzchar(names(data))) || anyDuplicated(names(data))) {
-    cli::cli_abort("{.arg data} must be a data frame with unique, non-empty column names and a GHO identity schema.")
+    cli::cli_abort("{.arg data} must be a data frame with unique, non-empty column names and an observation identity schema.")
   }
   .dsi_snapshot_safe(data)
   supported <- vapply(data, function(x) {
-    is.null(dim(x)) && (is.character(x) || is.logical(x) ||
+    is.data.frame(x) || (is.null(dim(x)) && (is.character(x) || is.logical(x) ||
       (is.numeric(x) && !is.object(x)) || is.factor(x) ||
-      inherits(x, "Date") || inherits(x, "POSIXct") || is.list(x))
+      inherits(x, "Date") || inherits(x, "POSIXct") || is.list(x)))
   }, logical(1))
   if (any(!supported)) {
     cli::cli_abort("Unsupported snapshot column types: {.val {names(data)[!supported]}}.")
@@ -310,10 +349,54 @@ data_snapshot <- function(data, file = NULL, source = NULL, indicator = NULL,
 
 .dsi_snapshot_layout <- function(data) {
   if (all(c("IndicatorCode", "SpatialDim", "TimeDim", "NumericValue") %in% names(data))) return("gho_raw")
+  if (all(c("indicator", "series", "geoAreaCode", "timePeriodStart", "value") %in% names(data))) return("sdg_raw")
+  if (all(c("iso3", "year", "sex", "age", "cause_code", "measure", "value") %in% names(data))) return("ghe_raw")
   if (all(c("source", "id", "location", "year", "value_num") %in% names(data))) return("gho_clean")
-  cli::cli_abort("Supply GHO data from {.fn gho_data} or a GHO cleaner with dimensions and metadata retained.")
+  cli::cli_abort("Supply GHO observations with identity fields, or raw observations from {.fn sdg_data} or {.fn ghe_data}.")
 }
 
+.dsi_snapshot_backends <- function(source) {
+  switch(source, gho = c("legacy", "xmart"), ghe = "xmart", sdg = "unsdg", character())
+}
+
+.dsi_snapshot_code_field <- function(layout) {
+  switch(layout, gho_raw = "IndicatorCode", gho_clean = "id",
+    ghe_raw = "cause_code", sdg_raw = "indicator")
+}
+
+.dsi_snapshot_view <- function(data, layout) {
+  if (layout != "sdg_raw") return(data)
+  if (!all(c("dimensions", "attributes") %in% names(data))) {
+    cli::cli_abort("Keep the raw SDG dimensions and attributes columns for observation identity.")
+  }
+  dims <- .sdg_dimensions_frame(data)
+  attrs <- .sdg_nested_frame(data, "attributes")
+  names(dims) <- .sdg_field_names(names(dims), "dim_")
+  names(attrs) <- .sdg_field_names(names(attrs), "attr_")
+  view <- data[, setdiff(names(data), c("dimensions", "attributes")), drop = FALSE]
+  if (any(c("value_num", names(dims), names(attrs)) %in% names(view))) {
+    cli::cli_abort("Raw SDG columns conflict with normalized comparison fields.")
+  }
+  view$indicator <- vapply(as.list(view$indicator), function(code) {
+    if (length(code) != 1L) cli::cli_abort("Select one recorded SDG indicator code per observation.")
+    as.character(code)
+  }, character(1))
+  code <- as.character(view$geoAreaCode)
+  if (anyNA(code) || any(!grepl("^[0-9]{1,3}$", code))) {
+    cli::cli_abort("SDG observation identity requires a UN M49 area code.")
+  }
+  view$geoAreaCode <- sprintf("%03d", as.integer(code))
+  view$value_num <- suppressWarnings(as.numeric(view$value))
+  tibble::as_tibble(c(as.list(view), as.list(dims), as.list(attrs)))
+}
+
+.dsi_snapshot_core <- function(layout) {
+  switch(layout,
+    gho_raw = c("IndicatorCode", "SpatialDimType", "SpatialDim", "TimeDimType", "TimeDim"),
+    gho_clean = c("id", "spatial_type", "location", "time_type", "year"),
+    ghe_raw = c("iso3", "year", "sex", "age", "cause_code", "measure", "unit"),
+    sdg_raw = c("indicator", "series", "geoAreaCode", "timePeriodStart"))
+}
 
 .dsi_snapshot_columns <- function(x, available, name) {
   if (!is.character(x) || !length(x) || anyNA(x) || any(!nzchar(x)) ||
@@ -325,6 +408,19 @@ data_snapshot <- function(data, file = NULL, source = NULL, indicator = NULL,
 
 
 .dsi_snapshot_definition <- function(data, layout, backend, key = NULL, value_fields = NULL) {
+  if (layout %in% c("sdg_raw", "ghe_raw")) {
+    required <- .dsi_snapshot_core(layout)
+    fields <- if (layout == "sdg_raw") c("value_num", "lowerBound", "upperBound", "value") else
+      c("value", "low", "high")
+    context <- if (layout == "sdg_raw") c("attr_units", "attr_unit_mult", "attr_unit_multiplier") else
+      "unit"
+    context <- intersect(context, names(data))
+    missing <- setdiff(required, names(data))
+    if (length(missing)) cli::cli_abort("Missing source observation identity columns: {.val {missing}}.")
+    extra <- if (layout == "sdg_raw") sort(grep("^dim_", names(data), value = TRUE)) else character()
+    return(.dsi_snapshot_fields(data, c(required, extra, context), fields, context,
+      key, value_fields))
+  }
   raw <- layout == "gho_raw"
   required <- if (raw) {
     c("IndicatorCode", "SpatialDimType", "SpatialDim", "TimeDimType", "TimeDim",
@@ -346,21 +442,26 @@ data_snapshot <- function(data, file = NULL, source = NULL, indicator = NULL,
   source_dim <- if (backend == "legacy") {
     intersect(if (raw) c("DataSourceDimType", "DataSourceDim") else c("data_source_type", "data_source"), names(data))
   } else character()
+  fields <- if (raw) c("NumericValue", "Low", "High", "Value") else c("value_num", "low", "high", "value")
+  .dsi_snapshot_fields(data, c(required, sort(extra), intersect(time, names(data)),
+    context, source_dim), fields, context, key, value_fields)
+}
+
+.dsi_snapshot_fields <- function(data, required, fields, context, key, value_fields) {
   if (!is.null(key)) key <- .dsi_snapshot_columns(key, names(data), "key")
   non_identity <- c("Id", "observation_id", "Date", "updated", "Sys_CommitDateUtc",
-                    "NumericValue", "Low", "High", "Value", "value_num", "low", "high", "value")
+    "NumericValue", "Low", "High", "Value", "value_num", "low", "high", "value", fields)
   if (any(key %in% non_identity)) {
     cli::cli_abort("Record IDs, update timestamps and value columns cannot be observation keys.")
   }
-  key <- unique(c(required, sort(extra), intersect(time, names(data)), context, source_dim, key))
+  key <- unique(c(required, key))
   if (any(vapply(data[key], is.list, logical(1)))) cli::cli_abort("Observation keys must use scalar columns, not list-columns.")
-  primary <- if (raw) "NumericValue" else "value_num"
+  primary <- fields[[1L]]
   if (!(is.numeric(data[[primary]]) && !is.object(data[[primary]])) &&
       !(is.logical(data[[primary]]) && all(is.na(data[[primary]])))) {
     cli::cli_abort("The primary value column {.val {primary}} must be numeric (or entirely missing).")
   }
-  if (is.null(value_fields)) value_fields <- intersect(
-    if (raw) c("NumericValue", "Low", "High", "Value") else c("value_num", "low", "high", "value"), names(data))
+  if (is.null(value_fields)) value_fields <- intersect(fields, names(data))
   value_fields <- .dsi_snapshot_columns(value_fields, names(data), "value_fields")
   if (!primary %in% value_fields || any(value_fields %in% key)) {
     cli::cli_abort("{.arg value_fields} must include the primary numeric value and must not overlap the observation key.")
@@ -390,16 +491,24 @@ data_snapshot <- function(data, file = NULL, source = NULL, indicator = NULL,
 
 .dsi_snapshot_check_keys <- function(data, key, layout, backend) {
   raw <- layout == "gho_raw"
-  core <- if (raw) c("IndicatorCode", "SpatialDimType", "SpatialDim", "TimeDimType", "TimeDim") else
-    c("id", "spatial_type", "location", "time_type", "year")
+  core <- .dsi_snapshot_core(layout)
   keys <- .dsi_snapshot_key_frame(data, key)
   for (field in core) {
     if (any(is.na(keys[[field]]) | !nzchar(trimws(keys[[field]])))) {
       cli::cli_abort("Missing core observation identity in {.val {field}}.")
     }
   }
-  pair_types <- if (raw) grep("^Dim[0-9]+Type$|^DIM_[0-9]+_CODE$", names(data), value = TRUE) else
-    grep("^dim[0-9]+_type$|^dim_[0-9]+_code$", names(data), value = TRUE)
+  period <- switch(layout, sdg_raw = "timePeriodStart", ghe_raw = "year")
+  if (length(period)) {
+    time <- suppressWarnings(as.numeric(as.character(data[[period]])))
+    if (any(!is.finite(time)) || (layout == "ghe_raw" && any(time != trunc(time)))) {
+      cli::cli_abort("Invalid native observation period in {.val {period}}.")
+    }
+  }
+  pair_types <- switch(layout,
+    gho_raw = grep("^Dim[0-9]+Type$|^DIM_[0-9]+_CODE$", names(data), value = TRUE),
+    gho_clean = grep("^dim[0-9]+_type$|^dim_[0-9]+_code$", names(data), value = TRUE),
+    character())
   if (backend == "legacy") pair_types <- c(pair_types,
     intersect(if (raw) "DataSourceDimType" else "data_source_type", names(data)))
   for (field in pair_types) {
@@ -474,17 +583,20 @@ data_snapshot <- function(data, file = NULL, source = NULL, indicator = NULL,
   .dsi_snapshot_frame(x$data)
   if (!identical(x$layout, .dsi_snapshot_layout(x$data))) cli::cli_abort("Snapshot layout does not match its data.")
   for (field in c("source", "backend", "indicator")) .dsi_snapshot_scalar(x[[field]], field)
-  if (x$source != "gho" || !x$backend %in% c("legacy", "xmart")) cli::cli_abort("Unsupported snapshot source or backend.")
-  .dsi_snapshot_identity(x$source, if ("source" %in% names(x$data)) x$data$source else character(), "source")
-  code <- if (x$layout == "gho_raw") "IndicatorCode" else "id"
-  .dsi_snapshot_identity(x$indicator, x$data[[code]], "indicator")
+  if (!x$backend %in% .dsi_snapshot_backends(x$source)) cli::cli_abort("Unsupported snapshot source or backend.")
+  acquisition <- attr(x$data, "dsir_metadata", exact = TRUE)
+  .dsi_snapshot_identity(x$source,
+    c(sub("_.*$", "", x$layout), x$data[["source"]][x$layout != "sdg_raw"], acquisition$source), "source")
+  comparison <- .dsi_snapshot_view(x$data, x$layout)
+  .dsi_snapshot_identity(x$indicator, comparison[[.dsi_snapshot_code_field(x$layout)]], "indicator")
   provider <- intersect(c("Provider", "provider"), names(x$data))
-  .dsi_snapshot_identity(x$backend, c(unlist(x$data[provider], use.names = FALSE), x$provenance$backend), "backend")
-  definition <- .dsi_snapshot_definition(x$data, x$layout, x$backend, x$key, x$value_fields)
+  .dsi_snapshot_identity(x$backend, c(unlist(x$data[provider], use.names = FALSE),
+    x$provenance$backend, acquisition$sources$backend), "backend")
+  definition <- .dsi_snapshot_definition(comparison, x$layout, x$backend, x$key, x$value_fields)
   if (!all(vapply(names(definition), function(field) identical(x[[field]], definition[[field]]), logical(1)))) {
     cli::cli_abort("Snapshot identity specification does not match its data.")
   }
-  .dsi_snapshot_check_keys(x$data, x$key, x$layout, x$backend)
+  .dsi_snapshot_check_keys(comparison, x$key, x$layout, x$backend)
   if (!is.list(x$scope) || !identical(names(x$scope), c("kind", "query")) ||
       !is.character(x$scope$kind) || length(x$scope$kind) != 1L ||
       is.na(x$scope$kind) || !x$scope$kind %in% c("recorded", "declared")) {

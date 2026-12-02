@@ -1,0 +1,143 @@
+---
+title: "Premiers pas et guide des fonctions DSIR"
+output: rmarkdown::html_vignette
+---
+
+Commencez par un petit exemple, puis consultez les tableaux pour trouver
+la fonction adaptée à votre tâche. Une fonction s’écrit avec des
+parenthèses. À l’intérieur, un argument comme `area = "PHL"` sélectionne
+les Philippines. Les guillemets indiquent à R que `"PHL"` est du texte.
+
+## Votre premier graphique
+
+1. Ouvrez R ou l’onglet Console de RStudio. Exécutez les lignes
+   d’installation une seule fois. Exécutez `library(DSIR)` au début de
+   chaque nouvelle session R. Une ligne qui commence par `#` est un commentaire.
+
+<!-- chunk:1 -->
+
+2. Copiez tout le bloc suivant dans la console. Les chiffres sont fictifs.
+   Après l’installation, vous pouvez faire cet exercice sans connexion.
+   La flèche `<-` enregistre le résultat sous le nom indiqué à gauche.
+
+<!-- chunk:2 -->
+
+Le tableau contient une ligne par année. `summary()` indique les années
+disponibles et les valeurs manquantes. Dans RStudio, le graphique s’affiche
+dans l’onglet Plots.
+
+3. Enregistrez le graphique en PNG. `getwd()` indique le dossier où R a
+enregistré le fichier.
+
+<!-- chunk:3 -->
+
+4. Essayez ensuite avec des données réelles. Cette étape utilise Internet.
+   `MCV2` est le code GHO de la couverture de la deuxième dose de vaccin
+   contre la rougeole. `area` sélectionne les pays et `year_from` et
+   `year_to` définissent les années à télécharger.
+
+<!-- chunk:4 -->
+
+Tapez `?gho_data` dans la console pour ouvrir l’aide complète. Si R ne
+trouve pas une fonction DSIR, lancez `library(DSIR)` et vérifiez la
+version avec `packageVersion("DSIR")`. Les exemples utilisent la version
+0.15.2. Pour préparer un rapport, consultez le
+[tutoriel sur la matrice des tendances par pays](country-trend-matrix.html).
+
+## Rechercher et télécharger les données GHO de l’OMS
+
+GHO désigne l’Observatoire mondial de la santé de l’OMS. Cherchez d’abord
+le code de l’indicateur, puis choisissez les pays, les années et les
+sous-groupes souhaités. Les fonctions de consultation utilisent Internet.
+
+| Fonction | À quoi elle sert et comment l’utiliser |
+| --- | --- |
+| `gho_indicators()` | Cherche des indicateurs par mot-clé. Essayez `gho_indicators(search = "measles")` et relevez le code de l’indicateur. |
+| `gho_dimensions()` | Liste les valeurs d’une dimension. Essayez `gho_dimensions("MCV2", dimension = "SpatialDimType")`. |
+| `gho_data()` | Télécharge les observations. Indiquez le code, `area` et les années. Utilisez `clean = FALSE` pour obtenir les colonnes d’origine. Le premier exemple montre comment conserver les ventilations et les détails de la source. |
+| `gho_clean()` | Met une table GHO existante au format DSIR. Utilisez `gho_clean(raw, keep_dimensions = TRUE, keep_metadata = TRUE)` pour garder les détails. |
+| `gho_has_data()` | Vérifie si la sélection contient des observations. Essayez `gho_has_data("MCV2", area = "PHL", year_from = 2024)`. Une requête échouée renvoie `NA`. |
+| `gho_count()` | Compte les observations. Essayez `gho_count("MCV2", area = "PHL")`. Plusieurs sous-groupes peuvent être comptés pour une même année. |
+| `gho_coverage()` | Affiche les premières et dernières années ainsi que le nombre d’observations par zone. Essayez `gho_coverage("MCV2", area = c("PHL", "LAO"))`. |
+| `gho_last_updated()` | Consulte la date de mise à jour indiquée par la source. Essayez `gho_last_updated("MCV2", diagnostics = TRUE)` pour voir aussi le statut de la requête. |
+
+## Rechercher les estimations de mortalité et de morbidité de l’OMS
+
+GHE désigne les estimations sanitaires mondiales de l’OMS. Avant de
+comparer, précisez la cause, la mesure, le sexe, l’âge, l’année et le pays.
+
+| Fonction | À quoi elle sert et comment l’utiliser |
+| --- | --- |
+| `ghe_causes()` | Cherche des causes. Essayez `ghe_causes(search = "diabetes")` et relevez le code de la cause. |
+| `ghe_dimensions()` | Liste les choix d’une dimension. Essayez `ghe_dimensions("measure")` pour voir les mesures disponibles. |
+| `ghe_data()` | Télécharge des estimations. Essayez `ghe_data("PHL", year = 2021, sex = "TOTAL", age = "TOTAL", cause = 0, measure = "deaths")`. Le code 0 désigne toutes les causes. |
+| `ghe_coverage()` | Indique les années disponibles pour la cause et la population choisies. Essayez `ghe_coverage("PHL", sex = "TOTAL", age = "TOTAL", cause = 0)`. |
+| `ghe_clean()` | Met les estimations au format DSIR. Utilisez `ghe_clean(estimates, keep_dimensions = TRUE)` pour garder le sexe, l’âge et l’unité, entre autres. |
+
+## Rechercher et télécharger les données des ODD
+
+Les ODD sont les objectifs de développement durable des Nations Unies.
+Un indicateur peut regrouper plusieurs séries. Le code `series` précise
+quelles observations télécharger.
+
+| Fonction | À quoi elle sert et comment l’utiliser |
+| --- | --- |
+| `sdg_goals()` | Liste les objectifs. Ajoutez `include_children = TRUE` pour voir leurs cibles. |
+| `sdg_targets()` | Liste les cibles. Ajoutez `include_children = TRUE` pour voir leurs indicateurs. |
+| `sdg_indicators()` | Cherche des indicateurs. Essayez `sdg_indicators(search = "mortality")`. |
+| `sdg_areas()` | Liste les codes géographiques reconnus par l’ONU. Appelez la fonction sans argument. |
+| `sdg_dimensions()` | Donne les codes et libellés des dimensions. Avec `sdg_dimensions("3.6.1", include_attributes = TRUE)`, vous voyez aussi les codes des attributs. |
+| `sdg_coverage()` | Affiche les années et les nombres d’observations par zone et série. Essayez `sdg_coverage("3.6.1", area = "PHL")` pour choisir une série. |
+| `sdg_data()` | Télécharge les observations. Essayez `sdg_data("3.6.1", area = "PHL", series = "SH_STA_TRAF")` pour le taux de mortalité routière. Utilisez un seul type de code géographique par requête, ISO3 ou M49. |
+| `sdg_clean()` | Met une table ODD brute au format DSIR. Utilisez `keep_dimensions = TRUE` et `keep_metadata = TRUE` pour conserver les sous-groupes et les attributs. |
+| `sdg_last_updated()` | Consulte la date de mise à jour de la base entière. Appelez la fonction sans argument. Une série peut avoir son propre calendrier de mise à jour. |
+
+## Vérifier et organiser les données
+
+| Fonction | À quoi elle sert et comment l’utiliser |
+| --- | --- |
+| `as_dsir_data()` | Convertit une table déjà conforme au format DSIR. Vérifiez les noms et les types des colonnes, puis essayez `as_dsir_data(table)`. |
+| `bind_indicators()` | Empile les lignes de plusieurs tables nettoyées. Essayez `bind_indicators(a, b)`. Vérifiez l’indicateur et l’unité avant toute comparaison. |
+| `dsir_metadata()` | Affiche la source, les critères de requête et le nettoyage enregistrés. Après le téléchargement, essayez `dsir_metadata(mcv2)$sources`. |
+| `dsir_check_coverage()` | Vérifie chaque combinaison de pays et d’année. Essayez `dsir_check_coverage(mcv2, "PHL", 2022:2024)`. Le résultat distingue la valeur utilisable, la valeur manquante, l’absence d’observation, l’échec de requête et les cas à vérifier. |
+| `print()` | Affiche un aperçu de la table et de son contexte. Essayez `print(clean)` ou tapez le nom de la table. |
+| `summary()` | Résume la couverture, les sous-groupes et les valeurs manquantes. Essayez `summary(clean)`. |
+| `iso3_to_m49()` | Convertit un code pays à trois lettres en code M49 de l’ONU. Essayez `iso3_to_m49("PHL")`. |
+| `m49_to_iso3()` | Convertit un code M49 en code pays à trois lettres. Essayez `m49_to_iso3("608")`. |
+| `iso3_to_region()` | Donne la région OMS d’un pays. Essayez `iso3_to_region("PHL", long = TRUE)` pour le nom complet. |
+
+Plusieurs tables sont disponibles hors ligne. `who_countries` donne
+les noms et codes des pays. `wpro_cty`, `afro_cty`, `amro_cty`, `emro_cty`,
+`euro_cty`, `searo_cty` et `pic_cty` facilitent les sélections régionales.
+`gho_catalog`, `ghe_catalog` et `sdg_catalog` sont des répertoires datés.
+`who_std_pop` fournit les poids pour la standardisation selon l’âge.
+
+## Calculer des mesures de santé
+
+| Fonction | À quoi elle sert et comment l’utiliser |
+| --- | --- |
+| `aarr()` | Estime le taux annuel moyen de réduction à partir des années et des valeurs correspondantes. Essayez `aarr(2022:2024, c(90, 85, 80), method = "endpoint")`. Multipliez le résultat par 100 pour l’exprimer en pourcentage. |
+| `age_standardize()` | Calcule un taux standardisé directement. Donnez les événements `count`, la population `pop` et les poids `stdpop` dans le même ordre d’âge. `per` fixe l’échelle et `ci = TRUE` ajoute un intervalle. |
+| `life_table()` | Construit une table de mortalité du moment à partir des âges de début `age` et des taux de mortalité `mx` par personne-année. Précisez `sex` si besoin. La colonne `ex` donne l’espérance de vie restante. |
+| `geomean()` | Calcule une moyenne géométrique. Essayez `geomean(c(0.6, 0.8, 0.95))`. Utilisez `w` pour pondérer les valeurs. |
+
+## Créer des graphiques, des cartes et des tableaux
+
+| Fonction | À quoi elle sert et comment l’utiliser |
+| --- | --- |
+| `plot()` | Trace des observations DSIR. Choisissez `type = "trend"` pour une évolution ou `type = "compare", year = 2024` pour une même année. Utilisez `repel = TRUE` pour espacer les étiquettes et `label_last = TRUE` pour les limiter au dernier point de chaque série. |
+| `dsir_map()` | Cartographie une estimation par pays pour une année commune. Essayez `dsir_map(mcv2, year = 2024, type = "point", download = "allow")`. Il faut le package facultatif sf. Les points proviennent de la couche ADM0 de l’OMS. |
+| `theme_dsi()` | Applique le style DSIR à un graphique ggplot. Ajoutez `+ theme_dsi(base_size = 12)`. |
+| `theme_dsi_facet()` | Applique le style aux graphiques composés de panneaux. Ajoutez `+ theme_dsi_facet()` et utilisez `base_size` pour régler le texte. |
+| `ggpie()` | Crée un diagramme circulaire. Dans `ggpie(table, "category", "value")`, remplacez les deux noms par ceux de vos colonnes. `.label = FALSE` masque les étiquettes. |
+| `scale_x_dsi_col()` | Aligne les barres horizontales sur l’axe lorsque x est numérique. Ajoutez `+ scale_x_dsi_col()`. |
+| `scale_y_dsi_col()` | Aligne les colonnes verticales sur l’axe lorsque y est numérique. Ajoutez `+ scale_y_dsi_col()`. |
+| `dsi_flextable_defaults()` | Définit le style DSIR pour les nouveaux tableaux flextable de la session. Lancez `dsi_flextable_defaults(font_size = 11)` avant de créer le tableau. |
+
+## Sauvegarder les données et vérifier les mises à jour
+
+| Fonction | À quoi elle sert et comment l’utiliser |
+| --- | --- |
+| `snapshot()` | Met le résultat d’une expression en cache dans un fichier RDS. Essayez `snapshot(1:3, "practice.rds")`. Utilisez `refresh = TRUE` pour relancer l’expression. |
+| `data_snapshot()` | Enregistre un extrait avec les critères de la requête. Utilisez `data_snapshot(raw, file = "old.rds")` avec les données brutes GHO ou ODD, ou le résultat de `ghe_data()`. |
+| `compare_snapshots()` | Compare des extraits de même source et de même sélection. Utilisez `compare_snapshots("old.rds", "new.rds")` pour voir les ajouts, retraits et révisions. |

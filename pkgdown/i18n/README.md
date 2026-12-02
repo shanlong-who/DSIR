@@ -1,7 +1,9 @@
 # Website translations
 
 The English site remains at the existing URL. `zh/` and `fr/` contain the
-homepage, tutorial index and three tutorials. Function references, the full
+homepage, tutorial index and six tutorials. The beginner guide covers every
+exported function and the common DSIR data methods in each language. Detailed
+function reference pages, the full
 technical overview and release notes remain in English. Language menus on
 those pages explicitly link to the Chinese or French tutorial index.
 

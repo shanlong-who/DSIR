@@ -1,4 +1,4 @@
-#' Compare Two Local GHO Data Snapshots
+#' Compare Two Local Global Health Data Snapshots
 #'
 #' Matches observations by their full semantic key and reports additions,
 #' removals, value changes and metadata changes. Everything runs offline.
@@ -18,9 +18,10 @@
 #'
 #' @details
 #' Comparison stops when source, backend, indicator, layout, origin, query
-#' scope, key columns or value definitions differ. Changes in the available
-#' unit or measure-family codes also stop comparison: these can change the
-#' meaning of a quantity. Equal scope is necessary, not sufficient proof of
+#' scope, key columns or value definitions differ. Changes to unit or measure
+#' family at the same observation coordinates also stop comparison. For GHO,
+#' observed unit and measure code sets must also agree. Equal scope is necessary,
+#' not sufficient proof of
 #' scientific comparability. Imported data and local subsets require an
 #' explicit, honest scope declaration when making their snapshots.
 #'
@@ -31,6 +32,9 @@
 #' Missing optional metadata columns are compared as missing values, with
 #' their schema differences reported separately. List-column note order is
 #' retained; NULL, an empty vector and a scalar NA denote an absent note.
+#' For SDG snapshots, nested dimensions and attributes are exposed for
+#' matching and comparison. The `added`, `removed`, `unchanged` and
+#' `modified$old` / `modified$new` tables retain the supplied data layout.
 #'
 #' A matched observation is `modified` when at least one selected field
 #' changes. `value_changed` concerns selected `value_fields`; other selected
@@ -90,6 +94,10 @@ compare_snapshots <- function(old, new, fields = NULL, tolerance = 0) {
   }
   old <- .dsi_snapshot_read(old, "old")
   new <- .dsi_snapshot_read(new, "new")
+  old_rows_data <- old$data
+  new_rows_data <- new$data
+  old$data <- .dsi_snapshot_view(old$data, old$layout)
+  new$data <- .dsi_snapshot_view(new$data, new$layout)
   .dsi_snapshot_compatible(old, new)
   key <- old$key
   available <- setdiff(union(names(old$data), names(new$data)), key)
@@ -102,8 +110,8 @@ compare_snapshots <- function(old, new, fields = NULL, tolerance = 0) {
   old_index <- vctrs::vec_match(new_key, old_key, na_equal = TRUE)
   matched_new <- which(!is.na(old_index))
   matched_old <- old_index[matched_new]
-  added <- new$data[is.na(old_index), , drop = FALSE]
-  removed <- old$data[!seq_len(nrow(old$data)) %in% matched_old, , drop = FALSE]
+  added <- new_rows_data[is.na(old_index), , drop = FALSE]
+  removed <- old_rows_data[!seq_len(nrow(old$data)) %in% matched_old, , drop = FALSE]
   changed <- matrix(FALSE, nrow = length(matched_new), ncol = length(fields),
                     dimnames = list(NULL, fields))
   for (field in fields) {
@@ -112,7 +120,7 @@ compare_snapshots <- function(old, new, fields = NULL, tolerance = 0) {
       pair$old[matched_old], pair$new[matched_new], tolerance, field)
   }
   modified_index <- which(rowSums(changed) > 0L)
-  unchanged <- new$data[matched_new[rowSums(changed) == 0L], , drop = FALSE]
+  unchanged <- new_rows_data[matched_new[rowSums(changed) == 0L], , drop = FALSE]
   value_columns <- intersect(fields, old$value_fields)
   metadata_columns <- setdiff(fields, value_columns)
   value_changed <- rowSums(changed[modified_index, value_columns, drop = FALSE]) > 0L
@@ -139,8 +147,8 @@ compare_snapshots <- function(old, new, fields = NULL, tolerance = 0) {
   modified$changed_fields <- lapply(modified_index, function(i) fields[changed[i, ]])
   # Data-frame columns preserve whole row tables without making one small
   # data frame per observation when an indicator has many revisions.
-  modified$old <- old$data[old_rows, , drop = FALSE]
-  modified$new <- new$data[new_rows, , drop = FALSE]
+  modified$old <- old_rows_data[old_rows, , drop = FALSE]
+  modified$new <- new_rows_data[new_rows, , drop = FALSE]
   summary <- tibble::tibble(
     old_created_at = old$created_at, new_created_at = new$created_at,
     old_retrieved_at = old$retrieved_at, new_retrieved_at = new$retrieved_at,
@@ -173,7 +181,7 @@ compare_snapshots <- function(old, new, fields = NULL, tolerance = 0) {
         "i" = "Use the same source, backend, indicator, query selection and complete dimension schema. Do not interpret selection differences as revisions."))
     }
   }
-  for (field in old$context_fields) {
+  for (field in if (old$source == "gho") old$context_fields else character()) {
     values <- function(data) sort(unique(as.character(data[[field]][!is.na(data[[field]])])))
     # No domain can be observed for a truly empty selection.
     if (nrow(old$data) && nrow(new$data) && !identical(values(old$data), values(new$data))) {

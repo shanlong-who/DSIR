@@ -1,0 +1,176 @@
+---
+title: "DSIR function guide for beginners"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{DSIR function guide for beginners}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+Start with a small example. Then use the tables to find a function for
+your task. A function name is followed by parentheses. Inside the
+parentheses, write an argument such as `area = "PHL"` to select the
+Philippines. Quotation marks tell R that `"PHL"` is text.
+
+## Your first chart
+
+1. Open R or the Console tab in RStudio. Run the installation lines once
+   to install the GitHub version. Run `library(DSIR)` each time you start
+   a new R session. A line beginning with `#` is a comment.
+
+```{r install-dsir, eval=FALSE}
+install.packages("remotes")
+remotes::install_github("shanlong-who/DSIR")
+library(DSIR)
+```
+
+2. Copy the whole block below into the Console. The numbers are made up
+   for practice. After installation you can run this block without an
+   internet connection. The arrow `<-` saves a result under a name.
+
+```{r first-chart, fig.width=6.5, fig.height=4}
+library(DSIR)
+
+practice <- data.frame(
+  IndicatorCode = "EXAMPLE",
+  IndicatorName = "Example vaccination coverage",
+  SpatialDim = "PHL",
+  TimeDim = 2022:2024,
+  TimeDimType = "YEAR",
+  NumericValue = c(72, 77, 81),
+  Unit = "percent"
+)
+
+clean <- gho_clean(practice, keep_metadata = TRUE)
+print(clean)
+summary(clean)
+chart <- plot(clean, type = "trend")
+chart
+```
+
+The table contains one row per year. `summary()` describes its coverage
+and missing values. RStudio shows the chart in the Plots tab.
+
+3. Save the chart when you are happy with it. `getwd()` shows the folder
+   where R saved the file.
+
+```{r save-chart, eval=FALSE}
+ggplot2::ggsave("coverage.png", chart, width = 6.5, height = 4)
+getwd()
+```
+
+4. When you are ready, try real data. This step needs an internet
+   connection. `MCV2` is the GHO code for second-dose measles vaccine
+   coverage. The argument `area` takes country codes, and
+   `year_from` and `year_to` set the year range.
+
+```{r first-download, eval=FALSE}
+mcv2 <- gho_data("MCV2", area = "PHL", year_from = 2022, year_to = 2024,
+  keep_dimensions = TRUE, keep_metadata = TRUE)
+summary(mcv2)
+plot(mcv2, type = "trend", label_last = TRUE)
+```
+
+Use `?gho_data` in the Console to see the full help for that function.
+If R cannot find a DSIR function, run `library(DSIR)` and check
+`packageVersion("DSIR")`. The examples below use version 0.15.2.
+For a full reporting workflow, see the
+[country trend matrix tutorial](country-trend-matrix.html).
+
+## Find and download WHO GHO data
+
+**GHO** stands for the WHO Global Health Observatory. Look up the
+indicator code first, then select countries, years and any population
+breakdown you need. The data functions in this section use the internet.
+
+| Function | What it does and how to use it |
+| --- | --- |
+| `gho_indicators()` | Finds indicators by keyword. Try `gho_indicators(search = "measles")` and use the returned indicator code. |
+| `gho_dimensions()` | Lists available values for a dimension of an indicator. Try `gho_dimensions("MCV2", dimension = "SpatialDimType")`. |
+| `gho_data()` | Downloads observations. Supply the indicator, `area` and year range. Set `clean = FALSE` for provider columns. The first-download example above shows how to retain breakdowns and source details. |
+| `gho_clean()` | Standardizes a GHO table you already have. Use `gho_clean(raw, keep_dimensions = TRUE, keep_metadata = TRUE)` to retain extra detail. |
+| `gho_has_data()` | Checks whether a selection has records. Try `gho_has_data("MCV2", area = "PHL", year_from = 2024)`. An unsuccessful request returns `NA`. |
+| `gho_count()` | Counts matching records. Try `gho_count("MCV2", area = "PHL")`. Counts can include multiple strata per year. |
+| `gho_coverage()` | Gives the first and last available year and record count by area. Try `gho_coverage("MCV2", area = c("PHL", "LAO"))`. |
+| `gho_last_updated()` | Checks the update time the provider reports. Try `gho_last_updated("MCV2", diagnostics = TRUE)` to inspect the result and its status. |
+
+## Find and download WHO mortality and burden estimates
+
+**GHE** stands for WHO Global Health Estimates. Select a cause, measure,
+sex, age group, year and country before comparing estimates.
+
+| Function | What it does and how to use it |
+| --- | --- |
+| `ghe_causes()` | Finds GHE causes. Try `ghe_causes(search = "diabetes")` and read the cause code. |
+| `ghe_dimensions()` | Lists choices for one dimension. Try `ghe_dimensions("measure")` to see which measures you can request. |
+| `ghe_data()` | Downloads estimates. Try `ghe_data("PHL", year = 2021, sex = "TOTAL", age = "TOTAL", cause = 0, measure = "deaths")`. Cause 0 means all causes. |
+| `ghe_coverage()` | Summarizes the years available for the selected cause and population group. Try `ghe_coverage("PHL", sex = "TOTAL", age = "TOTAL", cause = 0)`. |
+| `ghe_clean()` | Puts a GHE result into the standard DSIR format. Use `ghe_clean(estimates, keep_dimensions = TRUE)` to keep fields such as sex, age and unit. |
+
+## Find and download UN SDG data
+
+**SDG** stands for Sustainable Development Goals. An indicator can have
+several series. A series code identifies the specific set of observations
+to download.
+
+| Function | What it does and how to use it |
+| --- | --- |
+| `sdg_goals()` | Lists the goals. Set `include_children = TRUE` to include their targets. |
+| `sdg_targets()` | Lists targets. Set `include_children = TRUE` to include their indicators. |
+| `sdg_indicators()` | Finds indicators. Try `sdg_indicators(search = "mortality")`. |
+| `sdg_areas()` | Lists valid geographic area codes from the UN. Call it without arguments. |
+| `sdg_dimensions()` | Looks up dimension codes and labels. Use `sdg_dimensions("3.6.1", include_attributes = TRUE)` to also see attribute codes. |
+| `sdg_coverage()` | Shows the available years and counts by area and series. Try `sdg_coverage("3.6.1", area = "PHL")` to choose a series. |
+| `sdg_data()` | Downloads observations. Use `sdg_data("3.6.1", area = "PHL", series = "SH_STA_TRAF")` for the road traffic death rate. Use ISO3 or UN M49 area codes in a single query. |
+| `sdg_clean()` | Standardizes an existing raw SDG table. Set `keep_dimensions = TRUE` and `keep_metadata = TRUE` to retain strata and attributes. |
+| `sdg_last_updated()` | Checks the provider's database-wide update timestamp. Call it without arguments. An individual series may follow a different update schedule. |
+
+## Check and organize your data
+
+| Function | What it does and how to use it |
+| --- | --- |
+| `as_dsir_data()` | Converts a table that already has the cleaned DSIR columns into an object that supports the methods below. Use `as_dsir_data(table)` after checking its column names and types. |
+| `bind_indicators()` | Stacks cleaned tables row by row. Use `bind_indicators(a, b)`. Check each indicator and unit before comparing values. |
+| `dsir_metadata()` | Shows recorded source, query and cleaning details when available. Try `dsir_metadata(mcv2)$sources` after downloading the example. |
+| `dsir_check_coverage()` | Checks each requested country and year. Try `dsir_check_coverage(mcv2, "PHL", 2022:2024)`. It distinguishes a usable value, a missing value, no matching row, a failed request and a cell that needs review. |
+| `print()` | Previews the cleaned table and its context. Try `print(clean)` or type the table name on its own. |
+| `summary()` | Describes coverage, population breakdowns and missing values. Try `summary(clean)`. |
+| `iso3_to_m49()` | Converts a three-letter country code into a UN M49 code. Try `iso3_to_m49("PHL")`. |
+| `m49_to_iso3()` | Converts a UN M49 code into a country code. Try `m49_to_iso3("608")`. |
+| `iso3_to_region()` | Looks up the WHO region for a country code. Try `iso3_to_region("PHL", long = TRUE)` for the full name. |
+
+DSIR also includes tables you can open without downloading data.
+`who_countries` has country names and codes. `wpro_cty`, `afro_cty`,
+`amro_cty`, `emro_cty`, `euro_cty`, `searo_cty` and `pic_cty` supply
+regional selections. `gho_catalog`, `ghe_catalog` and `sdg_catalog` are
+dated code directories. `who_std_pop` supplies age-standardization weights.
+
+## Calculate health measures
+
+| Function | What it does and how to use it |
+| --- | --- |
+| `aarr()` | Estimates the average annual rate of reduction from matching `year` and `value` vectors. Try `aarr(2022:2024, c(90, 85, 80), method = "endpoint")`. Multiply the returned fraction by 100 to express it as a percentage. |
+| `age_standardize()` | Calculates a directly standardized rate. Supply event `count`, population `pop` and standard weights `stdpop` for the same age groups in the same order. Set `per` for the rate scale and `ci = TRUE` for an interval. |
+| `life_table()` | Builds a period life table from the lower bounds of age groups `age` and their death rates `mx` per person-year. Set `sex` if needed. The `ex` column gives remaining life expectancy. |
+| `geomean()` | Calculates a geometric mean. Try `geomean(c(0.6, 0.8, 0.95))`. Set `w` for optional weights. |
+
+## Make charts, maps and report tables
+
+| Function | What it does and how to use it |
+| --- | --- |
+| `plot()` | Plots DSIR observations. Use `type = "trend"` for changes over time or `type = "compare", year = 2024` for a common year. Use `repel = TRUE` for value labels that move apart and `label_last = TRUE` to label only trend endpoints. |
+| `dsir_map()` | Maps one estimate per country for a common year. Try `dsir_map(mcv2, year = 2024, type = "point", download = "allow")`. This requires the optional sf package. The point locations come from WHO ADM0. |
+| `theme_dsi()` | Applies the DSIR style to a ggplot. Add `+ theme_dsi(base_size = 12)` to your plot. |
+| `theme_dsi_facet()` | Styles plots split into panels. Add `+ theme_dsi_facet()` to a faceted plot. Set `base_size` to adjust text size. |
+| `ggpie()` | Makes a pie chart. Use `ggpie(table, "category", "value")` with your column names. Set `.label = FALSE` to hide slice labels. |
+| `scale_x_dsi_col()` | Aligns horizontal bars with the axis when x is numeric. Add `+ scale_x_dsi_col()` to your ggplot. |
+| `scale_y_dsi_col()` | Aligns vertical bars with the axis when y is numeric. Add `+ scale_y_dsi_col()` to your ggplot. |
+| `dsi_flextable_defaults()` | Sets DSIR formatting defaults for new flextables in the current R session. Call `dsi_flextable_defaults(font_size = 11)` before creating your table. |
+
+## Save data and track changes
+
+| Function | What it does and how to use it |
+| --- | --- |
+| `snapshot()` | Caches the result of an expression in a local RDS file. Try `snapshot(1:3, "practice.rds")`. Use `refresh = TRUE` to run the expression again. |
+| `data_snapshot()` | Saves an extract and its query context for audit. Use `data_snapshot(raw, file = "old.rds")` with raw GHO or SDG observations, or the output from `ghe_data()`. |
+| `compare_snapshots()` | Compares saved extracts with the same source and query selection. Use `compare_snapshots("old.rds", "new.rds")` to find added, removed and revised records. |

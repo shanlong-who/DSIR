@@ -2,7 +2,7 @@
 % Please edit documentation in R/data_snapshot.R
 \name{data_snapshot}
 \alias{data_snapshot}
-\title{Save GHO Observations as an Auditable Data Snapshot}
+\title{Save Global Health Observations as an Auditable Data Snapshot}
 \usage{
 data_snapshot(
   data,
@@ -19,31 +19,32 @@ data_snapshot(
 \arguments{
 \item{data}{A data frame returned by \code{\link[=gho_data]{gho_data()}} with \code{clean = FALSE}, or by
 \code{gho_clean(..., keep_dimensions = TRUE, keep_metadata = TRUE)}.
-The default 15-column cleaned output has insufficient identity context.
-The first schema supports one GHO indicator and one backend per snapshot.}
+The default 15-column GHO output has insufficient identity context.
+For GHE use \code{\link[=ghe_data]{ghe_data()}}. For SDG use \code{\link[=sdg_data]{sdg_data()}} with \code{clean = FALSE}.
+Each snapshot contains one indicator or GHE cause from one backend.}
 
 \item{file}{Optional local RDS path. Parent directories are created as
 needed. With \code{NULL}, return an in-memory snapshot without writing a file.}
 
-\item{source}{Optional source identifier. Currently only \code{"gho"} is
-supported. Recorded source information must agree with this argument.}
+\item{source}{Optional source identifier, one of \code{"gho"}, \code{"ghe"} or
+\code{"sdg"}. It must agree with the observation layout and recorded origin.}
 
-\item{indicator}{Optional indicator code, normally read from the data.
+\item{indicator}{Optional indicator or GHE cause code, normally read from the data.
 Supply it for an explicitly declared, empty selection.}
 
-\item{backend}{Optional \code{"legacy"} or \code{"xmart"}, normally read from
-\code{Provider} / \code{provider} or \code{who_provenance}. Session options are never
-used to guess an imported data frame's origin.}
+\item{backend}{Optional backend identifier: \code{"legacy"} or \code{"xmart"} for
+GHO, \code{"xmart"} for GHE and \code{"unsdg"} for SDG. Session options are
+never used to guess an imported table's origin.}
 
 \item{scope}{Optional, non-empty named list describing the complete query
 and any local filtering, for example
 \code{list(area = "PHL", year_from = 2020, year_to = NULL)}. Names and sets of
 values are canonicalized for comparison. With \code{NULL}, use the recorded
-request URL or xMart table/filter from a complete DSIR retrieval whose
-recorded row count still matches \code{data}. After local subsetting, supply
+request identity and selection from a complete DSIR retrieval whose
+recorded observation count still matches \code{data}. After local subsetting, supply
 an explicit scope; do not infer query limits from observed coverage.}
 
-\item{key}{Optional additional semantic identity columns. Required GHO
+\item{key}{Optional additional semantic identity columns. Required source
 identity and dimension columns are always included. This argument can
 resolve a genuinely additional dimension, not hide duplicate observations.}
 
@@ -57,7 +58,7 @@ The primary numeric field is always required.}
 The snapshot, invisibly when written to \code{file} and visibly otherwise.
 }
 \description{
-Wraps an already retrieved GHO data frame with its identity, query context
+Wraps an already retrieved GHO, GHE or SDG table with its identity, query context
 and creation time. It makes no network requests and never fills, rounds,
 aggregates or otherwise changes observations.
 }
@@ -79,13 +80,22 @@ service record IDs and modification timestamps are not matching keys.
 Duplicate keys, untyped active dimensions and missing core identifiers
 are errors. An inactive dimension may have both type and code missing.
 
+GHE identity includes country, year, sex, age, cause and measure, with the
+unit required. SDG identity includes indicator, series, M49 area, native
+period and all named dimensions. SDG dimensions and attributes are
+exposed as \verb{dim_*} and \verb{attr_*} columns for comparison. The original
+display value and derived numeric value (\code{value_num}) are compared separately.
+The original SDG table in the snapshot keeps its nested columns intact.
+If a source returns an empty table without its observation schema, the
+query alone cannot establish keys and the snapshot is rejected.
+
 Four different times must remain separate:
 \itemize{
 \item Source modification time: a provider-reported field, if supplied.
 \code{Date} / \code{updated} is preserved verbatim. Its presence does not establish
 an authoritative observation revision time; xMart system commits can
 reflect processing.
-\item Retrieval time: the original DSIR \code{who_provenance$retrieved} string
+\item Retrieval time: the original DSIR acquisition record
 (recorded in UTC by the clients), or \code{NA} when unavailable.
 \item Snapshot creation time: when this wrapper was made, explicitly UTC.
 \item Latest observation year: a property of the data, never an update time.

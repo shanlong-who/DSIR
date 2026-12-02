@@ -78,7 +78,7 @@ test_that("identity conflicts and mixed sources are rejected", {
   x <- snapshot_test_data()
   expect_error(data_snapshot(x, backend = "xmart"), "disagrees")
   expect_error(data_snapshot(x, indicator = "OTHER"), "disagrees")
-  expect_error(data_snapshot(x, source = "sdg"), "GHO only")
+  expect_error(data_snapshot(x, source = "sdg"), "disagrees")
   x$IndicatorCode[2] <- "OTHER"
   expect_error(snapshot_test_wrap(x), "one.*indicator")
   x <- snapshot_test_data()
@@ -86,7 +86,7 @@ test_that("identity conflicts and mixed sources are rejected", {
   expect_error(snapshot_test_wrap(x), "one.*backend")
   x <- snapshot_test_data()
   x$source <- "sdg"
-  expect_error(snapshot_test_wrap(x), "GHO only")
+  expect_error(snapshot_test_wrap(x), "one.*source")
 })
 
 test_that("core identity and active dimension type/code pairs are mandatory", {

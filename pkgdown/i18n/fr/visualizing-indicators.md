@@ -35,6 +35,8 @@ Après sélection des pays et des années, `plot()` choisit une comparaison pour
 
 Les résultats sont des objets ggplot ordinaires. Les bornes fournies sont représentées par des intervalles, sans supposer de niveau de confiance. Une comparaison utilise une année commune. Les lignes de tendance sont interrompues en cas de valeur manquante ou d'écart supérieur à un an. Aucune méthode n'agrège les données ni ne convertit les unités. Sélectionnez un seul indicateur, une seule série ou mesure et une seule unité, puis filtrez les autres strates ou indiquez les colonnes avec `group` et `facet`. Par exemple, les tendances par sexe peuvent utiliser `group = "dim1"` et `facet = "iso3"`. Si des dimensions variables ont été omises lors du nettoyage, recommencez avec les options de conservation. Après modification de champs nécessaires au graphique marqués `needs_review`, vérifiez les données puis utilisez des correspondances ggplot explicites.
 
+Utilisez `repel = TRUE` pour ajouter des étiquettes de valeur qui s’écartent des étiquettes et des points voisins. Cette option utilise le package facultatif ggrepel. Pour une tendance, `label_last = TRUE` étiquette uniquement la dernière estimation finie de chaque série. Les deux options peuvent être utilisées ensemble.
+
 ## Tendances avec une bande d'incertitude
 
 `low` et `high` correspondent directement à `geom_ribbon()`. Filtrez d'abord une seule strate : ici, les deux sexes réunis (`dim1 == "SEX_BTSX"`). `theme_dsi_facet()` est la variante du thème adaptée aux facettes.

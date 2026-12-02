@@ -24,6 +24,13 @@
 #'   Default `FALSE`. No intervals are calculated, and no confidence level
 #'   is assumed. Incomplete bounds are omitted with a warning; invalid bounds
 #'   cause an error.
+#' @param repel Logical, default `FALSE`. Use the optional `ggrepel` package
+#'   to label plotted estimates with their values and move labels away from
+#'   nearby labels and points. Crowded plots may omit some labels.
+#' @param label_last Logical, default `FALSE`. For trends, label the last
+#'   finite plotted estimate of each series, including within facets.
+#'   Use with `repel = TRUE` to move only these labels away from nearby
+#'   labels and points.
 #'
 #' @return A standard ggplot object using [theme_dsi()] or [theme_dsi_facet()].
 #'   No aggregation, unit conversion, interpolation or data retrieval occurs.
@@ -58,15 +65,25 @@
 #' )
 #' data.clean <- gho_clean(raw)
 #' plot(data.clean, type = "trend")
+#' plot(data.clean, type = "trend", label_last = TRUE)
 #' plot(data.clean, type = "compare", year = 2023)
+#' if (requireNamespace("ggrepel", quietly = TRUE)) {
+#'   plot(data.clean, type = "compare", year = 2023, repel = TRUE)
+#' }
 plot.dsir_data <- function(x, y = NULL, ..., type = c("auto", "trend", "compare"),
                            country = NULL, year = NULL, group = NULL,
-                           facet = NULL, interval = FALSE) {
+                           facet = NULL, interval = FALSE, repel = FALSE,
+                           label_last = FALSE) {
   rlang::check_dots_empty()
   if (!is.null(y)) cli::cli_abort("{.arg y} is not used; customize the returned ggplot instead.")
   type <- match.arg(type)
   automatic <- type == "auto"
   .dsi_check_flag(interval, "interval")
+  .dsi_check_flag(repel, "repel")
+  .dsi_check_flag(label_last, "label_last")
+  if (repel && !requireNamespace("ggrepel", quietly = TRUE)) {
+    cli::cli_abort("{.arg repel} requires the optional {.pkg ggrepel} package; install it with {.code install.packages('ggrepel')}.")
+  }
   metadata <- dsir_metadata(x)
   problem <- .dsi_data_problem(x)
   if (!is.null(problem)) cli::cli_abort("{problem}")
@@ -94,6 +111,7 @@ plot.dsir_data <- function(x, y = NULL, ..., type = c("auto", "trend", "compare"
   }
   if (anyNA(data$year)) cli::cli_abort("Missing years cannot be plotted; inspect or filter these rows.")
   if (automatic) type <- if (length(unique(data$year)) == 1L) "compare" else "trend"
+  if (label_last && type != "trend") cli::cli_abort("{.arg label_last} requires a trend plot.")
   if (type == "compare" && length(unique(data$year)) != 1L) {
     cli::cli_abort("Comparisons require one common year; supply {.arg year} or filter first.")
   }
@@ -177,6 +195,24 @@ plot.dsir_data <- function(x, y = NULL, ..., type = c("auto", "trend", "compare"
       ggplot2::scale_x_continuous(breaks = seq_along(levels(data$.dsir_country)),
         labels = unname(labels[levels(data$.dsir_country)])) + ggplot2::coord_flip() +
       ggplot2::labs(x = NULL, y = context$unit)
+  }
+  if (repel || label_last) {
+    label.data <- points
+    label.data$.dsir_label <- points$value_num
+    if (label_last) {
+      earlier <- duplicated(points$.dsir_line, fromLast = TRUE)
+      # Blank labels still repel endpoint labels from the other points.
+      label.data$.dsir_label[earlier] <- ""
+      if (!repel) label.data <- label.data[!earlier, , drop = FALSE]
+    }
+    mapping.label <- ggplot2::aes(label = .data$.dsir_label)
+    p <- if (repel) {
+      p + ggrepel::geom_text_repel(mapping.label, data = label.data,
+        seed = 1L, point.padding = 0.15, show.legend = FALSE)
+    } else {
+      p + ggplot2::geom_text(mapping.label, data = label.data, vjust = -0.7,
+        show.legend = FALSE)
+    }
   }
   if (!is.null(facet)) p <- p + ggplot2::facet_wrap(ggplot2::vars(.data$.dsir_panel))
   theme <- if (is.null(facet)) theme_dsi() else theme_dsi_facet()

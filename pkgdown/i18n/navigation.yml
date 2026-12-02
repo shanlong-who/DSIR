@@ -16,6 +16,7 @@ zh:
   tutorials: 教程
   english: 英文
   articles:
+  - 入门与函数指南
   - DSIR 入门
   - WHO xMart 与全球卫生估计
   - 卫生指标可视化
@@ -35,6 +36,7 @@ fr:
   tutorials: Tutoriels
   english: anglais
   articles:
+  - Guide des fonctions pour débuter
   - Premiers pas avec DSIR
   - WHO xMart et estimations sanitaires mondiales
   - Visualiser les indicateurs

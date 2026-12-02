@@ -7,6 +7,8 @@ validate_multilingual_site <- function(destination = "docs") {
   destination <- path_abs(destination)
   validate_site_sources(destination)
   labels <- read_yaml("pkgdown/i18n/navigation.yml")
+  version <- read.dcf("DESCRIPTION", fields = "Version")[1L, "Version"]
+  expected.functions <- paste0(guide_functions(), "()")
   failures <- character()
   check <- function(condition, message) {
     if (!isTRUE(condition)) failures <<- c(failures, message)
@@ -20,6 +22,14 @@ validate_multilingual_site <- function(destination = "docs") {
       check(file_exists(file), paste("Missing page:", relative))
       if (!file_exists(file)) next
       document <- read_html(file, encoding = "UTF-8")
+      if (page == "index.html") {
+        release <- xml_text(xml_find_first(document, "//*[@id='development-roadmap']"))
+        check(grepl(version, release, fixed = TRUE), paste("Incorrect release on homepage:", relative))
+      }
+      if (page == "articles/function-guide.html") {
+        functions <- xml_text(xml_find_all(document, "//tbody/tr/td[1]//code"))
+        check(identical(sort(functions), sort(expected.functions)), paste("Incomplete function guide:", relative))
+      }
       check(length(xml_find_all(document, "//pre//span[@class='dsi-english-label'] | //code//span[@class='dsi-english-label']")) == 0L,
             paste("Language label changes copied code:", relative))
       expected.lang <- c(en = "en", zh = "zh-CN", fr = "fr")[[language]]
@@ -80,7 +90,7 @@ validate_multilingual_site <- function(destination = "docs") {
   # The two locales must execute exactly the existing source chunks, including
   # hidden setup, evaluation guards, plot sizes and random seeds.
   for (language in c("zh", "fr")) {
-    for (article in c("DSIR", "ghe-xmart", "visualizing-indicators")) {
+    for (article in translated_articles) {
       template <- path("pkgdown/i18n", language, paste0(article, ".md"))
       source <- path("vignettes", paste0(article, ".Rmd"))
       generated <- tempfile(fileext = ".Rmd")
@@ -91,7 +101,8 @@ validate_multilingual_site <- function(destination = "docs") {
   }
 
   if (length(failures)) stop(paste(unique(failures), collapse = "\n"), call. = FALSE)
-  message("Validated 15 multilingual pages: languages, switches, links, anchors, assets and shared R chunks.")
+  message("Validated ", 3L * length(translated_pages),
+    " multilingual pages, including release versions, function guides and shared R chunks.")
   invisible(TRUE)
 }
 
