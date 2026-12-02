@@ -188,7 +188,9 @@ changing it. Use the same backend for discovery and retrieval.</p></dd>
 <li><p><code>FALSE</code> if the server returns an empty result.</p></li>
 <li><p><code>NA</code> if the request fails (network failure, unreachable host,
 or the indicator code does not exist and the server returns an
-HTTP error). A warning is emitted in the failure case.</p></li>
+HTTP error). A warning is emitted in the failure case.
+With automatic backend selection, the console shows a short availability
+summary. Use <code><a href="dsir_metadata.html">dsir_metadata()</a></code> for its query and backend record.</p></li>
 </ul>
 </div>
     <div class="section level2">

@@ -2,6 +2,15 @@
 
 ## DSIR 0.15.2 (2026-12-02)
 
+- Use whole-year ticks on trend plots.
+- Print concise GHO dimension, count and availability results with the
+  actual backend when recorded. Use
+  [`dsir_metadata()`](https://shanlong-who.github.io/DSIR/reference/dsir_metadata.md)
+  for query details.
+- Show a summary when printing
+  [`dsir_metadata()`](https://shanlong-who.github.io/DSIR/reference/dsir_metadata.md).
+  Access the original list fields directly or use
+  `print(..., full = TRUE)` for all details.
 - Add
   [`dsir_check_coverage()`](https://shanlong-who.github.io/DSIR/reference/dsir_check_coverage.md)
   to screen country and year selections before comparison, with explicit

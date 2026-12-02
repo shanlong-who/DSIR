@@ -103,7 +103,7 @@ provenance and input counts describe the original conversion input.</p>
 <dl>
 <dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a>
 </dt>
-<dd><p>A download, directory or cleaned result carrying DSIR metadata,
+<dd><p>A download, directory, query result or cleaned result carrying DSIR metadata,
 a <a href="as_dsir_data.html">dsir_data</a> object, or one of the bundled
 <a href="gho_catalog.html">gho_catalog</a>, <a href="sdg_catalog.html">sdg_catalog</a> and <a href="ghe_catalog.html">ghe_catalog</a> datasets.</p></dd>
 
@@ -119,7 +119,9 @@ values are observations from the table, not independently fetched
 definitions. Read <code>processing$semantics</code> before interpreting them.
 Catalog metadata includes its snapshot version, package build version
 and source-specific retrieval records. <code>current</code> describes the supplied
-table; source record counts describe the complete bundled snapshot.</p>
+table; source record counts describe the complete bundled snapshot.
+The console shows a summary. Access any field with <code>$</code> or use
+<code>print(dsir_metadata(x), full = TRUE)</code> to display the complete list.</p>
     </div>
     <div class="section level2">
     <h2 id="retrieval-metadata">Retrieval metadata<a class="anchor" aria-label="anchor" href="#retrieval-metadata"></a>

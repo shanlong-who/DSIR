@@ -82,7 +82,11 @@ gho_count(
 An integer scalar — the number of observations the server would return
 for the same filter via
 [`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md).
-Returns `NA_integer_` (with a warning) if the request fails.
+Returns `NA_integer_` (with a warning) if the request fails. With
+automatic backend selection, the console shows the count and actual
+backend. Use
+[`dsir_metadata()`](https://shanlong-who.github.io/DSIR/reference/dsir_metadata.md)
+for the query record.
 
 ## See also
 

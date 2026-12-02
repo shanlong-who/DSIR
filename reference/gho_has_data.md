@@ -89,7 +89,10 @@ A logical scalar:
 
 - `NA` if the request fails (network failure, unreachable host, or the
   indicator code does not exist and the server returns an HTTP error). A
-  warning is emitted in the failure case.
+  warning is emitted in the failure case. With automatic backend
+  selection, the console shows a short availability summary. Use
+  [`dsir_metadata()`](https://shanlong-who.github.io/DSIR/reference/dsir_metadata.md)
+  for its query and backend record.
 
 ## See also
 

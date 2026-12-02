@@ -37,7 +37,11 @@ gho_dimensions(indicator, dimension = "SpatialDimType", backend = NULL)
 
 A character vector of unique, sorted dimension values, or an empty
 character vector when the service is unreachable or the dimension is
-missing.
+missing. The console display shows the codes and their selection. Use
+[`dsir_metadata()`](https://shanlong-who.github.io/DSIR/reference/dsir_metadata.md)
+for the full retrieval record or
+[`as.character()`](https://rdrr.io/r/base/character.html) for the codes
+alone.
 
 ## Details
 

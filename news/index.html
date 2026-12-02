@@ -80,6 +80,9 @@
 <h2 class="pkg-version" data-toc-text="0.15.2" id="dsir-0152-2026-12-02">DSIR 0.15.2 (2026-12-02)<a class="anchor" aria-label="anchor" href="#dsir-0152-2026-12-02"></a>
 </h2>
 <ul>
+<li>Use whole-year ticks on trend plots.</li>
+<li>Print concise GHO dimension, count and availability results with the actual backend when recorded. Use <code><a href="../reference/dsir_metadata.html">dsir_metadata()</a></code> for query details.</li>
+<li>Show a summary when printing <code><a href="../reference/dsir_metadata.html">dsir_metadata()</a></code>. Access the original list fields directly or use <code>print(..., full = TRUE)</code> for all details.</li>
 <li>Add <code><a href="../reference/dsir_check_coverage.html">dsir_check_coverage()</a></code> to screen country and year selections before comparison, with explicit statuses for absent, missing, failed or incomparable observations. A vignette shows how to build a country trend matrix.</li>
 <li>Extend <code><a href="../reference/data_snapshot.html">data_snapshot()</a></code> and <code><a href="../reference/compare_snapshots.html">compare_snapshots()</a></code> to raw SDG and GHE observations, with source-specific keys and recorded query scope.</li>
 <li>Add <code>repel = TRUE</code> to <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> for DSIR trends and comparisons. The optional ggrepel package places value labels away from nearby labels and points. <code>label_last = TRUE</code> labels only the last finite estimate of each trend series, with or without repulsion.</li>

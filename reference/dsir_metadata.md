@@ -14,7 +14,8 @@ dsir_metadata(x)
 
 - x:
 
-  A download, directory or cleaned result carrying DSIR metadata, a
+  A download, directory, query result or cleaned result carrying DSIR
+  metadata, a
   [dsir_data](https://shanlong-who.github.io/DSIR/reference/as_dsir_data.md)
   object, or one of the bundled
   [gho_catalog](https://shanlong-who.github.io/DSIR/reference/gho_catalog.md),
@@ -32,7 +33,9 @@ values are observations from the table, not independently fetched
 definitions. Read `processing$semantics` before interpreting them.
 Catalog metadata includes its snapshot version, package build version
 and source-specific retrieval records. `current` describes the supplied
-table; source record counts describe the complete bundled snapshot.
+table; source record counts describe the complete bundled snapshot. The
+console shows a summary. Access any field with `$` or use
+`print(dsir_metadata(x), full = TRUE)` to display the complete list.
 
 ## Retrieval metadata
 
