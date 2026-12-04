@@ -213,8 +213,8 @@ weights.
 
 | Function | What it does and how to use it |
 |----|----|
-| [`plot()`](https://rdrr.io/r/graphics/plot.default.html) | Plots DSIR observations. Use `type = "trend"` for changes over time or `type = "compare", year = 2024` for a common year. Use `repel = TRUE` for value labels that move apart and `label_last = TRUE` to label only trend endpoints. |
-| [`dsir_map()`](https://shanlong-who.github.io/DSIR/reference/dsir_map.md) | Maps one estimate per country for a common year. Try `dsir_map(mcv2, year = 2024, type = "point", download = "allow")`. This requires the optional sf package. The point locations come from WHO ADM0. |
+| [`plot()`](https://rdrr.io/r/graphics/plot.default.html) | Plots DSIR observations. Use `type = "trend"` for changes over time or `type = "compare", year = 2024` for a common year. For comparisons, `country_order = c("CHN", "PHL")` places China and the Philippines at the top when both are selected. Use `repel = TRUE` to space out value labels or `label_last = TRUE` to label trend endpoints. |
+| [`dsir_map()`](https://shanlong-who.github.io/DSIR/reference/dsir_map.md) | Maps one estimate per country for a common year. Try `dsir_map(mcv2, year = 2024, type = "point", download = "allow")`. The point locations come from WHO ADM0. Mapping requires sf. Add `repel = TRUE` to space out value labels on point or polygon maps with the optional ggrepel package. |
 | [`theme_dsi()`](https://shanlong-who.github.io/DSIR/reference/theme_dsi.md) | Applies the DSIR style to a ggplot. Add `+ theme_dsi(base_size = 12)` to your plot. |
 | [`theme_dsi_facet()`](https://shanlong-who.github.io/DSIR/reference/theme_dsi_facet.md) | Styles plots split into panels. Add `+ theme_dsi_facet()` to a faceted plot. Set `base_size` to adjust text size. |
 | [`ggpie()`](https://shanlong-who.github.io/DSIR/reference/ggpie.md) | Makes a pie chart. Use `ggpie(table, "category", "value")` with your column names. Set `.label = FALSE` to hide slice labels. |

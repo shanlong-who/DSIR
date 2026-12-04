@@ -525,7 +525,9 @@ pondérer les valeurs.</td>
 <td><code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code></td>
 <td>Trace des observations DSIR. Choisissez <code>type = "trend"</code>
 pour une évolution ou <code>type = "compare", year = 2024</code> pour
-une même année. Utilisez <code>repel = TRUE</code> pour espacer les
+une même année. Dans une comparaison qui inclut la Chine et les
+Philippines, <code>country_order = c("CHN", "PHL")</code> les place en
+haut du graphique. Utilisez <code>repel = TRUE</code> pour espacer les
 étiquettes et <code>label_last = TRUE</code> pour les limiter au dernier
 point de chaque série.</td>
 </tr>
@@ -533,8 +535,10 @@ point de chaque série.</td>
 <td><code><a href="../../reference/dsir_map.html" hreflang="en">dsir_map()</a></code></td>
 <td>Cartographie une estimation par pays pour une année commune. Essayez
 <code>dsir_map(mcv2, year = 2024, type = "point", download = "allow")</code>.
-Il faut le package facultatif sf. Les points proviennent de la couche
-ADM0 de l’OMS.</td>
+Les points proviennent de la couche ADM0 de l’OMS. Les cartes
+nécessitent sf. Ajoutez <code>repel = TRUE</code> pour espacer les
+étiquettes de valeur sur les cartes de points ou de polygones avec le
+package facultatif ggrepel.</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../../reference/theme_dsi.html" hreflang="en">theme_dsi()</a></code></td>

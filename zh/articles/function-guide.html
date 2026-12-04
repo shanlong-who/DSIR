@@ -490,15 +490,18 @@ Plots（绘图）窗口。</p>
 <td><code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code></td>
 <td>给 DSIR 数据画图。<code>type = "trend"</code>
 画时间趋势，<code>type = "compare", year = 2024</code>
-比较同一年。<code>repel = TRUE</code>
-让数值标签自动避让，<code>label_last = TRUE</code>
+比较同一年。如果比较数据里有中国和菲律宾，用
+<code>country_order = c("CHN", "PHL")</code>
+可以把两国依次排到最上面。<code>repel = TRUE</code>
+让数值标签错开，<code>label_last = TRUE</code>
 只标趋势序列的最后一个有效值。</td>
 </tr>
 <tr class="even">
 <td><code><a href="../../reference/dsir_map.html" hreflang="en">dsir_map()</a></code></td>
 <td>按同一年份绘制各国估计值。例如
-<code>dsir_map(mcv2, year = 2024, type = "point", download = "allow")</code>。需要安装可选依赖
-sf，点的位置取自 WHO ADM0。</td>
+<code>dsir_map(mcv2, year = 2024, type = "point", download = "allow")</code>。点的位置取自
+WHO ADM0。绘制地图需要 sf。安装 ggrepel 后，可以用
+<code>repel = TRUE</code> 让点图或面图上的数值标签错开。</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../../reference/theme_dsi.html" hreflang="en">theme_dsi()</a></code></td>

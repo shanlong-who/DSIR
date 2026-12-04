@@ -186,9 +186,12 @@ tibble，保留相同的 15 列核心结构。使用 <code>output = "tibble"</co
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">data.plot</span>, country <span class="op">=</span> <span class="st">"PHL"</span>, interval <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p><img src="visualizing-indicators_files/figure-html/s3-trend-1.png" class="r-plt" alt="" width="624" style="display: block; margin: auto;"></p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">data.plot</span>, year <span class="op">=</span> <span class="fl">2023</span>, interval <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">data.plot</span>, year <span class="op">=</span> <span class="fl">2023</span>, country_order <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span><span class="op">)</span>, interval <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Illustrative country comparison"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="visualizing-indicators_files/figure-html/s3-compare-1.png" class="r-plt" alt="" width="624" style="display: block; margin: auto;"></p>
+<p>这张同年比较图把菲律宾排在第一行、老挝排在第二行，其余国家按默认的名称顺序接在后面。用
+<code>country</code> 选择要显示的国家，用 <code>country_order</code>
+把指定的国家排到最上面。</p>
 <p><code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>
 会根据筛选后的年份和国家选择同年比较或趋势图。对于多国、多年的数据，如果只有性别这一项人群分层在变化，指定
 <code>facet = "iso3"</code> 即可在各国面板中按性别分组。指定
@@ -352,6 +355,20 @@ Okabe–Ito 配色。</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Philippines         23.9  0.009<span style="text-decoration: underline;">95</span>           22.3</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Mongolia            29.4  0.006<span style="text-decoration: underline;">00</span>           28.2</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> Fiji                32.8 -<span style="color: #BB0000;">0.002</span><span style="color: #BB0000; text-decoration: underline;">40</span>           33.3</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="让地图标签错开">让地图标签错开<a class="anchor" aria-label="anchor" href="#%E8%AE%A9%E5%9C%B0%E5%9B%BE%E6%A0%87%E7%AD%BE%E9%94%99%E5%BC%80"></a>
+</h2>
+<p>点图和面图都可以加上
+<code>repel = TRUE</code>，让挤在一起的数值标签自动错开。绘制地图需要安装
+sf，开启避让还需要安装 ggrepel。可以连接 WHO
+服务时，运行下面的代码。</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">mcv2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/gho_data.html" hreflang="en">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, spatial_type <span class="op">=</span> <span class="st">"country"</span>, area <span class="op">=</span> <span class="va">wpro_cty</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../../reference/dsir_map.html" hreflang="en">dsir_map</a></span><span class="op">(</span><span class="va">mcv2</span>, year <span class="op">=</span> <span class="fl">2024</span>, type <span class="op">=</span> <span class="st">"point"</span>, download <span class="op">=</span> <span class="st">"allow"</span>, repel <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<p>点的位置来自 WHO ADM0
+图层的中心坐标。点图标签会显示国家或地区代码，有覆盖率数值时也会一并显示。地图会注明坐标获取日期，并说明
+WHO GIS 最新版本未经核实。</p>
 <p>继续阅读：<a href="ghe-xmart.html">WHO xMart 与全球卫生估计</a>。</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="目录"><h2>该页面</h2>

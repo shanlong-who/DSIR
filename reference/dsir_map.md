@@ -21,7 +21,8 @@ dsir_map(
   cache_dir = NULL,
   refresh = FALSE,
   crs = NULL,
-  type = c("polygon", "point")
+  type = c("polygon", "point"),
+  repel = FALSE
 )
 ```
 
@@ -95,6 +96,15 @@ dsir_map(
   published `CENTER_LON` and `CENTER_LAT` fields of the same WHO ADM0
   layer. Use a regular analysis table without supplied boundaries in
   this mode.
+
+- repel:
+
+  Logical, default `FALSE`. Use the optional `ggrepel` package to draw
+  and separate value labels. Point maps include the area code alongside
+  the value, or show just the code when the estimate is missing. Labels
+  are anchored at the reported centre in point maps and at a point on
+  the displayed polygon surface in polygon maps. Crowded maps may omit
+  some labels.
 
 ## Value
 
@@ -189,5 +199,9 @@ if (requireNamespace("sf", quietly = TRUE)) {
   p <- dsir_map(values, value = "rate", country = "code", boundaries = borders)
   p
   dsir_metadata(p)$boundaries
+  if (requireNamespace("ggrepel", quietly = TRUE)) {
+    dsir_map(values, value = "rate", country = "code", boundaries = borders,
+             crs = 3857, repel = TRUE)
+  }
 }
 ```

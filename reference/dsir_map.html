@@ -109,7 +109,8 @@ outside the package. Return a standard ggplot.</p>
 <span>  cache_dir <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  refresh <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  crs <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"polygon"</span>, <span class="st">"point"</span><span class="op">)</span></span>
+<span>  type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"polygon"</span>, <span class="st">"point"</span><span class="op">)</span>,</span>
+<span>  repel <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -195,6 +196,16 @@ country cache.</p></dd>
 <code>"point"</code> reads the published <code>CENTER_LON</code> and <code>CENTER_LAT</code> fields of
 the same WHO ADM0 layer. Use a regular analysis table without supplied
 boundaries in this mode.</p></dd>
+
+
+<dt id="arg-repel">repel<a class="anchor" aria-label="anchor" href="#arg-repel"></a>
+</dt>
+<dd><p>Logical, default <code>FALSE</code>. Use the optional <code>ggrepel</code> package
+to draw and separate value labels. Point maps include the area code
+alongside the value, or show just the code when the estimate is missing.
+Labels are anchored at the reported centre in point maps and at a point
+on the displayed polygon surface in polygon maps. Crowded maps may omit
+some labels.</p></dd>
 
 </dl>
 </div>
@@ -284,6 +295,10 @@ GDAL setting takes precedence.</p>
 <span>  <span class="va">p</span> <span class="op">&lt;-</span> <span class="fu">dsir_map</span><span class="op">(</span><span class="va">values</span>, value <span class="op">=</span> <span class="st">"rate"</span>, country <span class="op">=</span> <span class="st">"code"</span>, boundaries <span class="op">=</span> <span class="va">borders</span><span class="op">)</span></span>
 <span>  <span class="va">p</span></span>
 <span>  <span class="fu"><a href="dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span><span class="op">$</span><span class="va">boundaries</span></span>
+<span>  <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"ggrepel"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="fu">dsir_map</span><span class="op">(</span><span class="va">values</span>, value <span class="op">=</span> <span class="st">"rate"</span>, country <span class="op">=</span> <span class="st">"code"</span>, boundaries <span class="op">=</span> <span class="va">borders</span>,</span>
+<span>             crs <span class="op">=</span> <span class="fl">3857</span>, repel <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>  <span class="op">}</span></span>
 <span><span class="op">}</span></span></code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

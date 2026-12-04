@@ -101,7 +101,8 @@ dsir_data object. All checks and plotting are offline.">
 <span>  facet <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  interval <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  repel <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  label_last <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  label_last <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  country_order <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -182,6 +183,16 @@ finite plotted estimate of each series, including within facets.
 Use with <code>repel = TRUE</code> to move only these labels away from nearby
 labels and points.</p></dd>
 
+
+<dt id="arg-country-order">country_order<a class="anchor" aria-label="anchor" href="#arg-country-order"></a>
+</dt>
+<dd><p>Optional character vector of distinct ISO3 codes for
+a same-year comparison. Codes must be present after filtering by
+<code>country</code> and <code>year</code>. Listed countries appear from top to bottom in
+the given order, followed by the remaining countries in the default
+order by display name. The order is shared across groups and panels.
+Default <code>NULL</code> keeps the default order for all countries.</p></dd>
+
 </dl>
 </div>
     <div class="section level2">
@@ -226,6 +237,7 @@ missing years. Known non-annual or truncated time periods are rejected.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">data.clean</span>, type <span class="op">=</span> <span class="st">"trend"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">data.clean</span>, type <span class="op">=</span> <span class="st">"trend"</span>, label_last <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">data.clean</span>, type <span class="op">=</span> <span class="st">"compare"</span>, year <span class="op">=</span> <span class="fl">2023</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">data.clean</span>, type <span class="op">=</span> <span class="st">"compare"</span>, year <span class="op">=</span> <span class="fl">2023</span>, country_order <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"ggrepel"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">data.clean</span>, type <span class="op">=</span> <span class="st">"compare"</span>, year <span class="op">=</span> <span class="fl">2023</span>, repel <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>

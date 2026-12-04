@@ -122,11 +122,16 @@ plot(data.plot, country = "PHL", interval = TRUE)
 
 ``` r
 
-plot(data.plot, year = 2023, interval = TRUE) +
+plot(data.plot, year = 2023, country_order = c("PHL", "LAO"), interval = TRUE) +
   labs(title = "Illustrative country comparison")
 ```
 
 ![](visualizing-indicators_files/figure-html/s3-compare-1.png)
+
+In this comparison, the Philippines appears first and Lao PDR second.
+The remaining countries follow in the default order by name. Use
+`country` to choose which countries appear and `country_order` to place
+selected countries at the top.
 
 For trends with countries and one varying population dimension,
 specifying `facet = "iso3"` assigns that dimension to colour. Specifying
@@ -322,3 +327,20 @@ latest |>
 #> 5 Mongolia            29.4  0.00600           28.2
 #> 6 Fiji                32.8 -0.00240           33.3
 ```
+
+## Labels on a country map
+
+Add `repel = TRUE` to spread out nearby value labels. It works on both
+point and polygon maps and requires the optional ggrepel package.
+Mapping also requires sf. Run this example when you can connect to WHO.
+
+``` r
+
+mcv2 <- gho_data("MCV2", spatial_type = "country", area = wpro_cty)
+dsir_map(mcv2, year = 2024, type = "point", download = "allow", repel = TRUE)
+```
+
+The points use WHO ADM0 centre coordinates. Point labels include the
+country or area code and the coverage value when available. The map
+reports the retrieval date and says that the latest WHO GIS release has
+yet to be verified.

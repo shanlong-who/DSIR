@@ -522,15 +522,18 @@ weights.</td>
 <td><code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code></td>
 <td>Plots DSIR observations. Use <code>type = "trend"</code> for changes
 over time or <code>type = "compare", year = 2024</code> for a common
-year. Use <code>repel = TRUE</code> for value labels that move apart and
-<code>label_last = TRUE</code> to label only trend endpoints.</td>
+year. For comparisons, <code>country_order = c("CHN", "PHL")</code>
+places China and the Philippines at the top when both are selected. Use
+<code>repel = TRUE</code> to space out value labels or
+<code>label_last = TRUE</code> to label trend endpoints.</td>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/dsir_map.html">dsir_map()</a></code></td>
 <td>Maps one estimate per country for a common year. Try
 <code>dsir_map(mcv2, year = 2024, type = "point", download = "allow")</code>.
-This requires the optional sf package. The point locations come from WHO
-ADM0.</td>
+The point locations come from WHO ADM0. Mapping requires sf. Add
+<code>repel = TRUE</code> to space out value labels on point or polygon
+maps with the optional ggrepel package.</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../reference/theme_dsi.html">theme_dsi()</a></code></td>
