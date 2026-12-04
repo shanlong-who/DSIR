@@ -125,8 +125,8 @@ les noms et codes des pays. `wpro_cty`, `afro_cty`, `amro_cty`, `emro_cty`,
 
 | Fonction | À quoi elle sert et comment l’utiliser |
 | --- | --- |
-| `plot()` | Trace des observations DSIR. Choisissez `type = "trend"` pour une évolution ou `type = "compare", year = 2024` pour une même année. Utilisez `repel = TRUE` pour espacer les étiquettes et `label_last = TRUE` pour les limiter au dernier point de chaque série. |
-| `dsir_map()` | Cartographie une estimation par pays pour une année commune. Essayez `dsir_map(mcv2, year = 2024, type = "point", download = "allow")`. Il faut le package facultatif sf. Les points proviennent de la couche ADM0 de l’OMS. |
+| `plot()` | Trace des observations DSIR. Choisissez `type = "trend"` pour une évolution ou `type = "compare", year = 2024` pour une même année. Dans une comparaison qui inclut la Chine et les Philippines, `country_order = c("CHN", "PHL")` les place en haut du graphique. Utilisez `repel = TRUE` pour espacer les étiquettes et `label_last = TRUE` pour les limiter au dernier point de chaque série. |
+| `dsir_map()` | Cartographie une estimation par pays pour une année commune. Essayez `dsir_map(mcv2, year = 2024, type = "point", download = "allow")`. Les points proviennent de la couche ADM0 de l’OMS. Les cartes nécessitent sf. Ajoutez `repel = TRUE` pour espacer les étiquettes de valeur sur les cartes de points ou de polygones avec le package facultatif ggrepel. |
 | `theme_dsi()` | Applique le style DSIR à un graphique ggplot. Ajoutez `+ theme_dsi(base_size = 12)`. |
 | `theme_dsi_facet()` | Applique le style aux graphiques composés de panneaux. Ajoutez `+ theme_dsi_facet()` et utilisez `base_size` pour régler le texte. |
 | `ggpie()` | Crée un diagramme circulaire. Dans `ggpie(table, "category", "value")`, remplacez les deux noms par ceux de vos colonnes. `.label = FALSE` masque les étiquettes. |

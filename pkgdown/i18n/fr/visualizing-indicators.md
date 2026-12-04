@@ -31,6 +31,8 @@ Les résultats des fonctions de nettoyage conservent les métadonnées d'acquisi
 
 <!-- chunk:6 -->
 
+Dans cette comparaison, les Philippines apparaissent en premier, puis la République démocratique populaire lao. Les autres pays suivent dans l’ordre par défaut, selon leur nom. Utilisez `country` pour choisir les pays à afficher et `country_order` pour placer certains pays en haut du graphique.
+
 Après sélection des pays et des années, `plot()` choisit une comparaison pour une année commune ou une tendance. Si plusieurs pays sont suivis dans le temps et que seul le sexe varie dans chaque pays, `facet = "iso3"` compare les sexes dans un panneau par pays. Avec `group = "iso3"`, chaque panneau correspond à un sexe. Utilisez `keep_dimensions = TRUE` lors du téléchargement pour conserver les codes par observation.
 
 Les résultats sont des objets ggplot ordinaires. Les bornes fournies sont représentées par des intervalles, sans supposer de niveau de confiance. Une comparaison utilise une année commune. Les lignes de tendance sont interrompues en cas de valeur manquante ou d'écart supérieur à un an. Aucune méthode n'agrège les données ni ne convertit les unités. Sélectionnez un seul indicateur, une seule série ou mesure et une seule unité, puis filtrez les autres strates ou indiquez les colonnes avec `group` et `facet`. Par exemple, les tendances par sexe peuvent utiliser `group = "dim1"` et `facet = "iso3"`. Si des dimensions variables ont été omises lors du nettoyage, recommencez avec les options de conservation. Après modification de champs nécessaires au graphique marqués `needs_review`, vérifiez les données puis utilisez des correspondances ggplot explicites.
@@ -72,5 +74,13 @@ Un graphique en haltères compare deux dates par pays. Construisez une table lar
 Une projection simple prolonge la dernière valeur selon l'AARR observé. C'est un outil d'examen rapide, qui ne remplace pas les modèles et hypothèses propres à chaque indicateur utilisés pour les projections officielles à l'horizon 2030.
 
 <!-- chunk:12 -->
+
+## Espacer les étiquettes sur une carte
+
+Ajoutez `repel = TRUE` pour espacer les étiquettes de valeur trop proches. Cette option fonctionne sur les cartes de points et de polygones. Les cartes nécessitent le package sf et l’espacement nécessite le package facultatif ggrepel. Exécutez cet exemple lorsque vous avez accès aux services de l’OMS.
+
+<!-- chunk:13 -->
+
+Les points utilisent les coordonnées des centres de la couche ADM0 de l’OMS. Leurs étiquettes indiquent le code du pays ou du territoire et la valeur de couverture lorsqu’elle est disponible. La carte affiche la date de récupération des coordonnées et précise que la version la plus récente du SIG de l’OMS reste à vérifier.
 
 Pour poursuivre : [WHO xMart et estimations sanitaires mondiales](ghe-xmart.html).

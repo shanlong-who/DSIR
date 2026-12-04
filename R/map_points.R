@@ -106,7 +106,7 @@
     outliers = sources[outside, c("iso3", "longitude", "latitude")]))
 }
 
-.dsi_map_draw_points <- function(data, keys, value, country, unit, crs, outliers) {
+.dsi_map_draw_points <- function(data, keys, value, country, unit, crs, outliers, repel) {
   flagged <- keys %in% outliers
   pacific <- all(keys %in% DSIR::wpro_cty)
   display <- crs %||% if (pacific) "+proj=eqearth +lon_0=150 +datum=WGS84" else 4326
@@ -118,6 +118,7 @@
     ggplot2::geom_sf(data = rows, shape = 21, colour = "#24465A", stroke = 0.45, size = 3)
   }
   label <- function(rows) {
+    if (repel) return(.dsi_map_repel_labels(rows, value, country))
     ggplot2::geom_sf_text(ggplot2::aes(label = .data[[country]]), data = rows,
       size = 2.5, colour = "#24465A", hjust = -0.18, vjust = -1.45,
       show.legend = FALSE, fun.geometry = identity)

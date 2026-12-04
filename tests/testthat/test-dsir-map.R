@@ -124,6 +124,40 @@ test_that("ordinary tables use exact boundary joins and return standard ggplots"
   expect_identical(dsir_metadata(p + ggplot2::labs(title = "Custom map")), metadata)
 })
 
+test_that("map value labels are opt-in and use the displayed polygon surface", {
+  skip_if_not_installed("sf")
+  values <- data.frame(iso3 = c("LAO", "VNM"), value_num = c(12.5, NA_real_))
+  borders <- map_test_boundaries()
+  p <- dsir_map(values, boundaries = borders)
+  plain <- dsir_map(values, boundaries = borders, repel = FALSE)
+  expect_length(p$layers, 1L)
+  expect_identical(ggplot2::layer_data(plain), ggplot2::layer_data(p))
+  expect_error(dsir_map(values, boundaries = borders, repel = NA), "repel")
+
+  skip_if_not_installed("ggrepel")
+  # Supply a projected source and choose a different display CRS.
+  borders <- sf::st_transform(borders, 3857)
+  p <- dsir_map(values, boundaries = borders, crs = 32631, repel = TRUE)
+  expect_identical(sf::st_geometry(p$data), sf::st_geometry(borders))
+  expect_s3_class(p$layers[[2L]]$geom, "GeomTextRepel")
+  built <- ggplot2::ggplot_build(p)$data
+  labels <- built[[2L]]
+  displayed <- sf::st_transform(borders, 32631)
+  expected <- sf::st_coordinates(sf::st_point_on_surface(sf::st_geometry(displayed)))
+  expect_equal(cbind(labels$x, labels$y), unname(expected))
+  expect_equal(built[[1L]]$geometry, sf::st_geometry(displayed))
+  expect_identical(labels$label, c("12.5", ""))
+
+  geographic <- dsir_map(values, boundaries = borders, crs = 4326, repel = TRUE)
+  expect_no_warning(ggplot2::ggplot_build(geographic))
+  grDevices::pdf(NULL, width = 7, height = 5)
+  on.exit(grDevices::dev.off(), add = TRUE)
+  expect_no_warning({
+    grid::grid.draw(ggplot2::ggplotGrob(p))
+    grid::grid.force()
+  })
+})
+
 test_that("WHO centre maps preserve reported points and locate Western Pacific outliers", {
   values <- data.frame(iso3 = c("KIR", "CHN", "PHL"), value_num = c(15, 90, 70), year = 2024L)
   urls <- character()
@@ -166,6 +200,43 @@ test_that("WHO centre maps preserve reported points and locate Western Pacific o
   single <- suppressMessages(dsir_map(values[1, ], type = "point", download = "never", cache_dir = cache))
   expect_no_warning(ggplot2::ggplotGrob(single))
   expect_match(single$labels$caption, "KIR")
+})
+
+test_that("point value labels follow WHO centres in a projection and in the locator", {
+  skip_if_not_installed("sf")
+  skip_if_not_installed("ggrepel")
+  values <- data.frame(iso3 = c("KIR", "CHN", "PHL"), value_num = c(15, 90, NA_real_))
+  cache <- tempfile("centre-cache-")
+  responses <- list(map_test_item(), map_test_centres())
+  map_test_with_responses(responses, {
+    projected <- suppressMessages(dsir_map(values, type = "point", download = "allow",
+      cache_dir = cache, crs = 3857, repel = TRUE))
+  })
+  label.layer <- ggplot2::layer_data(projected, 2L)
+  expect_s3_class(projected$layers[[2L]]$geom, "GeomTextRepel")
+  expect_setequal(label.layer$label, c("KIR\n15", "CHN\n90", "PHL"))
+  label.layer <- label.layer[match(values$iso3, sub("\n.*", "", label.layer$label)), ]
+  displayed <- sf::st_coordinates(sf::st_transform(projected$data, 3857))
+  expect_equal(cbind(label.layer$x, label.layer$y), unname(displayed))
+
+  maps <- lapply(c(FALSE, TRUE), function(repel) {
+    suppressMessages(dsir_map(values, type = "point", download = "never",
+      cache_dir = cache, repel = repel))
+  })
+  expect_setequal(ggplot2::layer_data(maps[[1L]], 2L)$label, c("CHN", "PHL"))
+  expect_setequal(ggplot2::layer_data(maps[[2L]], 2L)$label, c("CHN\n90", "PHL"))
+  expect_identical(sf::st_geometry(maps[[2L]]$data), sf::st_geometry(maps[[1L]]$data))
+  locator <- maps[[2L]]$layers[[3L]]$geom_params$grob
+  panel <- locator$grobs[[which(locator$layout$name == "panel")]]
+  inset.label <- panel$children[[grep("^geom_text_repel", names(panel$children))]]
+  expect_identical(inset.label$data$label, "KIR\n15")
+
+  grDevices::pdf(NULL, width = 9, height = 6)
+  on.exit(grDevices::dev.off(), add = TRUE)
+  expect_no_warning({
+    grid::grid.draw(ggplot2::ggplotGrob(maps[[2L]]))
+    grid::grid.force()
+  })
 })
 
 test_that("centre maps require complete responses and preserve caches on failed refresh", {

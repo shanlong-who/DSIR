@@ -4,6 +4,11 @@ For full source, see <https://github.com/shanlong-who/DSIR>.
 
 # DSIR 0.15.2 (2026-12-02)
 
+* Add `repel = TRUE` to `dsir_map()` for value labels on point and polygon
+  maps using the optional ggrepel package.
+* Add `country_order` to same-year comparisons from `plot()`. Listed ISO3
+  codes appear from top to bottom, followed by other selected countries
+  in their default order.
 * Use whole-year ticks on trend plots.
 * Print concise GHO dimension, count and availability results with the
   actual backend when recorded. Use `dsir_metadata()` for query details.

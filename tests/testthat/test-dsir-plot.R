@@ -39,6 +39,68 @@ test_that("comparisons use one common year with no implicit latest selection", {
   expect_error(plot(x, type = "compare", year = c(2022, 2023)), "one common year")
 })
 
+test_that("comparison country order is top to bottom and independent of filtering", {
+  raw <- plot_test_raw()[c(4, 8, 8, 8), ]
+  raw$SpatialDim <- c("PHL", "LAO", "VNM", "CHN")
+  x <- gho_clean(raw)
+  axis.labels <- function(p) {
+    rev(ggplot2::ggplot_build(p)$layout$panel_params[[1L]]$y$get_labels())
+  }
+  expected <- c("China (CHN)", "Lao PDR (LAO)", "Philippines (PHL)", "Viet Nam (VNM)")
+  expect_identical(axis.labels(plot(x)), expected)
+  expect_identical(axis.labels(plot(x, country_order = NULL)), expected)
+  expect_identical(axis.labels(plot(x, country_order = c("VNM", "PHL"))),
+    expected[c(4, 3, 1, 2)])
+  expect_identical(axis.labels(plot(x, country = c("PHL", "CHN", "VNM"))),
+    expected[c(1, 3, 4)])
+  expect_identical(axis.labels(plot(x, country = c("PHL", "CHN", "VNM"),
+    country_order = "VNM")), expected[c(4, 1, 3)])
+
+  expect_error(plot(x, country_order = c("VNM", "VNM")), "Duplicate ISO3 codes.*VNM")
+  expect_error(plot(x, country_order = "JPN"), "absent from the selected comparison data.*JPN")
+  expect_error(plot(x, country = c("LAO", "PHL"), country_order = "VNM"),
+    "absent from the selected comparison data.*VNM")
+  raw$TimeDim[raw$SpatialDim == "VNM"] <- 2022L
+  expect_error(plot(gho_clean(raw), year = 2023L, country_order = "VNM"),
+    "absent from the selected comparison data.*VNM")
+  expect_error(plot(x, country_order = NA_character_), "non-empty character vector")
+  expect_error(plot(x, type = "trend", country_order = "VNM"), "requires a comparison")
+})
+
+test_that("custom country order aligns grouped points, intervals and labels in each facet", {
+  skip_if_not_installed("ggrepel")
+  rows <- expand.grid(country = c("LAO", "PHL", "VNM"), sex = c("SEX_MLE", "SEX_FMLE"),
+    age = c("Y0T4", "Y5T9"), stringsAsFactors = FALSE)
+  rows <- rows[!(rows$country == "PHL" & rows$age == "Y5T9"), ]
+  raw <- plot_test_raw()[rep(4L, nrow(rows)), ]
+  raw$SpatialDim <- rows$country
+  raw$Dim1 <- rows$sex
+  raw$Dim2 <- rows$age
+  raw$Dim2Type <- "AGEGROUP"
+  raw$NumericValue <- seq_len(nrow(raw)) + 10
+  raw$Low <- raw$NumericValue - 2
+  raw$High <- raw$NumericValue + 3
+  p <- plot(gho_clean(raw), group = "dim1", facet = "dim2", country_order = c("VNM", "LAO"),
+    interval = TRUE, repel = TRUE)
+  built <- ggplot2::ggplot_build(p)
+  for (panel in built$layout$panel_params) {
+    expect_identical(rev(panel$y$get_labels()),
+      c("Viet Nam (VNM)", "Lao PDR (LAO)", "Philippines (PHL)"))
+  }
+  points <- built$data[[2L]]
+  ranges <- built$data[[1L]][match(points$y, built$data[[1L]]$ymin + 2), ]
+  labels <- built$data[[3L]][match(points$y, built$data[[3L]]$label), ]
+  area <- rows$country[match(points$y, raw$NumericValue)]
+  expect_equal(round(points$x), unname(c(PHL = 1, LAO = 2, VNM = 3)[area]))
+  expect_true(all(points$x != round(points$x)))
+  expect_equal(ranges$ymax, points$y + 3)
+  expect_equal(labels$y, points$y)
+  for (field in c("x", "PANEL", "group")) {
+    expect_identical(as.vector(ranges[[field]]), as.vector(points[[field]]))
+    expect_identical(as.vector(labels[[field]]), as.vector(points[[field]]))
+  }
+})
+
 test_that("trend axes show whole years for short and long ranges", {
   raw <- plot_test_raw()[1:4, ]
   raw$TimeDim <- 2021:2024

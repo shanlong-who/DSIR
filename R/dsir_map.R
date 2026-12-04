@@ -40,6 +40,12 @@
 #'   `"point"` reads the published `CENTER_LON` and `CENTER_LAT` fields of
 #'   the same WHO ADM0 layer. Use a regular analysis table without supplied
 #'   boundaries in this mode.
+#' @param repel Logical, default `FALSE`. Use the optional `ggrepel` package
+#'   to draw and separate value labels. Point maps include the area code
+#'   alongside the value, or show just the code when the estimate is missing.
+#'   Labels are anchored at the reported centre in point maps and at a point
+#'   on the displayed polygon surface in polygon maps. Crowded maps may omit
+#'   some labels.
 #'
 #' @return A ggplot using [theme_dsi()] and a continuous viridis scale.
 #'   Missing estimates are shown in grey. Its data is an `sf` table containing
@@ -120,17 +126,26 @@
 #'   p <- dsir_map(values, value = "rate", country = "code", boundaries = borders)
 #'   p
 #'   dsir_metadata(p)$boundaries
+#'   if (requireNamespace("ggrepel", quietly = TRUE)) {
+#'     dsir_map(values, value = "rate", country = "code", boundaries = borders,
+#'              crs = 3857, repel = TRUE)
+#'   }
 #' }
 dsir_map <- function(data, value = "value_num", country = "iso3", year = NULL,
                      boundaries = NULL, boundary_key = NULL,
                      download = c("ask", "allow", "never"), cache_dir = NULL,
-                     refresh = FALSE, crs = NULL, type = c("polygon", "point")) {
+                     refresh = FALSE, crs = NULL, type = c("polygon", "point"),
+                     repel = FALSE) {
   if (!requireNamespace("sf", quietly = TRUE)) {
     cli::cli_abort("Mapping requires the optional {.pkg sf} package; install it with {.code install.packages('sf')}.")
   }
   download <- match.arg(download)
   type <- match.arg(type)
   .dsi_check_flag(refresh, "refresh")
+  .dsi_check_flag(repel, "repel")
+  if (repel && !requireNamespace("ggrepel", quietly = TRUE)) {
+    cli::cli_abort("{.arg repel} requires the optional {.pkg ggrepel} package; install it with {.code install.packages('ggrepel')}.")
+  }
   if (!is.data.frame(data)) cli::cli_abort("{.arg data} must be a data frame or sf table.")
   if (inherits(data, c("grouped_df", "rowwise_df"))) cli::cli_abort("Ungroup {.arg data} before mapping.")
   if (anyDuplicated(names(data)) || anyNA(names(data)) || any(!nzchar(names(data)))) {
@@ -207,7 +222,7 @@ dsir_map <- function(data, value = "value_num", country = "iso3", year = NULL,
   subtitle <- c(if ("year" %in% names(plain)) paste("Year:", unique(plain$year)), context$strata)
   if (type == "point") {
     outliers <- boundary.metadata$outliers$iso3
-    p <- .dsi_map_draw_points(map.data, keys, value, country, context$unit, crs, outliers)
+    p <- .dsi_map_draw_points(map.data, keys, value, country, context$unit, crs, outliers, repel)
     geo.caption <- c(boundary.metadata$note, if (length(outliers))
       paste0("Reported centres outside the Western Pacific display: ", paste(outliers, collapse = ", "), "."))
     message(boundary.metadata$note)
@@ -217,6 +232,7 @@ dsir_map <- function(data, value = "value_num", country = "iso3", year = NULL,
       ggplot2::geom_sf(colour = "grey50", linewidth = 0.2) +
       ggplot2::scale_fill_viridis_c(end = 0.9, na.value = "grey85", name = context$unit) +
       ggplot2::coord_sf(crs = crs, datum = NA)
+    if (repel) p <- p + .dsi_map_repel_labels(map.data, value)
   }
   caption <- c(context$caption, geo.caption, if (missing) paste("Grey: missing estimate; areas:", missing))
   p <- p + theme_dsi(grid = "none") +
@@ -239,6 +255,29 @@ dsir_map <- function(data, value = "value_num", country = "iso3", year = NULL,
       rows = nrow(plain), missing_values = missing),
     data = metadata, boundaries = boundary.metadata)
   p
+}
+
+.dsi_map_repel_labels <- function(data, value, country = NULL) {
+  present <- !is.na(data[[value]])
+  labels <- as.character(data[[value]])
+  labels[!present] <- ""
+  if (is.null(country)) {
+    anchor <- function(geometry) {
+      # Use planar display coordinates, including on a longitude/latitude map.
+      planar <- sf::st_set_crs(sf::st_zm(geometry), NA)
+      sf::st_set_crs(sf::st_point_on_surface(planar), sf::st_crs(geometry))
+    }
+  } else {
+    labels[present] <- paste(data[[country]][present], labels[present], sep = "\n")
+    labels[!present] <- as.character(data[[country]][!present])
+    anchor <- identity
+  }
+  label.data <- sf::st_sf(label = labels, geometry = sf::st_geometry(data))
+  # Keep sf geometry in the label layer so coord_sf projects both layers first.
+  ggrepel::geom_text_repel(ggplot2::aes(geometry = .data$geometry, label = .data$label),
+    data = label.data, stat = "sf_coordinates", fun.geometry = anchor,
+    inherit.aes = FALSE, show.legend = FALSE, seed = 1L,
+    size = 2.5, colour = "#24465A", point.padding = 0.15)
 }
 
 .dsi_map_keys <- function(x, label, allow_missing = FALSE) {

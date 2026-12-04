@@ -15,7 +15,8 @@ dsir_map(
   cache_dir = NULL,
   refresh = FALSE,
   crs = NULL,
-  type = c("polygon", "point")
+  type = c("polygon", "point"),
+  repel = FALSE
 )
 }
 \arguments{
@@ -63,6 +64,13 @@ country cache.}
 \code{"point"} reads the published \code{CENTER_LON} and \code{CENTER_LAT} fields of
 the same WHO ADM0 layer. Use a regular analysis table without supplied
 boundaries in this mode.}
+
+\item{repel}{Logical, default \code{FALSE}. Use the optional \code{ggrepel} package
+to draw and separate value labels. Point maps include the area code
+alongside the value, or show just the code when the estimate is missing.
+Labels are anchored at the reported centre in point maps and at a point
+on the displayed polygon surface in polygon maps. Crowded maps may omit
+some labels.}
 }
 \value{
 A ggplot using \code{\link[=theme_dsi]{theme_dsi()}} and a continuous viridis scale.
@@ -150,6 +158,10 @@ if (requireNamespace("sf", quietly = TRUE)) {
   p <- dsir_map(values, value = "rate", country = "code", boundaries = borders)
   p
   dsir_metadata(p)$boundaries
+  if (requireNamespace("ggrepel", quietly = TRUE)) {
+    dsir_map(values, value = "rate", country = "code", boundaries = borders,
+             crs = 3857, repel = TRUE)
+  }
 }
 }
 \seealso{

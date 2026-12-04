@@ -15,7 +15,8 @@
   facet = NULL,
   interval = FALSE,
   repel = FALSE,
-  label_last = FALSE
+  label_last = FALSE,
+  country_order = NULL
 )
 }
 \arguments{
@@ -57,6 +58,13 @@ nearby labels and points. Crowded plots may omit some labels.}
 finite plotted estimate of each series, including within facets.
 Use with \code{repel = TRUE} to move only these labels away from nearby
 labels and points.}
+
+\item{country_order}{Optional character vector of distinct ISO3 codes for
+a same-year comparison. Codes must be present after filtering by
+\code{country} and \code{year}. Listed countries appear from top to bottom in
+the given order, followed by the remaining countries in the default
+order by display name. The order is shared across groups and panels.
+Default \code{NULL} keeps the default order for all countries.}
 }
 \value{
 A standard ggplot object using \code{\link[=theme_dsi]{theme_dsi()}} or \code{\link[=theme_dsi_facet]{theme_dsi_facet()}}.
@@ -99,6 +107,7 @@ data.clean <- gho_clean(raw)
 plot(data.clean, type = "trend")
 plot(data.clean, type = "trend", label_last = TRUE)
 plot(data.clean, type = "compare", year = 2023)
+plot(data.clean, type = "compare", year = 2023, country_order = c("PHL", "LAO"))
 if (requireNamespace("ggrepel", quietly = TRUE)) {
   plot(data.clean, type = "compare", year = 2023, repel = TRUE)
 }

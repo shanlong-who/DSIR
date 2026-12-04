@@ -31,6 +31,12 @@
 #'   finite plotted estimate of each series, including within facets.
 #'   Use with `repel = TRUE` to move only these labels away from nearby
 #'   labels and points.
+#' @param country_order Optional character vector of distinct ISO3 codes for
+#'   a same-year comparison. Codes must be present after filtering by
+#'   `country` and `year`. Listed countries appear from top to bottom in
+#'   the given order, followed by the remaining countries in the default
+#'   order by display name. The order is shared across groups and panels.
+#'   Default `NULL` keeps the default order for all countries.
 #'
 #' @return A standard ggplot object using [theme_dsi()] or [theme_dsi_facet()].
 #'   No aggregation, unit conversion, interpolation or data retrieval occurs.
@@ -67,13 +73,14 @@
 #' plot(data.clean, type = "trend")
 #' plot(data.clean, type = "trend", label_last = TRUE)
 #' plot(data.clean, type = "compare", year = 2023)
+#' plot(data.clean, type = "compare", year = 2023, country_order = c("PHL", "LAO"))
 #' if (requireNamespace("ggrepel", quietly = TRUE)) {
 #'   plot(data.clean, type = "compare", year = 2023, repel = TRUE)
 #' }
 plot.dsir_data <- function(x, y = NULL, ..., type = c("auto", "trend", "compare"),
                            country = NULL, year = NULL, group = NULL,
                            facet = NULL, interval = FALSE, repel = FALSE,
-                           label_last = FALSE) {
+                           label_last = FALSE, country_order = NULL) {
   rlang::check_dots_empty()
   if (!is.null(y)) cli::cli_abort("{.arg y} is not used; customize the returned ggplot instead.")
   type <- match.arg(type)
@@ -114,6 +121,17 @@ plot.dsir_data <- function(x, y = NULL, ..., type = c("auto", "trend", "compare"
   if (label_last && type != "trend") cli::cli_abort("{.arg label_last} requires a trend plot.")
   if (type == "compare" && length(unique(data$year)) != 1L) {
     cli::cli_abort("Comparisons require one common year; supply {.arg year} or filter first.")
+  }
+  if (!is.null(country_order)) {
+    if (type != "compare") cli::cli_abort("{.arg country_order} requires a comparison plot.")
+    if (!is.character(country_order) || !is.null(dim(country_order)) ||
+        !length(country_order) || anyNA(country_order) || any(!nzchar(country_order))) {
+      cli::cli_abort("{.arg country_order} must be a non-empty character vector of ISO3 codes.")
+    }
+    duplicates <- unique(country_order[duplicated(country_order)])
+    if (length(duplicates)) cli::cli_abort("Duplicate ISO3 codes in {.arg country_order}: {.val {duplicates}}.")
+    absent <- setdiff(country_order, data$iso3)
+    if (length(absent)) cli::cli_abort("ISO3 codes in {.arg country_order} absent from the selected comparison data: {.val {absent}}.")
   }
   mapping <- .dsi_plot_mapping(data, metadata$cleaning, type, group, facet)
   group <- mapping$group
@@ -171,7 +189,9 @@ plot.dsir_data <- function(x, y = NULL, ..., type = c("auto", "trend", "compare"
   labels <- data$location_name[match(countries, data$iso3)]
   labels[is.na(labels) | !nzchar(labels)] <- countries[is.na(labels) | !nzchar(labels)]
   labels <- stats::setNames(paste0(labels, " (", countries, ")"), countries)
-  data$.dsir_country <- factor(data$iso3, levels = rev(countries[order(labels)]))
+  default.order <- countries[order(labels)]
+  country.levels <- c(country_order, setdiff(default.order, country_order))
+  data$.dsir_country <- factor(data$iso3, levels = rev(country.levels))
   groups <- nlevels(data$.dsir_group)
   data$.dsir_position <- as.integer(data$.dsir_country) +
     (as.integer(data$.dsir_group) - (groups + 1) / 2) * 0.6 / groups

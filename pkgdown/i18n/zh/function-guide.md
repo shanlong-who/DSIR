@@ -99,8 +99,8 @@ GHE 是 WHO 全球卫生估计。比较前先确认国家、年份、死因、�
 
 | 函数 | 什么时候用、怎么用 |
 | --- | --- |
-| `plot()` | 给 DSIR 数据画图。`type = "trend"` 画时间趋势，`type = "compare", year = 2024` 比较同一年。`repel = TRUE` 让数值标签自动避让，`label_last = TRUE` 只标趋势序列的最后一个有效值。 |
-| `dsir_map()` | 按同一年份绘制各国估计值。例如 `dsir_map(mcv2, year = 2024, type = "point", download = "allow")`。需要安装可选依赖 sf，点的位置取自 WHO ADM0。 |
+| `plot()` | 给 DSIR 数据画图。`type = "trend"` 画时间趋势，`type = "compare", year = 2024` 比较同一年。如果比较数据里有中国和菲律宾，用 `country_order = c("CHN", "PHL")` 可以把两国依次排到最上面。`repel = TRUE` 让数值标签错开，`label_last = TRUE` 只标趋势序列的最后一个有效值。 |
+| `dsir_map()` | 按同一年份绘制各国估计值。例如 `dsir_map(mcv2, year = 2024, type = "point", download = "allow")`。点的位置取自 WHO ADM0。绘制地图需要 sf。安装 ggrepel 后，可以用 `repel = TRUE` 让点图或面图上的数值标签错开。 |
 | `theme_dsi()` | 给 ggplot 图加上 DSIR 样式。在绘图代码后写 `+ theme_dsi(base_size = 12)`。 |
 | `theme_dsi_facet()` | 调整分面图的样式。在带多个面板的图后加 `+ theme_dsi_facet()`，可用 `base_size` 调整字体。 |
 | `ggpie()` | 画饼图。用 `ggpie(table, "category", "value")` 并把后两个参数换成实际列名。`.label = FALSE` 可以关掉标签。 |
