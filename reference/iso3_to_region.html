@@ -35,7 +35,7 @@ reassignment from SEAR to WPR following EB156 (May 2025).">
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -81,7 +81,7 @@ reassignment from SEAR to WPR following EB156 (May 2025).">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Look Up the WHO Region for ISO3 Codes</h1>
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.16.0/R/iso3_to_region.R" class="external-link"><code>R/iso3_to_region.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/R/iso3_to_region.R" class="external-link"><code>R/iso3_to_region.R</code></a></small>
       <div class="d-none name"><code>iso3_to_region.Rd</code></div>
     </div>
 
@@ -106,8 +106,7 @@ reassignment from SEAR to WPR following EB156 (May 2025).</p>
 <dl>
 <dt id="arg-iso-">iso3<a class="anchor" aria-label="anchor" href="#arg-iso-"></a>
 </dt>
-<dd><p>Character vector of ISO3 codes. Case-sensitive
-(uppercase, as in <code><a href="who_countries.html">who_countries</a></code>).</p></dd>
+<dd><p>Character vector of ISO3 codes. Matching ignores case.</p></dd>
 
 
 <dt id="arg-long">long<a class="anchor" aria-label="anchor" href="#arg-long"></a>
@@ -140,7 +139,7 @@ non-Member areas that some indicator data sets cover.</p>
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a>
 </h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">iso3_to_region</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"FRA"</span>, <span class="st">"USA"</span>, <span class="st">"COK"</span><span class="op">)</span><span class="op">)</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">iso3_to_region</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"phl"</span>, <span class="st">"Fra"</span>, <span class="st">"USA"</span>, <span class="st">"COK"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co"># "WPR" "EUR" "AMR" "WPR"</span></span>
 <span></span>
 <span><span class="fu">iso3_to_region</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"IDN"</span>, <span class="st">"JPN"</span><span class="op">)</span>, long <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>

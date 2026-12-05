@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>DSIR function guide for beginners</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.16.0/vignettes/function-guide.Rmd" class="external-link"><code>vignettes/function-guide.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/function-guide.Rmd" class="external-link"><code>vignettes/function-guide.Rmd</code></a></small>
       <div class="d-none name"><code>function-guide.Rmd</code></div>
     </div>
 
@@ -198,7 +198,7 @@ range.</li>
 that function. If R cannot find a DSIR function, run
 <code><a href="https://github.com/shanlong-who/DSIR" class="external-link">library(DSIR)</a></code> and check
 <code>packageVersion("DSIR")</code>. The examples below use version
-0.16.0. For a full reporting workflow, see the <a href="country-trend-matrix.html">country trend matrix tutorial</a>.</p>
+0.17.0. For a full reporting workflow, see the <a href="country-trend-matrix.html">country trend matrix tutorial</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="find-and-download-who-gho-data">Find and download WHO GHO data<a class="anchor" aria-label="anchor" href="#find-and-download-who-gho-data"></a>
@@ -449,8 +449,8 @@ request and a cell that needs review.</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../reference/iso3_to_region.html">iso3_to_region()</a></code></td>
-<td>Looks up the WHO region for a country code. Try
-<code>iso3_to_region("PHL", long = TRUE)</code> for the full name.</td>
+<td>Looks up the WHO region with a case-insensitive ISO3 code. Try
+<code>iso3_to_region("phl", long = TRUE)</code> for the full name.</td>
 </tr>
 </tbody>
 </table>
@@ -478,11 +478,10 @@ request and a cell that needs review.</td>
 <tbody>
 <tr class="odd">
 <td><code><a href="../reference/aarr.html">aarr()</a></code></td>
-<td>Estimates the average annual rate of reduction from matching
-<code>year</code> and <code>value</code> vectors. Try
-<code>aarr(2022:2024, c(90, 85, 80), method = "endpoint")</code>.
-Multiply the returned fraction by 100 to express it as a
-percentage.</td>
+<td>Estimates the average annual rate of reduction. Try
+<code>100 * aarr(2019:2023, c(100, 94, 93, 87, 85), ci = TRUE)</code>
+for the trend and its 95% limits in percent. Supply one value per
+year.</td>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/age_standardize.html">age_standardize()</a></code></td>

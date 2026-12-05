@@ -29,7 +29,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -81,7 +81,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Technical Overview</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.16.0/vignettes/articles/technical-overview.Rmd" class="external-link"><code>vignettes/articles/technical-overview.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/articles/technical-overview.Rmd" class="external-link"><code>vignettes/articles/technical-overview.Rmd</code></a></small>
       <div class="d-none name"><code>technical-overview.Rmd</code></div>
     </div>
 
@@ -105,13 +105,13 @@ tables produced from this data look consistent across reports.</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>DSIR 0.16.0 is available from <a href="https://github.com/shanlong-who/DSIR" class="external-link">GitHub</a>. The current <a href="https://CRAN.R-project.org/package=DSIR" class="external-link">CRAN</a> version is
+<p>DSIR 0.17.0 is available from <a href="https://github.com/shanlong-who/DSIR" class="external-link">GitHub</a>. The current <a href="https://CRAN.R-project.org/package=DSIR" class="external-link">CRAN</a> version is
 0.15.0.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Current CRAN release</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># GitHub version 0.16.0</span></span>
+<span><span class="co"># GitHub version 0.17.0</span></span>
 <span><span class="co"># install.packages("remotes")</span></span>
 <span><span class="co"># remotes::install_github("shanlong-who/DSIR")</span></span></code></pre></div>
 <p>New to R? Start with the function guide and make your first chart. <a href="https://shanlong-who.github.io/DSIR/articles/function-guide.html">English</a>
@@ -430,11 +430,11 @@ vectors for each WHO region, derived from
 <span><span class="va">euro_cty</span>   <span class="co"># 53 European Region Member States</span></span>
 <span><span class="va">emro_cty</span>   <span class="co"># 21 Eastern Mediterranean Region Member States</span></span>
 <span><span class="va">pic_cty</span>    <span class="co"># 14 Pacific Island Country Member States (subset of WPR)</span></span></code></pre></div>
-<p><strong><code><a href="../reference/iso3_to_region.html">iso3_to_region()</a></code></strong> — quick lookup from
-ISO3 codes to WHO regions. Vectorized; returns <code>NA</code> for codes
-not matching a Member State.</p>
+<p><strong><code><a href="../reference/iso3_to_region.html">iso3_to_region()</a></code></strong> looks up WHO regions
+for ISO3 codes in any letter case. Vectorized; returns <code>NA</code>
+for codes not matching a Member State.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/iso3_to_region.html">iso3_to_region</a></span><span class="op">(</span><span class="st">"PHL"</span><span class="op">)</span>                          <span class="co"># "WPR"</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/iso3_to_region.html">iso3_to_region</a></span><span class="op">(</span><span class="st">"phl"</span><span class="op">)</span>                          <span class="co"># "WPR"</span></span>
 <span><span class="fu"><a href="../reference/iso3_to_region.html">iso3_to_region</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"FRA"</span>, <span class="st">"ZAF"</span>, <span class="st">"XYZ"</span><span class="op">)</span><span class="op">)</span>  <span class="co"># "WPR" "EUR" "AFR" NA</span></span></code></pre></div>
 <p><strong><code><a href="../reference/iso3_to_m49.html">iso3_to_m49()</a></code> /
 <code><a href="../reference/m49_to_iso3.html">m49_to_iso3()</a></code></strong> — convert between ISO3 codes and UN
@@ -583,9 +583,18 @@ declining; multiply by 100 to compare with published tables.</p>
 <span><span class="fu"><a href="../reference/aarr.html">aarr</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">values</span><span class="op">)</span>                             <span class="co"># 0.024 = 2.4%/yr decline</span></span>
 <span><span class="fu"><a href="../reference/aarr.html">aarr</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">values</span>, method <span class="op">=</span> <span class="st">"endpoint"</span><span class="op">)</span>        <span class="co"># first/last years only</span></span>
 <span></span>
+<span><span class="co"># Trend and 95% confidence limits as percentages: 3.94, 2.51, 5.35</span></span>
+<span><span class="fl">100</span> <span class="op">*</span> <span class="fu"><a href="../reference/aarr.html">aarr</a></span><span class="op">(</span><span class="fl">2019</span><span class="op">:</span><span class="fl">2023</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">94</span>, <span class="fl">93</span>, <span class="fl">87</span>, <span class="fl">85</span><span class="op">)</span>, ci <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
 <span><span class="co"># Slots into a grouped summarise() on cleaned indicator data</span></span>
 <span><span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"NCDMORT3070"</span>, area <span class="op">=</span> <span class="va">wpro_cty</span>, dim1 <span class="op">=</span> <span class="st">"SEX_BTSX"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>aarr <span class="op">=</span> <span class="fu"><a href="../reference/aarr.html">aarr</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">value_num</span><span class="op">)</span>, .by <span class="op">=</span> <span class="va">iso3</span><span class="op">)</span></span></code></pre></div>
+<p>Use one value per year for a regression interval. With two distinct
+years the point estimate is available and both limits are missing. With
+three or more, the limits describe the fitted trend under the usual
+linear-model assumptions. Annual estimate uncertainty and serial
+correlation are outside this calculation. Use <code>conf_level</code> to
+change the default 95% level.</p>
 </div>
 <div class="section level3">
 <h3 id="who-gho-api">WHO GHO API<a class="anchor" aria-label="anchor" href="#who-gho-api"></a>

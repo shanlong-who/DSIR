@@ -137,13 +137,13 @@ by WHO.
 
 Package updates
 
-## New in DSIR 0.16.0
+## New in DSIR 0.17.0
 
-Coverage tables show how many years were observed and whether the query
-finished. Incomplete downloads return no summary.
+Estimate the average annual rate of reduction with a confidence interval
+for the fitted trend. Use one observation per year and at least three
+years for the interval.
 
-Request cleaned GHE data directly and choose the decimal places for
-numeric labels in plots and maps.
+Look up WHO regions using uppercase, lowercase or mixed-case ISO3 codes.
 
 [Build a country trend matrix
 →](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.md)
@@ -164,14 +164,14 @@ Start with the package
 
 ## Getting started
 
-Install DSIR 0.16.0 from GitHub or version 0.15.0 from CRAN.
+Install DSIR 0.17.0 from GitHub or version 0.15.0 from CRAN.
 
 ``` r
 
 # CRAN version 0.15.0
 install.packages("DSIR")
 
-# GitHub version 0.16.0
+# GitHub version 0.17.0
 # install.packages("remotes")
 # remotes::install_github("shanlong-who/DSIR")
 

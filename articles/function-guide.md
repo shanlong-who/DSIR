@@ -127,7 +127,7 @@ Use
 in the Console to see the full help for that function. If R cannot find
 a DSIR function, run
 [`library(DSIR)`](https://github.com/shanlong-who/DSIR) and check
-`packageVersion("DSIR")`. The examples below use version 0.16.0. For a
+`packageVersion("DSIR")`. The examples below use version 0.17.0. For a
 full reporting workflow, see the [country trend matrix
 tutorial](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.md).
 
@@ -191,7 +191,7 @@ observations to download.
 | [`summary()`](https://rdrr.io/r/base/summary.html) | Describes coverage, population breakdowns and missing values. Try `summary(clean)`. |
 | [`iso3_to_m49()`](https://shanlong-who.github.io/DSIR/reference/iso3_to_m49.md) | Converts a three-letter country code into a UN M49 code. Try `iso3_to_m49("PHL")`. |
 | [`m49_to_iso3()`](https://shanlong-who.github.io/DSIR/reference/m49_to_iso3.md) | Converts a UN M49 code into a country code. Try `m49_to_iso3("608")`. |
-| [`iso3_to_region()`](https://shanlong-who.github.io/DSIR/reference/iso3_to_region.md) | Looks up the WHO region for a country code. Try `iso3_to_region("PHL", long = TRUE)` for the full name. |
+| [`iso3_to_region()`](https://shanlong-who.github.io/DSIR/reference/iso3_to_region.md) | Looks up the WHO region with a case-insensitive ISO3 code. Try `iso3_to_region("phl", long = TRUE)` for the full name. |
 
 DSIR also includes tables you can open without downloading data.
 `who_countries` has country names and codes. `wpro_cty`, `afro_cty`,
@@ -204,7 +204,7 @@ weights.
 
 | Function | What it does and how to use it |
 |----|----|
-| [`aarr()`](https://shanlong-who.github.io/DSIR/reference/aarr.md) | Estimates the average annual rate of reduction from matching `year` and `value` vectors. Try `aarr(2022:2024, c(90, 85, 80), method = "endpoint")`. Multiply the returned fraction by 100 to express it as a percentage. |
+| [`aarr()`](https://shanlong-who.github.io/DSIR/reference/aarr.md) | Estimates the average annual rate of reduction. Try `100 * aarr(2019:2023, c(100, 94, 93, 87, 85), ci = TRUE)` for the trend and its 95% limits in percent. Supply one value per year. |
 | [`age_standardize()`](https://shanlong-who.github.io/DSIR/reference/age_standardize.md) | Calculates a directly standardized rate. Supply event `count`, population `pop` and standard weights `stdpop` for the same age groups in the same order. Set `per` for the rate scale and `ci = TRUE` for an interval. |
 | [`life_table()`](https://shanlong-who.github.io/DSIR/reference/life_table.md) | Builds a period life table from the lower bounds of age groups `age` and their death rates `mx` per person-year. Set `sex` if needed. The `ex` column gives remaining life expectancy. |
 | [`geomean()`](https://shanlong-who.github.io/DSIR/reference/geomean.md) | Calculates a geometric mean. Try `geomean(c(0.6, 0.8, 0.95))`. Set `w` for optional weights. |

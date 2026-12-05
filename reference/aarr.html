@@ -35,7 +35,7 @@ mortality, stunting prevalence, or premature NCD mortality.">
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -81,7 +81,7 @@ mortality, stunting prevalence, or premature NCD mortality.">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Average Annual Rate of Reduction (AARR)</h1>
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.16.0/R/aarr.R" class="external-link"><code>R/aarr.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/R/aarr.R" class="external-link"><code>R/aarr.R</code></a></small>
       <div class="d-none name"><code>aarr.Rd</code></div>
     </div>
 
@@ -95,7 +95,14 @@ mortality, stunting prevalence, or premature NCD mortality.</p>
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a>
 </h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">aarr</span><span class="op">(</span><span class="va">year</span>, <span class="va">value</span>, method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"regression"</span>, <span class="st">"endpoint"</span><span class="op">)</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">aarr</span><span class="op">(</span></span>
+<span>  <span class="va">year</span>,</span>
+<span>  <span class="va">value</span>,</span>
+<span>  method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"regression"</span>, <span class="st">"endpoint"</span><span class="op">)</span>,</span>
+<span>  na.rm <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  ci <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  conf_level <span class="op">=</span> <span class="fl">0.95</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -113,7 +120,7 @@ mortality, stunting prevalence, or premature NCD mortality.</p>
 </dt>
 <dd><p>Numeric vector of indicator values, the same length as
 <code>year</code>. Values must be positive (the computation is on the log
-scale); any zero or negative value yields <code>NA_real_</code> with a
+scale); any zero or negative value yields missing estimates with a
 warning.</p></dd>
 
 
@@ -127,7 +134,18 @@ See Details.</p></dd>
 </dt>
 <dd><p>Logical. Should pairs with a missing <code>year</code> or <code>value</code>
 be removed before computation? Default <code>TRUE</code>. When <code>FALSE</code>, any
-missing element makes the result <code>NA_real_</code>.</p></dd>
+missing element makes the estimates missing.</p></dd>
+
+
+<dt id="arg-ci">ci<a class="anchor" aria-label="anchor" href="#arg-ci"></a>
+</dt>
+<dd><p>Logical. Return a confidence interval for the regression
+estimate? Default <code>FALSE</code>. The endpoint method supports point estimates only.</p></dd>
+
+
+<dt id="arg-conf-level">conf_level<a class="anchor" aria-label="anchor" href="#arg-conf-level"></a>
+</dt>
+<dd><p>Confidence level strictly between 0 and 1. Default 0.95.</p></dd>
 
 </dl>
 </div>
@@ -137,7 +155,10 @@ missing element makes the result <code>NA_real_</code>.</p></dd>
     <p>A numeric scalar: the average annual rate of reduction as a
 <em>fraction</em> (<code>0.024</code> = 2.4% per year). Multiply by 100 to compare
 with published WHO / UNICEF tables, which print percentages.
-Returns <code>NA_real_</code> (with a warning) when fewer than two distinct
+With <code>ci = TRUE</code>, returns a named numeric vector <code>c(aarr, lower, upper)</code>,
+all as fractions. With exactly two distinct observations, returns
+the point estimate and missing limits with a warning.
+Returns missing estimates (with a warning) when fewer than two distinct
 years remain after <code>NA</code> handling, when any value is zero or
 negative, or when <code>year</code> or <code>value</code> contains non-finite values.</p>
     </div>
@@ -166,8 +187,18 @@ rate.</p>
 <p><strong>Duplicated years</strong> usually mean the data still mix several strata
 — for example both sexes plus male / female in <code>dim1</code>, or several
 <code>series</code> codes in data cleaned by <code><a href="gho_clean.html">gho_clean()</a></code> / <code><a href="sdg_clean.html">sdg_clean()</a></code>.
-<code>aarr()</code> warns and proceeds (the regression pools the strata), but
-you almost always want to filter to a single stratum first.</p>
+The default point estimate warns and proceeds. For an interval, each
+retained year must have one value. Filter to one stratum, calculate
+each stratum separately, or use a published combined series.</p>
+<p><strong>Regression confidence interval.</strong> The two-sided Student's t interval
+for the year coefficient uses the actual observation years and
+<code>n - 2</code> residual degrees of freedom. For slope limits <code>L</code> and <code>U</code>,
+the AARR limits are <code>1 - exp(U)</code> and <code>1 - exp(L)</code>. A negative limit
+indicates that an increase is compatible with the fitted trend.
+This interval describes uncertainty in the fitted log-linear trend.
+It assumes independent errors with constant variance on the log scale.
+It does not propagate uncertainty in annual estimates or adjust for
+serial correlation.</p>
 <p><strong>Relation to published figures.</strong> Published WHO / UNICEF tables
 print the AARR as a percentage (<code>4.4</code> meaning 4.4% per year);
 multiply the value returned by this function by 100 to compare.
@@ -193,6 +224,9 @@ computed here — small differences from those tables are expected.</p>
 <span></span>
 <span><span class="co"># Endpoint method uses only the earliest and latest years</span></span>
 <span><span class="fu">aarr</span><span class="op">(</span><span class="va">years</span>, <span class="va">values</span>, method <span class="op">=</span> <span class="st">"endpoint"</span><span class="op">)</span>  <span class="co"># also 0.024 here</span></span>
+<span></span>
+<span><span class="co"># Average decline and 95% trend interval, in percent</span></span>
+<span><span class="fl">100</span> <span class="op">*</span> <span class="fu">aarr</span><span class="op">(</span><span class="fl">2019</span><span class="op">:</span><span class="fl">2023</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">94</span>, <span class="fl">93</span>, <span class="fl">87</span>, <span class="fl">85</span><span class="op">)</span>, ci <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># An increasing indicator gives a negative AARR</span></span>
 <span><span class="fu">aarr</span><span class="op">(</span><span class="fl">2010</span><span class="op">:</span><span class="fl">2020</span>, <span class="fl">50</span> <span class="op">*</span> <span class="fl">1.01</span> <span class="op">^</span> <span class="op">(</span><span class="fl">0</span><span class="op">:</span><span class="fl">10</span><span class="op">)</span><span class="op">)</span>       <span class="co"># about -0.01</span></span>

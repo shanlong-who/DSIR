@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Premiers pas et guide des fonctions DSIR</h1>
             
       
-      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/v0.16.0/vignettes/function-guide.Rmd" class="external-link"><code>vignettes/function-guide.Rmd</code></a></small>
+      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/function-guide.Rmd" class="external-link"><code>vignettes/function-guide.Rmd</code></a></small>
       <div class="d-none name"><code>function-guide.Rmd</code></div>
     </div>
 
@@ -198,7 +198,7 @@ définissent les années à télécharger.</li>
 complète. Si R ne trouve pas une fonction DSIR, lancez
 <code><a href="https://github.com/shanlong-who/DSIR" class="external-link">library(DSIR)</a></code> et vérifiez la version avec
 <code>packageVersion("DSIR")</code>. Les exemples utilisent la version
-0.16.0. Pour préparer un rapport, consultez le <a href="country-trend-matrix.html">tutoriel sur la matrice des tendances
+0.17.0. Pour préparer un rapport, consultez le <a href="country-trend-matrix.html">tutoriel sur la matrice des tendances
 par pays</a>.</p>
 </div>
 <div class="section level2">
@@ -453,9 +453,9 @@ Essayez <code>summary(clean)</code>.</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../../reference/iso3_to_region.html" hreflang="en">iso3_to_region()</a></code></td>
-<td>Donne la région OMS d’un pays. Essayez
-<code>iso3_to_region("PHL", long = TRUE)</code> pour le nom
-complet.</td>
+<td>Donne la région OMS à partir d’un code ISO3 sans distinction de
+casse. Essayez <code>iso3_to_region("phl", long = TRUE)</code> pour le
+nom complet.</td>
 </tr>
 </tbody>
 </table>
@@ -484,10 +484,10 @@ l’âge.</p>
 <tbody>
 <tr class="odd">
 <td><code><a href="../../reference/aarr.html" hreflang="en">aarr()</a></code></td>
-<td>Estime le taux annuel moyen de réduction à partir des années et des
-valeurs correspondantes. Essayez
-<code>aarr(2022:2024, c(90, 85, 80), method = "endpoint")</code>.
-Multipliez le résultat par 100 pour l’exprimer en pourcentage.</td>
+<td>Estime le taux annuel moyen de réduction. Essayez
+<code>100 * aarr(2019:2023, c(100, 94, 93, 87, 85), ci = TRUE)</code>
+pour la tendance et ses limites de confiance à 95 % en pourcentage.
+Fournissez une valeur par année.</td>
 </tr>
 <tr class="even">
 <td><code><a href="../../reference/age_standardize.html" hreflang="en">age_standardize()</a></code></td>

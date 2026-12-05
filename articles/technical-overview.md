@@ -25,7 +25,7 @@ Documentation: <https://shanlong-who.github.io/DSIR/>
 
 ## Installation
 
-DSIR 0.16.0 is available from
+DSIR 0.17.0 is available from
 [GitHub](https://github.com/shanlong-who/DSIR). The current
 [CRAN](https://CRAN.R-project.org/package=DSIR) version is 0.15.0.
 
@@ -34,7 +34,7 @@ DSIR 0.16.0 is available from
 # Current CRAN release
 install.packages("DSIR")
 
-# GitHub version 0.16.0
+# GitHub version 0.17.0
 # install.packages("remotes")
 # remotes::install_github("shanlong-who/DSIR")
 ```
@@ -392,12 +392,12 @@ pic_cty    # 14 Pacific Island Country Member States (subset of WPR)
 ```
 
 **[`iso3_to_region()`](https://shanlong-who.github.io/DSIR/reference/iso3_to_region.md)**
-— quick lookup from ISO3 codes to WHO regions. Vectorized; returns `NA`
-for codes not matching a Member State.
+looks up WHO regions for ISO3 codes in any letter case. Vectorized;
+returns `NA` for codes not matching a Member State.
 
 ``` r
 
-iso3_to_region("PHL")                          # "WPR"
+iso3_to_region("phl")                          # "WPR"
 iso3_to_region(c("PHL", "FRA", "ZAF", "XYZ"))  # "WPR" "EUR" "AFR" NA
 ```
 
@@ -594,10 +594,20 @@ values <- 100 * (1 - 0.024) ^ (years - 2000)
 aarr(years, values)                             # 0.024 = 2.4%/yr decline
 aarr(years, values, method = "endpoint")        # first/last years only
 
+# Trend and 95% confidence limits as percentages: 3.94, 2.51, 5.35
+100 * aarr(2019:2023, c(100, 94, 93, 87, 85), ci = TRUE)
+
 # Slots into a grouped summarise() on cleaned indicator data
 gho_data("NCDMORT3070", area = wpro_cty, dim1 = "SEX_BTSX") |>
   dplyr::summarise(aarr = aarr(year, value_num), .by = iso3)
 ```
+
+Use one value per year for a regression interval. With two distinct
+years the point estimate is available and both limits are missing. With
+three or more, the limits describe the fitted trend under the usual
+linear-model assumptions. Annual estimate uncertainty and serial
+correlation are outside this calculation. Use `conf_level` to change the
+default 95% level.
 
 ### WHO GHO API
 

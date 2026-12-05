@@ -16,8 +16,7 @@ iso3_to_region(iso3, long = FALSE)
 
 - iso3:
 
-  Character vector of ISO3 codes. Case-sensitive (uppercase, as in
-  [`who_countries`](https://shanlong-who.github.io/DSIR/reference/who_countries.md)).
+  Character vector of ISO3 codes. Matching ignores case.
 
 - long:
 
@@ -44,7 +43,7 @@ areas that some indicator data sets cover.
 ## Examples
 
 ``` r
-iso3_to_region(c("PHL", "FRA", "USA", "COK"))
+iso3_to_region(c("phl", "Fra", "USA", "COK"))
 # "WPR" "EUR" "AMR" "WPR"
 
 iso3_to_region(c("IDN", "JPN"), long = TRUE)

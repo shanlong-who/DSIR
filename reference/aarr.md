@@ -8,7 +8,14 @@ stunting prevalence, or premature NCD mortality.
 ## Usage
 
 ``` r
-aarr(year, value, method = c("regression", "endpoint"), na.rm = TRUE)
+aarr(
+  year,
+  value,
+  method = c("regression", "endpoint"),
+  na.rm = TRUE,
+  ci = FALSE,
+  conf_level = 0.95
+)
 ```
 
 ## Arguments
@@ -21,7 +28,7 @@ aarr(year, value, method = c("regression", "endpoint"), na.rm = TRUE)
 
   Numeric vector of indicator values, the same length as `year`. Values
   must be positive (the computation is on the log scale); any zero or
-  negative value yields `NA_real_` with a warning.
+  negative value yields missing estimates with a warning.
 
 - method:
 
@@ -31,13 +38,25 @@ aarr(year, value, method = c("regression", "endpoint"), na.rm = TRUE)
 
   Logical. Should pairs with a missing `year` or `value` be removed
   before computation? Default `TRUE`. When `FALSE`, any missing element
-  makes the result `NA_real_`.
+  makes the estimates missing.
+
+- ci:
+
+  Logical. Return a confidence interval for the regression estimate?
+  Default `FALSE`. The endpoint method supports point estimates only.
+
+- conf_level:
+
+  Confidence level strictly between 0 and 1. Default 0.95.
 
 ## Value
 
 A numeric scalar: the average annual rate of reduction as a *fraction*
 (`0.024` = 2.4% per year). Multiply by 100 to compare with published WHO
-/ UNICEF tables, which print percentages. Returns `NA_real_` (with a
+/ UNICEF tables, which print percentages. With `ci = TRUE`, returns a
+named numeric vector `c(aarr, lower, upper)`, all as fractions. With
+exactly two distinct observations, returns the point estimate and
+missing limits with a warning. Returns missing estimates (with a
 warning) when fewer than two distinct years remain after `NA` handling,
 when any value is zero or negative, or when `year` or `value` contains
 non-finite values.
@@ -69,8 +88,19 @@ codes in data cleaned by
 [`gho_clean()`](https://shanlong-who.github.io/DSIR/reference/gho_clean.md)
 /
 [`sdg_clean()`](https://shanlong-who.github.io/DSIR/reference/sdg_clean.md).
-`aarr()` warns and proceeds (the regression pools the strata), but you
-almost always want to filter to a single stratum first.
+The default point estimate warns and proceeds. For an interval, each
+retained year must have one value. Filter to one stratum, calculate each
+stratum separately, or use a published combined series.
+
+**Regression confidence interval.** The two-sided Student's t interval
+for the year coefficient uses the actual observation years and `n - 2`
+residual degrees of freedom. For slope limits `L` and `U`, the AARR
+limits are `1 - exp(U)` and `1 - exp(L)`. A negative limit indicates
+that an increase is compatible with the fitted trend. This interval
+describes uncertainty in the fitted log-linear trend. It assumes
+independent errors with constant variance on the log scale. It does not
+propagate uncertainty in annual estimates or adjust for serial
+correlation.
 
 **Relation to published figures.** Published WHO / UNICEF tables print
 the AARR as a percentage (`4.4` meaning 4.4% per year); multiply the
@@ -96,6 +126,9 @@ aarr(years, values)                       # 0.024
 
 # Endpoint method uses only the earliest and latest years
 aarr(years, values, method = "endpoint")  # also 0.024 here
+
+# Average decline and 95% trend interval, in percent
+100 * aarr(2019:2023, c(100, 94, 93, 87, 85), ci = TRUE)
 
 # An increasing indicator gives a negative AARR
 aarr(2010:2020, 50 * 1.01 ^ (0:10))       # about -0.01
