@@ -103,10 +103,12 @@ GHE 是 WHO 全球卫生估计。比较前先确认国家、年份、死因、�
 | `dsir_map()` | 按同一年份绘制各国估计值。例如 `dsir_map(mcv2, year = 2024, type = "point", download = "allow")`。绘制地图需要 sf。安装 ggrepel 后可用 `repel = TRUE` 让标签错开；用 `auto_refresh = TRUE` 可检查 WHO ADM0 是否更新。见[地图例子](visualizing-indicators.html)。 |
 | `theme_dsi()` | 给 ggplot 图加上 DSIR 样式。在绘图代码后写 `+ theme_dsi(base_size = 12)`。 |
 | `theme_dsi_facet()` | 调整分面图的样式。在带多个面板的图后加 `+ theme_dsi_facet()`，可用 `base_size` 调整字体。 |
-| `ggpie()` | 画饼图。用 `ggpie(table, "category", "value")` 并把后两个参数换成实际列名。`.label = FALSE` 可以关掉标签。 |
+| `ggpie()` | 画饼图。已有脚本可以继续用 `DSIR::ggpie(table, "category", "value")`，用 `.label = FALSE` 可以关掉标签。新项目可以用 [ggforma](https://github.com/shanlong-who/ggforma) 的 `ggforma::ggpie(table, "category", "value")`，把后两个参数换成实际列名。 |
 | `scale_x_dsi_col()` | 横向条形图的数值轴是 x 时，在图后加 `+ scale_x_dsi_col()`，让条形贴着轴起画。 |
 | `scale_y_dsi_col()` | 纵向柱状图的数值轴是 y 时，在图后加 `+ scale_y_dsi_col()`，让柱子贴着轴起画。 |
 | `dsi_flextable_defaults()` | 为当前 R 会话中新建的 flextable 设置 DSIR 样式。建表前可运行 `dsi_flextable_defaults(font_size = 11)`。 |
+
+DSIR 的饼图函数以后只做兼容性维护和错误修复。`theme_dsi()` 和 `theme_dsi_facet()` 两个主题继续维护。
 
 ## 保存数据和核对更新
 

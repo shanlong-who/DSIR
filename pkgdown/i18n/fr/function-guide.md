@@ -129,10 +129,12 @@ les noms et codes des pays. `wpro_cty`, `afro_cty`, `amro_cty`, `emro_cty`,
 | `dsir_map()` | Cartographie une estimation par pays pour une année commune. Essayez `dsir_map(mcv2, year = 2024, type = "point", download = "allow")`. Les cartes nécessitent sf. Ajoutez `repel = TRUE` pour espacer les étiquettes avec ggrepel, ou `auto_refresh = TRUE` pour vérifier les mises à jour de la couche ADM0 de l’OMS. Voir l’[exemple de carte](visualizing-indicators.html). |
 | `theme_dsi()` | Applique le style DSIR à un graphique ggplot. Ajoutez `+ theme_dsi(base_size = 12)`. |
 | `theme_dsi_facet()` | Applique le style aux graphiques composés de panneaux. Ajoutez `+ theme_dsi_facet()` et utilisez `base_size` pour régler le texte. |
-| `ggpie()` | Crée un diagramme circulaire. Dans `ggpie(table, "category", "value")`, remplacez les deux noms par ceux de vos colonnes. `.label = FALSE` masque les étiquettes. |
+| `ggpie()` | Crée un diagramme circulaire. Les scripts existants peuvent continuer à utiliser `DSIR::ggpie(table, "category", "value")`. Utilisez `.label = FALSE` pour masquer les étiquettes. Pour un nouveau projet, essayez `ggforma::ggpie(table, "category", "value")` du package [ggforma](https://github.com/shanlong-who/ggforma). |
 | `scale_x_dsi_col()` | Aligne les barres horizontales sur l’axe lorsque x est numérique. Ajoutez `+ scale_x_dsi_col()`. |
 | `scale_y_dsi_col()` | Aligne les colonnes verticales sur l’axe lorsque y est numérique. Ajoutez `+ scale_y_dsi_col()`. |
 | `dsi_flextable_defaults()` | Définit le style DSIR pour les nouveaux tableaux flextable de la session. Lancez `dsi_flextable_defaults(font_size = 11)` avant de créer le tableau. |
+
+DSIR maintient sa fonction de diagramme circulaire pour préserver la compatibilité et corriger les erreurs. Les thèmes `theme_dsi()` et `theme_dsi_facet()` continuent d’être maintenus.
 
 ## Sauvegarder les données et vérifier les mises à jour
 

@@ -81,6 +81,10 @@ tests, help pages, and [release notes](../../NEWS.md).
   separate cache. The snapshot date records coordinate retrieval. Keep all
   requested points and mark Western Pacific display outliers at their
   reported coordinates.
+- **Visualization helpers:** keep the public `ggpie()` API and behavior for
+  existing scripts. Limit DSIR pie chart work to compatibility and bug fixes.
+  Recommend `ggforma::ggpie()` for new projects. Continue maintaining
+  `theme_dsi()` and `theme_dsi_facet()` for DSIR's plots and existing users.
 - **Public discovery catalogs:** `gho_catalog` retains backend-specific rows;
   `sdg_catalog` preserves nested series and their shared indicator links;
   `ghe_catalog` lists causes and measures separately rather than inventing

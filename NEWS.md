@@ -4,6 +4,9 @@ For full source, see <https://github.com/shanlong-who/DSIR>.
 
 # DSIR 0.15.2 (2026-12-02)
 
+* Keep `ggpie()` available for existing scripts. Future pie chart features
+  belong in ggforma, and new projects can use `ggforma::ggpie()`.
+  Continue maintaining `theme_dsi()` and `theme_dsi_facet()`.
 * Add optional automatic WHO ADM0 cache updates to `dsir_map()`. Use
   `auto_refresh = TRUE` with `download = "allow"` to check for changes.
   Failed checks or invalid replacements retain a complete validated cache.

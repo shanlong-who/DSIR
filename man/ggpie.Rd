@@ -48,6 +48,11 @@ Builds a pie chart from a data frame using one categorical column
 and one numeric column. Slices are labeled with the category
 name and percentage share.
 }
+\details{
+DSIR keeps \code{ggpie()} available for existing scripts and maintains it for
+compatibility and bug fixes. New projects can use \code{ggforma::ggpie()} from
+\href{https://github.com/shanlong-who/ggforma}{ggforma}.
+}
 \examples{
 df <- data.frame(
   category = c("A", "B", "C"),

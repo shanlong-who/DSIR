@@ -436,13 +436,16 @@ dsi_flextable_defaults()
 ```
 
 **`ggpie()`** — quick pie charts with automatic percentage labels.
+DSIR keeps this helper available for existing scripts and maintains it for
+compatibility and bug fixes. New projects can use `ggforma::ggpie()` from
+[ggforma](https://github.com/shanlong-who/ggforma).
 
 ```r
 df <- data.frame(
   region = c("AFR", "AMR", "EUR", "WPR", "SEAR", "EMR"),
   countries = c(47, 35, 53, 28, 10, 21)
 )
-ggpie(df, "region", "countries", .offset = 1.2)
+DSIR::ggpie(df, "region", "countries", .offset = 1.2)
 ```
 
 ### Utilities

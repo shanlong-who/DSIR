@@ -4,6 +4,11 @@
 #' and one numeric column. Slices are labeled with the category
 #' name and percentage share.
 #'
+#' @details
+#' DSIR keeps `ggpie()` available for existing scripts and maintains it for
+#' compatibility and bug fixes. New projects can use `ggforma::ggpie()` from
+#' [ggforma](https://github.com/shanlong-who/ggforma).
+#'
 #' @param df A data frame.
 #' @param .x Column name (string) of the categorical variable used
 #'   for the slices.
