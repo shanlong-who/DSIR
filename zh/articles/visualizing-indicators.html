@@ -369,6 +369,23 @@ sf，开启避让还需要安装 ggrepel。可以连接 WHO
 <p>点的位置来自 WHO ADM0
 图层的中心坐标。点图标签会显示国家或地区代码，有覆盖率数值时也会一并显示。地图会注明坐标获取日期，并说明
 WHO GIS 最新版本未经核实。</p>
+</div>
+<div class="section level2">
+<h2 id="检查地图数据有没有更新">检查地图数据有没有更新<a class="anchor" aria-label="anchor" href="#%E6%A3%80%E6%9F%A5%E5%9C%B0%E5%9B%BE%E6%95%B0%E6%8D%AE%E6%9C%89%E6%B2%A1%E6%9C%89%E6%9B%B4%E6%96%B0"></a>
+</h2>
+<p>加上 <code>auto_refresh = TRUE</code> 和
+<code>download = "allow"</code>，调用 <code><a href="../../reference/dsir_map.html" hreflang="en">dsir_map()</a></code>
+时就可以检查 WHO ADM0。已有缓存完整且为已知的最新记录时，默认每隔 7
+天，等你下次画图再查。用 <code>update_interval</code>
+可以改间隔，单位是天。</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">mcv2.map</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/dsir_map.html" hreflang="en">dsir_map</a></span><span class="op">(</span><span class="va">mcv2</span>, year <span class="op">=</span> <span class="fl">2024</span>, type <span class="op">=</span> <span class="st">"point"</span>,</span>
+<span>                    auto_refresh <span class="op">=</span> <span class="cn">TRUE</span>, download <span class="op">=</span> <span class="st">"allow"</span><span class="op">)</span></span>
+<span><span class="va">mcv2.map</span></span>
+<span><span class="fu"><a href="../../reference/dsir_metadata.html" hreflang="en">dsir_metadata</a></span><span class="op">(</span><span class="va">mcv2.map</span><span class="op">)</span><span class="op">$</span><span class="va">boundaries</span><span class="op">$</span><span class="va">sources</span></span></code></pre></div>
+<p>发现图层更新后，DSIR
+只下载这张图需要的、缺失或已过期的记录，并在通过校验后保存。更新失败时，如果旧缓存足够画出完整地图，就发出警告并继续使用它。如果有地区缺少可用记录，就会报错。已知的图层编辑时间可以在
+<code>layer_data_edited_at</code> 里查看。</p>
 <p>继续阅读：<a href="ghe-xmart.html">WHO xMart 与全球卫生估计</a>。</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="目录"><h2>该页面</h2>

@@ -110,7 +110,9 @@ outside the package. Return a standard ggplot.</p>
 <span>  refresh <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  crs <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"polygon"</span>, <span class="st">"point"</span><span class="op">)</span>,</span>
-<span>  repel <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  repel <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  auto_refresh <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  update_interval <span class="op">=</span> <span class="fl">7</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -207,6 +209,19 @@ Labels are anchored at the reported centre in point maps and at a point
 on the displayed polygon surface in polygon maps. Crowded maps may omit
 some labels.</p></dd>
 
+
+<dt id="arg-auto-refresh">auto_refresh<a class="anchor" aria-label="anchor" href="#arg-auto-refresh"></a>
+</dt>
+<dd><p>Logical, default <code>FALSE</code>. With <code>download = "allow"</code>,
+check the WHO ADM0 layer for data edits when drawing a map. Requires
+downloaded WHO data and cannot be combined with <code>refresh = TRUE</code>.</p></dd>
+
+
+<dt id="arg-update-interval">update_interval<a class="anchor" aria-label="anchor" href="#arg-update-interval"></a>
+</dt>
+<dd><p>Positive number of days between checks of a complete,
+up-to-date cache, default 7. Applies only when <code>auto_refresh = TRUE</code>.</p></dd>
+
 </dl>
 </div>
     <div class="section level2">
@@ -269,10 +284,25 @@ your output. Permission to download does not certify geometry completeness.</p>
 checks the returned country, coordinate system and geometry before caching.
 Each cache records its endpoint, query, retrieval time, item modification
 time, source terms and download checksum. Item modification time is not an
-official boundary reference date. Cache use preserves retrieval time and
-makes no network calls. Cached countries may have different retrieval dates;
-inspect the boundary records when a common snapshot is required.
-The GeoJSON reader uses a temporary 512 MiB feature parsing limit for
+official boundary reference date. By default, a cache hit preserves the
+retrieval time and makes no network calls. Cached countries may have
+different retrieval dates; inspect the boundary records when a common
+snapshot is required.</p>
+<p>With <code>auto_refresh = TRUE</code>, DSIR checks when you call <code>dsir_map()</code> and saves
+the last successful check in <code>cache_dir</code>. It compares the layer's data edit timestamp
+with the timestamp recorded for each requested country. The WHO layer
+provides this signal for the whole layer. On the first automatic refresh,
+older cache records may need one download to establish their edit timestamp.
+Only requested countries with missing or outdated records are downloaded.
+DSIR validates all replacements and checks that the layer timestamp stayed
+the same during the download before writing the replacements. If the check
+or download fails, DSIR warns and uses the previous cache when it can draw
+the complete map. If any requested country lacks a valid cached record,
+DSIR reports an error. Drawing the map again can retry the update.
+With automatic refresh, <code>dsir_metadata(map)$boundaries$sources</code> includes
+<code>layer_data_edited_at</code> when known. This is a service edit timestamp, not
+an official WHO GIS release date. Point and polygon records remain separate.</p>
+<p>The GeoJSON reader uses a temporary 512 MiB feature parsing limit for
 WHO downloads when <code>OGR_GEOJSON_MAX_OBJ_SIZE</code> is unset. An explicit
 GDAL setting takes precedence.</p>
     </div>

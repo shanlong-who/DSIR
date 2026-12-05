@@ -22,7 +22,9 @@ dsir_map(
   refresh = FALSE,
   crs = NULL,
   type = c("polygon", "point"),
-  repel = FALSE
+  repel = FALSE,
+  auto_refresh = FALSE,
+  update_interval = 7
 )
 ```
 
@@ -106,6 +108,17 @@ dsir_map(
   the displayed polygon surface in polygon maps. Crowded maps may omit
   some labels.
 
+- auto_refresh:
+
+  Logical, default `FALSE`. With `download = "allow"`, check the WHO
+  ADM0 layer for data edits when drawing a map. Requires downloaded WHO
+  data and cannot be combined with `refresh = TRUE`.
+
+- update_interval:
+
+  Positive number of days between checks of a complete, up-to-date
+  cache, default 7. Applies only when `auto_refresh = TRUE`.
+
 ## Value
 
 A ggplot using
@@ -174,12 +187,31 @@ The downloader verifies one stable feature identifier per country and
 checks the returned country, coordinate system and geometry before
 caching. Each cache records its endpoint, query, retrieval time, item
 modification time, source terms and download checksum. Item modification
-time is not an official boundary reference date. Cache use preserves
-retrieval time and makes no network calls. Cached countries may have
-different retrieval dates; inspect the boundary records when a common
-snapshot is required. The GeoJSON reader uses a temporary 512 MiB
-feature parsing limit for WHO downloads when `OGR_GEOJSON_MAX_OBJ_SIZE`
-is unset. An explicit GDAL setting takes precedence.
+time is not an official boundary reference date. By default, a cache hit
+preserves the retrieval time and makes no network calls. Cached
+countries may have different retrieval dates; inspect the boundary
+records when a common snapshot is required.
+
+With `auto_refresh = TRUE`, DSIR checks when you call `dsir_map()` and
+saves the last successful check in `cache_dir`. It compares the layer's
+data edit timestamp with the timestamp recorded for each requested
+country. The WHO layer provides this signal for the whole layer. On the
+first automatic refresh, older cache records may need one download to
+establish their edit timestamp. Only requested countries with missing or
+outdated records are downloaded. DSIR validates all replacements and
+checks that the layer timestamp stayed the same during the download
+before writing the replacements. If the check or download fails, DSIR
+warns and uses the previous cache when it can draw the complete map. If
+any requested country lacks a valid cached record, DSIR reports an
+error. Drawing the map again can retry the update. With automatic
+refresh, `dsir_metadata(map)$boundaries$sources` includes
+`layer_data_edited_at` when known. This is a service edit timestamp, not
+an official WHO GIS release date. Point and polygon records remain
+separate.
+
+The GeoJSON reader uses a temporary 512 MiB feature parsing limit for
+WHO downloads when `OGR_GEOJSON_MAX_OBJ_SIZE` is unset. An explicit GDAL
+setting takes precedence.
 
 ## See also
 

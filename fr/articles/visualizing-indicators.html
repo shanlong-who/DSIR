@@ -413,6 +413,28 @@ l’OMS. Leurs étiquettes indiquent le code du pays ou du territoire et la
 valeur de couverture lorsqu’elle est disponible. La carte affiche la
 date de récupération des coordonnées et précise que la version la plus
 récente du SIG de l’OMS reste à vérifier.</p>
+</div>
+<div class="section level2">
+<h2 id="vérifier-les-mises-à-jour-des-données-cartographiques">Vérifier les mises à jour des données cartographiques<a class="anchor" aria-label="anchor" href="#v%C3%A9rifier-les-mises-%C3%A0-jour-des-donn%C3%A9es-cartographiques"></a>
+</h2>
+<p>Ajoutez <code>auto_refresh = TRUE</code> et
+<code>download = "allow"</code> pour que DSIR vérifie la couche ADM0 de
+l’OMS lorsque vous appelez <code><a href="../../reference/dsir_map.html" hreflang="en">dsir_map()</a></code>. Si le cache est
+complet et à jour, le délai entre deux contrôles est de sept jours par
+défaut. Vous pouvez le modifier avec <code>update_interval</code>, en
+jours.</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">mcv2.map</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/dsir_map.html" hreflang="en">dsir_map</a></span><span class="op">(</span><span class="va">mcv2</span>, year <span class="op">=</span> <span class="fl">2024</span>, type <span class="op">=</span> <span class="st">"point"</span>,</span>
+<span>                    auto_refresh <span class="op">=</span> <span class="cn">TRUE</span>, download <span class="op">=</span> <span class="st">"allow"</span><span class="op">)</span></span>
+<span><span class="va">mcv2.map</span></span>
+<span><span class="fu"><a href="../../reference/dsir_metadata.html" hreflang="en">dsir_metadata</a></span><span class="op">(</span><span class="va">mcv2.map</span><span class="op">)</span><span class="op">$</span><span class="va">boundaries</span><span class="op">$</span><span class="va">sources</span></span></code></pre></div>
+<p>Si la couche a changé, DSIR télécharge les fichiers manquants ou
+obsolètes pour les pays de la carte et les valide avant de les
+enregistrer. Si la mise à jour échoue, DSIR affiche un avertissement et
+utilise le cache précédent s’il couvre toute la carte. Une zone sans
+données valides provoque une erreur. La date de modification de la
+couche figure dans <code>layer_data_edited_at</code> lorsqu’elle est
+connue.</p>
 <p>Pour poursuivre : <a href="ghe-xmart.html">WHO xMart et estimations
 sanitaires mondiales</a>.</p>
 </div>

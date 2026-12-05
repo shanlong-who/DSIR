@@ -20,7 +20,8 @@ gho_data(
   backend = NULL,
   clean = TRUE,
   keep_dimensions = FALSE,
-  keep_metadata = FALSE
+  keep_metadata = FALSE,
+  check_freshness = FALSE
 )
 ```
 
@@ -113,6 +114,11 @@ gho_data(
   `who_provenance`. Retaining these fields makes no extra network
   requests beyond the usual indicator-name lookup.
 
+- check_freshness:
+
+  Logical, default `FALSE`. Compare the selected observations against an
+  official WHO release where supported.
+
 ## Value
 
 A cleaned
@@ -163,6 +169,29 @@ as absent codes. A successful query with no matching observations emits
 an informational message. Request or parsing failures warn, and do not
 establish that no data exist. Reference lookups are cached only in
 memory; no credentials or startup requests are required.
+
+## Checking freshness
+
+The optional check supports annual, unstratified country observations of
+TB incidence per 100,000 population (`"MDG_0000000020"`). Specify
+`spatial_type = "country"` or supply ISO3 area codes. DSIR finds the
+country estimates CSV linked from the [WHO tuberculosis data
+page](https://www.who.int/teams/global-tuberculosis-programme/data) and
+compares country and year coverage, estimates and both bounds for the
+requested scope, including all selected historical years. If a year
+bound is omitted, the check uses the available years on that side. An
+explicit year range must be covered by the reference for each selected
+country. A match describes the requested rows and the WHO release found
+at check time.
+
+Results use the requested or automatically selected GHO backend.
+Checking never switches backends, fills gaps, or compares provider
+timestamps. A mismatch or an unverifiable check warns and returns the
+original GHO result. Inspect `dsir_metadata(x)$freshness` for the status
+(`"verified"`, `"mismatch"`, or `"unverified"`), the reference and any
+missing, extra, or changed country-year rows. Unsupported indicators or
+filters and an unavailable official reference are reported as
+unverified.
 
 ## Retrieval metadata
 
@@ -237,4 +266,9 @@ gho_data("NCDMORT3070", spatial_type = "country", dim1 = "SEX_BTSX")
 gho_data("NCDMORT3070", area = "PHL", year_from = 2020, year_to = 2021,
          dimensions = list(DIM_SEX = "TOTAL"), backend = "xmart")
 # }
+if (FALSE) { # \dontrun{
+tb <- gho_data("MDG_0000000020", spatial_type = "country", area = "MNG",
+               year_from = 2023, backend = "legacy", check_freshness = TRUE)
+dsir_metadata(tb)$freshness
+} # }
 ```

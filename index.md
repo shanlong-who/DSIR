@@ -145,6 +145,9 @@ compare GHO, GHE and SDG snapshots to see what changed between extracts.
 Label the last estimate in each trend and move labels apart. Draw a
 point map using the published WHO ADM0 centre coordinates.
 
+Check for updates to cached WHO map data and compare GHO tuberculosis
+incidence with the official WHO release. Both checks are optional.
+
 [Build a country trend matrix
 →](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.md)
 

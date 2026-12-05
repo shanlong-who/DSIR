@@ -286,6 +286,30 @@ proportionnels ramenés à un million, sans arrondi à l’entier.</p>
 groupes publiés avant d’appliquer les poids. Aucun découpage plus fin de
 <code>0-4</code> ou de <code>85+</code> n’est fourni. Source : <a href="https://cdn.who.int/media/docs/default-source/gho-documents/global-health-estimates/ghe2023_who_standard_population.pdf" class="external-link">WHO/HSA/DDA/GHE/2026.4,
 tableau 1, page 6</a>.</p>
+</div>
+<div class="section level2">
+<h2 id="comparer-les-données-gho-à-une-publication-officielle">Comparer les données GHO à une publication officielle<a class="anchor" aria-label="anchor" href="#comparer-les-donn%C3%A9es-gho-%C3%A0-une-publication-officielle"></a>
+</h2>
+<p>Utilisez <code>check_freshness = TRUE</code> lorsque vous téléchargez
+l’incidence de la tuberculose par pays (<code>"MDG_0000000020"</code>).
+DSIR compare les pays, les années, les estimations et les bornes
+d’incertitude aux <a href="https://www.who.int/teams/global-tuberculosis-programme/data" class="external-link">estimations
+officielles de l’OMS</a>. Les années antérieures sélectionnées sont
+également vérifiées.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">tb</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/gho_data.html" hreflang="en">gho_data</a></span><span class="op">(</span><span class="st">"MDG_0000000020"</span>, spatial_type <span class="op">=</span> <span class="st">"country"</span>,</span>
+<span>               area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"CHN"</span>, <span class="st">"MNG"</span>, <span class="st">"PHL"</span><span class="op">)</span>, year_from <span class="op">=</span> <span class="fl">2023</span>,</span>
+<span>               year_to <span class="op">=</span> <span class="fl">2025</span>, backend <span class="op">=</span> <span class="st">"legacy"</span>, check_freshness <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">check</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/dsir_metadata.html" hreflang="en">dsir_metadata</a></span><span class="op">(</span><span class="va">tb</span><span class="op">)</span><span class="op">$</span><span class="va">freshness</span></span>
+<span><span class="va">check</span><span class="op">$</span><span class="va">status</span></span>
+<span><span class="va">check</span><span class="op">$</span><span class="va">missing</span></span>
+<span><span class="va">check</span><span class="op">$</span><span class="va">changed</span></span></code></pre></div>
+<p><code>verified</code> indique que les observations sélectionnées
+concordent avec la référence. <code>mismatch</code> indique des
+observations manquantes, supplémentaires ou des valeurs différentes.
+<code>unverified</code> signale que la vérification n’a pas pu aboutir
+ou que la requête sort du périmètre pris en charge. DSIR indique le
+résultat et renvoie les données du service sélectionné.</p>
 <p>Étape suivante : <a href="visualizing-indicators.html">visualiser les
 indicateurs</a>.</p>
 </div>

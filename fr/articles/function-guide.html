@@ -233,8 +233,9 @@ l’indicateur.</td>
 <td><code><a href="../../reference/gho_data.html" hreflang="en">gho_data()</a></code></td>
 <td>Télécharge les observations. Indiquez le code, <code>area</code> et
 les années. Utilisez <code>clean = FALSE</code> pour obtenir les
-colonnes d’origine. Le premier exemple montre comment conserver les
-ventilations et les détails de la source.</td>
+colonnes d’origine. Pour comparer l’incidence de la tuberculose dans le
+GHO aux données officielles de l’OMS, utilisez
+<code>check_freshness = TRUE</code>. Voir l’<a href="ghe-xmart.html">exemple sur la tuberculose</a>.</td>
 </tr>
 <tr class="even">
 <td><code><a href="../../reference/gho_clean.html" hreflang="en">gho_clean()</a></code></td>
@@ -535,10 +536,9 @@ point de chaque série.</td>
 <td><code><a href="../../reference/dsir_map.html" hreflang="en">dsir_map()</a></code></td>
 <td>Cartographie une estimation par pays pour une année commune. Essayez
 <code>dsir_map(mcv2, year = 2024, type = "point", download = "allow")</code>.
-Les points proviennent de la couche ADM0 de l’OMS. Les cartes
-nécessitent sf. Ajoutez <code>repel = TRUE</code> pour espacer les
-étiquettes de valeur sur les cartes de points ou de polygones avec le
-package facultatif ggrepel.</td>
+Les cartes nécessitent sf. Ajoutez <code>repel = TRUE</code> pour
+espacer les étiquettes avec ggrepel, ou <code>auto_refresh = TRUE</code>
+pour vérifier les mises à jour de la couche ADM0 de l’OMS. Voir l’<a href="visualizing-indicators.html">exemple de carte</a>.</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../../reference/theme_dsi.html" hreflang="en">theme_dsi()</a></code></td>

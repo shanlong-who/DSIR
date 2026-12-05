@@ -231,9 +231,9 @@ indicator code.</td>
 <tr class="odd">
 <td><code><a href="../reference/gho_data.html">gho_data()</a></code></td>
 <td>Downloads observations. Supply the indicator, <code>area</code> and
-year range. Set <code>clean = FALSE</code> for provider columns. The
-first-download example above shows how to retain breakdowns and source
-details.</td>
+year range. Set <code>clean = FALSE</code> for provider columns. To
+compare the GHO tuberculosis incidence series with the official WHO
+release, use <code>check_freshness = TRUE</code>. See the <a href="ghe-xmart.html">TB example</a>.</td>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/gho_clean.html">gho_clean()</a></code></td>
@@ -531,9 +531,10 @@ places China and the Philippines at the top when both are selected. Use
 <td><code><a href="../reference/dsir_map.html">dsir_map()</a></code></td>
 <td>Maps one estimate per country for a common year. Try
 <code>dsir_map(mcv2, year = 2024, type = "point", download = "allow")</code>.
-The point locations come from WHO ADM0. Mapping requires sf. Add
-<code>repel = TRUE</code> to space out value labels on point or polygon
-maps with the optional ggrepel package.</td>
+Mapping requires sf. Add <code>repel = TRUE</code> to space out labels
+with ggrepel, or <code>auto_refresh = TRUE</code> to check for WHO ADM0
+updates. See the <a href="visualizing-indicators.html">map
+example</a>.</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../reference/theme_dsi.html">theme_dsi()</a></code></td>

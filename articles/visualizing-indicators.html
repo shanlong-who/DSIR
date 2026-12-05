@@ -387,6 +387,26 @@ country or area code and the coverage value when available. The map
 reports the retrieval date and says that the latest WHO GIS release has
 yet to be verified.</p>
 </div>
+<div class="section level2">
+<h2 id="check-for-updates-to-the-map-data">Check for updates to the map data<a class="anchor" aria-label="anchor" href="#check-for-updates-to-the-map-data"></a>
+</h2>
+<p>Add <code>auto_refresh = TRUE</code> and
+<code>download = "allow"</code> to let DSIR check the WHO ADM0 layer
+when you call <code><a href="../reference/dsir_map.html">dsir_map()</a></code>. The default interval for a
+complete, up-to-date cache is seven days. You can change it with
+<code>update_interval</code>, in days.</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">mcv2.map</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_map.html">dsir_map</a></span><span class="op">(</span><span class="va">mcv2</span>, year <span class="op">=</span> <span class="fl">2024</span>, type <span class="op">=</span> <span class="st">"point"</span>,</span>
+<span>                    auto_refresh <span class="op">=</span> <span class="cn">TRUE</span>, download <span class="op">=</span> <span class="st">"allow"</span><span class="op">)</span></span>
+<span><span class="va">mcv2.map</span></span>
+<span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">mcv2.map</span><span class="op">)</span><span class="op">$</span><span class="va">boundaries</span><span class="op">$</span><span class="va">sources</span></span></code></pre></div>
+<p>When the layer changes, DSIR downloads any missing or outdated
+records for the countries on the map. It validates the replacements
+before saving them. A failed update warns and uses the earlier cache if
+it covers the whole map. If a requested area lacks a valid record, the
+map reports an error. The layer edit time is available as
+<code>layer_data_edited_at</code> when known.</p>
+</div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
 </div>
