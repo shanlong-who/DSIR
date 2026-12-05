@@ -553,10 +553,12 @@ régler le texte.</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../../reference/ggpie.html" hreflang="en">ggpie()</a></code></td>
-<td>Crée un diagramme circulaire. Dans
-<code>ggpie(table, "category", "value")</code>, remplacez les deux noms
-par ceux de vos colonnes. <code>.label = FALSE</code> masque les
-étiquettes.</td>
+<td>Crée un diagramme circulaire. Les scripts existants peuvent
+continuer à utiliser
+<code>DSIR::ggpie(table, "category", "value")</code>. Utilisez
+<code>.label = FALSE</code> pour masquer les étiquettes. Pour un nouveau
+projet, essayez <code>ggforma::ggpie(table, "category", "value")</code>
+du package <a href="https://github.com/shanlong-who/ggforma" class="external-link">ggforma</a>.</td>
 </tr>
 <tr class="even">
 <td><code><a href="../../reference/scale_dsi_col.html" hreflang="en">scale_x_dsi_col()</a></code></td>
@@ -576,6 +578,10 @@ avant de créer le tableau.</td>
 </tr>
 </tbody>
 </table>
+<p>DSIR maintient sa fonction de diagramme circulaire pour préserver la
+compatibilité et corriger les erreurs. Les thèmes
+<code><a href="../../reference/theme_dsi.html" hreflang="en">theme_dsi()</a></code> et <code><a href="../../reference/theme_dsi_facet.html" hreflang="en">theme_dsi_facet()</a></code> continuent
+d’être maintenus.</p>
 </div>
 <div class="section level2">
 <h2 id="sauvegarder-les-données-et-vérifier-les-mises-à-jour">Sauvegarder les données et vérifier les mises à jour<a class="anchor" aria-label="anchor" href="#sauvegarder-les-donn%C3%A9es-et-v%C3%A9rifier-les-mises-%C3%A0-jour"></a>

@@ -217,10 +217,16 @@ weights.
 | [`dsir_map()`](https://shanlong-who.github.io/DSIR/reference/dsir_map.md) | Maps one estimate per country for a common year. Try `dsir_map(mcv2, year = 2024, type = "point", download = "allow")`. Mapping requires sf. Add `repel = TRUE` to space out labels with ggrepel, or `auto_refresh = TRUE` to check for WHO ADM0 updates. See the [map example](https://shanlong-who.github.io/DSIR/articles/visualizing-indicators.md). |
 | [`theme_dsi()`](https://shanlong-who.github.io/DSIR/reference/theme_dsi.md) | Applies the DSIR style to a ggplot. Add `+ theme_dsi(base_size = 12)` to your plot. |
 | [`theme_dsi_facet()`](https://shanlong-who.github.io/DSIR/reference/theme_dsi_facet.md) | Styles plots split into panels. Add `+ theme_dsi_facet()` to a faceted plot. Set `base_size` to adjust text size. |
-| [`ggpie()`](https://shanlong-who.github.io/DSIR/reference/ggpie.md) | Makes a pie chart. Use `ggpie(table, "category", "value")` with your column names. Set `.label = FALSE` to hide slice labels. |
+| [`ggpie()`](https://shanlong-who.github.io/DSIR/reference/ggpie.md) | Makes a pie chart. Existing scripts can keep using `DSIR::ggpie(table, "category", "value")`. Set `.label = FALSE` to hide slice labels. For new projects, try `ggforma::ggpie(table, "category", "value")` from [ggforma](https://github.com/shanlong-who/ggforma). |
 | [`scale_x_dsi_col()`](https://shanlong-who.github.io/DSIR/reference/scale_dsi_col.md) | Aligns horizontal bars with the axis when x is numeric. Add `+ scale_x_dsi_col()` to your ggplot. |
 | [`scale_y_dsi_col()`](https://shanlong-who.github.io/DSIR/reference/scale_dsi_col.md) | Aligns vertical bars with the axis when y is numeric. Add `+ scale_y_dsi_col()` to your ggplot. |
 | [`dsi_flextable_defaults()`](https://shanlong-who.github.io/DSIR/reference/dsi_flextable_defaults.md) | Sets DSIR formatting defaults for new flextables in the current R session. Call `dsi_flextable_defaults(font_size = 11)` before creating your table. |
+
+DSIR maintains its pie chart helper for compatibility and bug fixes. It
+continues to maintain both
+[`theme_dsi()`](https://shanlong-who.github.io/DSIR/reference/theme_dsi.md)
+and
+[`theme_dsi_facet()`](https://shanlong-who.github.io/DSIR/reference/theme_dsi_facet.md).
 
 ## Save data and track changes
 

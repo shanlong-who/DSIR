@@ -548,9 +548,10 @@ to a faceted plot. Set <code>base_size</code> to adjust text size.</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../reference/ggpie.html">ggpie()</a></code></td>
-<td>Makes a pie chart. Use
-<code>ggpie(table, "category", "value")</code> with your column names.
-Set <code>.label = FALSE</code> to hide slice labels.</td>
+<td>Makes a pie chart. Existing scripts can keep using
+<code>DSIR::ggpie(table, "category", "value")</code>. Set
+<code>.label = FALSE</code> to hide slice labels. For new projects, try
+<code>ggforma::ggpie(table, "category", "value")</code> from <a href="https://github.com/shanlong-who/ggforma" class="external-link">ggforma</a>.</td>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/scale_dsi_col.html">scale_x_dsi_col()</a></code></td>
@@ -570,6 +571,9 @@ creating your table.</td>
 </tr>
 </tbody>
 </table>
+<p>DSIR maintains its pie chart helper for compatibility and bug fixes.
+It continues to maintain both <code><a href="../reference/theme_dsi.html">theme_dsi()</a></code> and
+<code><a href="../reference/theme_dsi_facet.html">theme_dsi_facet()</a></code>.</p>
 </div>
 <div class="section level2">
 <h2 id="save-data-and-track-changes">Save data and track changes<a class="anchor" aria-label="anchor" href="#save-data-and-track-changes"></a>

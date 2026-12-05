@@ -517,9 +517,10 @@ sf。安装 ggrepel 后可用 <code>repel = TRUE</code> 让标签错开；用
 </tr>
 <tr class="odd">
 <td><code><a href="../../reference/ggpie.html" hreflang="en">ggpie()</a></code></td>
-<td>画饼图。用 <code>ggpie(table, "category", "value")</code>
-并把后两个参数换成实际列名。<code>.label = FALSE</code>
-可以关掉标签。</td>
+<td>画饼图。已有脚本可以继续用
+<code>DSIR::ggpie(table, "category", "value")</code>，用
+<code>.label = FALSE</code> 可以关掉标签。新项目可以用 <a href="https://github.com/shanlong-who/ggforma" class="external-link">ggforma</a> 的
+<code>ggforma::ggpie(table, "category", "value")</code>，把后两个参数换成实际列名。</td>
 </tr>
 <tr class="even">
 <td><code><a href="../../reference/scale_dsi_col.html" hreflang="en">scale_x_dsi_col()</a></code></td>
@@ -538,6 +539,8 @@ sf。安装 ggrepel 后可用 <code>repel = TRUE</code> 让标签错开；用
 </tr>
 </tbody>
 </table>
+<p>DSIR 的饼图函数以后只做兼容性维护和错误修复。<code><a href="../../reference/theme_dsi.html" hreflang="en">theme_dsi()</a></code>
+和 <code><a href="../../reference/theme_dsi_facet.html" hreflang="en">theme_dsi_facet()</a></code> 两个主题继续维护。</p>
 </div>
 <div class="section level2">
 <h2 id="保存数据和核对更新">保存数据和核对更新<a class="anchor" aria-label="anchor" href="#%E4%BF%9D%E5%AD%98%E6%95%B0%E6%8D%AE%E5%92%8C%E6%A0%B8%E5%AF%B9%E6%9B%B4%E6%96%B0"></a>

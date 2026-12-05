@@ -62,6 +62,12 @@ ggpie(
 
 A `ggplot` object.
 
+## Details
+
+DSIR keeps `ggpie()` available for existing scripts and maintains it for
+compatibility and bug fixes. New projects can use `ggforma::ggpie()`
+from [ggforma](https://github.com/shanlong-who/ggforma).
+
 ## Examples
 
 ``` r

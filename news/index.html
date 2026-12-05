@@ -80,6 +80,7 @@
 <h2 class="pkg-version" data-toc-text="0.15.2" id="dsir-0152-2026-12-02">DSIR 0.15.2 (2026-12-02)<a class="anchor" aria-label="anchor" href="#dsir-0152-2026-12-02"></a>
 </h2>
 <ul>
+<li>Keep <code><a href="../reference/ggpie.html">ggpie()</a></code> available for existing scripts. Future pie chart features belong in ggforma, and new projects can use <code>ggforma::ggpie()</code>. Continue maintaining <code><a href="../reference/theme_dsi.html">theme_dsi()</a></code> and <code><a href="../reference/theme_dsi_facet.html">theme_dsi_facet()</a></code>.</li>
 <li>Add optional automatic WHO ADM0 cache updates to <code><a href="../reference/dsir_map.html">dsir_map()</a></code>. Use <code>auto_refresh = TRUE</code> with <code>download = "allow"</code> to check for changes. Failed checks or invalid replacements retain a complete validated cache.</li>
 <li>Add <code>check_freshness = TRUE</code> to <code><a href="../reference/gho_data.html">gho_data()</a></code>, initially for country-level TB incidence. Compare the selected years, estimates and bounds against WHO’s official release and inspect the result in <code>dsir_metadata(x)$freshness</code>.</li>
 <li>Add <code>repel = TRUE</code> to <code><a href="../reference/dsir_map.html">dsir_map()</a></code> for value labels on point and polygon maps using the optional ggrepel package.</li>
