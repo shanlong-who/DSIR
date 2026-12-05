@@ -95,29 +95,11 @@
 .legacy_gho_coverage <- function(indicator, spatial_type = "country", area = NULL, year_from = NULL,
     year_to = NULL, dim1 = NULL, dim2 = NULL, dim3 = NULL, dimensions = NULL) {
     if (!is.null(dimensions)) cli::cli_abort("Named dimensions require the xMart backend.")
-    empty <- tibble::tibble(location = character(), year_min = integer(), year_max = integer(), n_obs = integer())
     url <- .gho_build_url(indicator, spatial_type = spatial_type, area = area, year_from = year_from,
         year_to = year_to, dim1 = dim1, dim2 = dim2, dim3 = dim3, select = c("SpatialDim", "TimeDim"))
-    res <- .gho_get(url, indicator = indicator)
-    if (!is.null(res) && !nrow(res)) .gho_inform_empty('legacy')
-    if (is.null(res) || nrow(res) == 0L)
-        return(empty)
-    if (!all(c("SpatialDim", "TimeDim") %in% names(res))) {
-        cli::cli_warn('Malformed GHO coverage response; no data returned.')
-        return(empty)
-    }
-    loc <- as.character(res$SpatialDim)
-    yr <- suppressWarnings(as.integer(res$TimeDim))
-    by_loc <- split(yr, loc)
-    by_loc <- by_loc[order(names(by_loc))]
-    yr_range <- function(x, fn) {
-        x <- x[!is.na(x)]
-        if (length(x) == 0L)
-            NA_integer_
-        else as.integer(fn(x))
-    }
-    tibble::tibble(location = names(by_loc), year_min = vapply(by_loc, yr_range, integer(1), fn = min),
-        year_max = vapply(by_loc, yr_range, integer(1), fn = max), n_obs = vapply(by_loc, length, integer(1)))
+    res <- .gho_get(url, indicator = indicator, record_failure = TRUE)
+    if (identical(attr(res, 'dsir_metadata')$result$status, 'empty')) .gho_inform_empty('legacy')
+    .dsi_coverage(res, 'gho', 'legacy', list(), 'SpatialDim', 'TimeDim')
 }
 
 .legacy_gho_dimensions <- function(indicator, dimension = "SpatialDimType") {
@@ -285,19 +267,30 @@
 
 
 #' @noRd
-.gho_get <- function(url, indicator = NULL) {
+.gho_get <- function(url, indicator = NULL, record_failure = FALSE) {
   all_data <- list()
   next_url <- url
   visited <- character()
+  pages_received <- 0L
+  received_rows <- 0L
+  expected_rows <- NULL
+  failure <- function() {
+    if (!record_failure) return(NULL)
+    .dsi_record(tibble::tibble(), 'gho', 'legacy', sub('[?].*$', '', url),
+      query = list(url = url, pages_received = pages_received, rows_received = received_rows,
+                   expected_rows = expected_rows),
+      status = if (pages_received) 'incomplete' else 'failed',
+      complete = FALSE, record_count = NA_real_, retrieval_status = 'not_retrieved')
+  }
 
   repeat {
     if (next_url %in% visited || length(visited) >= 10000L) {
       cli::cli_warn('Repeated legacy WHO next link; incomplete download discarded.')
-      return(NULL)
+      return(failure())
     }
     visited <- c(visited, next_url)
     resp <- .legacy_gho_request(next_url, indicator)
-    if (is.null(resp)) return(NULL)
+    if (is.null(resp)) return(failure())
 
     # Body parse must also fail soft: a truncated response body (premature
     # EOF) would otherwise propagate a jsonlite parse error and break
@@ -317,16 +310,31 @@
         NULL
       }
     )
-    if (is.null(body)) return(NULL)
+    if (is.null(body)) return(failure())
     if (!is.list(body) || is.null(body$value) ||
         !(is.data.frame(body$value) || identical(body$value, list()))) {
       cli::cli_warn('Malformed GHO response envelope; no observations returned.')
-      return(NULL)
+      return(failure())
     }
     # Skip empty `value` chunks. GHO returns `value = []` (an empty list,
     # not an empty data frame) when a filter matches no rows; rbind-ing
     # it would produce a spurious 1x1 result.
     val <- body$value
+    if (record_failure && NROW(val) && !all(c('SpatialDim', 'TimeDim') %in% names(val))) {
+      cli::cli_warn('Malformed GHO coverage response; required columns are missing.')
+      return(failure())
+    }
+    pages_received <- pages_received + 1L
+    received_rows <- received_rows + NROW(val)
+    count <- body[['@odata.count']]
+    if (record_failure && !is.null(count)) {
+      if (!is.numeric(count) || length(count) != 1L || !is.finite(count) ||
+          count < 0 || count != floor(count) || (!is.null(expected_rows) && expected_rows != count)) {
+        cli::cli_warn('Invalid or inconsistent legacy WHO page count; download discarded.')
+        return(failure())
+      }
+      expected_rows <- count
+    }
     if (is.data.frame(val) && nrow(val) > 0L) {
       all_data <- c(all_data, list(val))
     }
@@ -335,14 +343,23 @@
     if (is.null(next_url)) break
     if (!is.character(next_url) || length(next_url) != 1L || is.na(next_url) || !nzchar(next_url)) {
       cli::cli_warn('Malformed legacy WHO next link; incomplete download discarded.')
-      return(NULL)
+      return(failure())
     }
   }
 
+  if (record_failure && !is.null(expected_rows) && received_rows != expected_rows) {
+    cli::cli_warn('Incomplete legacy WHO download; row count differs from the declared total.')
+    return(failure())
+  }
   if (length(all_data) == 0L) {
     out <- tibble::tibble()
   } else {
-    out <- do.call(rbind, c(all_data, list(make.row.names = FALSE)))
+    out <- tryCatch(do.call(rbind, c(all_data, list(make.row.names = FALSE))),
+                    error = function(e) NULL)
+    if (is.null(out)) {
+      cli::cli_warn('Incompatible legacy WHO pages; download discarded.')
+      return(failure())
+    }
     rownames(out) <- NULL
     out <- tibble::as_tibble(out)
   }

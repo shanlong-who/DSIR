@@ -18,7 +18,8 @@ dsir_map(
   type = c("polygon", "point"),
   repel = FALSE,
   auto_refresh = FALSE,
-  update_interval = 7
+  update_interval = 7,
+  label_digits = NULL
 )
 }
 \arguments{
@@ -80,6 +81,10 @@ downloaded WHO data and cannot be combined with \code{refresh = TRUE}.}
 
 \item{update_interval}{Positive number of days between checks of a complete,
 up-to-date cache, default 7. Applies only when \code{auto_refresh = TRUE}.}
+
+\item{label_digits}{Optional number of decimal places (0 to 15) in
+numeric labels. \code{NULL} keeps the default display. Formatting affects
+only label text and does not enable labels.}
 }
 \value{
 A ggplot using \code{\link[=theme_dsi]{theme_dsi()}} and a continuous viridis scale.

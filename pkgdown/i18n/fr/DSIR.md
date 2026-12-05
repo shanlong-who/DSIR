@@ -219,7 +219,7 @@ Les colonnes supplémentaires, y compris les dimensions ODD nommées, sont conse
 
 Un indicateur ODD peut contenir plusieurs **séries**, par exemple des vaccins, des strates par sexe ou des causes de décès, chacune avec sa propre couverture géographique et temporelle. L'exemple `"3.b.1"` comporte quatre séries de vaccination : DTP3, MCV2, PCV3 et HPV. Les vaccins plus récents ont une couverture temporelle plus courte que DTP3.
 
-`sdg_coverage()` résume les années et le nombre d'observations par `(location, series)`, afin d'examiner les séries disponibles avant de choisir l'analyse.
+`sdg_coverage()` résume les années distinctes et les observations par `(location, series)`. Seuls les téléchargements complets produisent un résumé. Consultez le statut affiché ou les métadonnées.
 
 <!-- chunk:31 -->
 

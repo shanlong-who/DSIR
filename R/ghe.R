@@ -242,6 +242,10 @@ ghe_causes <- function(search = NULL) {
 #'   `death_rate`, `yll`, `yll_rate`, `yld`, `yld_rate`, `daly`, `daly_rate`,
 #'   `deaths_percent`, `yld_percent`, `daly_percent`. `NULL` returns all
 #'   supported measures, including missing values.
+#' @param clean Logical. Return a cleaned `dsir_data` table? Default
+#'   `FALSE` returns the original GHE long table.
+#' @param keep_dimensions Logical. With `clean = TRUE`, append the eight
+#'   fields documented in [ghe_clean()]. Requires cleaning when `TRUE`.
 #' @details
 #' Supply at least one filter. Queries over 1,000,000 source rows warn and
 #' return no rows; narrow the selection or explicitly set
@@ -254,7 +258,8 @@ ghe_causes <- function(search = NULL) {
 #' derived from population. Counts are persons or years, not thousands.
 #' Rates are age-specific or all-age crude rates as selected, not newly
 #' age-standardized rates. Published GHE vintages can revise earlier years.
-#' @return A tibble with `iso3`, `location_name`, `year`, `sex`, `age`,
+#' @return With cleaning enabled, the 15-column unified schema or 23 columns
+#'   with retained dimensions. By default, a tibble with `iso3`, `location_name`, `year`, `sex`, `age`,
 #'   `cause_code`, `cause_name`, `measure`, `value`, `low`, `high`,
 #'   `population`, `unit`, `level`, `cause_group`, and `rankable`.
 #'   A `who_provenance` attribute records the backend, table and retrieval.
@@ -269,13 +274,17 @@ ghe_causes <- function(search = NULL) {
 #' }
 #' @inheritSection dsir_metadata Retrieval metadata
 ghe_data <- function(area = NULL, year = NULL, year_from = NULL, year_to = NULL,
-                     sex = NULL, age = NULL, cause = NULL, measure = NULL) {
+                     sex = NULL, age = NULL, cause = NULL, measure = NULL,
+                     clean = FALSE, keep_dimensions = FALSE) {
+  .dsi_check_clean_options(clean, keep_dimensions, FALSE)
   query <- list(area = area, year = year, year_from = year_from, year_to = year_to,
     sex = sex, age = age, cause = cause, measure = measure)
-  finish <- function(out, origin = NULL, status = NULL) .dsi_result(
-    .dsi_copy_metadata(out, origin), 'ghe', 'observations', query = query,
-    origin = origin, backend = 'xmart',
-    endpoint = paste0(.who_config('xmart')$base, '/', .ghe_path), status = status)
+  finish <- function(out, origin = NULL, status = NULL) {
+    out <- .dsi_result(.dsi_copy_metadata(out, origin), 'ghe', 'observations',
+      query = query, origin = origin, backend = 'xmart',
+      endpoint = paste0(.who_config('xmart')$base, '/', .ghe_path), status = status)
+    if (clean) ghe_clean(out, keep_dimensions = keep_dimensions) else out
+  }
   if (all(vapply(list(area, year, year_from, year_to, sex, age, cause), is.null, logical(1)))) {
     cli::cli_abort('Supply at least one GHE selection, for example {.code area = "PHL", year = 2023}.')
   }
@@ -333,6 +342,7 @@ ghe_data <- function(area = NULL, year = NULL, year_from = NULL, year_to = NULL,
 #' Fetches only identifiers, geography and year, respecting sex, age and
 #' cause filters. Counts refer to source observations before measure pivoting.
 #' @inheritParams ghe_data
+#' @inheritSection gho_coverage Coverage status
 #' @return A tibble with `location`, `year_min`, `year_max`, `n_years`,
 #'   and `n_obs`. Empty selections or failures return the same typed schema.
 #' @export
@@ -342,24 +352,15 @@ ghe_data <- function(area = NULL, year = NULL, year_from = NULL, year_to = NULL,
 #' }
 ghe_coverage <- function(area = NULL, year = NULL, year_from = NULL, year_to = NULL,
                          sex = NULL, age = NULL, cause = NULL) {
-  empty <- tibble::tibble(location = character(), year_min = integer(), year_max = integer(), n_years = integer(), n_obs = integer())
+  query <- list(area = area, year = year, year_from = year_from, year_to = year_to,
+                sex = sex, age = age, cause = cause)
   if (all(vapply(list(area, year, year_from, year_to, sex, age, cause), is.null, logical(1)))) {
     cli::cli_abort('Supply at least one GHE selection for coverage.')
   }
   filter <- .ghe_filter(area, year, year_from, year_to, sex, age, cause)
-  if (is.null(filter)) return(empty)
-  df <- .who_odata(.ghe_path, filter, select = c('Sys_PK', 'DIM_COUNTRY_CODE', 'DIM_YEAR_CODE'))
-  if (is.null(df) || !nrow(df)) return(empty)
-  if (!all(c('DIM_COUNTRY_CODE', 'DIM_YEAR_CODE') %in% names(df))) {
-    cli::cli_warn('Malformed WHO GHE coverage response; no data returned.')
-    return(empty)
-  }
-  groups <- split(as.integer(df$DIM_YEAR_CODE), df$DIM_COUNTRY_CODE)
-  groups <- groups[order(names(groups))]
-  tibble::tibble(location = names(groups), year_min = unname(vapply(groups, min, integer(1))),
-                 year_max = unname(vapply(groups, max, integer(1))),
-                 n_years = unname(vapply(groups, function(x) length(unique(x)), integer(1))),
-                 n_obs = unname(vapply(groups, length, integer(1))))
+  df <- if (!is.null(filter)) .who_odata(.ghe_path, filter,
+    select = c('Sys_PK', 'DIM_COUNTRY_CODE', 'DIM_YEAR_CODE'), record_failure = TRUE)
+  .dsi_coverage(df, 'ghe', 'xmart', query, 'DIM_COUNTRY_CODE', 'DIM_YEAR_CODE')
 }
 
 #' Put GHE Estimates in the Unified DSIR Schema

@@ -41,7 +41,7 @@ enregistré le fichier.
 Tapez `?gho_data` dans la console pour ouvrir l’aide complète. Si R ne
 trouve pas une fonction DSIR, lancez `library(DSIR)` et vérifiez la
 version avec `packageVersion("DSIR")`. Les exemples utilisent la version
-0.15.3. Pour préparer un rapport, consultez le
+0.16.0. Pour préparer un rapport, consultez le
 [tutoriel sur la matrice des tendances par pays](country-trend-matrix.html).
 
 ## Rechercher et télécharger les données GHO de l’OMS
@@ -58,7 +58,7 @@ sous-groupes souhaités. Les fonctions de consultation utilisent Internet.
 | `gho_clean()` | Met une table GHO existante au format DSIR. Utilisez `gho_clean(raw, keep_dimensions = TRUE, keep_metadata = TRUE)` pour garder les détails. |
 | `gho_has_data()` | Vérifie si la sélection contient des observations. Essayez `gho_has_data("MCV2", area = "PHL", year_from = 2024)`. Une requête échouée renvoie `NA`. |
 | `gho_count()` | Compte les observations. Essayez `gho_count("MCV2", area = "PHL")`. Plusieurs sous-groupes peuvent être comptés pour une même année. |
-| `gho_coverage()` | Affiche les premières et dernières années ainsi que le nombre d’observations par zone. Essayez `gho_coverage("MCV2", area = c("PHL", "LAO"))`. |
+| `gho_coverage()` | Indique la période, le nombre d’années distinctes et le nombre d’observations par zone. Un téléchargement incomplet ne produit aucun résumé. Essayez `gho_coverage("MCV2", area = c("PHL", "LAO"))`. |
 | `gho_last_updated()` | Consulte la date de mise à jour indiquée par la source. Essayez `gho_last_updated("MCV2", diagnostics = TRUE)` pour voir aussi le statut de la requête. |
 
 ## Rechercher les estimations de mortalité et de morbidité de l’OMS
@@ -70,7 +70,7 @@ comparer, précisez la cause, la mesure, le sexe, l’âge, l’année et le pay
 | --- | --- |
 | `ghe_causes()` | Cherche des causes. Essayez `ghe_causes(search = "diabetes")` et relevez le code de la cause. |
 | `ghe_dimensions()` | Liste les choix d’une dimension. Essayez `ghe_dimensions("measure")` pour voir les mesures disponibles. |
-| `ghe_data()` | Télécharge des estimations. Essayez `ghe_data("PHL", year = 2021, sex = "TOTAL", age = "TOTAL", cause = 0, measure = "deaths")`. Le code 0 désigne toutes les causes. |
+| `ghe_data()` | Télécharge la table GHE. Utilisez `clean = TRUE` pour une table DSIR et ajoutez `keep_dimensions = TRUE` pour conserver les unités et la population. Essayez `ghe_data("PHL", year = 2021, sex = "TOTAL", age = "TOTAL", cause = 0, measure = "deaths")`. Le code 0 désigne toutes les causes. |
 | `ghe_coverage()` | Indique les années disponibles pour la cause et la population choisies. Essayez `ghe_coverage("PHL", sex = "TOTAL", age = "TOTAL", cause = 0)`. |
 | `ghe_clean()` | Met les estimations au format DSIR. Utilisez `ghe_clean(estimates, keep_dimensions = TRUE)` pour garder le sexe, l’âge et l’unité, entre autres. |
 

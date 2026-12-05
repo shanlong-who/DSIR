@@ -116,7 +116,7 @@ test_that("a later HTTP failure discards SDG partial data", {
 test_that("sdg_coverage retains request and incomplete-download warnings", {
   httr2::with_mocked_responses(list(pagination_response("{}", 404L)), {
     expect_warning(out <- sdg_coverage("3.8.2"), "SDG request failed")
-    expect_named(out, c("location", "series", "year_min", "year_max", "n_obs"))
+    expect_named(out, c("location", "series", "year_min", "year_max", "n_years", "n_obs"))
     expect_equal(nrow(out), 0L)
   })
   pages <- list(pagination_page(1), pagination_response('{"data":[],"totalPages":2}'))

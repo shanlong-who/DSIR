@@ -144,8 +144,7 @@
     data = tibble::tibble(),
     count = NA_integer_,
     has_data = NA,
-    coverage = tibble::tibble(location = character(), year_min = integer(),
-                              year_max = integer(), n_obs = integer()),
+    coverage = .dsi_coverage(NULL, 'gho', 'xmart', list(), 'SpatialDim', 'TimeDim'),
     dimensions = character(),
     last_updated = .dsi_update_result('gho', 'xmart', 'indicator', indicator, 'Sys_CommitDateUtc')
   )

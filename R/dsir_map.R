@@ -40,6 +40,7 @@
 #'   `"point"` reads the published `CENTER_LON` and `CENTER_LAT` fields of
 #'   the same WHO ADM0 layer. Use a regular analysis table without supplied
 #'   boundaries in this mode.
+#' @inheritParams plot.dsir_data label_digits
 #' @param repel Logical, default `FALSE`. Use the optional `ggrepel` package
 #'   to draw and separate value labels. Point maps include the area code
 #'   alongside the value, or show just the code when the estimate is missing.
@@ -157,13 +158,14 @@ dsir_map <- function(data, value = "value_num", country = "iso3", year = NULL,
                      boundaries = NULL, boundary_key = NULL,
                      download = c("ask", "allow", "never"), cache_dir = NULL,
                      refresh = FALSE, crs = NULL, type = c("polygon", "point"),
-                     repel = FALSE, auto_refresh = FALSE, update_interval = 7) {
+                     repel = FALSE, auto_refresh = FALSE, update_interval = 7, label_digits = NULL) {
   if (!requireNamespace("sf", quietly = TRUE)) {
     cli::cli_abort("Mapping requires the optional {.pkg sf} package; install it with {.code install.packages('sf')}.")
   }
   download <- match.arg(download)
   type <- match.arg(type)
   .dsi_check_flag(refresh, "refresh")
+  .dsi_check_label_digits(label_digits)
   .dsi_check_flag(repel, "repel")
   .dsi_check_flag(auto_refresh, "auto_refresh")
   if (auto_refresh) {
@@ -261,7 +263,7 @@ dsir_map <- function(data, value = "value_num", country = "iso3", year = NULL,
   subtitle <- c(if ("year" %in% names(plain)) paste("Year:", unique(plain$year)), context$strata)
   if (type == "point") {
     outliers <- boundary.metadata$outliers$iso3
-    p <- .dsi_map_draw_points(map.data, keys, value, country, context$unit, crs, outliers, repel)
+    p <- .dsi_map_draw_points(map.data, keys, value, country, context$unit, crs, outliers, repel, label_digits)
     geo.caption <- c(boundary.metadata$note, if (length(outliers))
       paste0("Reported centres outside the Western Pacific display: ", paste(outliers, collapse = ", "), "."))
     message(boundary.metadata$note)
@@ -271,7 +273,7 @@ dsir_map <- function(data, value = "value_num", country = "iso3", year = NULL,
       ggplot2::geom_sf(colour = "grey50", linewidth = 0.2) +
       ggplot2::scale_fill_viridis_c(end = 0.9, na.value = "grey85", name = context$unit) +
       ggplot2::coord_sf(crs = crs, datum = NA)
-    if (repel) p <- p + .dsi_map_repel_labels(map.data, value)
+    if (repel) p <- p + .dsi_map_repel_labels(map.data, value, label_digits = label_digits)
   }
   caption <- c(context$caption, geo.caption, if (missing) paste("Grey: missing estimate; areas:", missing))
   p <- p + theme_dsi(grid = "none") +
@@ -296,9 +298,9 @@ dsir_map <- function(data, value = "value_num", country = "iso3", year = NULL,
   p
 }
 
-.dsi_map_repel_labels <- function(data, value, country = NULL) {
+.dsi_map_repel_labels <- function(data, value, country = NULL, label_digits = NULL) {
   present <- !is.na(data[[value]])
-  labels <- as.character(data[[value]])
+  labels <- as.character(.dsi_label_values(data[[value]], label_digits))
   labels[!present] <- ""
   if (is.null(country)) {
     anchor <- function(geometry) {

@@ -37,6 +37,15 @@ and \code{n_obs}. Empty selections or failures return the same typed schema.
 Fetches only identifiers, geography and year, respecting sex, age and
 cause filters. Counts refer to source observations before measure pivoting.
 }
+\section{Coverage status}{
+
+Printing reports the acquisition status. Inspect \code{dsir_metadata(x)$result}:
+\code{success} and \code{empty} have \code{complete = TRUE}. Only a complete query can
+establish absence within its filters. A failed request (\code{failed}) or an
+incomplete or unverifiable download (\code{incomplete}) has \code{complete = FALSE}
+and returns zero summary rows. Missing estimates still count as observations.
+}
+
 \examples{
 \donttest{
 ghe_coverage(area = 'PHL', age = 'TOTAL', sex = 'TOTAL', cause = 0)

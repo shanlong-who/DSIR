@@ -76,14 +76,14 @@ test_that("the GHO server accepts Dim1 'in' filters (dim1 argument)", {
   expect_lt(n_btsx, n_all)
 })
 
-test_that("gho_coverage returns the documented 4-column shape", {
+test_that("gho_coverage returns the documented 5-column shape", {
   skip_on_cran()
   skip_if(Sys.getenv("DSIR_RUN_LIVE_TESTS") != "true", "Live API tests require explicit opt-in")
   skip_if_offline()
 
   out <- gho_coverage("WHOSIS_000001", area = c("FRA", "DEU", "JPN"))
   expect_s3_class(out, "tbl_df")
-  expect_named(out, c("location", "year_min", "year_max", "n_obs"))
+  expect_named(out, c("location", "year_min", "year_max", "n_years", "n_obs"))
   expect_equal(nrow(out), 3L)
   expect_setequal(out$location, c("FRA", "DEU", "JPN"))
   expect_type(out$year_min, "integer")
@@ -102,6 +102,6 @@ test_that("gho_coverage returns an empty tibble with correct columns on no match
 
   out <- gho_coverage("WHOSIS_000001", area = "FRA", year_from = 9999)
   expect_s3_class(out, "tbl_df")
-  expect_named(out, c("location", "year_min", "year_max", "n_obs"))
+  expect_named(out, c("location", "year_min", "year_max", "n_years", "n_obs"))
   expect_equal(nrow(out), 0L)
 })

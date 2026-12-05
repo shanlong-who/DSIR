@@ -27,6 +27,9 @@
 #' @param repel Logical, default `FALSE`. Use the optional `ggrepel` package
 #'   to label plotted estimates with their values and move labels away from
 #'   nearby labels and points. Crowded plots may omit some labels.
+#' @param label_digits Optional number of decimal places (0 to 15) in
+#'   numeric labels. `NULL` keeps the default display. Formatting affects
+#'   only label text and does not enable labels.
 #' @param label_last Logical, default `FALSE`. For trends, label the last
 #'   finite plotted estimate of each series, including within facets.
 #'   Use with `repel = TRUE` to move only these labels away from nearby
@@ -80,13 +83,14 @@
 plot.dsir_data <- function(x, y = NULL, ..., type = c("auto", "trend", "compare"),
                            country = NULL, year = NULL, group = NULL,
                            facet = NULL, interval = FALSE, repel = FALSE,
-                           label_last = FALSE, country_order = NULL) {
+                           label_last = FALSE, country_order = NULL, label_digits = NULL) {
   rlang::check_dots_empty()
   if (!is.null(y)) cli::cli_abort("{.arg y} is not used; customize the returned ggplot instead.")
   type <- match.arg(type)
   automatic <- type == "auto"
   .dsi_check_flag(interval, "interval")
   .dsi_check_flag(repel, "repel")
+  .dsi_check_label_digits(label_digits)
   .dsi_check_flag(label_last, "label_last")
   if (repel && !requireNamespace("ggrepel", quietly = TRUE)) {
     cli::cli_abort("{.arg repel} requires the optional {.pkg ggrepel} package; install it with {.code install.packages('ggrepel')}.")
@@ -230,7 +234,7 @@ plot.dsir_data <- function(x, y = NULL, ..., type = c("auto", "trend", "compare"
   }
   if (repel || label_last) {
     label.data <- points
-    label.data$.dsir_label <- points$value_num
+    label.data$.dsir_label <- .dsi_label_values(points$value_num, label_digits)
     if (label_last) {
       earlier <- duplicated(points$.dsir_line, fromLast = TRUE)
       # Blank labels still repel endpoint labels from the other points.
@@ -360,4 +364,17 @@ plot.dsir_data <- function(x, y = NULL, ..., type = c("auto", "trend", "compare"
   if (!length(title) || is.na(title)) title <- values$id
   list(title = title, unit = if (length(units)) units else "Value (unit not recorded)",
        strata = strata, caption = paste(caption, collapse = " | "))
+}
+
+.dsi_check_label_digits <- function(label_digits) {
+  if (!is.null(label_digits) && (!is.numeric(label_digits) || length(label_digits) != 1L ||
+      !is.finite(label_digits) || label_digits != trunc(label_digits) ||
+      label_digits < 0 || label_digits > 15)) {
+    cli::cli_abort("{.arg label_digits} must be NULL or one integer from 0 to 15.")
+  }
+}
+
+.dsi_label_values <- function(values, digits) {
+  if (is.null(digits)) return(values)
+  sprintf("%.*f", as.integer(digits), values)
 }

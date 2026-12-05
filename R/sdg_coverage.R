@@ -40,11 +40,13 @@
 #' * `series` (chr) — SDG series code.
 #' * `year_min` (int) — earliest year with data.
 #' * `year_max` (int) — latest year with data.
+#' * `n_years` (int) — number of distinct known observation years.
 #' * `n_obs` (int) — number of observations.
 #'
 #'   Sorted by `location` then `series`. Empty input or service
-#'   failure returns an empty tibble with the same five columns. Request,
+#'   failure returns an empty tibble with the same six columns. Request,
 #'   parsing, and incomplete-download warnings from [sdg_data()] are retained.
+#' @inheritSection gho_coverage Coverage status
 #' @seealso [sdg_data()], [sdg_indicators()], [gho_coverage()].
 #' @export
 #'
@@ -59,53 +61,10 @@
 sdg_coverage <- function(indicator, area = NULL,
                          year_from = NULL, year_to = NULL,
                          series = NULL, dimensions = NULL) {
-  empty <- tibble::tibble(
-    location = character(),
-    series   = character(),
-    year_min = integer(),
-    year_max = integer(),
-    n_obs    = integer()
-  )
-
-  df <- sdg_data(
+  df <- withCallingHandlers(sdg_data(
     indicator, area = area, year_from = year_from, year_to = year_to,
     series = series, dimensions = dimensions, clean = FALSE
-  )
-  if (!is.data.frame(df) || nrow(df) == 0L) return(empty)
-  missing_cols <- setdiff(c("geoAreaCode", "series", "timePeriodStart"), names(df))
-  if (length(missing_cols) > 0L) {
-    cli::cli_warn("Cannot summarise SDG coverage: missing column{?s} {.val {missing_cols}}.")
-    return(empty)
-  }
-
-  loc <- as.character(df$geoAreaCode)
-  ser <- as.character(df$series)
-  yr  <- suppressWarnings(as.integer(df$timePeriodStart))
-
-  # \x1f (US, unit separator) cannot appear in an M49 numeric code or
-  # an SDG series code, so it separates the two parts unambiguously.
-  key <- paste(loc, ser, sep = "\x1f")
-  idx <- split(seq_along(key), key)
-
-  yr_range <- function(x, fn) {
-    x <- x[!is.na(x)]
-    if (length(x) == 0L) NA_integer_ else as.integer(fn(x))
-  }
-
-  # Read location/series back from the first row of each group rather
-  # than strsplit()-ing the key: a missing series code (NA or "") would
-  # leave the split without a second field and error, and this also
-  # preserves a genuine NA series as NA instead of the string "NA".
-  # unname() strips the grouping keys that vapply() over `idx` would
-  # otherwise leave as a names attribute on the output columns.
-  first <- unname(vapply(idx, `[[`, integer(1), 1L))
-  out <- tibble::tibble(
-    location = loc[first],
-    series   = ser[first],
-    year_min = unname(vapply(idx, function(i) yr_range(yr[i], min), integer(1))),
-    year_max = unname(vapply(idx, function(i) yr_range(yr[i], max), integer(1))),
-    n_obs    = unname(vapply(idx, length, integer(1)))
-  )
-
-  out[order(out$location, out$series), , drop = FALSE]
+  ), dsir_empty_sdg = function(w) tryInvokeRestart("muffleWarning"))
+  .dsi_coverage(df, "sdg", "unsdg", attr(df, "dsir_metadata")$query,
+                "geoAreaCode", "timePeriodStart")
 }

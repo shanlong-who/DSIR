@@ -154,6 +154,9 @@ test_that("map value labels are opt-in and use the displayed polygon surface", {
   expect_equal(cbind(labels$x, labels$y), unname(expected))
   expect_equal(built[[1L]]$geometry, sf::st_geometry(displayed))
   expect_identical(labels$label, c("12.5", ""))
+  formatted <- dsir_map(values, boundaries = borders, crs = 32631, repel = TRUE, label_digits = 2)
+  expect_identical(formatted$layers[[2L]]$data$label, c("12.50", ""))
+  expect_identical(formatted$data, p$data)
 
   geographic <- dsir_map(values, boundaries = borders, crs = 4326, repel = TRUE)
   expect_no_warning(ggplot2::ggplot_build(geographic))
@@ -222,6 +225,9 @@ test_that("point value labels follow WHO centres in a projection and in the loca
   label.layer <- ggplot2::layer_data(projected, 2L)
   expect_s3_class(projected$layers[[2L]]$geom, "GeomTextRepel")
   expect_setequal(label.layer$label, c("KIR\n15", "CHN\n90", "PHL"))
+  formatted <- suppressMessages(dsir_map(values, type = "point", download = "never",
+    cache_dir = cache, crs = 3857, repel = TRUE, label_digits = 1))
+  expect_setequal(ggplot2::layer_data(formatted, 2L)$label, c("KIR\n15.0", "CHN\n90.0", "PHL"))
   label.layer <- label.layer[match(values$iso3, sub("\n.*", "", label.layer$label)), ]
   displayed <- sf::st_coordinates(sf::st_transform(projected$data, 3857))
   expect_equal(cbind(label.layer$x, label.layer$y), unname(displayed))

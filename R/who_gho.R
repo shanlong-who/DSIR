@@ -30,7 +30,7 @@
   args$requested_backend <- config$backend
   args$actual_backend <- actual
   args$fallback_reason <- selection$fallback_reason
-  if (operation %in% c('data', 'indicators', 'dimensions')) {
+  if (operation %in% c('data', 'indicators', 'dimensions', 'coverage')) {
     endpoint <- if (operation == 'indicators') {
       if (actual == 'legacy') 'https://ghoapi.azureedge.net/api/Indicator' else
         paste0(config$base, '/DATA_/IND_DIRECTORY_WIDE')
@@ -491,26 +491,11 @@
 }
 .xmart_gho_coverage <- function(...) {
   context <- .xmart_gho_context(...)
-  empty <- tibble::tibble(location = character(), year_min = integer(), year_max = integer(), n_obs = integer())
-  if (is.null(context)) return(empty)
-  df <- .who_odata(context$path, context$filter, select = c('Sys_PK', 'DIM_GEO_CODE_M49', 'DIM_TIME'))
-  if (!is.null(df) && !nrow(df)) .gho_inform_empty('xmart')
-  if (is.null(df) || !nrow(df)) return(empty)
-  if (!all(c('DIM_GEO_CODE_M49', 'DIM_TIME') %in% names(df))) {
-    cli::cli_warn('Malformed WHO GHO coverage response; no data returned.')
-    return(empty)
-  }
-  loc <- .xmart_geo_code(df$DIM_GEO_CODE_M49, inverse = TRUE)
-  groups <- split(suppressWarnings(as.integer(df$DIM_TIME)), loc)
-  groups <- groups[order(names(groups))]
-  year_bound <- function(x, fn) {
-    x <- x[!is.na(x)]
-    if (length(x)) fn(x) else NA_integer_
-  }
-  tibble::tibble(location = names(groups),
-                 year_min = unname(vapply(groups, year_bound, integer(1), fn = min)),
-                 year_max = unname(vapply(groups, year_bound, integer(1), fn = max)),
-                 n_obs = unname(vapply(groups, length, integer(1))))
+  df <- if (!is.null(context)) .who_odata(context$path, context$filter,
+    select = c('Sys_PK', 'DIM_GEO_CODE_M49', 'DIM_TIME'), record_failure = TRUE)
+  if (identical(attr(df, 'dsir_metadata')$result$status, 'empty')) .gho_inform_empty('xmart')
+  .dsi_coverage(df, 'gho', 'xmart', list(), 'DIM_GEO_CODE_M49', 'DIM_TIME',
+                function(x) .xmart_geo_code(x, inverse = TRUE))
 }
 .xmart_gho_dimensions <- function(indicator, dimension = 'SpatialDimType') {
   context <- .xmart_gho_context(indicator)

@@ -12,7 +12,9 @@ ghe_data(
   sex = NULL,
   age = NULL,
   cause = NULL,
-  measure = NULL
+  measure = NULL,
+  clean = FALSE,
+  keep_dimensions = FALSE
 )
 }
 \arguments{
@@ -34,9 +36,16 @@ Code \code{0} is all causes. Hierarchy totals overlap with their components.}
 \code{death_rate}, \code{yll}, \code{yll_rate}, \code{yld}, \code{yld_rate}, \code{daly}, \code{daly_rate},
 \code{deaths_percent}, \code{yld_percent}, \code{daly_percent}. \code{NULL} returns all
 supported measures, including missing values.}
+
+\item{clean}{Logical. Return a cleaned \code{dsir_data} table? Default
+\code{FALSE} returns the original GHE long table.}
+
+\item{keep_dimensions}{Logical. With \code{clean = TRUE}, append the eight
+fields documented in \code{\link[=ghe_clean]{ghe_clean()}}. Requires cleaning when \code{TRUE}.}
 }
 \value{
-A tibble with \code{iso3}, \code{location_name}, \code{year}, \code{sex}, \code{age},
+With cleaning enabled, the 15-column unified schema or 23 columns
+with retained dimensions. By default, a tibble with \code{iso3}, \code{location_name}, \code{year}, \code{sex}, \code{age},
 \code{cause_code}, \code{cause_name}, \code{measure}, \code{value}, \code{low}, \code{high},
 \code{population}, \code{unit}, \code{level}, \code{cause_group}, and \code{rankable}.
 A \code{who_provenance} attribute records the backend, table and retrieval.

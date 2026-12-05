@@ -104,7 +104,7 @@
 }
 
 .who_odata <- function(path, filter = NULL, select = NULL, group = NULL,
-                       mode = c('data', 'count', 'exists'), order = 'Sys_PK') {
+                       mode = c('data', 'count', 'exists'), order = 'Sys_PK', record_failure = FALSE) {
   mode <- match.arg(mode)
   size <- getOption('DSIR.who_page_size', 5000L)
   limit <- getOption('DSIR.who_max_rows', 1000000L)
@@ -134,32 +134,41 @@
   offset <- 0L
   total <- NULL
   previous <- NULL
+  failure <- function(incomplete = length(chunks) > 0L) {
+    if (!record_failure) return(NULL)
+    .dsi_record(tibble::tibble(), if (startsWith(path, 'DEX_CMS/')) 'ghe' else 'gho',
+      'xmart', paste0(.who_config('xmart')$base, '/', path),
+      query = list(filter = filter, pages_received = length(chunks),
+                   rows_received = offset, expected_rows = total),
+      status = if (incomplete) 'incomplete' else 'failed', complete = FALSE,
+      record_count = NA_real_, retrieval_status = 'not_retrieved')
+  }
   repeat {
     params[['$top']] <- if (mode == 'data') size else 1L
     params[['$skip']] <- if (offset == 0L && !is.null(group)) NULL else offset
     body <- .who_query(path, params)
-    if (is.null(body)) return(NULL)
+    if (is.null(body)) return(failure())
     if (!is.list(body) || is.null(body$value) ||
         !(is.data.frame(body$value) || identical(body$value, list()))) {
       cli::cli_warn('Malformed WHO OData envelope; no observations returned.')
-      return(NULL)
+      return(failure())
     }
     count <- if (is.null(group)) body[['@odata.count']] else 0
     if (is.null(count) || length(count) != 1L || !is.numeric(count) ||
         !is.finite(count) || count < 0 || count != floor(count)) {
       cli::cli_warn('WHO response lacks a valid row count; completeness cannot be verified.')
-      return(NULL)
+      return(failure())
     }
     if (mode == 'count') return(if (count > .Machine$integer.max) as.numeric(count) else as.integer(count))
     if (mode == 'exists') return(count > 0)
     if (is.null(total)) total <- count
     if (count != total) {
       cli::cli_warn('WHO row count changed during pagination; incomplete download discarded.')
-      return(NULL)
+      return(failure())
     }
     if (is.null(group) && total > limit) {
       cli::cli_warn('WHO query exceeds {.val {limit}} rows. Narrow the filters or explicitly raise {.code DSIR.who_max_rows}.')
-      return(NULL)
+      return(failure())
     }
     chunk <- body$value
     n <- if (is.data.frame(chunk)) nrow(chunk) else 0L
@@ -170,17 +179,21 @@
     if (total == 0 && n == 0L) return(finish(tibble::tibble()))
     if (n == 0L || n > size || (is.null(group) && offset + n > total) || identical(chunk, previous)) {
       cli::cli_warn('Unexpected or repeated WHO page; incomplete download discarded.')
-      return(NULL)
+      return(failure(TRUE))
+    }
+    if (record_failure && !all(select %in% names(chunk))) {
+      cli::cli_warn('Malformed WHO coverage response; required columns are missing.')
+      return(failure())
     }
     if (length(chunks) && !identical(names(chunk), names(previous))) {
       cli::cli_warn('WHO page schema changed; incomplete download discarded.')
-      return(NULL)
+      return(failure())
     }
     chunks[[length(chunks) + 1L]] <- chunk
     offset <- offset + n
     if (offset > limit) {
       cli::cli_warn('WHO grouped query exceeds the download limit; narrow the filters.')
-      return(NULL)
+      return(failure())
     }
     if (is.null(group) && offset == total) break
     if (!is.null(group) && n < size) break
@@ -190,11 +203,11 @@
   out <- tryCatch(vctrs::vec_rbind(!!!chunks), error = function(e) NULL)
   if (is.null(out)) {
     cli::cli_warn('Incompatible WHO page types; incomplete download discarded.')
-    return(NULL)
+    return(failure())
   }
   if (!is.null(order) && order %in% names(out) && anyDuplicated(out[[order]])) {
     cli::cli_warn('Duplicate WHO observation identifiers; incomplete download discarded.')
-    return(NULL)
+    return(failure())
   }
   out <- tibble::as_tibble(out)
   finish(out)

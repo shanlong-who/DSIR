@@ -25,7 +25,7 @@ output: rmarkdown::html_vignette
 
 <!-- chunk:4 -->
 
-想查函数的完整用法，可以在控制台输入 `?gho_data`。如果 R 提示找不到 DSIR 的函数，先运行 `library(DSIR)`，再用 `packageVersion("DSIR")` 查看版本。下文以 0.15.3 为例。要把多个国家和指标整理成报告，可接着读[国家趋势矩阵教程](country-trend-matrix.html)。
+想查函数的完整用法，可以在控制台输入 `?gho_data`。如果 R 提示找不到 DSIR 的函数，先运行 `library(DSIR)`，再用 `packageVersion("DSIR")` 查看版本。下文以 0.16.0 为例。要把多个国家和指标整理成报告，可接着读[国家趋势矩阵教程](country-trend-matrix.html)。
 
 ## 查询 WHO 全球卫生观察站数据
 
@@ -39,7 +39,7 @@ GHO 是 WHO 全球卫生观察站。一般先找指标代码，再选国家、�
 | `gho_clean()` | 整理手头已有的 GHO 原始表。用 `gho_clean(raw, keep_dimensions = TRUE, keep_metadata = TRUE)` 保留更多细节。 |
 | `gho_has_data()` | 快速检查筛选条件下有没有记录。例如 `gho_has_data("MCV2", area = "PHL", year_from = 2024)`。请求失败时返回 `NA`。 |
 | `gho_count()` | 统计符合条件的记录数。例如 `gho_count("MCV2", area = "PHL")`。同一年可能有多个人群分组，所以记录数可能多于年份数。 |
-| `gho_coverage()` | 按地区列出最早年份、最晚年份和记录数。例如 `gho_coverage("MCV2", area = c("PHL", "LAO"))`。 |
+| `gho_coverage()` | 按地区列出年份范围、实际年份数和记录数。下载不完整时不返回汇总。例如 `gho_coverage("MCV2", area = c("PHL", "LAO"))`。 |
 | `gho_last_updated()` | 查询数据源报告的更新时间。用 `gho_last_updated("MCV2", diagnostics = TRUE)` 同时查看查询状态。 |
 
 ## 查询 WHO 死亡和疾病负担估计
@@ -50,7 +50,7 @@ GHE 是 WHO 全球卫生估计。比较前先确认国家、年份、死因、�
 | --- | --- |
 | `ghe_causes()` | 搜索死因。试试 `ghe_causes(search = "diabetes")`，从结果中找到死因代码。 |
 | `ghe_dimensions()` | 查看一个维度有哪些可用选项。例如 `ghe_dimensions("measure")` 会列出可以请求的度量。 |
-| `ghe_data()` | 下载估计值。例如 `ghe_data("PHL", year = 2021, sex = "TOTAL", age = "TOTAL", cause = 0, measure = "deaths")`。死因代码 0 表示全死因。 |
+| `ghe_data()` | 默认下载 GHE 长表。`clean = TRUE` 返回 DSIR 表，加上 `keep_dimensions = TRUE` 可保留单位、人口等字段。例如 `ghe_data("PHL", year = 2021, sex = "TOTAL", age = "TOTAL", cause = 0, measure = "deaths")`。死因代码 0 表示全死因。 |
 | `ghe_coverage()` | 查看选定死因和人群有哪些年份的数据。例如 `ghe_coverage("PHL", sex = "TOTAL", age = "TOTAL", cause = 0)`。 |
 | `ghe_clean()` | 把已有的 GHE 结果整理成 DSIR 通用格式。用 `ghe_clean(estimates, keep_dimensions = TRUE)` 保留性别、年龄组和单位等字段。 |
 

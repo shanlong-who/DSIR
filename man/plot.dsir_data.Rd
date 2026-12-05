@@ -16,7 +16,8 @@
   interval = FALSE,
   repel = FALSE,
   label_last = FALSE,
-  country_order = NULL
+  country_order = NULL,
+  label_digits = NULL
 )
 }
 \arguments{
@@ -65,6 +66,10 @@ a same-year comparison. Codes must be present after filtering by
 the given order, followed by the remaining countries in the default
 order by display name. The order is shared across groups and panels.
 Default \code{NULL} keeps the default order for all countries.}
+
+\item{label_digits}{Optional number of decimal places (0 to 15) in
+numeric labels. \code{NULL} keeps the default display. Formatting affects
+only label text and does not enable labels.}
 }
 \value{
 A standard ggplot object using \code{\link[=theme_dsi]{theme_dsi()}} or \code{\link[=theme_dsi_facet]{theme_dsi_facet()}}.

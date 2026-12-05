@@ -66,10 +66,11 @@ columns:
 \item \code{location} (chr) — the \code{SpatialDim} value (typically ISO3).
 \item \code{year_min} (int) — earliest year with data.
 \item \code{year_max} (int) — latest year with data.
-\item \code{n_obs} (int) — number of observations.
+\item \code{n_years} (int) — number of distinct known observation years.
+\item \code{n_obs} (int) — number of observations, including missing estimates.
 
 Sorted by \code{location}. Empty input or service failure returns
-an empty tibble with the same four columns.
+an empty tibble with the same five columns.
 }
 }
 \description{
@@ -79,6 +80,15 @@ year range and observation count per location. Useful for
 answering "which countries have data, and for what years?"
 before committing to a full download.
 }
+\section{Coverage status}{
+
+Printing reports the acquisition status. Inspect \code{dsir_metadata(x)$result}:
+\code{success} and \code{empty} have \code{complete = TRUE}. Only a complete query can
+establish absence within its filters. A failed request (\code{failed}) or an
+incomplete or unverifiable download (\code{incomplete}) has \code{complete = FALSE}
+and returns zero summary rows. Missing estimates still count as observations.
+}
+
 \examples{
 \donttest{
 # Year coverage of life expectancy for three countries

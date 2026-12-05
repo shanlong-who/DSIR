@@ -35,6 +35,26 @@ test_that('GHE filters and measures produce interpretable long observations', {
   expect_true(is.na(out$low[out$measure == 'death_rate']))
   expect_equal(out$value[out$measure == 'death_rate'], out$value[out$measure == 'deaths'] / out$population[1] * 1e5)
   expect_equal(ncol(ghe_clean(out)), 15L)
+  fetch <- function(...) ghe_data('PHL', year = 2023, sex = 'TOTAL', age = 'TOTAL', cause = 0, ...)
+  expect_error(fetch(keep_dimensions = TRUE), 'clean = TRUE')
+  for (keep in c(FALSE, TRUE)) {
+    httr2::with_mocked_responses(list(who_response(ghe_mock_body)),
+      direct <- fetch(clean = TRUE, keep_dimensions = keep))
+    expected <- ghe_clean(out, keep_dimensions = keep)
+    expect_s3_class(direct, 'dsir_data')
+    expect_identical(names(direct), names(expected))
+    expect_identical(lapply(direct, identity), lapply(expected, identity))
+    expect_identical(dsir_metadata(direct)$query, dsir_metadata(expected)$query)
+    expect_equal(ncol(direct), if (keep) 23L else 15L)
+    expect_equal(dsir_metadata(direct)$sources$record_count, 1)
+    expect_identical(dsir_metadata(direct)$cleaning$input_rows, 2L)
+    httr2::with_mocked_responses(list(who_response('{"@odata.count":0,"value":[]}')),
+      empty <- fetch(clean = TRUE, keep_dimensions = keep))
+    expect_s3_class(empty, 'dsir_data')
+    expect_identical(names(empty), names(expected))
+    expect_equal(nrow(empty), 0L)
+    expect_identical(dsir_metadata(empty)$result$status, 'empty')
+  }
   clean <- ghe_clean(out, keep_dimensions = TRUE)
   expect_equal(clean$dim_age, rep('TOTAL', 2))
   expect_setequal(clean$series, c('deaths', 'death_rate'))

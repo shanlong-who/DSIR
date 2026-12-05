@@ -63,7 +63,7 @@ test_that("sdg_coverage inherits the year-filter fix", {
   })
 
   expect_s3_class(out, "tbl_df")
-  expect_named(out, c("location", "series", "year_min", "year_max", "n_obs"))
+  expect_named(out, c("location", "series", "year_min", "year_max", "n_years", "n_obs"))
   expect_gt(nrow(out), 0L)
   expect_lt(as.numeric(t["elapsed"]), 30)
   expect_true(all(out$year_min >= 2010L))

@@ -43,10 +43,11 @@ A \link[tibble:tibble]{tibble} with one row per
 \item \code{series} (chr) — SDG series code.
 \item \code{year_min} (int) — earliest year with data.
 \item \code{year_max} (int) — latest year with data.
+\item \code{n_years} (int) — number of distinct known observation years.
 \item \code{n_obs} (int) — number of observations.
 
 Sorted by \code{location} then \code{series}. Empty input or service
-failure returns an empty tibble with the same five columns. Request,
+failure returns an empty tibble with the same six columns. Request,
 parsing, and incomplete-download warnings from \code{\link[=sdg_data]{sdg_data()}} are retained.
 }
 }
@@ -69,6 +70,15 @@ payload-reduction option (no \verb{$select} equivalent), so
 \code{sdg_coverage()} calls \code{\link[=sdg_data]{sdg_data()}} internally and aggregates
 the result client-side.
 }
+\section{Coverage status}{
+
+Printing reports the acquisition status. Inspect \code{dsir_metadata(x)$result}:
+\code{success} and \code{empty} have \code{complete = TRUE}. Only a complete query can
+establish absence within its filters. A failed request (\code{failed}) or an
+incomplete or unverifiable download (\code{incomplete}) has \code{complete = FALSE}
+and returns zero summary rows. Missing estimates still count as observations.
+}
+
 \examples{
 \donttest{
 # Series available for NCD mortality in China and Brazil

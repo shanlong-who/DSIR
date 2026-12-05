@@ -306,10 +306,17 @@ gho_count <- function(indicator, spatial_type = NULL, area = NULL, year_from = N
 #' * `location` (chr) — the `SpatialDim` value (typically ISO3).
 #' * `year_min` (int) — earliest year with data.
 #' * `year_max` (int) — latest year with data.
-#' * `n_obs` (int) — number of observations.
+#' * `n_years` (int) — number of distinct known observation years.
+#' * `n_obs` (int) — number of observations, including missing estimates.
 #'
 #'   Sorted by `location`. Empty input or service failure returns
-#'   an empty tibble with the same four columns.
+#'   an empty tibble with the same five columns.
+#' @section Coverage status:
+#' Printing reports the acquisition status. Inspect `dsir_metadata(x)$result`:
+#' `success` and `empty` have `complete = TRUE`. Only a complete query can
+#' establish absence within its filters. A failed request (`failed`) or an
+#' incomplete or unverifiable download (`incomplete`) has `complete = FALSE`
+#' and returns zero summary rows. Missing estimates still count as observations.
 #' @seealso [gho_data()], [gho_has_data()], [gho_count()].
 #' @export
 #'

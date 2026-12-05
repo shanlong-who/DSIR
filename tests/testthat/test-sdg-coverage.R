@@ -1,11 +1,11 @@
-test_that("sdg_coverage returns the documented 5-column shape", {
+test_that("sdg_coverage returns the documented 6-column shape", {
   skip_on_cran()
   skip_if(Sys.getenv("DSIR_RUN_LIVE_TESTS") != "true", "Live API tests require explicit opt-in")
   skip_if_offline()
 
   out <- sdg_coverage("3.4.1", area = c("156", "608"))
   expect_s3_class(out, "tbl_df")
-  expect_named(out, c("location", "series", "year_min", "year_max", "n_obs"))
+  expect_named(out, c("location", "series", "year_min", "year_max", "n_years", "n_obs"))
   expect_type(out$location, "character")
   expect_type(out$series, "character")
   expect_type(out$year_min, "integer")
@@ -63,19 +63,19 @@ test_that("sdg_coverage aggregates a multi-series pull spanning unlike pages", {
     '"value":"97","dimensions":{"Sex":"BOTHSEX"}},',
     '{"series":"SH_ACS_DTP3","geoAreaCode":"156","timePeriodStart":2016,',
     '"value":"99","dimensions":{"Sex":"BOTHSEX"}}',
-    '],"totalPages":2}'
+    '],"totalPages":2,"totalElements":3}'
   )
   page2 <- paste0(
     '{"data":[',
     '{"series":"SH_ACS_HPV","geoAreaCode":"156","timePeriodStart":2016,',
     '"value":"45","dimensions":{"Sex":"FEMALE","Age":"15Y"}}',
-    '],"totalPages":2}'
+    '],"totalPages":2,"totalElements":3}'
   )
   httr2::with_mocked_responses(
     c(mock_json(page1), mock_json(page2)),
     {
       out <- sdg_coverage("3.b.1", area = "156")
-      expect_named(out, c("location", "series", "year_min", "year_max", "n_obs"))
+      expect_named(out, c("location", "series", "year_min", "year_max", "n_years", "n_obs"))
       expect_equal(nrow(out), 2L)
       dtp3 <- out[out$series == "SH_ACS_DTP3", ]
       expect_equal(dtp3$year_min, 2015L)
@@ -99,7 +99,7 @@ test_that("sdg_coverage keeps a missing series code as NA", {
     '"value":"97"},',
     '{"series":null,"geoAreaCode":"156","timePeriodStart":2016,',
     '"value":"1"}',
-    '],"totalPages":1}'
+    '],"totalPages":1,"totalElements":2}'
   )
   httr2::with_mocked_responses(
     mock_json(page),
@@ -113,7 +113,7 @@ test_that("sdg_coverage keeps a missing series code as NA", {
   )
 })
 
-test_that("sdg_coverage returns an empty 5-col tibble on no match", {
+test_that("sdg_coverage returns an empty 6-col tibble on no match", {
   skip_on_cran()
   skip_if(Sys.getenv("DSIR_RUN_LIVE_TESTS") != "true", "Live API tests require explicit opt-in")
   skip_if_offline()
@@ -121,7 +121,7 @@ test_that("sdg_coverage returns an empty 5-col tibble on no match", {
   # "999" is not a valid M49 area code.
   out <- suppressWarnings(sdg_coverage("3.4.1", area = "999"))
   expect_s3_class(out, "tbl_df")
-  expect_named(out, c("location", "series", "year_min", "year_max", "n_obs"))
+  expect_named(out, c("location", "series", "year_min", "year_max", "n_years", "n_obs"))
   expect_equal(nrow(out), 0L)
   expect_type(out$location, "character")
   expect_type(out$series, "character")
