@@ -57,4 +57,12 @@ xMart 目录与旧版目录包含的代码和发布版本可能不同。未知�
 
 原来的标准人口对象已被替换。使用权重前，应将观测年龄归并到已发布的年龄组；本包没有提供 `0-4` 或 `85+` 内部更细的划分。来源：[WHO/HSA/DDA/GHE/2026.4，第 6 页表 1](https://cdn.who.int/media/docs/default-source/gho-documents/global-health-estimates/ghe2023_who_standard_population.pdf)。
 
+## 核对 GHO 数据是否与 WHO 官方发布一致
+
+下载国家级结核病发病率（`"MDG_0000000020"`）时，设置 `check_freshness = TRUE`。DSIR 会用 [WHO 官方结核病估计数据](https://www.who.int/teams/global-tuberculosis-programme/data) 核对国家、年份、估计值和不确定性区间的上下界。你选中的历史年份也会逐条比对。
+
+<!-- chunk:8 -->
+
+`verified` 表示所选记录与官方数据一致。 `mismatch` 表示有的国家年份缺失、多出，或数值不同。 `unverified` 表示检查未能完成，或这次请求超出支持范围。DSIR 会提示核对结果，仍返回原来所选数据源的记录。
+
 下一步：[卫生指标可视化](visualizing-indicators.html)。

@@ -38,7 +38,7 @@
   if (!inherits(x, "dsir_data")) return(x)
   out <- .dsi_data_plain(x)
   # Plain cleaner results keep acquisition and cleaning records.
-  kept <- intersect(c("schema_version", "source", "kind", "sources", "query", "result", "cleaning"), names(metadata))
+  kept <- intersect(c("schema_version", "source", "kind", "sources", "query", "result", "cleaning", "freshness"), names(metadata))
   plain <- metadata[kept]
   plain$layout <- "cleaning"
   attr(out, "dsir_metadata") <- plain

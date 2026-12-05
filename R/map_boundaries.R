@@ -80,6 +80,7 @@
 }
 
 .dsi_map_fetch_country <- function(code, source, item) {
+  cli::cli_inform("Downloading WHO ADM0 boundary for {.val {code}}.")
   query.url <- paste0(source$endpoint, "/query")
   where <- paste0("ISO_3_CODE = '", code, "'")
   ids <- .dsi_map_json(.dsi_request(query.url) %>%
@@ -202,7 +203,8 @@
   })
 }
 
-.dsi_map_write_cache <- function(record, file) {
+.dsi_map_write_cache <- function(record, file,
+                                notice = "Map boundaries were downloaded but could not be cached.") {
   tryCatch({
     dir.create(dirname(file), recursive = TRUE, showWarnings = FALSE)
     temporary <- tempfile("dsir-cache-", tmpdir = dirname(file), fileext = ".rds")
@@ -211,27 +213,31 @@
     if (!file.rename(temporary, file)) stop("Could not replace the cache file; the previous cache was retained.")
   }, error = function(e) {
     msg <- conditionMessage(e)
-    cli::cli_warn(c("Map boundaries were downloaded but could not be cached.", "x" = "{msg}"))
+    cli::cli_warn(c("{notice}", "x" = "{msg}"))
   })
   invisible(NULL)
 }
 
-.dsi_map_who_boundaries <- function(codes, download, cache_dir, refresh) {
+.dsi_map_who_boundaries <- function(codes, download, cache_dir, refresh, update_interval) {
   cache_dir <- .dsi_map_cache_dir(cache_dir)
   source <- .dsi_map_source()
   files <- file.path(cache_dir, paste0("who-adm0-", source$item_id, "-v1"), paste0(codes, ".rds"))
   records <- lapply(seq_along(codes), function(i) {
     if (refresh) NULL else .dsi_map_read_cache(files[[i]], codes[[i]], source)
   })
-  missing <- which(vapply(records, is.null, logical(1)))
-  if (length(missing)) {
-    .dsi_map_permission(download, codes[missing])
-    item <- .dsi_map_item(source)
-    for (i in missing) {
-      cli::cli_inform("Downloading WHO ADM0 boundary for {.val {codes[[i]]}}.")
-      records[[i]] <- .dsi_map_fetch_country(codes[[i]], source, item)
-      .dsi_map_write_cache(records[[i]], files[[i]])
+  if (is.null(update_interval)) {
+    missing <- which(vapply(records, is.null, logical(1)))
+    if (length(missing)) {
+      .dsi_map_permission(download, codes[missing])
+      item <- .dsi_map_item(source)
+      for (i in missing) {
+        records[[i]] <- .dsi_map_fetch_country(codes[[i]], source, item)
+        .dsi_map_write_cache(records[[i]], files[[i]])
+      }
     }
+  } else {
+    fetch <- function(codes, source, item) lapply(codes, .dsi_map_fetch_country, source = source, item = item)
+    records <- .dsi_map_auto_update(records, files, codes, source, cache_dir, update_interval, fetch)
   }
   data <- do.call(rbind, lapply(records, `[[`, "data"))
   sources <- do.call(vctrs::vec_rbind, lapply(records, function(record) {
@@ -240,6 +246,7 @@
       item_modified_at = record$item_modified_at, download_md5 = record$download_md5,
       cache_hit = record$cache_hit, license = record$license, query = list(record$query))
   }))
+  if (!is.null(update_interval)) sources$layer_data_edited_at <- .dsi_map_layer_edit_times(records)
   list(data = data, metadata = list(origin = "who_gis", key = "ISO_3_CODE",
     countries = codes, crs = sf::st_crs(data)$wkt, sources = sources,
     validation = lapply(records, `[[`, "validation")))

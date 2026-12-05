@@ -54,7 +54,7 @@ sous-groupes souhaités. Les fonctions de consultation utilisent Internet.
 | --- | --- |
 | `gho_indicators()` | Cherche des indicateurs par mot-clé. Essayez `gho_indicators(search = "measles")` et relevez le code de l’indicateur. |
 | `gho_dimensions()` | Liste les valeurs d’une dimension. Essayez `gho_dimensions("MCV2", dimension = "SpatialDimType")`. |
-| `gho_data()` | Télécharge les observations. Indiquez le code, `area` et les années. Utilisez `clean = FALSE` pour obtenir les colonnes d’origine. Le premier exemple montre comment conserver les ventilations et les détails de la source. |
+| `gho_data()` | Télécharge les observations. Indiquez le code, `area` et les années. Utilisez `clean = FALSE` pour obtenir les colonnes d’origine. Pour comparer l’incidence de la tuberculose dans le GHO aux données officielles de l’OMS, utilisez `check_freshness = TRUE`. Voir l’[exemple sur la tuberculose](ghe-xmart.html). |
 | `gho_clean()` | Met une table GHO existante au format DSIR. Utilisez `gho_clean(raw, keep_dimensions = TRUE, keep_metadata = TRUE)` pour garder les détails. |
 | `gho_has_data()` | Vérifie si la sélection contient des observations. Essayez `gho_has_data("MCV2", area = "PHL", year_from = 2024)`. Une requête échouée renvoie `NA`. |
 | `gho_count()` | Compte les observations. Essayez `gho_count("MCV2", area = "PHL")`. Plusieurs sous-groupes peuvent être comptés pour une même année. |
@@ -126,7 +126,7 @@ les noms et codes des pays. `wpro_cty`, `afro_cty`, `amro_cty`, `emro_cty`,
 | Fonction | À quoi elle sert et comment l’utiliser |
 | --- | --- |
 | `plot()` | Trace des observations DSIR. Choisissez `type = "trend"` pour une évolution ou `type = "compare", year = 2024` pour une même année. Dans une comparaison qui inclut la Chine et les Philippines, `country_order = c("CHN", "PHL")` les place en haut du graphique. Utilisez `repel = TRUE` pour espacer les étiquettes et `label_last = TRUE` pour les limiter au dernier point de chaque série. |
-| `dsir_map()` | Cartographie une estimation par pays pour une année commune. Essayez `dsir_map(mcv2, year = 2024, type = "point", download = "allow")`. Les points proviennent de la couche ADM0 de l’OMS. Les cartes nécessitent sf. Ajoutez `repel = TRUE` pour espacer les étiquettes de valeur sur les cartes de points ou de polygones avec le package facultatif ggrepel. |
+| `dsir_map()` | Cartographie une estimation par pays pour une année commune. Essayez `dsir_map(mcv2, year = 2024, type = "point", download = "allow")`. Les cartes nécessitent sf. Ajoutez `repel = TRUE` pour espacer les étiquettes avec ggrepel, ou `auto_refresh = TRUE` pour vérifier les mises à jour de la couche ADM0 de l’OMS. Voir l’[exemple de carte](visualizing-indicators.html). |
 | `theme_dsi()` | Applique le style DSIR à un graphique ggplot. Ajoutez `+ theme_dsi(base_size = 12)`. |
 | `theme_dsi_facet()` | Applique le style aux graphiques composés de panneaux. Ajoutez `+ theme_dsi_facet()` et utilisez `base_size` pour régler le texte. |
 | `ggpie()` | Crée un diagramme circulaire. Dans `ggpie(table, "category", "value")`, remplacez les deux noms par ceux de vos colonnes. `.label = FALSE` masque les étiquettes. |

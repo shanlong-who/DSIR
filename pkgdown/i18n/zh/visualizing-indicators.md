@@ -83,4 +83,12 @@ output: rmarkdown::html_document
 
 点的位置来自 WHO ADM0 图层的中心坐标。点图标签会显示国家或地区代码，有覆盖率数值时也会一并显示。地图会注明坐标获取日期，并说明 WHO GIS 最新版本未经核实。
 
+## 检查地图数据有没有更新
+
+加上 `auto_refresh = TRUE` 和 `download = "allow"`，调用 `dsir_map()` 时就可以检查 WHO ADM0。已有缓存完整且为已知的最新记录时，默认每隔 7 天，等你下次画图再查。用 `update_interval` 可以改间隔，单位是天。
+
+<!-- chunk:14 -->
+
+发现图层更新后，DSIR 只下载这张图需要的、缺失或已过期的记录，并在通过校验后保存。更新失败时，如果旧缓存足够画出完整地图，就发出警告并继续使用它。如果有地区缺少可用记录，就会报错。已知的图层编辑时间可以在 `layer_data_edited_at` 里查看。
+
 继续阅读：[WHO xMart 与全球卫生估计](ghe-xmart.html)。

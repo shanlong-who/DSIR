@@ -87,7 +87,7 @@ breakdown you need. The data functions in this section use the internet.
 | --- | --- |
 | `gho_indicators()` | Finds indicators by keyword. Try `gho_indicators(search = "measles")` and use the returned indicator code. |
 | `gho_dimensions()` | Lists available values for a dimension of an indicator. Try `gho_dimensions("MCV2", dimension = "SpatialDimType")`. |
-| `gho_data()` | Downloads observations. Supply the indicator, `area` and year range. Set `clean = FALSE` for provider columns. The first-download example above shows how to retain breakdowns and source details. |
+| `gho_data()` | Downloads observations. Supply the indicator, `area` and year range. Set `clean = FALSE` for provider columns. To compare the GHO tuberculosis incidence series with the official WHO release, use `check_freshness = TRUE`. See the [TB example](ghe-xmart.html). |
 | `gho_clean()` | Standardizes a GHO table you already have. Use `gho_clean(raw, keep_dimensions = TRUE, keep_metadata = TRUE)` to retain extra detail. |
 | `gho_has_data()` | Checks whether a selection has records. Try `gho_has_data("MCV2", area = "PHL", year_from = 2024)`. An unsuccessful request returns `NA`. |
 | `gho_count()` | Counts matching records. Try `gho_count("MCV2", area = "PHL")`. Counts can include multiple strata per year. |
@@ -159,7 +159,7 @@ dated code directories. `who_std_pop` supplies age-standardization weights.
 | Function | What it does and how to use it |
 | --- | --- |
 | `plot()` | Plots DSIR observations. Use `type = "trend"` for changes over time or `type = "compare", year = 2024` for a common year. For comparisons, `country_order = c("CHN", "PHL")` places China and the Philippines at the top when both are selected. Use `repel = TRUE` to space out value labels or `label_last = TRUE` to label trend endpoints. |
-| `dsir_map()` | Maps one estimate per country for a common year. Try `dsir_map(mcv2, year = 2024, type = "point", download = "allow")`. The point locations come from WHO ADM0. Mapping requires sf. Add `repel = TRUE` to space out value labels on point or polygon maps with the optional ggrepel package. |
+| `dsir_map()` | Maps one estimate per country for a common year. Try `dsir_map(mcv2, year = 2024, type = "point", download = "allow")`. Mapping requires sf. Add `repel = TRUE` to space out labels with ggrepel, or `auto_refresh = TRUE` to check for WHO ADM0 updates. See the [map example](visualizing-indicators.html). |
 | `theme_dsi()` | Applies the DSIR style to a ggplot. Add `+ theme_dsi(base_size = 12)` to your plot. |
 | `theme_dsi_facet()` | Styles plots split into panels. Add `+ theme_dsi_facet()` to a faceted plot. Set `base_size` to adjust text size. |
 | `ggpie()` | Makes a pie chart. Use `ggpie(table, "category", "value")` with your column names. Set `.label = FALSE` to hide slice labels. |

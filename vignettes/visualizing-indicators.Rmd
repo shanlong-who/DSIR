@@ -288,3 +288,24 @@ The points use WHO ADM0 centre coordinates. Point labels include the
 country or area code and the coverage value when available. The map
 reports the retrieval date and says that the latest WHO GIS release
 has yet to be verified.
+
+## Check for updates to the map data
+
+Add `auto_refresh = TRUE` and `download = "allow"` to let DSIR check
+the WHO ADM0 layer when you call `dsir_map()`. The default interval
+for a complete, up-to-date cache is seven days. You can change it
+with `update_interval`, in days.
+
+```{r map-auto-refresh, eval = FALSE}
+mcv2.map <- dsir_map(mcv2, year = 2024, type = "point",
+                    auto_refresh = TRUE, download = "allow")
+mcv2.map
+dsir_metadata(mcv2.map)$boundaries$sources
+```
+
+When the layer changes, DSIR downloads any missing or outdated records
+for the countries on the map. It validates the replacements before
+saving them. A failed update warns and uses the earlier cache if it
+covers the whole map. If a requested area lacks a valid record, the
+map reports an error. The layer edit time is available as
+`layer_data_edited_at` when known.

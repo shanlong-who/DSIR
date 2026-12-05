@@ -4,6 +4,12 @@ For full source, see <https://github.com/shanlong-who/DSIR>.
 
 # DSIR 0.15.2 (2026-12-02)
 
+* Add optional automatic WHO ADM0 cache updates to `dsir_map()`. Use
+  `auto_refresh = TRUE` with `download = "allow"` to check for changes.
+  Failed checks or invalid replacements retain a complete validated cache.
+* Add `check_freshness = TRUE` to `gho_data()`, initially for country-level
+  TB incidence. Compare the selected years, estimates and bounds against
+  WHO's official release and inspect the result in `dsir_metadata(x)$freshness`.
 * Add `repel = TRUE` to `dsir_map()` for value labels on point and polygon
   maps using the optional ggrepel package.
 * Add `country_order` to same-year comparisons from `plot()`. Listed ISO3

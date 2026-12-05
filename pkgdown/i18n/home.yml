@@ -175,6 +175,9 @@
 - en: Label the last estimate in each trend and move labels apart. Draw a point map using the published WHO ADM0 centre coordinates.
   zh: 为每条趋势线的最后一个估计值添加标签，并自动避让。使用 WHO 发布的 ADM0 中心经纬度绘制点图。
   fr: Étiquetez la dernière estimation de chaque série et espacez les étiquettes. Tracez une carte de points à partir des coordonnées centrales ADM0 publiées par l’OMS.
+- en: Check for updates to cached WHO map data and compare GHO tuberculosis incidence with the official WHO release. Both checks are optional.
+  zh: 可以让 DSIR 检查本地保存的 WHO 地图数据是否有更新，也可以将 GHO 结核病发病率与 WHO 官方发布逐条核对。两项检查都可按需开启。
+  fr: Vérifiez si les données cartographiques de l’OMS en cache ont été mises à jour et comparez l’incidence de la tuberculose dans le GHO aux données officielles de l’OMS. Ces deux contrôles sont facultatifs.
 - en: Build a country trend matrix
   zh: 制作国家趋势矩阵
   fr: Créer une matrice des tendances par pays

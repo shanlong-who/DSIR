@@ -159,3 +159,26 @@ age_standardize(count, population, who_std_pop$weight)
 The former object is replaced. Aggregate observed ages to the published
 groups before using its weights; no finer split of `0-4` or `85+` is supplied.
 Source: [WHO/HSA/DDA/GHE/2026.4, Table 1, page 6](https://cdn.who.int/media/docs/default-source/gho-documents/global-health-estimates/ghe2023_who_standard_population.pdf).
+
+## Check GHO data against an official release
+
+Use `check_freshness = TRUE` when downloading country-level TB incidence
+(`"MDG_0000000020"`). DSIR compares the countries, years, estimates and
+uncertainty bounds with the [official WHO tuberculosis estimates](https://www.who.int/teams/global-tuberculosis-programme/data).
+It checks the historical years you requested as well as the most recent year.
+
+```{r gho-freshness, eval = FALSE}
+tb <- gho_data("MDG_0000000020", spatial_type = "country",
+               area = c("CHN", "MNG", "PHL"), year_from = 2023,
+               year_to = 2025, backend = "legacy", check_freshness = TRUE)
+check <- dsir_metadata(tb)$freshness
+check$status
+check$missing
+check$changed
+```
+
+`verified` means the selected rows match the reference. `mismatch` means
+some country-years are missing or extra, or the values differ.
+`unverified` means DSIR could not finish the check or the request is
+outside the supported scope. The check reports what it found and returns
+the data from the selected backend.

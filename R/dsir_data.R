@@ -81,7 +81,7 @@ as_dsir_data <- function(x) {
   )
   acquisition <- attr(x, "dsir_metadata", exact = TRUE)
   if (isTRUE(acquisition$layout %in% c("retrieval", "cleaning"))) {
-    fields <- intersect(c("source", "kind", "sources", "query", "result", "cleaning"), names(acquisition))
+    fields <- intersect(c("source", "kind", "sources", "query", "result", "cleaning", "freshness"), names(acquisition))
     metadata[fields] <- acquisition[fields]
   }
   .new_dsir_data(x, metadata)
@@ -234,6 +234,7 @@ print.dsir_metadata <- function(x, ..., full = FALSE) {
   if (identical(data$kind, "count")) line("Observations", sources$record_count)
   complete <- if (isTRUE(report$complete)) "complete" else if (isFALSE(report$complete)) "incomplete"
   line("Result", paste(c(report$status, complete), collapse = ", "))
+  line("GHO freshness", data$freshness$status)
   line("Boundary source", x$boundaries$origin)
   line("Coordinate snapshot (UTC)", x$boundaries$snapshot_dates)
   if (identical(data$processing$semantics, "needs_review")) {

@@ -83,4 +83,12 @@ Ajoutez `repel = TRUE` pour espacer les étiquettes de valeur trop proches. Cett
 
 Les points utilisent les coordonnées des centres de la couche ADM0 de l’OMS. Leurs étiquettes indiquent le code du pays ou du territoire et la valeur de couverture lorsqu’elle est disponible. La carte affiche la date de récupération des coordonnées et précise que la version la plus récente du SIG de l’OMS reste à vérifier.
 
+## Vérifier les mises à jour des données cartographiques
+
+Ajoutez `auto_refresh = TRUE` et `download = "allow"` pour que DSIR vérifie la couche ADM0 de l’OMS lorsque vous appelez `dsir_map()`. Si le cache est complet et à jour, le délai entre deux contrôles est de sept jours par défaut. Vous pouvez le modifier avec `update_interval`, en jours.
+
+<!-- chunk:14 -->
+
+Si la couche a changé, DSIR télécharge les fichiers manquants ou obsolètes pour les pays de la carte et les valide avant de les enregistrer. Si la mise à jour échoue, DSIR affiche un avertissement et utilise le cache précédent s’il couvre toute la carte. Une zone sans données valides provoque une erreur. La date de modification de la couche figure dans `layer_data_edited_at` lorsqu’elle est connue.
+
 Pour poursuivre : [WHO xMart et estimations sanitaires mondiales](ghe-xmart.html).

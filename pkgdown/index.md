@@ -107,6 +107,7 @@
 <h2 id="development-roadmap">New in DSIR 0.15.2</h2>
 <p>Check country and year coverage before comparing indicators. Save and compare GHO, GHE and SDG snapshots to see what changed between extracts.</p>
 <p class="dsi-small">Label the last estimate in each trend and move labels apart. Draw a point map using the published WHO ADM0 centre coordinates.</p>
+<p class="dsi-small">Check for updates to cached WHO map data and compare GHO tuberculosis incidence with the official WHO release. Both checks are optional.</p>
 <a href="articles/country-trend-matrix.html">Build a country trend matrix <span aria-hidden="true">&rarr;</span></a>
 </section>
 <section class="dsi-developer" aria-labelledby="developer">

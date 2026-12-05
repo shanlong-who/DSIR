@@ -64,24 +64,38 @@
   })
 }
 
-.dsi_map_who_centres <- function(codes, download, cache_dir, refresh) {
+.dsi_map_fetch_centre_batches <- function(codes, source, item) {
+  # Keep request URLs short.
+  batches <- split(codes, (seq_along(codes) - 1L) %/% 80L)
+  do.call(c, unname(lapply(batches, .dsi_map_fetch_centres, source = source, item = item)))
+}
+
+.dsi_map_validate_centre_ids <- function(records) {
+  object.ids <- vapply(records, function(record) record$row$OBJECTID, numeric(1))
+  if (anyDuplicated(object.ids)) cli::cli_abort("WHO ADM0 returned duplicate centre coordinate feature identifiers.")
+}
+
+.dsi_map_who_centres <- function(codes, download, cache_dir, refresh, update_interval) {
   cache_dir <- .dsi_map_cache_dir(cache_dir)
   source <- .dsi_map_source()
   files <- file.path(cache_dir, paste0("who-adm0-centres-", source$item_id, "-v1"), paste0(codes, ".rds"))
   records <- lapply(seq_along(codes), function(i) {
     if (refresh) NULL else .dsi_map_read_centre(files[[i]], codes[[i]], source)
   })
-  missing <- which(vapply(records, is.null, logical(1)))
-  if (length(missing)) {
-    .dsi_map_permission(download, codes[missing], type = "point")
-    item <- .dsi_map_item(source)
-    # Keep request URLs short. Validate every response before refreshing any cache.
-    batches <- split(missing, (seq_along(missing) - 1L) %/% 80L)
-    for (indices in batches) records[indices] <- .dsi_map_fetch_centres(codes[indices], source, item)
+  if (is.null(update_interval)) {
+    missing <- which(vapply(records, is.null, logical(1)))
+    if (length(missing)) {
+      .dsi_map_permission(download, codes[missing], type = "point")
+      item <- .dsi_map_item(source)
+      records[missing] <- .dsi_map_fetch_centre_batches(codes[missing], source, item)
+    }
+    .dsi_map_validate_centre_ids(records)
+    for (i in missing) .dsi_map_write_cache(records[[i]], files[[i]])
+  } else {
+    records <- .dsi_map_auto_update(records, files, codes, source, cache_dir, update_interval,
+      .dsi_map_fetch_centre_batches, .dsi_map_validate_centre_ids)
+    .dsi_map_validate_centre_ids(records)
   }
-  object.ids <- vapply(records, function(record) record$row$OBJECTID, numeric(1))
-  if (anyDuplicated(object.ids)) cli::cli_abort("WHO ADM0 returned duplicate centre coordinate feature identifiers.")
-  for (i in missing) .dsi_map_write_cache(records[[i]], files[[i]])
   sources <- do.call(vctrs::vec_rbind, lapply(records, function(record) {
     row <- record$row
     tibble::tibble(iso3 = row$ISO_3_CODE, object_id = row$OBJECTID,
@@ -90,6 +104,7 @@
       retrieved_at = record$retrieved_at, item_modified_at = record$item_modified_at,
       cache_hit = record$cache_hit, license = record$license, query_url = record$query_url)
   }))
+  if (!is.null(update_interval)) sources$layer_data_edited_at <- .dsi_map_layer_edit_times(records)
   points <- sf::st_as_sf(sources[c("iso3", "longitude", "latitude")],
     coords = c("longitude", "latitude"), crs = 4326)
   # The Western Pacific display spans 88 to 219 degrees east and 48 S to 53 N.

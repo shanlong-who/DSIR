@@ -46,6 +46,11 @@
 #'   Labels are anchored at the reported centre in point maps and at a point
 #'   on the displayed polygon surface in polygon maps. Crowded maps may omit
 #'   some labels.
+#' @param auto_refresh Logical, default `FALSE`. With `download = "allow"`,
+#'   check the WHO ADM0 layer for data edits when drawing a map. Requires
+#'   downloaded WHO data and cannot be combined with `refresh = TRUE`.
+#' @param update_interval Positive number of days between checks of a complete,
+#'   up-to-date cache, default 7. Applies only when `auto_refresh = TRUE`.
 #'
 #' @return A ggplot using [theme_dsi()] and a continuous viridis scale.
 #'   Missing estimates are shown in grey. Its data is an `sf` table containing
@@ -107,9 +112,26 @@
 #' checks the returned country, coordinate system and geometry before caching.
 #' Each cache records its endpoint, query, retrieval time, item modification
 #' time, source terms and download checksum. Item modification time is not an
-#' official boundary reference date. Cache use preserves retrieval time and
-#' makes no network calls. Cached countries may have different retrieval dates;
-#' inspect the boundary records when a common snapshot is required.
+#' official boundary reference date. By default, a cache hit preserves the
+#' retrieval time and makes no network calls. Cached countries may have
+#' different retrieval dates; inspect the boundary records when a common
+#' snapshot is required.
+#'
+#' With `auto_refresh = TRUE`, DSIR checks when you call `dsir_map()` and saves
+#' the last successful check in `cache_dir`. It compares the layer's data edit timestamp
+#' with the timestamp recorded for each requested country. The WHO layer
+#' provides this signal for the whole layer. On the first automatic refresh,
+#' older cache records may need one download to establish their edit timestamp.
+#' Only requested countries with missing or outdated records are downloaded.
+#' DSIR validates all replacements and checks that the layer timestamp stayed
+#' the same during the download before writing the replacements. If the check
+#' or download fails, DSIR warns and uses the previous cache when it can draw
+#' the complete map. If any requested country lacks a valid cached record,
+#' DSIR reports an error. Drawing the map again can retry the update.
+#' With automatic refresh, `dsir_metadata(map)$boundaries$sources` includes
+#' `layer_data_edited_at` when known. This is a service edit timestamp, not
+#' an official WHO GIS release date. Point and polygon records remain separate.
+#'
 #' The GeoJSON reader uses a temporary 512 MiB feature parsing limit for
 #' WHO downloads when `OGR_GEOJSON_MAX_OBJ_SIZE` is unset. An explicit
 #' GDAL setting takes precedence.
@@ -135,7 +157,7 @@ dsir_map <- function(data, value = "value_num", country = "iso3", year = NULL,
                      boundaries = NULL, boundary_key = NULL,
                      download = c("ask", "allow", "never"), cache_dir = NULL,
                      refresh = FALSE, crs = NULL, type = c("polygon", "point"),
-                     repel = FALSE) {
+                     repel = FALSE, auto_refresh = FALSE, update_interval = 7) {
   if (!requireNamespace("sf", quietly = TRUE)) {
     cli::cli_abort("Mapping requires the optional {.pkg sf} package; install it with {.code install.packages('sf')}.")
   }
@@ -143,6 +165,16 @@ dsir_map <- function(data, value = "value_num", country = "iso3", year = NULL,
   type <- match.arg(type)
   .dsi_check_flag(refresh, "refresh")
   .dsi_check_flag(repel, "repel")
+  .dsi_check_flag(auto_refresh, "auto_refresh")
+  if (auto_refresh) {
+    if (refresh) cli::cli_abort("Choose either {.arg auto_refresh} or {.arg refresh}.")
+    if (!is.numeric(update_interval) || length(update_interval) != 1L ||
+        !is.null(dim(update_interval)) || !is.finite(update_interval) || update_interval <= 0) {
+      cli::cli_abort("{.arg update_interval} must be a positive number of days.")
+    }
+  } else {
+    update_interval <- NULL
+  }
   if (repel && !requireNamespace("ggrepel", quietly = TRUE)) {
     cli::cli_abort("{.arg repel} requires the optional {.pkg ggrepel} package; install it with {.code install.packages('ggrepel')}.")
   }
@@ -204,12 +236,19 @@ dsir_map <- function(data, value = "value_num", country = "iso3", year = NULL,
   if (is.null(boundaries)) {
     if (!is.null(boundary_key)) cli::cli_abort("{.arg boundary_key} applies only to supplied boundaries.")
     if (any(!grepl("^[A-Z]{3}$", keys))) cli::cli_abort("WHO ADM0 downloads require uppercase three-letter ISO3 keys.")
-    result <- if (type == "point") .dsi_map_who_centres(keys, download, cache_dir, refresh) else
-      .dsi_map_who_boundaries(keys, download, cache_dir, refresh)
+    if (auto_refresh && download != "allow") {
+      cli::cli_abort("{.arg auto_refresh} requires explicit permission with {.code download = 'allow'}.")
+    }
+    result <- if (type == "point") {
+      .dsi_map_who_centres(keys, download, cache_dir, refresh, update_interval)
+    } else {
+      .dsi_map_who_boundaries(keys, download, cache_dir, refresh, update_interval)
+    }
     borders <- result$data
     boundary.metadata <- result$metadata
   } else {
     if (refresh) cli::cli_abort("{.arg refresh} applies only to downloaded WHO boundaries.")
+    if (auto_refresh) cli::cli_abort("{.arg auto_refresh} applies only to downloaded WHO boundaries.")
     if (is.null(boundary_key)) boundary_key <- if (country %in% names(boundaries)) country else "ISO_3_CODE"
     borders <- .dsi_map_select_boundaries(boundaries, boundary_key, keys)
     boundary.metadata <- list(origin = "user_supplied", key = boundary_key,

@@ -57,4 +57,12 @@ Depuis DSIR 0.11.0, `who_std_pop` utilise la population standard OMS 2026. Le ta
 
 L'ancien objet est remplacé. Regroupez les âges observés selon les groupes publiés avant d'appliquer les poids. Aucun découpage plus fin de `0-4` ou de `85+` n'est fourni. Source : [WHO/HSA/DDA/GHE/2026.4, tableau 1, page 6](https://cdn.who.int/media/docs/default-source/gho-documents/global-health-estimates/ghe2023_who_standard_population.pdf).
 
+## Comparer les données GHO à une publication officielle
+
+Utilisez `check_freshness = TRUE` lorsque vous téléchargez l’incidence de la tuberculose par pays (`"MDG_0000000020"`). DSIR compare les pays, les années, les estimations et les bornes d’incertitude aux [estimations officielles de l’OMS](https://www.who.int/teams/global-tuberculosis-programme/data). Les années antérieures sélectionnées sont également vérifiées.
+
+<!-- chunk:8 -->
+
+`verified` indique que les observations sélectionnées concordent avec la référence. `mismatch` indique des observations manquantes, supplémentaires ou des valeurs différentes. `unverified` signale que la vérification n’a pas pu aboutir ou que la requête sort du périmètre pris en charge. DSIR indique le résultat et renvoie les données du service sélectionné.
+
 Étape suivante : [visualiser les indicateurs](visualizing-indicators.html).

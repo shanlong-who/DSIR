@@ -142,6 +142,8 @@ gho_indicators <- function(search = NULL, backend = NULL) {
 #'
 #' @param clean Logical. Return cleaned observations as a `dsir_data` tibble
 #'   by default. Use `FALSE` for the original observation columns.
+#' @param check_freshness Logical, default `FALSE`. Compare the selected
+#'   observations against an official WHO release where supported.
 #' @inheritParams gho_clean
 #' @return A cleaned [dsir_data][as_dsir_data] table, or the raw observation
 #'   tibble with `clean = FALSE`. Empty cleaned results have the same core schema.
@@ -154,6 +156,24 @@ gho_indicators <- function(search = NULL, backend = NULL) {
 #'   `"indicator_empty"`). The same selection metadata is attached to automatic
 #'   counts, availability, coverage, dimension and timestamp results, including
 #'   scalar results. Failed selection records the attempted xMart backend.
+#' @section Checking freshness:
+#' The optional check supports annual, unstratified country observations of
+#' TB incidence per 100,000 population (`"MDG_0000000020"`). Specify
+#' `spatial_type = "country"` or supply ISO3 area codes. DSIR finds the country
+#' estimates CSV linked from the [WHO tuberculosis data page](https://www.who.int/teams/global-tuberculosis-programme/data)
+#' and compares country and year coverage, estimates and both bounds for the
+#' requested scope, including all selected historical years. If a year bound
+#' is omitted, the check uses the available years on that side. An explicit
+#' year range must be covered by the reference for each selected country.
+#' A match describes the requested rows and the WHO release found at check time.
+#'
+#' Results use the requested or automatically selected GHO backend.
+#' Checking never switches backends, fills gaps, or compares provider
+#' timestamps. A mismatch or an unverifiable check warns and returns the
+#' original GHO result. Inspect `dsir_metadata(x)$freshness` for the status
+#' (`"verified"`, `"mismatch"`, or `"unverified"`), the reference and any
+#' missing, extra, or changed country-year rows. Unsupported indicators or
+#' filters and an unavailable official reference are reported as unverified.
 #' @seealso [gho_indicators()], [gho_dimensions()].
 #' @export
 #'
@@ -172,15 +192,22 @@ gho_indicators <- function(search = NULL, backend = NULL) {
 #' gho_data("NCDMORT3070", area = "PHL", year_from = 2020, year_to = 2021,
 #'          dimensions = list(DIM_SEX = "TOTAL"), backend = "xmart")
 #' }
+#' \dontrun{
+#' tb <- gho_data("MDG_0000000020", spatial_type = "country", area = "MNG",
+#'                year_from = 2023, backend = "legacy", check_freshness = TRUE)
+#' dsir_metadata(tb)$freshness
+#' }
 #' @inheritSection dsir_metadata Retrieval metadata
 gho_data <- function(indicator, spatial_type = NULL, area = NULL, year_from = NULL,
                      year_to = NULL, dim1 = NULL, dim2 = NULL, dim3 = NULL,
                      dimensions = NULL, backend = NULL, clean = TRUE,
-                     keep_dimensions = FALSE, keep_metadata = FALSE) {
+                     keep_dimensions = FALSE, keep_metadata = FALSE, check_freshness = FALSE) {
   .dsi_check_clean_options(clean, keep_dimensions, keep_metadata)
+  .dsi_check_flag(check_freshness, "check_freshness")
   data <- .who_gho("data", indicator = indicator, spatial_type = spatial_type,
     area = area, year_from = year_from, year_to = year_to, dim1 = dim1,
     dim2 = dim2, dim3 = dim3, dimensions = dimensions, backend = backend)
+  if (check_freshness) data <- .dsi_gho_check_freshness(data)
   if (clean) gho_clean(data, keep_dimensions, keep_metadata) else data
 }
 
