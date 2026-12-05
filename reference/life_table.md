@@ -41,7 +41,8 @@ life_table(
 
   Optional numeric vector overriding the default person-years
   assumptions, the same length as `age`. `NA` elements fall back to the
-  defaults.
+  defaults. Supplied values must be finite and non-negative. In a closed
+  interval, the value cannot exceed the interval width.
 
 - radix:
 

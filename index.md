@@ -137,16 +137,15 @@ by WHO.
 
 Package updates
 
-## New in DSIR 0.15.2
+## New in DSIR 0.15.3
 
-Check country and year coverage before comparing indicators. Save and
-compare GHO, GHE and SDG snapshots to see what changed between extracts.
+Life tables now check custom age-interval assumptions. Age
+standardization warns when missing groups change the weights, and
+weighted geometric means ignore zero-weight values after missing-value
+handling.
 
-Label the last estimate in each trend and move labels apart. Draw a
-point map using the published WHO ADM0 centre coordinates.
-
-Check for updates to cached WHO map data and compare GHO tuberculosis
-incidence with the official WHO release. Both checks are optional.
+Clean GHE data again while keeping the original cleaning record. Print a
+snapshot comparison to see how many rows were added, removed or changed.
 
 [Build a country trend matrix
 →](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.md)
@@ -167,14 +166,14 @@ Start with the package
 
 ## Getting started
 
-Install DSIR 0.15.2 from GitHub or version 0.15.0 from CRAN.
+Install DSIR 0.15.3 from GitHub or version 0.15.0 from CRAN.
 
 ``` r
 
 # CRAN version 0.15.0
 install.packages("DSIR")
 
-# GitHub version 0.15.2
+# GitHub version 0.15.3
 # install.packages("remotes")
 # remotes::install_github("shanlong-who/DSIR")
 

@@ -37,7 +37,7 @@ coverage values).">
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -109,7 +109,9 @@ coverage values).</p>
 <dl>
 <dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a>
 </dt>
-<dd><p>A numeric vector. Zeros produce a result of <code>0</code>.
+<dd><p>A numeric vector. After missing-value handling, only values
+with positive weight contribute. They must be finite. A contributing
+zero produces a result of <code>0</code> for non-negative input.
 Negative values produce <code>NaN</code> with a warning, since the
 geometric mean is undefined for negative numbers.</p></dd>
 
@@ -117,7 +119,7 @@ geometric mean is undefined for negative numbers.</p></dd>
 <dt id="arg-w">w<a class="anchor" aria-label="anchor" href="#arg-w"></a>
 </dt>
 <dd><p>Optional numeric vector of weights, the same length as
-<code>x</code>. Must be non-negative. If <code>NULL</code> (default), the unweighted
+<code>x</code>. Non-missing weights must be finite and non-negative. If <code>NULL</code> (default), the unweighted
 geometric mean is returned.</p></dd>
 
 
@@ -134,7 +136,7 @@ provided) be removed before computation? Default <code>TRUE</code>.</p></dd>
     <p>A numeric scalar. Returns <code>NA_real_</code> when the input is
 empty, when it is entirely <code>NA</code>, or when <code>na.rm = FALSE</code> and
 any element is <code>NA</code>. Returns <code>NaN</code> with a warning when <code>x</code>
-contains negative values, or when all weights are zero.</p>
+contains contributing negative values, or when all weights are zero.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a>

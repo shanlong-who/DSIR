@@ -35,7 +35,7 @@ unit, preventing information loss when combining multiple measures.">
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -106,7 +106,9 @@ unit, preventing information loss when combining multiple measures.</p>
 <dl>
 <dt id="arg-df">df<a class="anchor" aria-label="anchor" href="#arg-df"></a>
 </dt>
-<dd><p>A data frame from <code><a href="ghe_data.html">ghe_data()</a></code>.</p></dd>
+<dd><p>A data frame from <code><a href="ghe_data.html">ghe_data()</a></code> or an already cleaned GHE
+table. Cleaning again preserves existing columns and cleaning records.
+To recover discarded fields, clean the original observations.</p></dd>
 
 
 <dt id="arg-keep-dimensions">keep_dimensions<a class="anchor" aria-label="anchor" href="#arg-keep-dimensions"></a>

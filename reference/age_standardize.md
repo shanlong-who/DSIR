@@ -56,7 +56,10 @@ age_standardize(
 
   Logical. Drop age groups with a missing `count`, `pop`, or `stdpop`
   before computing? Default `TRUE`. When `FALSE`, any missing value
-  makes the result `NA`.
+  makes the result `NA`. Infinite inputs are invalid. When a rate uses
+  only part of the standard population, a warning reports the retained
+  share if all weights are known. Age groups omitted from all three
+  vectors cannot be detected.
 
 ## Value
 

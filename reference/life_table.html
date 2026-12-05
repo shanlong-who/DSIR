@@ -33,7 +33,7 @@ age group is always treated as open-ended.">
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -131,7 +131,8 @@ Only used for the default infant and child <code>ax</code> (see Details).</p></d
 </dt>
 <dd><p>Optional numeric vector overriding the default person-years
 assumptions, the same length as <code>age</code>. <code>NA</code> elements fall back to
-the defaults.</p></dd>
+the defaults. Supplied values must be finite and non-negative. In
+a closed interval, the value cannot exceed the interval width.</p></dd>
 
 
 <dt id="arg-radix">radix<a class="anchor" aria-label="anchor" href="#arg-radix"></a>

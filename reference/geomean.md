@@ -15,15 +15,17 @@ geomean(x, w = NULL, na.rm = TRUE)
 
 - x:
 
-  A numeric vector. Zeros produce a result of `0`. Negative values
+  A numeric vector. After missing-value handling, only values with
+  positive weight contribute. They must be finite. A contributing zero
+  produces a result of `0` for non-negative input. Negative values
   produce `NaN` with a warning, since the geometric mean is undefined
   for negative numbers.
 
 - w:
 
-  Optional numeric vector of weights, the same length as `x`. Must be
-  non-negative. If `NULL` (default), the unweighted geometric mean is
-  returned.
+  Optional numeric vector of weights, the same length as `x`.
+  Non-missing weights must be finite and non-negative. If `NULL`
+  (default), the unweighted geometric mean is returned.
 
 - na.rm:
 
@@ -34,8 +36,8 @@ geomean(x, w = NULL, na.rm = TRUE)
 
 A numeric scalar. Returns `NA_real_` when the input is empty, when it is
 entirely `NA`, or when `na.rm = FALSE` and any element is `NA`. Returns
-`NaN` with a warning when `x` contains negative values, or when all
-weights are zero.
+`NaN` with a warning when `x` contains contributing negative values, or
+when all weights are zero.
 
 ## Details
 

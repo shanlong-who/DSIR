@@ -25,7 +25,7 @@ Documentation: <https://shanlong-who.github.io/DSIR/>
 
 ## Installation
 
-DSIR 0.15.2 is available from
+DSIR 0.15.3 is available from
 [GitHub](https://github.com/shanlong-who/DSIR). The current
 [CRAN](https://CRAN.R-project.org/package=DSIR) version is 0.15.0.
 
@@ -34,7 +34,7 @@ DSIR 0.15.2 is available from
 # Current CRAN release
 install.packages("DSIR")
 
-# GitHub version 0.15.2
+# GitHub version 0.15.3
 # install.packages("remotes")
 # remotes::install_github("shanlong-who/DSIR")
 ```

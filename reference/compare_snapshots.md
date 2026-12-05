@@ -36,7 +36,8 @@ compare_snapshots(old, new, fields = NULL, tolerance = 0)
 
 ## Value
 
-A list, classed `dsir_snapshot_comparison`, containing:
+A list, classed `dsir_snapshot_comparison`. Printing displays change
+counts. The underlying list contains:
 
 - summary:
 

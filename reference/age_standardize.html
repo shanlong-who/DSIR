@@ -37,7 +37,7 @@ time periods) become comparable.">
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -157,7 +157,10 @@ Default <code>0.95</code>.</p></dd>
 </dt>
 <dd><p>Logical. Drop age groups with a missing <code>count</code>, <code>pop</code>, or
 <code>stdpop</code> before computing? Default <code>TRUE</code>. When <code>FALSE</code>, any missing
-value makes the result <code>NA</code>.</p></dd>
+value makes the result <code>NA</code>. Infinite inputs are invalid. When a rate
+uses only part of the standard population, a warning reports the
+retained share if all weights are known. Age groups omitted from all
+three vectors cannot be detected.</p></dd>
 
 </dl>
 </div>

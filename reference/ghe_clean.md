@@ -20,7 +20,10 @@ ghe_clean(df, keep_dimensions = FALSE, output = c("dsir_data", "tibble"))
 - df:
 
   A data frame from
-  [`ghe_data()`](https://shanlong-who.github.io/DSIR/reference/ghe_data.md).
+  [`ghe_data()`](https://shanlong-who.github.io/DSIR/reference/ghe_data.md)
+  or an already cleaned GHE table. Cleaning again preserves existing
+  columns and cleaning records. To recover discarded fields, clean the
+  original observations.
 
 - keep_dimensions:
 
