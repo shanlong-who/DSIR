@@ -20,7 +20,8 @@ plot(
   interval = FALSE,
   repel = FALSE,
   label_last = FALSE,
-  country_order = NULL
+  country_order = NULL,
+  label_digits = NULL
 )
 ```
 
@@ -98,6 +99,12 @@ plot(
   followed by the remaining countries in the default order by display
   name. The order is shared across groups and panels. Default `NULL`
   keeps the default order for all countries.
+
+- label_digits:
+
+  Optional number of decimal places (0 to 15) in numeric labels. `NULL`
+  keeps the default display. Formatting affects only label text and does
+  not enable labels.
 
 ## Value
 

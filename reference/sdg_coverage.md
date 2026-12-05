@@ -67,10 +67,12 @@ row per `(location, series)` and columns:
 
 - `year_max` (int) — latest year with data.
 
+- `n_years` (int) — number of distinct known observation years.
+
 - `n_obs` (int) — number of observations.
 
   Sorted by `location` then `series`. Empty input or service failure
-  returns an empty tibble with the same five columns. Request, parsing,
+  returns an empty tibble with the same six columns. Request, parsing,
   and incomplete-download warnings from
   [`sdg_data()`](https://shanlong-who.github.io/DSIR/reference/sdg_data.md)
   are retained.
@@ -85,6 +87,15 @@ SDG API also offers no payload-reduction option (no `$select`
 equivalent), so `sdg_coverage()` calls
 [`sdg_data()`](https://shanlong-who.github.io/DSIR/reference/sdg_data.md)
 internally and aggregates the result client-side.
+
+## Coverage status
+
+Printing reports the acquisition status. Inspect
+`dsir_metadata(x)$result`: `success` and `empty` have `complete = TRUE`.
+Only a complete query can establish absence within its filters. A failed
+request (`failed`) or an incomplete or unverifiable download
+(`incomplete`) has `complete = FALSE` and returns zero summary rows.
+Missing estimates still count as observations.
 
 ## See also
 

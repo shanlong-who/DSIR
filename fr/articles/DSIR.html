@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Premiers pas avec DSIR</h1>
             
       
-      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/v0.15.3/vignettes/DSIR.Rmd" class="external-link"><code>vignettes/DSIR.Rmd</code></a></small>
+      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/DSIR.Rmd" class="external-link"><code>vignettes/DSIR.Rmd</code></a></small>
       <div class="d-none name"><code>DSIR.Rmd</code></div>
     </div>
 
@@ -682,20 +682,14 @@ chacune avec sa propre couverture géographique et temporelle. L’exemple
 <code>"3.b.1"</code> comporte quatre séries de vaccination : DTP3, MCV2,
 PCV3 et HPV. Les vaccins plus récents ont une couverture temporelle plus
 courte que DTP3.</p>
-<p><code><a href="../../reference/sdg_coverage.html" hreflang="en">sdg_coverage()</a></code> résume les années et le nombre
-d’observations par <code>(location, series)</code>, afin d’examiner les
-séries disponibles avant de choisir l’analyse.</p>
+<p><code><a href="../../reference/sdg_coverage.html" hreflang="en">sdg_coverage()</a></code> résume les années distinctes et les
+observations par <code>(location, series)</code>. Seuls les
+téléchargements complets produisent un résumé. Consultez le statut
+affiché ou les métadonnées.</p>
 <div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../../reference/sdg_coverage.html" hreflang="en">sdg_coverage</a></span><span class="op">(</span><span class="st">"3.b.1"</span>, area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"156"</span>, <span class="st">"608"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   location series      year_min year_max n_obs</span></span>
-<span><span class="co">#&gt; 1 156      SH_ACS_DTP3     2000     2023    24</span></span>
-<span><span class="co">#&gt; 2 156      SH_ACS_HPV      2018     2023     6</span></span>
-<span><span class="co">#&gt; 3 156      SH_ACS_MCV2     2000     2023    24</span></span>
-<span><span class="co">#&gt; 4 156      SH_ACS_PCV3     2017     2023     7</span></span>
-<span><span class="co">#&gt; 5 608      SH_ACS_DTP3     2000     2023    24</span></span>
-<span><span class="co">#&gt; 6 608      SH_ACS_HPV      2017     2023     7</span></span>
-<span><span class="co">#&gt; 7 608      SH_ACS_MCV2     2000     2023    24</span></span>
-<span><span class="co">#&gt; 8 608      SH_ACS_PCV3     2014     2023    10</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">coverage</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/sdg_coverage.html" hreflang="en">sdg_coverage</a></span><span class="op">(</span><span class="st">"3.b.1"</span>, area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"156"</span>, <span class="st">"608"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">coverage</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../../reference/dsir_metadata.html" hreflang="en">dsir_metadata</a></span><span class="op">(</span><span class="va">coverage</span><span class="op">)</span><span class="op">$</span><span class="va">result</span></span></code></pre></div>
 <p>DSIR ne fournit pas d’équivalents ODD de <code><a href="../../reference/gho_has_data.html" hreflang="en">gho_has_data()</a></code>
 et <code><a href="../../reference/gho_count.html" hreflang="en">gho_count()</a></code>. Sa conception privilégie l’examen des
 séries et de leur couverture avec <code><a href="../../reference/sdg_coverage.html" hreflang="en">sdg_coverage()</a></code>, plutôt

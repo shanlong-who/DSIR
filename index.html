@@ -39,7 +39,7 @@ reusable charts and tables for public health reporting.
 
     <a class="navbar-brand me-2" href="index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -273,13 +273,13 @@ These are potential uses of the package, not claims of official adoption by WHO.
 Package updates
 </p>
 <h2 id="development-roadmap">
-New in DSIR 0.15.3
+New in DSIR 0.16.0
 </h2>
 <p>
-Life tables now check custom age-interval assumptions. Age standardization warns when missing groups change the weights, and weighted geometric means ignore zero-weight values after missing-value handling.
+Coverage tables show how many years were observed and whether the query finished. Incomplete downloads return no summary.
 </p>
 <p class="dsi-small">
-Clean GHE data again while keeping the original cleaning record. Print a snapshot comparison to see how many rows were added, removed or changed.
+Request cleaned GHE data directly and choose the decimal places for numeric labels in plots and maps.
 </p>
 <a href="articles/country-trend-matrix.html">Build a country trend matrix <span aria-hidden="true">→</span></a>
 </section><section class="dsi-developer" aria-labelledby="developer"><p class="dsi-eyebrow">
@@ -305,14 +305,14 @@ Start with the package
 Getting started
 </h2>
 <p>
-Install DSIR 0.15.3 from GitHub or version 0.15.0 from CRAN.
+Install DSIR 0.16.0 from GitHub or version 0.15.0 from CRAN.
 </p>
 <div class="dsi-install" aria-label="R installation commands">
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># CRAN version 0.15.0</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># GitHub version 0.15.3</span></span>
+<span><span class="co"># GitHub version 0.16.0</span></span>
 <span><span class="co"># install.packages("remotes")</span></span>
 <span><span class="co"># remotes::install_github("shanlong-who/DSIR")</span></span>
 <span></span>

@@ -54,6 +54,15 @@ ghe_coverage(
 A tibble with `location`, `year_min`, `year_max`, `n_years`, and
 `n_obs`. Empty selections or failures return the same typed schema.
 
+## Coverage status
+
+Printing reports the acquisition status. Inspect
+`dsir_metadata(x)$result`: `success` and `empty` have `complete = TRUE`.
+Only a complete query can establish absence within its filters. A failed
+request (`failed`) or an incomplete or unverifiable download
+(`incomplete`) has `complete = FALSE` and returns zero summary rows.
+Missing estimates still count as observations.
+
 ## Examples
 
 ``` r

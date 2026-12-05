@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>DSIR 入门与函数指南</h1>
             
       
-      <small class="dont-index">来源： <a href="https://github.com/shanlong-who/DSIR/blob/v0.15.3/vignettes/function-guide.Rmd" class="external-link"><code>vignettes/function-guide.Rmd</code></a></small>
+      <small class="dont-index">来源： <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/function-guide.Rmd" class="external-link"><code>vignettes/function-guide.Rmd</code></a></small>
       <div class="d-none name"><code>function-guide.Rmd</code></div>
     </div>
 
@@ -189,7 +189,7 @@ Plots（绘图）窗口。</p>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">mcv2</span>, type <span class="op">=</span> <span class="st">"trend"</span>, label_last <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p>想查函数的完整用法，可以在控制台输入 <code><a href="../../reference/gho_data.html" hreflang="en">?gho_data</a></code>。如果 R
 提示找不到 DSIR 的函数，先运行 <code><a href="https://github.com/shanlong-who/DSIR" class="external-link">library(DSIR)</a></code>，再用
-<code>packageVersion("DSIR")</code> 查看版本。下文以 0.15.3
+<code>packageVersion("DSIR")</code> 查看版本。下文以 0.16.0
 为例。要把多个国家和指标整理成报告，可接着读<a href="country-trend-matrix.html">国家趋势矩阵教程</a>。</p>
 </div>
 <div class="section level2">
@@ -243,7 +243,7 @@ Plots（绘图）窗口。</p>
 </tr>
 <tr class="odd">
 <td><code><a href="../../reference/gho_coverage.html" hreflang="en">gho_coverage()</a></code></td>
-<td>按地区列出最早年份、最晚年份和记录数。例如
+<td>按地区列出年份范围、实际年份数和记录数。下载不完整时不返回汇总。例如
 <code>gho_coverage("MCV2", area = c("PHL", "LAO"))</code>。</td>
 </tr>
 <tr class="even">
@@ -282,7 +282,8 @@ Plots（绘图）窗口。</p>
 </tr>
 <tr class="odd">
 <td><code><a href="../../reference/ghe_data.html" hreflang="en">ghe_data()</a></code></td>
-<td>下载估计值。例如
+<td>默认下载 GHE 长表。<code>clean = TRUE</code> 返回 DSIR 表，加上
+<code>keep_dimensions = TRUE</code> 可保留单位、人口等字段。例如
 <code>ghe_data("PHL", year = 2021, sex = "TOTAL", age = "TOTAL", cause = 0, measure = "deaths")</code>。死因代码
 0 表示全死因。</td>
 </tr>

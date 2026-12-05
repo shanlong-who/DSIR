@@ -41,7 +41,7 @@ committing to a downstream analysis.">
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -87,7 +87,7 @@ committing to a downstream analysis.">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Explore Series Coverage of an SDG Indicator</h1>
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.15.3/R/sdg_coverage.R" class="external-link"><code>R/sdg_coverage.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/R/sdg_coverage.R" class="external-link"><code>R/sdg_coverage.R</code></a></small>
       <div class="d-none name"><code>sdg_coverage.Rd</code></div>
     </div>
 
@@ -167,10 +167,11 @@ years or a single population group.</p></dd>
 <li><p><code>series</code> (chr) — SDG series code.</p></li>
 <li><p><code>year_min</code> (int) — earliest year with data.</p></li>
 <li><p><code>year_max</code> (int) — latest year with data.</p></li>
+<li><p><code>n_years</code> (int) — number of distinct known observation years.</p></li>
 <li>
 <p><code>n_obs</code> (int) — number of observations.</p>
 <p>Sorted by <code>location</code> then <code>series</code>. Empty input or service
-failure returns an empty tibble with the same five columns. Request,
+failure returns an empty tibble with the same six columns. Request,
 parsing, and incomplete-download warnings from <code><a href="sdg_data.html">sdg_data()</a></code> are retained.</p>
 </li>
 </ul>
@@ -186,6 +187,17 @@ intentionally not provided. The SDG API also offers no
 payload-reduction option (no <code>$select</code> equivalent), so
 <code>sdg_coverage()</code> calls <code><a href="sdg_data.html">sdg_data()</a></code> internally and aggregates
 the result client-side.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="coverage-status">Coverage status<a class="anchor" aria-label="anchor" href="#coverage-status"></a>
+</h2>
+
+
+<p>Printing reports the acquisition status. Inspect <code>dsir_metadata(x)$result</code>:
+<code>success</code> and <code>empty</code> have <code>complete = TRUE</code>. Only a complete query can
+establish absence within its filters. A failed request (<code>failed</code>) or an
+incomplete or unverifiable download (<code>incomplete</code>) has <code>complete = FALSE</code>
+and returns zero summary rows. Missing estimates still count as observations.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a>

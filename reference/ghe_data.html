@@ -33,7 +33,7 @@ measure and country/year/sex/age/cause combination. Filters run server-side.">
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -79,7 +79,7 @@ measure and country/year/sex/age/cause combination. Filters run server-side.">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Fetch WHO Global Health Estimates</h1>
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.15.3/R/ghe.R" class="external-link"><code>R/ghe.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/R/ghe.R" class="external-link"><code>R/ghe.R</code></a></small>
       <div class="d-none name"><code>ghe_data.Rd</code></div>
     </div>
 
@@ -100,7 +100,9 @@ measure and country/year/sex/age/cause combination. Filters run server-side.</p>
 <span>  sex <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  age <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  cause <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  measure <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  measure <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  clean <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  keep_dimensions <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -149,12 +151,25 @@ Code <code>0</code> is all causes. Hierarchy totals overlap with their component
 <code>deaths_percent</code>, <code>yld_percent</code>, <code>daly_percent</code>. <code>NULL</code> returns all
 supported measures, including missing values.</p></dd>
 
+
+<dt id="arg-clean">clean<a class="anchor" aria-label="anchor" href="#arg-clean"></a>
+</dt>
+<dd><p>Logical. Return a cleaned <code>dsir_data</code> table? Default
+<code>FALSE</code> returns the original GHE long table.</p></dd>
+
+
+<dt id="arg-keep-dimensions">keep_dimensions<a class="anchor" aria-label="anchor" href="#arg-keep-dimensions"></a>
+</dt>
+<dd><p>Logical. With <code>clean = TRUE</code>, append the eight
+fields documented in <code><a href="ghe_clean.html">ghe_clean()</a></code>. Requires cleaning when <code>TRUE</code>.</p></dd>
+
 </dl>
 </div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a>
 </h2>
-    <p>A tibble with <code>iso3</code>, <code>location_name</code>, <code>year</code>, <code>sex</code>, <code>age</code>,
+    <p>With cleaning enabled, the 15-column unified schema or 23 columns
+with retained dimensions. By default, a tibble with <code>iso3</code>, <code>location_name</code>, <code>year</code>, <code>sex</code>, <code>age</code>,
 <code>cause_code</code>, <code>cause_name</code>, <code>measure</code>, <code>value</code>, <code>low</code>, <code>high</code>,
 <code>population</code>, <code>unit</code>, <code>level</code>, <code>cause_group</code>, and <code>rankable</code>.
 A <code>who_provenance</code> attribute records the backend, table and retrieval.</p>

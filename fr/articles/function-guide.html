@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Premiers pas et guide des fonctions DSIR</h1>
             
       
-      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/v0.15.3/vignettes/function-guide.Rmd" class="external-link"><code>vignettes/function-guide.Rmd</code></a></small>
+      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/function-guide.Rmd" class="external-link"><code>vignettes/function-guide.Rmd</code></a></small>
       <div class="d-none name"><code>function-guide.Rmd</code></div>
     </div>
 
@@ -198,7 +198,7 @@ définissent les années à télécharger.</li>
 complète. Si R ne trouve pas une fonction DSIR, lancez
 <code><a href="https://github.com/shanlong-who/DSIR" class="external-link">library(DSIR)</a></code> et vérifiez la version avec
 <code>packageVersion("DSIR")</code>. Les exemples utilisent la version
-0.15.3. Pour préparer un rapport, consultez le <a href="country-trend-matrix.html">tutoriel sur la matrice des tendances
+0.16.0. Pour préparer un rapport, consultez le <a href="country-trend-matrix.html">tutoriel sur la matrice des tendances
 par pays</a>.</p>
 </div>
 <div class="section level2">
@@ -257,8 +257,9 @@ peuvent être comptés pour une même année.</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../../reference/gho_coverage.html" hreflang="en">gho_coverage()</a></code></td>
-<td>Affiche les premières et dernières années ainsi que le nombre
-d’observations par zone. Essayez
+<td>Indique la période, le nombre d’années distinctes et le nombre
+d’observations par zone. Un téléchargement incomplet ne produit aucun
+résumé. Essayez
 <code>gho_coverage("MCV2", area = c("PHL", "LAO"))</code>.</td>
 </tr>
 <tr class="even">
@@ -301,7 +302,9 @@ disponibles.</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../../reference/ghe_data.html" hreflang="en">ghe_data()</a></code></td>
-<td>Télécharge des estimations. Essayez
+<td>Télécharge la table GHE. Utilisez <code>clean = TRUE</code> pour une
+table DSIR et ajoutez <code>keep_dimensions = TRUE</code> pour conserver
+les unités et la population. Essayez
 <code>ghe_data("PHL", year = 2021, sex = "TOTAL", age = "TOTAL", cause = 0, measure = "deaths")</code>.
 Le code 0 désigne toutes les causes.</td>
 </tr>

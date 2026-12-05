@@ -31,7 +31,7 @@ dsir_data object. All checks and plotting are offline.">
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -77,7 +77,7 @@ dsir_data object. All checks and plotting are offline.">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Plot a Cleaned DSIR Indicator</h1>
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.15.3/R/dsir_plot.R" class="external-link"><code>R/dsir_plot.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/R/dsir_plot.R" class="external-link"><code>R/dsir_plot.R</code></a></small>
       <div class="d-none name"><code>plot.dsir_data.Rd</code></div>
     </div>
 
@@ -102,7 +102,8 @@ dsir_data object. All checks and plotting are offline.">
 <span>  interval <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  repel <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  label_last <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  country_order <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  country_order <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  label_digits <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -192,6 +193,13 @@ a same-year comparison. Codes must be present after filtering by
 the given order, followed by the remaining countries in the default
 order by display name. The order is shared across groups and panels.
 Default <code>NULL</code> keeps the default order for all countries.</p></dd>
+
+
+<dt id="arg-label-digits">label_digits<a class="anchor" aria-label="anchor" href="#arg-label-digits"></a>
+</dt>
+<dd><p>Optional number of decimal places (0 to 15) in
+numeric labels. <code>NULL</code> keeps the default display. Formatting affects
+only label text and does not enable labels.</p></dd>
 
 </dl>
 </div>

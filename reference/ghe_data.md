@@ -16,7 +16,9 @@ ghe_data(
   sex = NULL,
   age = NULL,
   cause = NULL,
-  measure = NULL
+  measure = NULL,
+  clean = FALSE,
+  keep_dimensions = FALSE
 )
 ```
 
@@ -60,12 +62,25 @@ ghe_data(
   `yld_percent`, `daly_percent`. `NULL` returns all supported measures,
   including missing values.
 
+- clean:
+
+  Logical. Return a cleaned `dsir_data` table? Default `FALSE` returns
+  the original GHE long table.
+
+- keep_dimensions:
+
+  Logical. With `clean = TRUE`, append the eight fields documented in
+  [`ghe_clean()`](https://shanlong-who.github.io/DSIR/reference/ghe_clean.md).
+  Requires cleaning when `TRUE`.
+
 ## Value
 
-A tibble with `iso3`, `location_name`, `year`, `sex`, `age`,
-`cause_code`, `cause_name`, `measure`, `value`, `low`, `high`,
-`population`, `unit`, `level`, `cause_group`, and `rankable`. A
-`who_provenance` attribute records the backend, table and retrieval.
+With cleaning enabled, the 15-column unified schema or 23 columns with
+retained dimensions. By default, a tibble with `iso3`, `location_name`,
+`year`, `sex`, `age`, `cause_code`, `cause_name`, `measure`, `value`,
+`low`, `high`, `population`, `unit`, `level`, `cause_group`, and
+`rankable`. A `who_provenance` attribute records the backend, table and
+retrieval.
 
 ## Details
 

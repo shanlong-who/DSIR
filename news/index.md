@@ -1,5 +1,22 @@
 # Changelog
 
+## DSIR 0.16.0 (2026-12-05)
+
+- Coverage tables for GHO, GHE and SDG report distinct observed years,
+  retain acquisition metadata and print the query outcome. Only complete
+  downloads produce summaries. SDG groups each area and series
+  separately.
+- Add optional cleaning to
+  [`ghe_data()`](https://shanlong-who.github.io/DSIR/reference/ghe_data.md).
+  The default returns its original 16-column long table. With
+  `clean = TRUE`, return 15 core columns or 23 columns with
+  `keep_dimensions = TRUE`.
+- Set `label_digits` in
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for DSIR data
+  or in
+  [`dsir_map()`](https://shanlong-who.github.io/DSIR/reference/dsir_map.md)
+  to format numeric labels without changing the estimates or scales.
+
 ## DSIR 0.15.3 (2026-12-05)
 
 - Validate custom life-table `ax` values against the age interval.

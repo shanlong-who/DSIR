@@ -37,7 +37,7 @@ before committing to a full download.">
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -83,7 +83,7 @@ before committing to a full download.">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Summarise Per-Location Data Coverage of a GHO Indicator</h1>
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.15.3/R/gho.R" class="external-link"><code>R/gho.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/R/gho.R" class="external-link"><code>R/gho.R</code></a></small>
       <div class="d-none name"><code>gho_coverage.Rd</code></div>
     </div>
 
@@ -193,13 +193,25 @@ columns:</p>
 <li><p><code>location</code> (chr) — the <code>SpatialDim</code> value (typically ISO3).</p></li>
 <li><p><code>year_min</code> (int) — earliest year with data.</p></li>
 <li><p><code>year_max</code> (int) — latest year with data.</p></li>
+<li><p><code>n_years</code> (int) — number of distinct known observation years.</p></li>
 <li>
-<p><code>n_obs</code> (int) — number of observations.</p>
+<p><code>n_obs</code> (int) — number of observations, including missing estimates.</p>
 <p>Sorted by <code>location</code>. Empty input or service failure returns
-an empty tibble with the same four columns.</p>
+an empty tibble with the same five columns.</p>
 </li>
 </ul>
 </div>
+    <div class="section level2">
+    <h2 id="coverage-status">Coverage status<a class="anchor" aria-label="anchor" href="#coverage-status"></a>
+</h2>
+
+
+<p>Printing reports the acquisition status. Inspect <code>dsir_metadata(x)$result</code>:
+<code>success</code> and <code>empty</code> have <code>complete = TRUE</code>. Only a complete query can
+establish absence within its filters. A failed request (<code>failed</code>) or an
+incomplete or unverifiable download (<code>incomplete</code>) has <code>complete = FALSE</code>
+and returns zero summary rows. Missing estimates still count as observations.</p>
+    </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a>
 </h2>

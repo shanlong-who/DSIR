@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>DSIR function guide for beginners</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.15.3/vignettes/function-guide.Rmd" class="external-link"><code>vignettes/function-guide.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/function-guide.Rmd" class="external-link"><code>vignettes/function-guide.Rmd</code></a></small>
       <div class="d-none name"><code>function-guide.Rmd</code></div>
     </div>
 
@@ -198,7 +198,7 @@ range.</li>
 that function. If R cannot find a DSIR function, run
 <code><a href="https://github.com/shanlong-who/DSIR" class="external-link">library(DSIR)</a></code> and check
 <code>packageVersion("DSIR")</code>. The examples below use version
-0.15.3. For a full reporting workflow, see the <a href="country-trend-matrix.html">country trend matrix tutorial</a>.</p>
+0.16.0. For a full reporting workflow, see the <a href="country-trend-matrix.html">country trend matrix tutorial</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="find-and-download-who-gho-data">Find and download WHO GHO data<a class="anchor" aria-label="anchor" href="#find-and-download-who-gho-data"></a>
@@ -255,8 +255,9 @@ multiple strata per year.</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../reference/gho_coverage.html">gho_coverage()</a></code></td>
-<td>Gives the first and last available year and record count by area.
-Try <code>gho_coverage("MCV2", area = c("PHL", "LAO"))</code>.</td>
+<td>Shows the year range, distinct years and records by area. Incomplete
+downloads return no summary. Try
+<code>gho_coverage("MCV2", area = c("PHL", "LAO"))</code>.</td>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/gho_last_updated.html">gho_last_updated()</a></code></td>
@@ -296,7 +297,9 @@ request.</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../reference/ghe_data.html">ghe_data()</a></code></td>
-<td>Downloads estimates. Try
+<td>Downloads a GHE long table. Use <code>clean = TRUE</code> for a DSIR
+table and add <code>keep_dimensions = TRUE</code> for units and
+population. Try
 <code>ghe_data("PHL", year = 2021, sex = "TOTAL", age = "TOTAL", cause = 0, measure = "deaths")</code>.
 Cause 0 means all causes.</td>
 </tr>

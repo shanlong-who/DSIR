@@ -33,7 +33,7 @@
 
     <a class="navbar-brand me-2" href="index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -267,13 +267,13 @@ Il s’agit d’utilisations possibles du package, sans affirmation d’une adop
 Mises à jour du package
 </p>
 <h2 id="development-roadmap">
-Nouveautés de DSIR 0.15.3
+Nouveautés de DSIR 0.16.0
 </h2>
 <p>
-Les tables de mortalité vérifient les paramètres fournis pour chaque tranche d’âge. La standardisation par âge signale les groupes manquants qui modifient les poids. La moyenne géométrique pondérée ignore les poids nuls après le traitement des valeurs manquantes.
+Les tableaux de couverture indiquent le nombre d’années observées et si la requête a abouti. Un téléchargement incomplet ne produit aucun résumé.
 </p>
 <p class="dsi-small">
-Un second nettoyage des données GHE conserve la trace du premier. Affichez la comparaison de deux instantanés pour voir le nombre de lignes ajoutées, supprimées ou modifiées.
+Demandez directement les données GHE nettoyées et choisissez le nombre de décimales des étiquettes numériques des graphiques et des cartes.
 </p>
 <a href="articles/country-trend-matrix.html">Créer une matrice des tendances par pays <span aria-hidden="true">→</span></a>
 </section><section class="dsi-developer" aria-labelledby="developer"><p class="dsi-eyebrow">
@@ -299,14 +299,14 @@ Prendre le package en main
 Premiers pas
 </h2>
 <p>
-Installez DSIR 0.15.3 depuis GitHub ou la version 0.15.0 depuis le CRAN.
+Installez DSIR 0.16.0 depuis GitHub ou la version 0.15.0 depuis le CRAN.
 </p>
 <div class="dsi-install" aria-label="Commandes d'installation dans R">
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Version CRAN 0.15.0</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># GitHub version 0.15.3</span></span>
+<span><span class="co"># GitHub version 0.16.0</span></span>
 <span><span class="co"># install.packages("remotes")</span></span>
 <span><span class="co"># remotes::install_github("shanlong-who/DSIR")</span></span>
 <span></span>

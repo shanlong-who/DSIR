@@ -691,22 +691,16 @@ HPV), and the year coverage of the newer vaccines is much shorter than
 that of DTP3.
 
 [`sdg_coverage()`](https://shanlong-who.github.io/DSIR/reference/sdg_coverage.md)
-summarises the year range and observation count per
-`(location, series)`, so you can inspect what series exist and how each
-is covered before deciding which one to analyse.
+reports the year range, distinct years and matching records per
+`(location, series)`. Only verified complete downloads produce
+summaries. Check the printed status or retrieval metadata before
+interpreting an empty table.
 
 ``` r
 
-sdg_coverage("3.b.1", area = c("156", "608"))
-#>   location series      year_min year_max n_obs
-#> 1 156      SH_ACS_DTP3     2000     2023    24
-#> 2 156      SH_ACS_HPV      2018     2023     6
-#> 3 156      SH_ACS_MCV2     2000     2023    24
-#> 4 156      SH_ACS_PCV3     2017     2023     7
-#> 5 608      SH_ACS_DTP3     2000     2023    24
-#> 6 608      SH_ACS_HPV      2017     2023     7
-#> 7 608      SH_ACS_MCV2     2000     2023    24
-#> 8 608      SH_ACS_PCV3     2014     2023    10
+coverage <- sdg_coverage("3.b.1", area = c("156", "608"))
+print(coverage)
+dsir_metadata(coverage)$result
 ```
 
 Note that DSIR intentionally does *not* provide SDG analogues of

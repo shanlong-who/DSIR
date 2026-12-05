@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -73,9 +73,18 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.15.3/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.16.0" id="dsir-0160-2026-12-05">DSIR 0.16.0 (2026-12-05)<a class="anchor" aria-label="anchor" href="#dsir-0160-2026-12-05"></a>
+</h2>
+<ul>
+<li>Coverage tables for GHO, GHE and SDG report distinct observed years, retain acquisition metadata and print the query outcome. Only complete downloads produce summaries. SDG groups each area and series separately.</li>
+<li>Add optional cleaning to <code><a href="../reference/ghe_data.html">ghe_data()</a></code>. The default returns its original 16-column long table. With <code>clean = TRUE</code>, return 15 core columns or 23 columns with <code>keep_dimensions = TRUE</code>.</li>
+<li>Set <code>label_digits</code> in <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> for DSIR data or in <code><a href="../reference/dsir_map.html">dsir_map()</a></code> to format numeric labels without changing the estimates or scales.</li>
+</ul>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.15.3" id="dsir-0153-2026-12-05">DSIR 0.15.3 (2026-12-05)<a class="anchor" aria-label="anchor" href="#dsir-0153-2026-12-05"></a>
 </h2>

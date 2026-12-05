@@ -25,7 +25,7 @@ Documentation: <https://shanlong-who.github.io/DSIR/>
 
 ## Installation
 
-DSIR 0.15.3 is available from
+DSIR 0.16.0 is available from
 [GitHub](https://github.com/shanlong-who/DSIR). The current
 [CRAN](https://CRAN.R-project.org/package=DSIR) version is 0.15.0.
 
@@ -34,7 +34,7 @@ DSIR 0.15.3 is available from
 # Current CRAN release
 install.packages("DSIR")
 
-# GitHub version 0.15.3
+# GitHub version 0.16.0
 # install.packages("remotes")
 # remotes::install_github("shanlong-who/DSIR")
 ```
@@ -941,17 +941,25 @@ analyse.
 ``` r
 
 # 3.b.1 (vaccine coverage) is published as four separate series
-sdg_coverage("3.b.1", area = c("156", "608"))
-#>   location series      year_min year_max n_obs
-#> 1 156      SH_ACS_DTP3     2000     2023    24
-#> 2 156      SH_ACS_HPV      2018     2023     6
-#> 3 156      SH_ACS_MCV2     2000     2023    24
-#> 4 156      SH_ACS_PCV3     2017     2023     7
-#> 5 608      SH_ACS_DTP3     2000     2023    24
-#> 6 608      SH_ACS_HPV      2017     2023     7
-#> 7 608      SH_ACS_MCV2     2000     2023    24
-#> 8 608      SH_ACS_PCV3     2014     2023    10
+cov <- sdg_coverage("3.b.1", area = c("156", "608"))
+print(cov)
+dsir_metadata(cov)$result
 ```
+
+All three coverage helpers count distinct observed years in `n_years`
+and matching source records in `n_obs`, including records with a missing
+estimate. A completed query with zero matches prints
+`No matching observations`. Failed or incomplete queries return an empty
+typed table with `dsir_metadata(cov)$result$complete` set to `FALSE`.
+Only a completed query can establish absence within its selection.
+
+[`ghe_data()`](https://shanlong-who.github.io/DSIR/reference/ghe_data.md)
+keeps its 16-column long table by default. Use `clean = TRUE` for the
+15-column DSIR schema. Add `keep_dimensions = TRUE` for the 23-column
+table with units, population and cause hierarchy. This option requires
+cleaning. To format displayed estimates, set `label_digits = 1` with
+`label_last = TRUE` or `repel = TRUE` in a DSIR plot, or with
+`repel = TRUE` in a DSIR map.
 
 GHO-style `has_data()` /
 [`count()`](https://dplyr.tidyverse.org/reference/count.html) helpers

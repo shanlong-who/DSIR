@@ -127,7 +127,7 @@ Use
 in the Console to see the full help for that function. If R cannot find
 a DSIR function, run
 [`library(DSIR)`](https://github.com/shanlong-who/DSIR) and check
-`packageVersion("DSIR")`. The examples below use version 0.15.3. For a
+`packageVersion("DSIR")`. The examples below use version 0.16.0. For a
 full reporting workflow, see the [country trend matrix
 tutorial](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.md).
 
@@ -145,7 +145,7 @@ breakdown you need. The data functions in this section use the internet.
 | [`gho_clean()`](https://shanlong-who.github.io/DSIR/reference/gho_clean.md) | Standardizes a GHO table you already have. Use `gho_clean(raw, keep_dimensions = TRUE, keep_metadata = TRUE)` to retain extra detail. |
 | [`gho_has_data()`](https://shanlong-who.github.io/DSIR/reference/gho_has_data.md) | Checks whether a selection has records. Try `gho_has_data("MCV2", area = "PHL", year_from = 2024)`. An unsuccessful request returns `NA`. |
 | [`gho_count()`](https://shanlong-who.github.io/DSIR/reference/gho_count.md) | Counts matching records. Try `gho_count("MCV2", area = "PHL")`. Counts can include multiple strata per year. |
-| [`gho_coverage()`](https://shanlong-who.github.io/DSIR/reference/gho_coverage.md) | Gives the first and last available year and record count by area. Try `gho_coverage("MCV2", area = c("PHL", "LAO"))`. |
+| [`gho_coverage()`](https://shanlong-who.github.io/DSIR/reference/gho_coverage.md) | Shows the year range, distinct years and records by area. Incomplete downloads return no summary. Try `gho_coverage("MCV2", area = c("PHL", "LAO"))`. |
 | [`gho_last_updated()`](https://shanlong-who.github.io/DSIR/reference/gho_last_updated.md) | Checks the update time the provider reports. Try `gho_last_updated("MCV2", diagnostics = TRUE)` to inspect the result and its status. |
 
 ## Find and download WHO mortality and burden estimates
@@ -157,7 +157,7 @@ sex, age group, year and country before comparing estimates.
 |----|----|
 | [`ghe_causes()`](https://shanlong-who.github.io/DSIR/reference/ghe_causes.md) | Finds GHE causes. Try `ghe_causes(search = "diabetes")` and read the cause code. |
 | [`ghe_dimensions()`](https://shanlong-who.github.io/DSIR/reference/ghe_dimensions.md) | Lists choices for one dimension. Try `ghe_dimensions("measure")` to see which measures you can request. |
-| [`ghe_data()`](https://shanlong-who.github.io/DSIR/reference/ghe_data.md) | Downloads estimates. Try `ghe_data("PHL", year = 2021, sex = "TOTAL", age = "TOTAL", cause = 0, measure = "deaths")`. Cause 0 means all causes. |
+| [`ghe_data()`](https://shanlong-who.github.io/DSIR/reference/ghe_data.md) | Downloads a GHE long table. Use `clean = TRUE` for a DSIR table and add `keep_dimensions = TRUE` for units and population. Try `ghe_data("PHL", year = 2021, sex = "TOTAL", age = "TOTAL", cause = 0, measure = "deaths")`. Cause 0 means all causes. |
 | [`ghe_coverage()`](https://shanlong-who.github.io/DSIR/reference/ghe_coverage.md) | Summarizes the years available for the selected cause and population group. Try `ghe_coverage("PHL", sex = "TOTAL", age = "TOTAL", cause = 0)`. |
 | [`ghe_clean()`](https://shanlong-who.github.io/DSIR/reference/ghe_clean.md) | Puts a GHE result into the standard DSIR format. Use `ghe_clean(estimates, keep_dimensions = TRUE)` to keep fields such as sex, age and unit. |
 

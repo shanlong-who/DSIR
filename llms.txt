@@ -137,15 +137,13 @@ by WHO.
 
 Package updates
 
-## New in DSIR 0.15.3
+## New in DSIR 0.16.0
 
-Life tables now check custom age-interval assumptions. Age
-standardization warns when missing groups change the weights, and
-weighted geometric means ignore zero-weight values after missing-value
-handling.
+Coverage tables show how many years were observed and whether the query
+finished. Incomplete downloads return no summary.
 
-Clean GHE data again while keeping the original cleaning record. Print a
-snapshot comparison to see how many rows were added, removed or changed.
+Request cleaned GHE data directly and choose the decimal places for
+numeric labels in plots and maps.
 
 [Build a country trend matrix
 →](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.md)
@@ -166,14 +164,14 @@ Start with the package
 
 ## Getting started
 
-Install DSIR 0.15.3 from GitHub or version 0.15.0 from CRAN.
+Install DSIR 0.16.0 from GitHub or version 0.15.0 from CRAN.
 
 ``` r
 
 # CRAN version 0.15.0
 install.packages("DSIR")
 
-# GitHub version 0.15.3
+# GitHub version 0.16.0
 # install.packages("remotes")
 # remotes::install_github("shanlong-who/DSIR")
 
