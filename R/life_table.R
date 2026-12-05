@@ -45,7 +45,8 @@
 #'   Only used for the default infant and child `ax` (see Details).
 #' @param ax Optional numeric vector overriding the default person-years
 #'   assumptions, the same length as `age`. `NA` elements fall back to
-#'   the defaults.
+#'   the defaults. Supplied values must be finite and non-negative. In
+#'   a closed interval, the value cannot exceed the interval width.
 #' @param radix Numeric. The starting cohort size `l0`. Default
 #'   `100000`; use `1` for survivorship proportions.
 #'
@@ -159,6 +160,12 @@ life_table <- function(age, mx, sex = c("total", "male", "female"),
   if (is.null(ax)) {
     ax <- ax_default
   } else {
+    if (any(is.infinite(ax)) || any(ax < 0, na.rm = TRUE)) {
+      cli::cli_abort("Supplied {.arg ax} values must be finite and non-negative.")
+    }
+    if (any(ax[-open] > n[-open], na.rm = TRUE)) {
+      cli::cli_abort("In a closed age group, {.arg ax} cannot exceed the interval width.")
+    }
     ax[is.na(ax)] <- ax_default[is.na(ax)]
   }
 

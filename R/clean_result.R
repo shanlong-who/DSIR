@@ -25,13 +25,13 @@
     cli::cli_abort("This cleaned table does not contain only {.val {source}} observations.")
   }
   extras <- setdiff(record$output_columns, names(.dsi_clean_schema()))
-  dimensions <- grep("^dim[123]_type$|^dim_", extras, value = TRUE)
+  dimensions <- if (source == "ghe") extras else grep("^dim[123]_type$|^dim_", extras, value = TRUE)
   requested <- c(keep_dimensions = keep_dimensions, keep_metadata = keep_metadata)
   for (flag in names(requested)[requested]) {
     needed <- if (flag == "keep_dimensions") dimensions else setdiff(extras, dimensions)
     if (!isTRUE(record$options[[flag]]) || !all(needed %in% names(x))) {
       cli::cli_abort(c("The requested fields cannot be recovered from this cleaned table.",
-        "i" = "Set {.arg {flag}} to TRUE in {.fn {paste0(source, '_data')}} or clean the original raw observations."))
+        "i" = "Clean the original raw observations with {.arg {flag}} set to TRUE."))
     }
   }
   if (output == "dsir_data") return(as_dsir_data(x))

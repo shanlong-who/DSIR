@@ -52,6 +52,15 @@ test_that("historical value revisions retain keys, original rows and deltas", {
   expect_s3_class(out$modified$old, "data.frame")
   expect_equal(nrow(out$modified$old), nrow(out$modified))
   expect_identical(out$modified$change_type, "value")
+  printed <- capture.output(returned <- withVisible(print(out)))
+  expect_identical(returned$value, out)
+  expect_false(returned$visible)
+  expect_identical(printed, c(
+    "DSIR snapshot comparison",
+    "Rows: 4 old, 4 new",
+    "Added: 0 | Removed: 0 | Modified: 1 | Unchanged: 3",
+    "Modified rows: 1 with value changes, 0 with metadata-only changes"
+  ))
 })
 
 test_that("deletions and completely empty selections are supported", {

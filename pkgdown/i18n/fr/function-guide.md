@@ -41,7 +41,7 @@ enregistré le fichier.
 Tapez `?gho_data` dans la console pour ouvrir l’aide complète. Si R ne
 trouve pas une fonction DSIR, lancez `library(DSIR)` et vérifiez la
 version avec `packageVersion("DSIR")`. Les exemples utilisent la version
-0.15.2. Pour préparer un rapport, consultez le
+0.15.3. Pour préparer un rapport, consultez le
 [tutoriel sur la matrice des tendances par pays](country-trend-matrix.html).
 
 ## Rechercher et télécharger les données GHO de l’OMS

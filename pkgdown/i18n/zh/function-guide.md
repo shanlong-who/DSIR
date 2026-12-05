@@ -25,7 +25,7 @@ output: rmarkdown::html_vignette
 
 <!-- chunk:4 -->
 
-想查函数的完整用法，可以在控制台输入 `?gho_data`。如果 R 提示找不到 DSIR 的函数，先运行 `library(DSIR)`，再用 `packageVersion("DSIR")` 查看版本。下文以 0.15.2 为例。要把多个国家和指标整理成报告，可接着读[国家趋势矩阵教程](country-trend-matrix.html)。
+想查函数的完整用法，可以在控制台输入 `?gho_data`。如果 R 提示找不到 DSIR 的函数，先运行 `library(DSIR)`，再用 `packageVersion("DSIR")` 查看版本。下文以 0.15.3 为例。要把多个国家和指标整理成报告，可接着读[国家趋势矩阵教程](country-trend-matrix.html)。
 
 ## 查询 WHO 全球卫生观察站数据
 

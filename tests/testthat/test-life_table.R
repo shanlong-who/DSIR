@@ -125,6 +125,20 @@ test_that("life_table caps qx at 1 with a warning", {
   expect_false(anyNA(lt$ex[lt$lx > 0]))
 })
 
+test_that("custom ax respects closed interval bounds and the open interval", {
+  ages <- c(5, 10)
+  mx <- c(0.1, 0.5)
+  for (bad in c(-1, 7, Inf, -Inf)) {
+    expect_error(life_table(ages, mx, ax = c(bad, NA)), "ax")
+  }
+  for (bound in c(0, 5)) {
+    lt <- life_table(ages, mx, ax = c(bound, 20))
+    expect_equal(lt$ax, c(bound, 20))
+    expect_true(all(diff(lt$lx) <= 0))
+  }
+  expect_equal(life_table(ages, mx, ax = c(NA, 20))$ax, c(2.5, 20))
+})
+
 test_that("life_table warns when the open-interval mx is zero", {
   mx0 <- lt_mx
   mx0[length(mx0)] <- 0

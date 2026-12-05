@@ -9,11 +9,13 @@
 #' Pass `w` to compute a weighted geometric mean, defined as
 #' `exp(weighted.mean(log(x), w))`.
 #'
-#' @param x A numeric vector. Zeros produce a result of `0`.
+#' @param x A numeric vector. After missing-value handling, only values
+#'   with positive weight contribute. They must be finite. A contributing
+#'   zero produces a result of `0` for non-negative input.
 #'   Negative values produce `NaN` with a warning, since the
 #'   geometric mean is undefined for negative numbers.
 #' @param w Optional numeric vector of weights, the same length as
-#'   `x`. Must be non-negative. If `NULL` (default), the unweighted
+#'   `x`. Non-missing weights must be finite and non-negative. If `NULL` (default), the unweighted
 #'   geometric mean is returned.
 #' @param na.rm Logical. Should missing values in `x` (and `w`, if
 #'   provided) be removed before computation? Default `TRUE`.
@@ -21,7 +23,7 @@
 #' @return A numeric scalar. Returns `NA_real_` when the input is
 #'   empty, when it is entirely `NA`, or when `na.rm = FALSE` and
 #'   any element is `NA`. Returns `NaN` with a warning when `x`
-#'   contains negative values, or when all weights are zero.
+#'   contains contributing negative values, or when all weights are zero.
 #' @export
 #'
 #' @examples
@@ -61,6 +63,9 @@ geomean <- function(x, w = NULL, na.rm = TRUE) {
         ({length(x)} vs {length(w)})."
       )
     }
+    if (any(is.infinite(w)) || any(w < 0, na.rm = TRUE)) {
+      cli::cli_abort("{.arg w} must be finite and non-negative.")
+    }
   }
   
   # ── NA filtering ──────────────────────────────────────────────
@@ -77,18 +82,21 @@ geomean <- function(x, w = NULL, na.rm = TRUE) {
   
   # ── Weight-specific checks ────────────────────────────────────
   if (weighted) {
-    if (any(w < 0)) {
-      cli::cli_abort("{.arg w} must be non-negative.")
-    }
-    if (sum(w) == 0) {
+    positive <- w > 0
+    if (!any(positive)) {
       cli::cli_warn(
         "All weights are zero; weighted geometric mean is undefined."
       )
       return(NaN)
     }
+    x <- x[positive]
+    w <- w[positive]
   }
   
   # ── Domain checks on x ────────────────────────────────────────
+  if (any(is.infinite(x))) {
+    cli::cli_abort("Contributing values in {.arg x} must be finite.")
+  }
   if (any(x < 0)) {
     cli::cli_warn(
       "Negative values in {.arg x}; geometric mean is undefined."

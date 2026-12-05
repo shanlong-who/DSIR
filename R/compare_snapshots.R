@@ -55,7 +55,8 @@
 #' inform whether to review existing outputs; the caller decides whether
 #' those rows or changed labels/notes affect a particular report.
 #'
-#' @return A list, classed `dsir_snapshot_comparison`, containing:
+#' @return A list, classed `dsir_snapshot_comparison`. Printing displays
+#'   change counts. The underlying list contains:
 #' \describe{
 #'   \item{summary}{A one-row tibble with old/new snapshot and retrieval
 #'     times, source, backend, indicator, query scope, observation counts,
@@ -166,6 +167,17 @@ compare_snapshots <- function(old, new, fields = NULL, tolerance = 0) {
     class = "dsir_snapshot_comparison")
 }
 
+#' @export
+print.dsir_snapshot_comparison <- function(x, ...) {
+  s <- x$summary
+  cat("DSIR snapshot comparison\n")
+  cat(sprintf("Rows: %s old, %s new\n", s$n_old, s$n_new))
+  cat(sprintf("Added: %s | Removed: %s | Modified: %s | Unchanged: %s\n",
+              s$n_added, s$n_removed, s$n_modified, s$n_unchanged))
+  cat(sprintf("Modified rows: %s with value changes, %s with metadata-only changes\n",
+              s$n_value_modified, s$n_metadata_only))
+  invisible(x)
+}
 
 .dsi_snapshot_compatible <- function(old, new) {
   for (field in c("source", "backend", "indicator", "layout", "origin",

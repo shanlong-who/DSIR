@@ -48,6 +48,15 @@ test_that("geomean validates na.rm", {
 test_that("geomean computes weighted geometric mean", {
   expect_equal(geomean(c(1, 4, 16), w = c(1, 1, 1)), 4)
   expect_equal(geomean(c(1, 100), w = c(1, 0)), 1)
+  for (ignored in c(0, -1, Inf)) {
+    expect_equal(geomean(c(4, ignored), w = c(1, 0)), 4)
+  }
+  expect_equal(geomean(c(4, 0), w = c(0, 1)), 0)
+  expect_warning(empty <- geomean(c(4, 0), w = c(0, 0)), "All weights are zero")
+  expect_true(is.nan(empty))
+  expect_identical(geomean(c(4, NA), w = c(1, 0), na.rm = FALSE), NA_real_)
+  expect_error(geomean(c(1, Inf)), "finite")
+  expect_error(geomean(c(1, 0), w = c(1, Inf)), "finite")
 })
 
 test_that("geomean validates weight inputs", {

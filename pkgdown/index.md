@@ -104,10 +104,9 @@
 <div class="dsi-section dsi-about-grid">
 <section class="dsi-roadmap" aria-labelledby="development-roadmap">
 <p class="dsi-eyebrow">Package updates</p>
-<h2 id="development-roadmap">New in DSIR 0.15.2</h2>
-<p>Check country and year coverage before comparing indicators. Save and compare GHO, GHE and SDG snapshots to see what changed between extracts.</p>
-<p class="dsi-small">Label the last estimate in each trend and move labels apart. Draw a point map using the published WHO ADM0 centre coordinates.</p>
-<p class="dsi-small">Check for updates to cached WHO map data and compare GHO tuberculosis incidence with the official WHO release. Both checks are optional.</p>
+<h2 id="development-roadmap">New in DSIR 0.15.3</h2>
+<p>Life tables now check custom age-interval assumptions. Age standardization warns when missing groups change the weights, and weighted geometric means ignore zero-weight values after missing-value handling.</p>
+<p class="dsi-small">Clean GHE data again while keeping the original cleaning record. Print a snapshot comparison to see how many rows were added, removed or changed.</p>
 <a href="articles/country-trend-matrix.html">Build a country trend matrix <span aria-hidden="true">&rarr;</span></a>
 </section>
 <section class="dsi-developer" aria-labelledby="developer">
@@ -123,14 +122,14 @@
 <div>
 <p class="dsi-eyebrow">Start with the package</p>
 <h2 id="getting-started">Getting started</h2>
-<p>Install DSIR 0.15.2 from GitHub or version 0.15.0 from CRAN.</p>
+<p>Install DSIR 0.15.3 from GitHub or version 0.15.0 from CRAN.</p>
 <div class="dsi-install" aria-label="R installation commands">
 
 ```r
 # CRAN version 0.15.0
 install.packages("DSIR")
 
-# GitHub version 0.15.2
+# GitHub version 0.15.3
 # install.packages("remotes")
 # remotes::install_github("shanlong-who/DSIR")
 

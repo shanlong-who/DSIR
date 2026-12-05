@@ -23,7 +23,8 @@ unrounded. A display string can still change when numbers are within
 tolerance; use \code{fields} explicitly to compare numeric fields alone.}
 }
 \value{
-A list, classed \code{dsir_snapshot_comparison}, containing:
+A list, classed \code{dsir_snapshot_comparison}. Printing displays
+change counts. The underlying list contains:
 \describe{
 \item{summary}{A one-row tibble with old/new snapshot and retrieval
 times, source, backend, indicator, query scope, observation counts,

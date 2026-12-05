@@ -2,6 +2,18 @@
 
 For full source, see <https://github.com/shanlong-who/DSIR>.
 
+# DSIR 0.15.3 (2026-12-05)
+
+* Validate custom life-table `ax` values against the age interval.
+* Ignore zero-weight observations in the weighted geometric mean after
+  missing-value handling. Reject infinite weights and contributing values.
+* Validate non-finite inputs and confidence levels in `age_standardize()`.
+  Warn when incomplete age groups can change the standard population and
+  report the retained share when all weights are known.
+* Allow `ghe_clean()` to clean its own output again while preserving
+  retained fields and the original cleaning record.
+* Print a short count of row and value changes from `compare_snapshots()`.
+
 # DSIR 0.15.2 (2026-12-02)
 
 * Keep `ggpie()` available for existing scripts. Future pie chart features

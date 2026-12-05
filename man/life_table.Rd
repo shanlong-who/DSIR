@@ -26,7 +26,8 @@ Only used for the default infant and child \code{ax} (see Details).}
 
 \item{ax}{Optional numeric vector overriding the default person-years
 assumptions, the same length as \code{age}. \code{NA} elements fall back to
-the defaults.}
+the defaults. Supplied values must be finite and non-negative. In
+a closed interval, the value cannot exceed the interval width.}
 
 \item{radix}{Numeric. The starting cohort size \code{l0}. Default
 \code{100000}; use \code{1} for survivorship proportions.}

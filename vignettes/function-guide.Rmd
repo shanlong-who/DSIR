@@ -73,7 +73,7 @@ plot(mcv2, type = "trend", label_last = TRUE)
 
 Use `?gho_data` in the Console to see the full help for that function.
 If R cannot find a DSIR function, run `library(DSIR)` and check
-`packageVersion("DSIR")`. The examples below use version 0.15.2.
+`packageVersion("DSIR")`. The examples below use version 0.15.3.
 For a full reporting workflow, see the
 [country trend matrix tutorial](country-trend-matrix.html).
 

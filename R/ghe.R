@@ -368,7 +368,9 @@ ghe_coverage <- function(area = NULL, year = NULL, year_from = NULL, year_to = N
 #' the selected measure is `series`, sex is `dim1`, and age is `dim2`.
 #' Use `keep_dimensions = TRUE` to retain named sex/age, cause hierarchy and
 #' unit, preventing information loss when combining multiple measures.
-#' @param df A data frame from [ghe_data()].
+#' @param df A data frame from [ghe_data()] or an already cleaned GHE
+#'   table. Cleaning again preserves existing columns and cleaning records.
+#'   To recover discarded fields, clean the original observations.
 #' @param keep_dimensions Append `dim_sex`, `dim_age`, `cause_name`,
 #'   `cause_group`, `cause_level`, `rankable`, `unit`, and `population`?
 #'   Default `FALSE` keeps the 15-column core.
@@ -386,6 +388,9 @@ ghe_clean <- function(df, keep_dimensions = FALSE, output = c("dsir_data", "tibb
   output <- match.arg(output)
   if (!is.data.frame(df)) cli::cli_abort('{.arg df} must be a data frame.')
   .dsi_check_flag(keep_dimensions, 'keep_dimensions')
+  if (.dsi_is_clean_table(df)) {
+    return(.dsi_reclean(df, "ghe", keep_dimensions, FALSE, output))
+  }
   required <- names(.ghe_empty())
   if (nrow(df) && !all(required %in% names(df))) cli::cli_abort('{.arg df} must be output from {.fn ghe_data}.')
   origin <- df

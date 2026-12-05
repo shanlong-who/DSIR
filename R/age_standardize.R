@@ -41,7 +41,10 @@
 #'   Default `0.95`.
 #' @param na.rm Logical. Drop age groups with a missing `count`, `pop`, or
 #'   `stdpop` before computing? Default `TRUE`. When `FALSE`, any missing
-#'   value makes the result `NA`.
+#'   value makes the result `NA`. Infinite inputs are invalid. When a rate
+#'   uses only part of the standard population, a warning reports the
+#'   retained share if all weights are known. Age groups omitted from all
+#'   three vectors cannot be detected.
 #'
 #' @return When `ci = FALSE`, a numeric scalar: the standardized rate per
 #'   `per`. When `ci = TRUE`, a named numeric vector with elements
@@ -83,6 +86,9 @@ age_standardize <- function(count, pop, stdpop, per = 1e5,
     if (!is.numeric(x)) {
       cli::cli_abort("{.arg {nm}} must be numeric, not {.cls {class(x)}}.")
     }
+    if (any(is.infinite(x))) {
+      cli::cli_abort("{.arg {nm}} must contain finite or missing values.")
+    }
   }
   n <- length(count)
   if (length(pop) != n || length(stdpop) != n) {
@@ -101,13 +107,17 @@ age_standardize <- function(count, pop, stdpop, per = 1e5,
     cli::cli_abort("{.arg per} must be a single positive number.")
   }
   if (!is.numeric(conf_level) || length(conf_level) != 1L ||
-      conf_level <= 0 || conf_level >= 1) {
+      !is.finite(conf_level) || conf_level <= 0 || conf_level >= 1) {
     cli::cli_abort("{.arg conf_level} must be a single number in (0, 1).")
   }
 
   # ── NA filtering ──────────────────────────────────────────────
+  if (any(stdpop < 0, na.rm = TRUE)) {
+    cli::cli_abort("{.arg stdpop} must be non-negative.")
+  }
   if (na.rm) {
     ok     <- !is.na(count) & !is.na(pop) & !is.na(stdpop)
+    omitted <- stdpop[!ok]
     count  <- count[ok]
     pop    <- pop[ok]
     stdpop <- stdpop[ok]
@@ -126,12 +136,19 @@ age_standardize <- function(count, pop, stdpop, per = 1e5,
   if (any(count < 0)) {
     cli::cli_abort("{.arg count} must be non-negative.")
   }
-  if (any(stdpop < 0)) {
-    cli::cli_abort("{.arg stdpop} must be non-negative.")
-  }
   if (sum(stdpop) == 0) {
     cli::cli_warn("All standard weights are zero; the rate is undefined.")
     return(empty_result)
+  }
+  if (na.rm && (anyNA(omitted) || any(omitted > 0))) {
+    detail <- if (anyNA(omitted)) {
+      "The retained share of the standard population is unknown."
+    } else {
+      share <- sum(stdpop) / sum(c(stdpop, omitted))
+      sprintf("Retained %.1f%% of the supplied standard population weight.", 100 * share)
+    }
+    cli::cli_warn(c("Incomplete age groups were omitted and the remaining weights were normalized.",
+                    "i" = "{detail}"))
   }
 
   # ── Compute ───────────────────────────────────────────────────

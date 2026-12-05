@@ -37,7 +37,10 @@ Default \code{0.95}.}
 
 \item{na.rm}{Logical. Drop age groups with a missing \code{count}, \code{pop}, or
 \code{stdpop} before computing? Default \code{TRUE}. When \code{FALSE}, any missing
-value makes the result \code{NA}.}
+value makes the result \code{NA}. Infinite inputs are invalid. When a rate
+uses only part of the standard population, a warning reports the
+retained share if all weights are known. Age groups omitted from all
+three vectors cannot be detected.}
 }
 \value{
 When \code{ci = FALSE}, a numeric scalar: the standardized rate per

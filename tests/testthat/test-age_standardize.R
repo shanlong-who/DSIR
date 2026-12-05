@@ -36,9 +36,12 @@ test_that("age_standardize handles NA via na.rm", {
   deaths <- c(10, NA, 20)
   pop    <- c(1000, 2000, 2000)
   w      <- c(1, 1, 1)
-  expect_equal(age_standardize(deaths, pop, w),
+  expect_warning(rate <- age_standardize(deaths, pop, w), "Retained 66.7%")
+  expect_equal(rate,
                age_standardize(c(10, 20), c(1000, 2000), c(1, 1)))
   expect_equal(age_standardize(deaths, pop, w, na.rm = FALSE), NA_real_)
+  expect_silent(age_standardize(deaths, pop, c(1, 0, 1)))
+  expect_warning(age_standardize(deaths, pop, c(1, NA, 1), ci = TRUE), "unknown")
 })
 
 test_that("age_standardize warns and returns NA on empty input", {
@@ -65,6 +68,12 @@ test_that("age_standardize validates inputs", {
   expect_error(age_standardize(-1, 100, 1), "non-negative")
   expect_error(age_standardize(1, 0, 1), "positive")
   expect_error(age_standardize(1, 100, -1), "non-negative")
+  for (level in c(NA_real_, NaN, Inf, -Inf)) {
+    expect_error(age_standardize(1, 100, 1, conf_level = level), "conf_level")
+  }
+  expect_error(age_standardize(Inf, 100, 1), "count")
+  expect_error(age_standardize(1, Inf, 1), "pop")
+  expect_error(age_standardize(1, 100, Inf), "stdpop")
 })
 
 test_that("age_standardize warns on all-zero stdpop", {

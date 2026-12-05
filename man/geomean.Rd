@@ -7,12 +7,14 @@
 geomean(x, w = NULL, na.rm = TRUE)
 }
 \arguments{
-\item{x}{A numeric vector. Zeros produce a result of \code{0}.
+\item{x}{A numeric vector. After missing-value handling, only values
+with positive weight contribute. They must be finite. A contributing
+zero produces a result of \code{0} for non-negative input.
 Negative values produce \code{NaN} with a warning, since the
 geometric mean is undefined for negative numbers.}
 
 \item{w}{Optional numeric vector of weights, the same length as
-\code{x}. Must be non-negative. If \code{NULL} (default), the unweighted
+\code{x}. Non-missing weights must be finite and non-negative. If \code{NULL} (default), the unweighted
 geometric mean is returned.}
 
 \item{na.rm}{Logical. Should missing values in \code{x} (and \code{w}, if
@@ -22,7 +24,7 @@ provided) be removed before computation? Default \code{TRUE}.}
 A numeric scalar. Returns \code{NA_real_} when the input is
 empty, when it is entirely \code{NA}, or when \code{na.rm = FALSE} and
 any element is \code{NA}. Returns \code{NaN} with a warning when \code{x}
-contains negative values, or when all weights are zero.
+contains contributing negative values, or when all weights are zero.
 }
 \description{
 Computes the geometric mean of a numeric vector, with optional

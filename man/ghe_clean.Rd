@@ -7,7 +7,9 @@
 ghe_clean(df, keep_dimensions = FALSE, output = c("dsir_data", "tibble"))
 }
 \arguments{
-\item{df}{A data frame from \code{\link[=ghe_data]{ghe_data()}}.}
+\item{df}{A data frame from \code{\link[=ghe_data]{ghe_data()}} or an already cleaned GHE
+table. Cleaning again preserves existing columns and cleaning records.
+To recover discarded fields, clean the original observations.}
 
 \item{keep_dimensions}{Append \code{dim_sex}, \code{dim_age}, \code{cause_name},
 \code{cause_group}, \code{cause_level}, \code{rankable}, \code{unit}, and \code{population}?
