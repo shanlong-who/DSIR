@@ -4,14 +4,21 @@
 \alias{aarr}
 \title{Average Annual Rate of Reduction (AARR)}
 \usage{
-aarr(year, value, method = c("regression", "endpoint"), na.rm = TRUE)
+aarr(
+  year,
+  value,
+  method = c("regression", "endpoint"),
+  na.rm = TRUE,
+  ci = FALSE,
+  conf_level = 0.95
+)
 }
 \arguments{
 \item{year}{Numeric vector of years.}
 
 \item{value}{Numeric vector of indicator values, the same length as
 \code{year}. Values must be positive (the computation is on the log
-scale); any zero or negative value yields \code{NA_real_} with a
+scale); any zero or negative value yields missing estimates with a
 warning.}
 
 \item{method}{Character. \code{"regression"} (default) or \code{"endpoint"}.
@@ -19,13 +26,21 @@ See Details.}
 
 \item{na.rm}{Logical. Should pairs with a missing \code{year} or \code{value}
 be removed before computation? Default \code{TRUE}. When \code{FALSE}, any
-missing element makes the result \code{NA_real_}.}
+missing element makes the estimates missing.}
+
+\item{ci}{Logical. Return a confidence interval for the regression
+estimate? Default \code{FALSE}. The endpoint method supports point estimates only.}
+
+\item{conf_level}{Confidence level strictly between 0 and 1. Default 0.95.}
 }
 \value{
 A numeric scalar: the average annual rate of reduction as a
 \emph{fraction} (\code{0.024} = 2.4\% per year). Multiply by 100 to compare
 with published WHO / UNICEF tables, which print percentages.
-Returns \code{NA_real_} (with a warning) when fewer than two distinct
+With \code{ci = TRUE}, returns a named numeric vector \code{c(aarr, lower, upper)},
+all as fractions. With exactly two distinct observations, returns
+the point estimate and missing limits with a warning.
+Returns missing estimates (with a warning) when fewer than two distinct
 years remain after \code{NA} handling, when any value is zero or
 negative, or when \code{year} or \code{value} contains non-finite values.
 }
@@ -60,8 +75,19 @@ rate.
 \strong{Duplicated years} usually mean the data still mix several strata
 — for example both sexes plus male / female in \code{dim1}, or several
 \code{series} codes in data cleaned by \code{\link[=gho_clean]{gho_clean()}} / \code{\link[=sdg_clean]{sdg_clean()}}.
-\code{aarr()} warns and proceeds (the regression pools the strata), but
-you almost always want to filter to a single stratum first.
+The default point estimate warns and proceeds. For an interval, each
+retained year must have one value. Filter to one stratum, calculate
+each stratum separately, or use a published combined series.
+
+\strong{Regression confidence interval.} The two-sided Student's t interval
+for the year coefficient uses the actual observation years and
+\code{n - 2} residual degrees of freedom. For slope limits \code{L} and \code{U},
+the AARR limits are \code{1 - exp(U)} and \code{1 - exp(L)}. A negative limit
+indicates that an increase is compatible with the fitted trend.
+This interval describes uncertainty in the fitted log-linear trend.
+It assumes independent errors with constant variance on the log scale.
+It does not propagate uncertainty in annual estimates or adjust for
+serial correlation.
 
 \strong{Relation to published figures.} Published WHO / UNICEF tables
 print the AARR as a percentage (\code{4.4} meaning 4.4\% per year);
@@ -80,6 +106,9 @@ aarr(years, values)                       # 0.024
 
 # Endpoint method uses only the earliest and latest years
 aarr(years, values, method = "endpoint")  # also 0.024 here
+
+# Average decline and 95\% trend interval, in percent
+100 * aarr(2019:2023, c(100, 94, 93, 87, 85), ci = TRUE)
 
 # An increasing indicator gives a negative AARR
 aarr(2010:2020, 50 * 1.01 ^ (0:10))       # about -0.01

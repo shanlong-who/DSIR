@@ -7,8 +7,7 @@
 iso3_to_region(iso3, long = FALSE)
 }
 \arguments{
-\item{iso3}{Character vector of ISO3 codes. Case-sensitive
-(uppercase, as in \code{\link{who_countries}}).}
+\item{iso3}{Character vector of ISO3 codes. Matching ignores case.}
 
 \item{long}{Logical. If \code{TRUE}, return long-form region names
 (e.g. \code{"Western Pacific"}). If \code{FALSE} (default), return the
@@ -30,7 +29,7 @@ This includes Associate Members (Puerto Rico, Tokelau) and other
 non-Member areas that some indicator data sets cover.
 }
 \examples{
-iso3_to_region(c("PHL", "FRA", "USA", "COK"))
+iso3_to_region(c("phl", "Fra", "USA", "COK"))
 # "WPR" "EUR" "AMR" "WPR"
 
 iso3_to_region(c("IDN", "JPN"), long = TRUE)

@@ -34,6 +34,23 @@ jobs:
           extra-packages: any::rcmdcheck
           needs: check
 
+      - name: Verify default tests with networking disabled
+        shell: bash
+        run: |
+          if ! command -v strace >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y strace
+          fi
+          trace_file="$RUNNER_TEMP/dsir-offline.trace"
+          sudo unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --init-groups \
+            env HOME="$HOME" PATH="$PATH" R_LIBS_USER="$R_LIBS_USER" LANG=C.UTF-8 \
+            strace -f -qq -e trace=connect,sendto,sendmsg,sendmmsg -o "$trace_file" \
+            Rscript --vanilla .github/scripts/test-offline.R
+          if grep -E '(connect|sendto|sendmsg|sendmmsg)\(.*sa_family=AF_INET' "$trace_file"; then
+            echo "Unexpected IP network access during default tests" >&2
+            exit 1
+          fi
+
       - uses: r-lib/actions/check-r-package@v2
         with:
           args: 'c("--no-manual", "--as-cran")'

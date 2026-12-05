@@ -2,6 +2,15 @@
 
 For full source, see <https://github.com/shanlong-who/DSIR>.
 
+# DSIR 0.17.0 (2026-12-05)
+
+* Add optional regression trend confidence intervals to `aarr()`. With
+  `ci = TRUE`, return named fractions `aarr`, `lower` and `upper`. Two
+  observations provide a point estimate only. Duplicate years must be
+  resolved before requesting an interval. The scalar default is unchanged.
+* Accept lowercase and mixed-case ISO3 codes in `iso3_to_region()`.
+* Exercise the default test suite with external networking disabled in CI.
+
 # DSIR 0.16.0 (2026-12-05)
 
 * Coverage tables for GHO, GHE and SDG report distinct observed years,

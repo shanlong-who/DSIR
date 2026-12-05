@@ -41,7 +41,7 @@ enregistré le fichier.
 Tapez `?gho_data` dans la console pour ouvrir l’aide complète. Si R ne
 trouve pas une fonction DSIR, lancez `library(DSIR)` et vérifiez la
 version avec `packageVersion("DSIR")`. Les exemples utilisent la version
-0.16.0. Pour préparer un rapport, consultez le
+0.17.0. Pour préparer un rapport, consultez le
 [tutoriel sur la matrice des tendances par pays](country-trend-matrix.html).
 
 ## Rechercher et télécharger les données GHO de l’OMS
@@ -104,7 +104,7 @@ quelles observations télécharger.
 | `summary()` | Résume la couverture, les sous-groupes et les valeurs manquantes. Essayez `summary(clean)`. |
 | `iso3_to_m49()` | Convertit un code pays à trois lettres en code M49 de l’ONU. Essayez `iso3_to_m49("PHL")`. |
 | `m49_to_iso3()` | Convertit un code M49 en code pays à trois lettres. Essayez `m49_to_iso3("608")`. |
-| `iso3_to_region()` | Donne la région OMS d’un pays. Essayez `iso3_to_region("PHL", long = TRUE)` pour le nom complet. |
+| `iso3_to_region()` | Donne la région OMS à partir d’un code ISO3 sans distinction de casse. Essayez `iso3_to_region("phl", long = TRUE)` pour le nom complet. |
 
 Plusieurs tables sont disponibles hors ligne. `who_countries` donne
 les noms et codes des pays. `wpro_cty`, `afro_cty`, `amro_cty`, `emro_cty`,
@@ -116,7 +116,7 @@ les noms et codes des pays. `wpro_cty`, `afro_cty`, `amro_cty`, `emro_cty`,
 
 | Fonction | À quoi elle sert et comment l’utiliser |
 | --- | --- |
-| `aarr()` | Estime le taux annuel moyen de réduction à partir des années et des valeurs correspondantes. Essayez `aarr(2022:2024, c(90, 85, 80), method = "endpoint")`. Multipliez le résultat par 100 pour l’exprimer en pourcentage. |
+| `aarr()` | Estime le taux annuel moyen de réduction. Essayez `100 * aarr(2019:2023, c(100, 94, 93, 87, 85), ci = TRUE)` pour la tendance et ses limites de confiance à 95 % en pourcentage. Fournissez une valeur par année. |
 | `age_standardize()` | Calcule un taux standardisé directement. Donnez les événements `count`, la population `pop` et les poids `stdpop` dans le même ordre d’âge. `per` fixe l’échelle et `ci = TRUE` ajoute un intervalle. |
 | `life_table()` | Construit une table de mortalité du moment à partir des âges de début `age` et des taux de mortalité `mx` par personne-année. Précisez `sex` si besoin. La colonne `ex` donne l’espérance de vie restante. |
 | `geomean()` | Calcule une moyenne géométrique. Essayez `geomean(c(0.6, 0.8, 0.95))`. Utilisez `w` pour pondérer les valeurs. |

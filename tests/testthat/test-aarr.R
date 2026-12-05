@@ -100,3 +100,41 @@ test_that("aarr validates its inputs", {
   expect_error(aarr(2000:2001, c(1, 2), na.rm = NA), "logical")
   expect_error(aarr(2000:2001, c(1, 2), method = "banana"))
 })
+
+test_that("regression intervals use t slope limits on the reduction scale", {
+  years <- 2019:2023
+  values <- c(100, 94, 93, 87, 85)
+  interval <- aarr(years, values, ci = TRUE)
+  expect_equal(interval, c(aarr = 0.03944348, lower = 0.02513026, upper = 0.05354655),
+               tolerance = 1e-7)
+  expect_identical(interval[["aarr"]], aarr(years, values))
+  gaps <- c(2015, 2018, 2019, 2021, 2023)
+  fit <- stats::lm(log(values) ~ gaps)
+  limits <- stats::confint(fit, "gaps", level = 0.9)
+  expected <- c(aarr = aarr(gaps, values), lower = 1 - exp(limits[2]), upper = 1 - exp(limits[1]))
+  expect_equal(aarr(rev(gaps), rev(values), ci = TRUE, conf_level = 0.9), expected)
+  rising <- aarr(years, c(100, 98, 102, 100, 104), ci = TRUE)
+  expect_lt(rising[["aarr"]], 0)
+  expect_gt(rising[["upper"]], 0)
+  expect_lt(rising[["lower"]], 0)
+})
+
+test_that("AARR interval output is stable for sparse or invalid series", {
+  missing <- c(aarr = NA_real_, lower = NA_real_, upper = NA_real_)
+  expect_warning(two <- aarr(c(2019, 2020, 2023), c(100, NA, 85), ci = TRUE), "two years")
+  expect_equal(two, c(aarr = 1 - (85 / 100)^(1 / 4), lower = NA_real_, upper = NA_real_))
+  expect_warning(one <- aarr(2020:2021, c(NA, 85), ci = TRUE), "two distinct years")
+  expect_identical(one, missing)
+  expect_identical(aarr(2020:2021, c(NA, 85), ci = TRUE, na.rm = FALSE), missing)
+  for (bad in c(0, -1, Inf)) {
+    expect_warning(out <- aarr(2019:2021, c(1, bad, 3), ci = TRUE), "undefined")
+    expect_identical(out, missing)
+  }
+  expect_error(aarr(c(2020, 2021, 2021), 1:3, ci = TRUE), "Duplicated years.*2021")
+  expect_error(aarr(c(2020, 2020), 1:2, ci = TRUE), "Duplicated years")
+  expect_error(aarr(2019:2021, 1:3, method = "endpoint", ci = TRUE), "regression")
+  expect_error(aarr(2019:2021, 1:3, ci = NA), "ci")
+  for (level in list(0, 1, NA_real_, Inf, "95%", c(0.9, 0.95))) {
+    expect_error(aarr(2019:2021, 1:3, ci = TRUE, conf_level = level), "conf_level")
+  }
+})

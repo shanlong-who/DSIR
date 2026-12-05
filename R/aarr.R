@@ -29,8 +29,19 @@
 #' **Duplicated years** usually mean the data still mix several strata
 #' — for example both sexes plus male / female in `dim1`, or several
 #' `series` codes in data cleaned by [gho_clean()] / [sdg_clean()].
-#' `aarr()` warns and proceeds (the regression pools the strata), but
-#' you almost always want to filter to a single stratum first.
+#' The default point estimate warns and proceeds. For an interval, each
+#' retained year must have one value. Filter to one stratum, calculate
+#' each stratum separately, or use a published combined series.
+#'
+#' **Regression confidence interval.** The two-sided Student's t interval
+#' for the year coefficient uses the actual observation years and
+#' `n - 2` residual degrees of freedom. For slope limits `L` and `U`,
+#' the AARR limits are `1 - exp(U)` and `1 - exp(L)`. A negative limit
+#' indicates that an increase is compatible with the fitted trend.
+#' This interval describes uncertainty in the fitted log-linear trend.
+#' It assumes independent errors with constant variance on the log scale.
+#' It does not propagate uncertainty in annual estimates or adjust for
+#' serial correlation.
 #'
 #' **Relation to published figures.** Published WHO / UNICEF tables
 #' print the AARR as a percentage (`4.4` meaning 4.4% per year);
@@ -43,18 +54,24 @@
 #' @param year Numeric vector of years.
 #' @param value Numeric vector of indicator values, the same length as
 #'   `year`. Values must be positive (the computation is on the log
-#'   scale); any zero or negative value yields `NA_real_` with a
+#'   scale); any zero or negative value yields missing estimates with a
 #'   warning.
 #' @param method Character. `"regression"` (default) or `"endpoint"`.
 #'   See Details.
 #' @param na.rm Logical. Should pairs with a missing `year` or `value`
 #'   be removed before computation? Default `TRUE`. When `FALSE`, any
-#'   missing element makes the result `NA_real_`.
+#'   missing element makes the estimates missing.
+#' @param ci Logical. Return a confidence interval for the regression
+#'   estimate? Default `FALSE`. The endpoint method supports point estimates only.
+#' @param conf_level Confidence level strictly between 0 and 1. Default 0.95.
 #'
 #' @return A numeric scalar: the average annual rate of reduction as a
 #'   *fraction* (`0.024` = 2.4% per year). Multiply by 100 to compare
 #'   with published WHO / UNICEF tables, which print percentages.
-#'   Returns `NA_real_` (with a warning) when fewer than two distinct
+#'   With `ci = TRUE`, returns a named numeric vector `c(aarr, lower, upper)`,
+#'   all as fractions. With exactly two distinct observations, returns
+#'   the point estimate and missing limits with a warning.
+#'   Returns missing estimates (with a warning) when fewer than two distinct
 #'   years remain after `NA` handling, when any value is zero or
 #'   negative, or when `year` or `value` contains non-finite values.
 #' @seealso [geomean()] for ratio-based indicator aggregation.
@@ -70,6 +87,9 @@
 #' # Endpoint method uses only the earliest and latest years
 #' aarr(years, values, method = "endpoint")  # also 0.024 here
 #'
+#' # Average decline and 95% trend interval, in percent
+#' 100 * aarr(2019:2023, c(100, 94, 93, 87, 85), ci = TRUE)
+#'
 #' # An increasing indicator gives a negative AARR
 #' aarr(2010:2020, 50 * 1.01 ^ (0:10))       # about -0.01
 #'
@@ -77,9 +97,18 @@
 #' r <- aarr(years, values)
 #' values[length(values)] * (1 - r) ^ (2030 - 2015)
 aarr <- function(year, value, method = c("regression", "endpoint"),
-                 na.rm = TRUE) {
+                 na.rm = TRUE, ci = FALSE, conf_level = 0.95) {
   # ── Input validation ──────────────────────────────────────────
   method <- match.arg(method)
+  .dsi_check_flag(ci, "ci")
+  if (!is.numeric(conf_level) || length(conf_level) != 1L ||
+      !is.finite(conf_level) || conf_level <= 0 || conf_level >= 1) {
+    cli::cli_abort("{.arg conf_level} must be a single number in (0, 1).")
+  }
+  if (ci && method == "endpoint") {
+    cli::cli_abort("Confidence intervals require {.code method = \"regression\"}.")
+  }
+  missing_result <- if (ci) c(aarr = NA_real_, lower = NA_real_, upper = NA_real_) else NA_real_
   if (!is.numeric(year)) {
     cli::cli_abort("{.arg year} must be numeric, not {.cls {class(year)}}.")
   }
@@ -102,7 +131,7 @@ aarr <- function(year, value, method = c("regression", "endpoint"),
     year  <- year[ok]
     value <- value[ok]
   }
-  if (anyNA(year) || anyNA(value)) return(NA_real_)
+  if (anyNA(year) || anyNA(value)) return(missing_result)
 
   # ── Domain checks ─────────────────────────────────────────────
   # NA and NaN are handled above, so this catches infinite values,
@@ -112,20 +141,25 @@ aarr <- function(year, value, method = c("regression", "endpoint"),
       "Non-finite values in {.arg year} or {.arg value}; the AARR is \\
       undefined."
     )
-    return(NA_real_)
+    return(missing_result)
+  }
+  if (ci && anyDuplicated(year)) {
+    repeated <- unique(year[duplicated(year)])
+    cli::cli_abort(c("Duplicated years: {.val {repeated}}.",
+      "i" = "Select one series or stratum per year before requesting a confidence interval."))
   }
   if (length(unique(year)) < 2L) {
     cli::cli_warn(
       "At least two distinct years are needed to compute the AARR."
     )
-    return(NA_real_)
+    return(missing_result)
   }
   if (any(value <= 0)) {
     cli::cli_warn(
       "Zero or negative values in {.arg value}; the AARR is undefined \\
       on the log scale."
     )
-    return(NA_real_)
+    return(missing_result)
   }
   if (anyDuplicated(year)) {
     cli::cli_warn(c(
@@ -138,8 +172,15 @@ aarr <- function(year, value, method = c("regression", "endpoint"),
 
   # ── Compute ───────────────────────────────────────────────────
   if (method == "regression") {
-    b <- stats::coef(stats::lm(log(value) ~ year))[["year"]]
-    return(1 - exp(b))
+    fit <- stats::lm(log(value) ~ year)
+    rate <- 1 - exp(stats::coef(fit)[["year"]])
+    if (!ci) return(rate)
+    if (length(year) == 2L) {
+      cli::cli_warn("With only two years, the slope has no residual degrees of freedom for a confidence interval.")
+      return(c(aarr = rate, lower = NA_real_, upper = NA_real_))
+    }
+    limits <- stats::confint(fit, parm = "year", level = conf_level)
+    return(c(aarr = rate, lower = 1 - exp(limits[2L]), upper = 1 - exp(limits[1L])))
   }
 
   # method == "endpoint"

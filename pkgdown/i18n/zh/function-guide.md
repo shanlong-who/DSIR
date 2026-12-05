@@ -25,7 +25,7 @@ output: rmarkdown::html_vignette
 
 <!-- chunk:4 -->
 
-想查函数的完整用法，可以在控制台输入 `?gho_data`。如果 R 提示找不到 DSIR 的函数，先运行 `library(DSIR)`，再用 `packageVersion("DSIR")` 查看版本。下文以 0.16.0 为例。要把多个国家和指标整理成报告，可接着读[国家趋势矩阵教程](country-trend-matrix.html)。
+想查函数的完整用法，可以在控制台输入 `?gho_data`。如果 R 提示找不到 DSIR 的函数，先运行 `library(DSIR)`，再用 `packageVersion("DSIR")` 查看版本。下文以 0.17.0 为例。要把多个国家和指标整理成报告，可接着读[国家趋势矩阵教程](country-trend-matrix.html)。
 
 ## 查询 WHO 全球卫生观察站数据
 
@@ -82,7 +82,7 @@ GHE 是 WHO 全球卫生估计。比较前先确认国家、年份、死因、�
 | `summary()` | 查看覆盖范围、人群分组和缺失值。试试 `summary(clean)`。 |
 | `iso3_to_m49()` | 把三字母国家代码转为联合国 M49 代码。例如 `iso3_to_m49("PHL")`。 |
 | `m49_to_iso3()` | 把联合国 M49 代码转为三字母国家代码。例如 `m49_to_iso3("608")`。 |
-| `iso3_to_region()` | 根据国家代码查 WHO 区域。用 `iso3_to_region("PHL", long = TRUE)` 可得到区域全称。 |
+| `iso3_to_region()` | 根据 ISO3 代码查 WHO 区域，不区分大小写。用 `iso3_to_region("phl", long = TRUE)` 可得到区域全称。 |
 
 包里也自带一些数据。直接输入 `who_countries` 可以查看国家名称和代码。`wpro_cty`、`afro_cty`、`amro_cty`、`emro_cty`、`euro_cty`、`searo_cty` 和 `pic_cty` 可以用来选择区域。`gho_catalog`、`ghe_catalog` 和 `sdg_catalog` 是带日期的代码目录。`who_std_pop` 提供年龄标准化用的权重。
 
@@ -90,7 +90,7 @@ GHE 是 WHO 全球卫生估计。比较前先确认国家、年份、死因、�
 
 | 函数 | 什么时候用、怎么用 |
 | --- | --- |
-| `aarr()` | 计算平均年下降率。传入相互对应的年份 `year` 和观测值 `value`，例如 `aarr(2022:2024, c(90, 85, 80), method = "endpoint")`。返回值乘以 100 可写成百分比。 |
+| `aarr()` | 计算平均年下降率。用 `100 * aarr(2019:2023, c(100, 94, 93, 87, 85), ci = TRUE)` 可得到以百分比表示的趋势及其 95% 置信区间。每年提供一个值。 |
 | `age_standardize()` | 计算直接年龄标准化率。按相同的年龄组顺序填写事件数 `count`、人口数 `pop` 和标准权重 `stdpop`。`per` 指定每多少人口，`ci = TRUE` 可计算区间。 |
 | `life_table()` | 编制时期寿命表。`age` 填各年龄组的起始年龄，`mx` 填对应的每人年死亡率。需要时指定 `sex`。输出的 `ex` 是各年龄的剩余预期寿命。 |
 | `geomean()` | 求几何平均数。例如 `geomean(c(0.6, 0.8, 0.95))`。需要加权时用 `w`。 |

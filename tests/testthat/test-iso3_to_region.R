@@ -29,3 +29,11 @@ test_that("iso3_to_region rejects bad input", {
   expect_error(iso3_to_region(123), "must be a character vector")
   expect_error(iso3_to_region("PHL", long = "yes"), "single logical")
 })
+
+test_that("ISO3 lookup accepts mixed case and preserves missing and unknown codes", {
+  codes <- c("phl", "iNd", "PhL", "pri", "xxx", NA_character_)
+  expect_identical(iso3_to_region(codes), c("WPR", "SEAR", "WPR", NA, NA, NA))
+  expect_identical(iso3_to_region(codes, long = TRUE),
+                   c("Western Pacific", "South-East Asia", "Western Pacific", NA, NA, NA))
+  expect_identical(iso3_to_region(character()), character())
+})
