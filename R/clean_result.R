@@ -30,8 +30,13 @@
   for (flag in names(requested)[requested]) {
     needed <- if (flag == "keep_dimensions") dimensions else setdiff(extras, dimensions)
     if (!isTRUE(record$options[[flag]]) || !all(needed %in% names(x))) {
+      hint <- if (source == "ghe") {
+        "Clean the original raw observations with {.arg {flag}} set to TRUE."
+      } else {
+        "Set {.arg {flag}} to TRUE in {.fn {paste0(source, '_data')}} or clean the original raw observations."
+      }
       cli::cli_abort(c("The requested fields cannot be recovered from this cleaned table.",
-        "i" = "Clean the original raw observations with {.arg {flag}} set to TRUE."))
+        "i" = hint))
     }
   }
   if (output == "dsir_data") return(as_dsir_data(x))
