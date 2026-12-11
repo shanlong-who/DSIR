@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Premiers pas et guide des fonctions DSIR</h1>
             
       
-      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/v0.17.0/vignettes/function-guide.Rmd" class="external-link"><code>vignettes/function-guide.Rmd</code></a></small>
+      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/function-guide.Rmd" class="external-link"><code>vignettes/function-guide.Rmd</code></a></small>
       <div class="d-none name"><code>function-guide.Rmd</code></div>
     </div>
 
@@ -198,7 +198,7 @@ définissent les années à télécharger.</li>
 complète. Si R ne trouve pas une fonction DSIR, lancez
 <code><a href="https://github.com/shanlong-who/DSIR" class="external-link">library(DSIR)</a></code> et vérifiez la version avec
 <code>packageVersion("DSIR")</code>. Les exemples utilisent la version
-0.17.0. Pour préparer un rapport, consultez le <a href="country-trend-matrix.html">tutoriel sur la matrice des tendances
+0.18.0. Pour préparer un rapport, consultez le <a href="country-trend-matrix.html">tutoriel sur la matrice des tendances
 par pays</a>.</p>
 </div>
 <div class="section level2">
@@ -222,7 +222,11 @@ Internet.</p>
 <td><code><a href="../../reference/gho_indicators.html" hreflang="en">gho_indicators()</a></code></td>
 <td>Cherche des indicateurs par mot-clé. Essayez
 <code>gho_indicators(search = "measles")</code> et relevez le code de
-l’indicateur.</td>
+l’indicateur. Utilisez
+<code>gho_indicators("SDGSUICIDE", backend = "both")</code> pour
+consulter les deux répertoires. Un code partagé apparaît pour chaque
+source, xMart en premier. Pour télécharger les données, utilisez la
+source de la ligne choisie.</td>
 </tr>
 <tr class="even">
 <td><code><a href="../../reference/gho_dimensions.html" hreflang="en">gho_dimensions()</a></code></td>

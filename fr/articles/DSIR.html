@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Premiers pas avec DSIR</h1>
             
       
-      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/v0.17.0/vignettes/DSIR.Rmd" class="external-link"><code>vignettes/DSIR.Rmd</code></a></small>
+      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/DSIR.Rmd" class="external-link"><code>vignettes/DSIR.Rmd</code></a></small>
       <div class="d-none name"><code>DSIR.Rmd</code></div>
     </div>
 
@@ -332,6 +332,10 @@ entière.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../../reference/gho_indicators.html" hreflang="en">gho_indicators</a></span><span class="op">(</span><span class="st">"UHC"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>Choisissez un <code>IndicatorCode</code> dans le résultat et
 transmettez-le à <code><a href="../../reference/gho_data.html" hreflang="en">gho_data()</a></code> à l’étape suivante.</p>
+<p>Utilisez <code>gho_indicators("SDGSUICIDE", backend = "both")</code>
+pour consulter les deux répertoires. Un code partagé apparaît pour
+chaque source, xMart en premier. Pour télécharger les données, utilisez
+la source de la ligne choisie.</p>
 </div>
 <div class="section level3">
 <h3 id="étape-2-obtenir-les-données">Étape 2 : obtenir les données<a class="anchor" aria-label="anchor" href="#%C3%A9tape-2-obtenir-les-donn%C3%A9es"></a>

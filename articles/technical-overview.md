@@ -25,7 +25,7 @@ Documentation: <https://shanlong-who.github.io/DSIR/>
 
 ## Installation
 
-DSIR 0.17.0 is available from
+DSIR 0.18.0 is available from
 [GitHub](https://github.com/shanlong-who/DSIR). The current
 [CRAN](https://CRAN.R-project.org/package=DSIR) version is 0.15.0.
 
@@ -34,7 +34,7 @@ DSIR 0.17.0 is available from
 # Current CRAN release
 install.packages("DSIR")
 
-# GitHub version 0.17.0
+# GitHub version 0.18.0
 # install.packages("remotes")
 # remotes::install_github("shanlong-who/DSIR")
 ```
@@ -687,9 +687,12 @@ to detect actual differences between retrieved observations.
 [`gho_indicators()`](https://shanlong-who.github.io/DSIR/reference/gho_indicators.md)
 searches xMart when `backend = "auto"`. Keyword searches cannot
 establish that an individual indicator is absent, so they do not switch
-catalogs. Select `backend = "legacy"` for legacy-only codes. If a legacy
-GHO request fails, it searches the bundled legacy catalog and warns with
-its collection date. `attr(result, "catalog_snapshot")` records the
+catalogs. Set `backend = "both"` to search both directories by exact
+code or by name. Shared codes retain the names from both providers,
+xMart first. Use the selected row’s backend to download observations.
+Select `backend = "legacy"` for legacy-only codes. If a legacy GHO
+request fails, it searches the bundled legacy catalog and warns with its
+collection date. `attr(result, "catalog_snapshot")` records the
 snapshot’s source and UTC collection time. The snapshot may omit new
 codes or contain outdated names; it does not confirm that observations
 are available. Successful empty searches do not trigger fallback. xMart
@@ -698,6 +701,10 @@ never uses the legacy snapshot. Search matches names literally: use
 names containing those words.
 
 ``` r
+
+# Look up an existing code in both directories
+gho_indicators("SDGSUICIDE", backend = "both")
+gho_indicators("MH_6", backend = "both")
 
 # Search indicators by keyword
 gho_indicators("mortality")

@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>WHO xMart et estimations sanitaires mondiales</h1>
             
       
-      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/v0.17.0/vignettes/ghe-xmart.Rmd" class="external-link"><code>vignettes/ghe-xmart.Rmd</code></a></small>
+      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/ghe-xmart.Rmd" class="external-link"><code>vignettes/ghe-xmart.Rmd</code></a></small>
       <div class="d-none name"><code>ghe-xmart.Rmd</code></div>
     </div>
 
@@ -141,6 +141,10 @@ auto consulte uniquement xMart. Utilisez
 propres à legacy et accéder au catalogue intégré daté si sa requête en
 ligne échoue. Employez le même backend pour rechercher les codes, les
 dimensions, les comptes, la couverture et les données.</p>
+<p>Utilisez <code>gho_indicators("SDGSUICIDE", backend = "both")</code>
+pour consulter les deux répertoires. Un code partagé apparaît pour
+chaque source, xMart en premier. Pour télécharger les données, utilisez
+la source de la ligne choisie.</p>
 <p>Un basculement automatique émet un avertissement et enregistre
 <code>requested_backend</code>, le <code>backend</code> utilisé et
 <code>fallback_reason</code> dans l’attribut

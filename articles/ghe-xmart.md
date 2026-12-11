@@ -44,6 +44,10 @@ to inspect legacy-only codes and access the dated bundled legacy catalog
 when its online request fails. Use the same backend for code discovery,
 dimensions, counts, coverage and data.
 
+Use `gho_indicators("SDGSUICIDE", backend = "both")` to search both
+directories. Shared codes appear once per provider, xMart first. Use the
+selected row’s backend to download data.
+
 Automatic fallback warns and records `requested_backend`, actual
 `backend` and `fallback_reason` in the result’s `who_provenance`
 attribute, including scalar counts and availability results. It

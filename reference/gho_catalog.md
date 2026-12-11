@@ -54,6 +54,8 @@ Refresh through `data-raw/catalogs.R` in the source repository.
 
 ## See also
 
+[`gho_indicators()`](https://shanlong-who.github.io/DSIR/reference/gho_indicators.md)
+with `backend = "both"` for online discovery,
 [sdg_catalog](https://shanlong-who.github.io/DSIR/reference/sdg_catalog.md),
 [ghe_catalog](https://shanlong-who.github.io/DSIR/reference/ghe_catalog.md),
 [`dsir_metadata()`](https://shanlong-who.github.io/DSIR/reference/dsir_metadata.md)

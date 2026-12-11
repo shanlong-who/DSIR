@@ -29,7 +29,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -81,7 +81,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Technical Overview</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.17.0/vignettes/articles/technical-overview.Rmd" class="external-link"><code>vignettes/articles/technical-overview.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/articles/technical-overview.Rmd" class="external-link"><code>vignettes/articles/technical-overview.Rmd</code></a></small>
       <div class="d-none name"><code>technical-overview.Rmd</code></div>
     </div>
 
@@ -105,13 +105,13 @@ tables produced from this data look consistent across reports.</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>DSIR 0.17.0 is available from <a href="https://github.com/shanlong-who/DSIR" class="external-link">GitHub</a>. The current <a href="https://CRAN.R-project.org/package=DSIR" class="external-link">CRAN</a> version is
+<p>DSIR 0.18.0 is available from <a href="https://github.com/shanlong-who/DSIR" class="external-link">GitHub</a>. The current <a href="https://CRAN.R-project.org/package=DSIR" class="external-link">CRAN</a> version is
 0.15.0.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Current CRAN release</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># GitHub version 0.17.0</span></span>
+<span><span class="co"># GitHub version 0.18.0</span></span>
 <span><span class="co"># install.packages("remotes")</span></span>
 <span><span class="co"># remotes::install_github("shanlong-who/DSIR")</span></span></code></pre></div>
 <p>New to R? Start with the function guide and make your first chart. <a href="https://shanlong-who.github.io/DSIR/articles/function-guide.html">English</a>
@@ -662,7 +662,10 @@ detect actual differences between retrieved observations.</p>
 <strong>search → fetch → clean</strong>:</p>
 <p><code><a href="../reference/gho_indicators.html">gho_indicators()</a></code> searches xMart when
 <code>backend = "auto"</code>. Keyword searches cannot establish that an
-individual indicator is absent, so they do not switch catalogs. Select
+individual indicator is absent, so they do not switch catalogs. Set
+<code>backend = "both"</code> to search both directories by exact code
+or by name. Shared codes retain the names from both providers, xMart
+first. Use the selected row’s backend to download observations. Select
 <code>backend = "legacy"</code> for legacy-only codes. If a legacy GHO
 request fails, it searches the bundled legacy catalog and warns with its
 collection date. <code>attr(result, "catalog_snapshot")</code> records
@@ -673,7 +676,11 @@ never uses the legacy snapshot. Search matches names literally: use
 <code>"UHC service coverage"</code>, not the abbreviation
 <code>"UHC SCI"</code>, to find names containing those words.</p>
 <div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Search indicators by keyword</span></span>
+<code class="sourceCode R"><span><span class="co"># Look up an existing code in both directories</span></span>
+<span><span class="fu"><a href="../reference/gho_indicators.html">gho_indicators</a></span><span class="op">(</span><span class="st">"SDGSUICIDE"</span>, backend <span class="op">=</span> <span class="st">"both"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/gho_indicators.html">gho_indicators</a></span><span class="op">(</span><span class="st">"MH_6"</span>, backend <span class="op">=</span> <span class="st">"both"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Search indicators by keyword</span></span>
 <span><span class="fu"><a href="../reference/gho_indicators.html">gho_indicators</a></span><span class="op">(</span><span class="st">"mortality"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Discover available dimensions for an indicator</span></span>

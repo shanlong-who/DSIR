@@ -271,6 +271,10 @@ Pick an `IndicatorCode` from the result — this is the value you pass to
 [`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md)
 in the next step.
 
+Use `gho_indicators("SDGSUICIDE", backend = "both")` to search both
+directories. Shared codes appear once per provider, xMart first. Use the
+selected row’s backend to download data.
+
 ### Step 2: Fetch raw observations
 
 ``` r

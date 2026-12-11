@@ -127,7 +127,7 @@ Use
 in the Console to see the full help for that function. If R cannot find
 a DSIR function, run
 [`library(DSIR)`](https://github.com/shanlong-who/DSIR) and check
-`packageVersion("DSIR")`. The examples below use version 0.17.0. For a
+`packageVersion("DSIR")`. The examples below use version 0.18.0. For a
 full reporting workflow, see the [country trend matrix
 tutorial](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.md).
 
@@ -139,7 +139,7 @@ breakdown you need. The data functions in this section use the internet.
 
 | Function | What it does and how to use it |
 |----|----|
-| [`gho_indicators()`](https://shanlong-who.github.io/DSIR/reference/gho_indicators.md) | Finds indicators by keyword. Try `gho_indicators(search = "measles")` and use the returned indicator code. |
+| [`gho_indicators()`](https://shanlong-who.github.io/DSIR/reference/gho_indicators.md) | Finds indicators by keyword. Try `gho_indicators(search = "measles")` and use the returned indicator code. Use `gho_indicators("SDGSUICIDE", backend = "both")` to search both directories. Shared codes appear once per provider, xMart first. Use the selected row’s backend to download data. |
 | [`gho_dimensions()`](https://shanlong-who.github.io/DSIR/reference/gho_dimensions.md) | Lists available values for a dimension of an indicator. Try `gho_dimensions("MCV2", dimension = "SpatialDimType")`. |
 | [`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md) | Downloads observations. Supply the indicator, `area` and year range. Set `clean = FALSE` for provider columns. To compare the GHO tuberculosis incidence series with the official WHO release, use `check_freshness = TRUE`. See the [TB example](https://shanlong-who.github.io/DSIR/articles/ghe-xmart.md). |
 | [`gho_clean()`](https://shanlong-who.github.io/DSIR/reference/gho_clean.md) | Standardizes a GHO table you already have. Use `gho_clean(raw, keep_dimensions = TRUE, keep_metadata = TRUE)` to retain extra detail. |

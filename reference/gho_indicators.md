@@ -24,14 +24,15 @@ gho_indicators(search = NULL, backend = NULL)
   - a character vector, whose elements are used as terms verbatim
     (whitespace inside an element is treated as part of the term).
 
-  Search terms are matched literally; they are not download identifiers.
+  In dual-directory mode a single string can also be an exact,
+  case-sensitive indicator code.
 
 - backend:
 
-  Character scalar. `"auto"`, `"xmart"` or `"legacy"`. Default `NULL`
-  uses the `DSIR.who_backend` option, or `"auto"` when that option is
-  unset. An explicit argument overrides the option for this call without
-  changing it. Use the same backend for discovery and retrieval.
+  Character scalar. Explicitly set `"both"` to search xMart and legacy
+  together. Otherwise `"auto"`, `"xmart"`, `"legacy"` and the default
+  `NULL` follow the selection rules in
+  [`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md).
 
 ## Value
 
@@ -41,9 +42,20 @@ request or parsing failure, searches a bundled catalog snapshot and
 warns with its collection date. The `catalog_snapshot` attribute records
 its `backend`, `source` URL and `retrieved` UTC time. The xMart backend
 still returns an empty tibble with a warning when its service is
-unreachable.
+unreachable. With `backend = "both"`, a fourth column, `backend`,
+identifies the provider. Inspect `dsir_metadata(result)$sources` for
+each directory's retrieval status and time, including legacy snapshot
+use.
 
 ## Details
+
+In dual-directory mode a single exact code selects that code. Otherwise
+all search terms must match one provider name. Matching codes return all
+corresponding directory entries, ordered by code with xMart first. A
+shared code can have different names, releases and observation coverage.
+A failed directory lookup warns and results from the available directory
+are retained. Use the desired row's backend for subsequent data
+requests.
 
 With `backend = "auto"`, discovery searches the xMart directory only. A
 keyword search cannot prove that an individual indicator is absent. Use
@@ -120,7 +132,9 @@ field status remain separate.
 ## See also
 
 [`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md),
-[`gho_dimensions()`](https://shanlong-who.github.io/DSIR/reference/gho_dimensions.md).
+[`gho_dimensions()`](https://shanlong-who.github.io/DSIR/reference/gho_dimensions.md),
+[gho_catalog](https://shanlong-who.github.io/DSIR/reference/gho_catalog.md)
+for offline discovery.
 
 ## Examples
 
@@ -128,6 +142,11 @@ field status remain separate.
 # \donttest{
 # All indicators
 inds <- gho_indicators()
+
+# Search both directories by exact code or by a provider's name
+gho_indicators("SDGSUICIDE", backend = "both")
+gho_indicators("MH_6", backend = "both")
+gho_indicators("crude suicide", backend = "both")
 
 # Single keyword
 gho_indicators("mortality")

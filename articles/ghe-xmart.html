@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>WHO xMart and Global Health Estimates</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.17.0/vignettes/ghe-xmart.Rmd" class="external-link"><code>vignettes/ghe-xmart.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/ghe-xmart.Rmd" class="external-link"><code>vignettes/ghe-xmart.Rmd</code></a></small>
       <div class="d-none name"><code>ghe-xmart.Rmd</code></div>
     </div>
 
@@ -129,6 +129,9 @@ Use <code>gho_indicators(backend = 'legacy')</code> to inspect
 legacy-only codes and access the dated bundled legacy catalog when its
 online request fails. Use the same backend for code discovery,
 dimensions, counts, coverage and data.</p>
+<p>Use <code>gho_indicators("SDGSUICIDE", backend = "both")</code> to
+search both directories. Shared codes appear once per provider, xMart
+first. Use the selected row’s backend to download data.</p>
 <p>Automatic fallback warns and records <code>requested_backend</code>,
 actual <code>backend</code> and <code>fallback_reason</code> in the
 result’s <code>who_provenance</code> attribute, including scalar counts

@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>WHO xMart 与全球卫生估计</h1>
             
       
-      <small class="dont-index">来源： <a href="https://github.com/shanlong-who/DSIR/blob/v0.17.0/vignettes/ghe-xmart.Rmd" class="external-link"><code>vignettes/ghe-xmart.Rmd</code></a></small>
+      <small class="dont-index">来源： <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/ghe-xmart.Rmd" class="external-link"><code>vignettes/ghe-xmart.Rmd</code></a></small>
       <div class="d-none name"><code>ghe-xmart.Rmd</code></div>
     </div>
 
@@ -121,6 +121,9 @@ xMart。下载失败后不会切换服务。构建教程时，下列联网示例
 auto。auto 模式的关键词检索只查询 xMart。使用
 <code>gho_indicators(backend = 'legacy')</code>
 可以查看旧版独有代码；旧版在线目录请求失败时会使用带有采集日期的内置目录。查询代码、维度、行数、覆盖范围和数据时，应使用同一个后端。</p>
+<p>用 <code>gho_indicators("SDGSUICIDE", backend = "both")</code>
+可同时查询两个目录。同码按来源分别列出，xMart
+在前。下载数据时传入所选行的后端。</p>
 <p>自动回退会发出警告，并在结果的 <code>who_provenance</code> 属性中记录
 <code>requested_backend</code>、实际 <code>backend</code> 和
 <code>fallback_reason</code>，行数和有无数据的标量结果也包含这些信息。回退保留已知

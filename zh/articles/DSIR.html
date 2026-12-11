@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>DSIR 入门</h1>
             
       
-      <small class="dont-index">来源： <a href="https://github.com/shanlong-who/DSIR/blob/v0.17.0/vignettes/DSIR.Rmd" class="external-link"><code>vignettes/DSIR.Rmd</code></a></small>
+      <small class="dont-index">来源： <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/DSIR.Rmd" class="external-link"><code>vignettes/DSIR.Rmd</code></a></small>
       <div class="d-none name"><code>DSIR.Rmd</code></div>
     </div>
 
@@ -290,6 +290,9 @@ UTC。<code>checked_at</code> 是 UTC 格式的查询开始时间。</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../../reference/gho_indicators.html" hreflang="en">gho_indicators</a></span><span class="op">(</span><span class="st">"UHC"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>从结果中选择 <code>IndicatorCode</code>，将它传给下一步的
 <code><a href="../../reference/gho_data.html" hreflang="en">gho_data()</a></code>。</p>
+<p>用 <code>gho_indicators("SDGSUICIDE", backend = "both")</code>
+可同时查询两个目录。同码按来源分别列出，xMart
+在前。下载数据时传入所选行的后端。</p>
 </div>
 <div class="section level3">
 <h3 id="第二步获取数据">第二步：获取数据<a class="anchor" aria-label="anchor" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5%E8%8E%B7%E5%8F%96%E6%95%B0%E6%8D%AE"></a>

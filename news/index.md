@@ -1,5 +1,13 @@
 # Changelog
 
+## DSIR 0.18.0 (2026-12-11)
+
+- Search both GHO directories with `gho_indicators(backend = "both")`.
+  Look up an exact code or search provider names. Shared codes retain
+  both entries, xMart first, with a new `backend` column in this mode.
+  Existing searches and observation downloads keep their previous
+  behaviour.
+
 ## DSIR 0.17.0 (2026-12-05)
 
 - Add optional regression trend confidence intervals to

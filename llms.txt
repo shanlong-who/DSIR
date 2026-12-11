@@ -137,16 +137,14 @@ by WHO.
 
 Package updates
 
-## New in DSIR 0.17.0
+## New in DSIR 0.18.0
 
-Estimate the average annual rate of reduction with a confidence interval
-for the fitted trend. Use one observation per year and at least three
-years for the interval.
+Search both GHO directories by indicator code or name.
 
-Look up WHO regions using uppercase, lowercase or mixed-case ISO3 codes.
+Shared codes keep both provider names, with xMart first.
 
-[Build a country trend matrix
-→](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.md)
+[Explore GHO directories
+→](https://shanlong-who.github.io/DSIR/articles/ghe-xmart.md)
 
 The person behind the project
 
@@ -164,14 +162,14 @@ Start with the package
 
 ## Getting started
 
-Install DSIR 0.17.0 from GitHub or version 0.15.0 from CRAN.
+Install DSIR 0.18.0 from GitHub or version 0.15.0 from CRAN.
 
 ``` r
 
 # CRAN version 0.15.0
 install.packages("DSIR")
 
-# GitHub version 0.17.0
+# GitHub version 0.18.0
 # install.packages("remotes")
 # remotes::install_github("shanlong-who/DSIR")
 

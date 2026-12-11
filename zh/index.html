@@ -33,7 +33,7 @@
 
     <a class="navbar-brand me-2" href="index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -267,15 +267,15 @@ DSIR 将常用的全球卫生数据源与分析工具整合到一套连贯的 R 
 版本更新
 </p>
 <h2 id="development-roadmap">
-DSIR 0.17.0 新功能
+DSIR 0.18.0 新功能
 </h2>
 <p>
-计算平均年下降率及其拟合趋势的置信区间。计算区间至少需要三个年份，每年一个观测值。
+按指标代码或名称搜索两个 GHO 目录。
 </p>
 <p class="dsi-small">
-使用 ISO3 代码查询 WHO 区域时可以混用大小写。
+两边都有的代码保留各自的名称，xMart 排在前面。
 </p>
-<a href="articles/country-trend-matrix.html">制作国家趋势矩阵 <span aria-hidden="true">→</span></a>
+<a href="articles/ghe-xmart.html">查看 GHO 指标目录 <span aria-hidden="true">→</span></a>
 </section><section class="dsi-developer" aria-labelledby="developer"><p class="dsi-eyebrow">
 项目维护者
 </p>
@@ -299,14 +299,14 @@ DSIR 是由个人维护的开源项目，并非 WHO 官方软件产品，也未�
 快速入门
 </h2>
 <p>
-可从 GitHub 安装 DSIR 0.17.0，或从 CRAN 安装 0.15.0。
+可从 GitHub 安装 DSIR 0.18.0，或从 CRAN 安装 0.15.0。
 </p>
 <div class="dsi-install" aria-label="R 安装命令">
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># CRAN 版本 0.15.0</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># GitHub version 0.17.0</span></span>
+<span><span class="co"># GitHub version 0.18.0</span></span>
 <span><span class="co"># install.packages("remotes")</span></span>
 <span><span class="co"># remotes::install_github("shanlong-who/DSIR")</span></span>
 <span></span>

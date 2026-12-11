@@ -31,7 +31,7 @@ Observatory (GHO) OData API.">
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -77,7 +77,7 @@ Observatory (GHO) OData API.">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>List GHO Indicators</h1>
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.17.0/R/gho.R" class="external-link"><code>R/gho.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/R/gho.R" class="external-link"><code>R/gho.R</code></a></small>
       <div class="d-none name"><code>gho_indicators.Rd</code></div>
     </div>
 
@@ -111,16 +111,16 @@ Observatory (GHO) OData API.</p>
 <li><p>a character vector, whose elements are used as terms verbatim
 (whitespace inside an element is treated as part of the term).</p></li>
 </ul>
-<p>Search terms are matched literally; they are not download identifiers.</p>
+<p>In dual-directory mode a single string can also be an exact,
+case-sensitive indicator code.</p>
 </dd>
 
 
 <dt id="arg-backend">backend<a class="anchor" aria-label="anchor" href="#arg-backend"></a>
 </dt>
-<dd><p>Character scalar. <code>"auto"</code>, <code>"xmart"</code> or <code>"legacy"</code>. Default <code>NULL</code>
-uses the <code>DSIR.who_backend</code> option, or <code>"auto"</code> when that option is
-unset. An explicit argument overrides the option for this call without
-changing it. Use the same backend for discovery and retrieval.</p></dd>
+<dd><p>Character scalar. Explicitly set <code>"both"</code> to search xMart
+and legacy together. Otherwise <code>"auto"</code>, <code>"xmart"</code>, <code>"legacy"</code> and the
+default <code>NULL</code> follow the selection rules in <code><a href="gho_data.html">gho_data()</a></code>.</p></dd>
 
 </dl>
 </div>
@@ -132,12 +132,21 @@ changing it. Use the same backend for discovery and retrieval.</p></dd>
 searches a bundled catalog snapshot and warns with its collection date.
 The <code>catalog_snapshot</code> attribute records its <code>backend</code>, <code>source</code> URL and
 <code>retrieved</code> UTC time. The xMart backend still returns an empty tibble
-with a warning when its service is unreachable.</p>
+with a warning when its service is unreachable.
+With <code>backend = "both"</code>, a fourth column, <code>backend</code>, identifies the
+provider. Inspect <code>dsir_metadata(result)$sources</code> for each directory's
+retrieval status and time, including legacy snapshot use.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a>
 </h2>
-    <p>With <code>backend = "auto"</code>, discovery searches the xMart directory only.
+    <p>In dual-directory mode a single exact code selects that code. Otherwise
+all search terms must match one provider name. Matching codes return all
+corresponding directory entries, ordered by code with xMart first.
+A shared code can have different names, releases and observation coverage.
+A failed directory lookup warns and results from the available directory
+are retained. Use the desired row's backend for subsequent data requests.</p>
+<p>With <code>backend = "auto"</code>, discovery searches the xMart directory only.
 A keyword search cannot prove that an individual indicator is absent.
 Use <code>backend = "legacy"</code> to inspect legacy-only codes or use the bundled
 legacy catalog during an outage. Neither an empty xMart search nor an
@@ -202,7 +211,7 @@ input; current coverage and subsequent field status remain separate.</p>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a>
 </h2>
-    <div class="dont-index"><p><code><a href="gho_data.html">gho_data()</a></code>, <code><a href="gho_dimensions.html">gho_dimensions()</a></code>.</p></div>
+    <div class="dont-index"><p><code><a href="gho_data.html">gho_data()</a></code>, <code><a href="gho_dimensions.html">gho_dimensions()</a></code>, <a href="gho_catalog.html">gho_catalog</a> for offline discovery.</p></div>
     </div>
 
     <div class="section level2">
@@ -211,6 +220,11 @@ input; current coverage and subsequent field status remain separate.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="co"># \donttest{</span></span>
 <span><span class="co"># All indicators</span></span>
 <span><span class="va">inds</span> <span class="op">&lt;-</span> <span class="fu">gho_indicators</span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Search both directories by exact code or by a provider's name</span></span>
+<span><span class="fu">gho_indicators</span><span class="op">(</span><span class="st">"SDGSUICIDE"</span>, backend <span class="op">=</span> <span class="st">"both"</span><span class="op">)</span></span>
+<span><span class="fu">gho_indicators</span><span class="op">(</span><span class="st">"MH_6"</span>, backend <span class="op">=</span> <span class="st">"both"</span><span class="op">)</span></span>
+<span><span class="fu">gho_indicators</span><span class="op">(</span><span class="st">"crude suicide"</span>, backend <span class="op">=</span> <span class="st">"both"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Single keyword</span></span>
 <span><span class="fu">gho_indicators</span><span class="op">(</span><span class="st">"mortality"</span><span class="op">)</span></span>
