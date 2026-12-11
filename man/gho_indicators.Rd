@@ -18,12 +18,12 @@ gho_indicators(search = NULL, backend = NULL)
 (whitespace inside an element is treated as part of the term).
 }
 
-Search terms are matched literally; they are not download identifiers.}
+In dual-directory mode a single string can also be an exact,
+case-sensitive indicator code.}
 
-\item{backend}{Character scalar. \code{"auto"}, \code{"xmart"} or \code{"legacy"}. Default \code{NULL}
-uses the \code{DSIR.who_backend} option, or \code{"auto"} when that option is
-unset. An explicit argument overrides the option for this call without
-changing it. Use the same backend for discovery and retrieval.}
+\item{backend}{Character scalar. Explicitly set \code{"both"} to search xMart
+and legacy together. Otherwise \code{"auto"}, \code{"xmart"}, \code{"legacy"} and the
+default \code{NULL} follow the selection rules in \code{\link[=gho_data]{gho_data()}}.}
 }
 \value{
 A \link[tibble:tibble]{tibble} with columns \code{IndicatorCode},
@@ -32,12 +32,22 @@ searches a bundled catalog snapshot and warns with its collection date.
 The \code{catalog_snapshot} attribute records its \code{backend}, \code{source} URL and
 \code{retrieved} UTC time. The xMart backend still returns an empty tibble
 with a warning when its service is unreachable.
+With \code{backend = "both"}, a fourth column, \code{backend}, identifies the
+provider. Inspect \code{dsir_metadata(result)$sources} for each directory's
+retrieval status and time, including legacy snapshot use.
 }
 \description{
 Fetches the catalog of indicators from the WHO Global Health
 Observatory (GHO) OData API.
 }
 \details{
+In dual-directory mode a single exact code selects that code. Otherwise
+all search terms must match one provider name. Matching codes return all
+corresponding directory entries, ordered by code with xMart first.
+A shared code can have different names, releases and observation coverage.
+A failed directory lookup warns and results from the available directory
+are retained. Use the desired row's backend for subsequent data requests.
+
 With \code{backend = "auto"}, discovery searches the xMart directory only.
 A keyword search cannot prove that an individual indicator is absent.
 Use \code{backend = "legacy"} to inspect legacy-only codes or use the bundled
@@ -109,6 +119,11 @@ input; current coverage and subsequent field status remain separate.
 # All indicators
 inds <- gho_indicators()
 
+# Search both directories by exact code or by a provider's name
+gho_indicators("SDGSUICIDE", backend = "both")
+gho_indicators("MH_6", backend = "both")
+gho_indicators("crude suicide", backend = "both")
+
 # Single keyword
 gho_indicators("mortality")
 
@@ -120,5 +135,5 @@ gho_indicators(c("child", "mortality"))
 }
 }
 \seealso{
-\code{\link[=gho_data]{gho_data()}}, \code{\link[=gho_dimensions]{gho_dimensions()}}.
+\code{\link[=gho_data]{gho_data()}}, \code{\link[=gho_dimensions]{gho_dimensions()}}, \link{gho_catalog} for offline discovery.
 }

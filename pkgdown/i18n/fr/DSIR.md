@@ -97,6 +97,8 @@ Le parcours habituel comporte trois étapes : rechercher le code, obtenir les do
 
 Choisissez un `IndicatorCode` dans le résultat et transmettez-le à `gho_data()` à l'étape suivante.
 
+Utilisez `gho_indicators("SDGSUICIDE", backend = "both")` pour consulter les deux répertoires. Un code partagé apparaît pour chaque source, xMart en premier. Pour télécharger les données, utilisez la source de la ligne choisie.
+
 ### Étape 2 : obtenir les données
 
 <!-- chunk:14 -->

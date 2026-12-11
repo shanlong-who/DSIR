@@ -42,6 +42,7 @@ table(gho_catalog$backend)
 dsir_metadata(gho_catalog)$sources
 }
 \seealso{
+\code{\link[=gho_indicators]{gho_indicators()}} with \code{backend = "both"} for online discovery,
 \link{sdg_catalog}, \link{ghe_catalog}, \code{\link[=dsir_metadata]{dsir_metadata()}}
 }
 \keyword{datasets}

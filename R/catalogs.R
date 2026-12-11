@@ -23,7 +23,8 @@
 #' @source WHO legacy GHO and public xMart indicator directories:
 #' \url{https://www.who.int/data/gho/info/gho-odata-api} and
 #' \url{https://xmart-api-public.who.int/DATA_/IND_DIRECTORY_WIDE}.
-#' @seealso [sdg_catalog], [ghe_catalog], [dsir_metadata()]
+#' @seealso [gho_indicators()] with `backend = "both"` for online discovery,
+#'   [sdg_catalog], [ghe_catalog], [dsir_metadata()]
 #' @examples
 #' head(gho_catalog)
 #' table(gho_catalog$backend)

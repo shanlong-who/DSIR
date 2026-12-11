@@ -131,7 +131,10 @@ tests, help pages, and [release notes](../../NEWS.md).
   are preserved; native/M49 geography and named/positional dimensions block
   fallback. No cross-provider combination or inferred dimension translation occurs.
   All indicator queries, including timestamps, share this policy. Auto keyword
-  discovery searches xMart only. Explicit backends stay fixed and override the
+  discovery searches xMart only. Since 0.18.0, an explicit `"both"` in
+  `gho_indicators()` searches both directories and returns provider-labelled
+  rows with xMart first for shared codes. Downloads retain the single-provider
+  policy. Explicit backends stay fixed and override the
   session option. Selection is not cached; results record the actual backend,
   requested mode and fallback reason. Cleaner lookups follow recorded origins.
   GHE always uses xMart; the bundled catalog stays limited to legacy discovery

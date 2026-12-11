@@ -41,7 +41,7 @@ enregistré le fichier.
 Tapez `?gho_data` dans la console pour ouvrir l’aide complète. Si R ne
 trouve pas une fonction DSIR, lancez `library(DSIR)` et vérifiez la
 version avec `packageVersion("DSIR")`. Les exemples utilisent la version
-0.17.0. Pour préparer un rapport, consultez le
+0.18.0. Pour préparer un rapport, consultez le
 [tutoriel sur la matrice des tendances par pays](country-trend-matrix.html).
 
 ## Rechercher et télécharger les données GHO de l’OMS
@@ -52,7 +52,7 @@ sous-groupes souhaités. Les fonctions de consultation utilisent Internet.
 
 | Fonction | À quoi elle sert et comment l’utiliser |
 | --- | --- |
-| `gho_indicators()` | Cherche des indicateurs par mot-clé. Essayez `gho_indicators(search = "measles")` et relevez le code de l’indicateur. |
+| `gho_indicators()` | Cherche des indicateurs par mot-clé. Essayez `gho_indicators(search = "measles")` et relevez le code de l’indicateur. Utilisez `gho_indicators("SDGSUICIDE", backend = "both")` pour consulter les deux répertoires. Un code partagé apparaît pour chaque source, xMart en premier. Pour télécharger les données, utilisez la source de la ligne choisie. |
 | `gho_dimensions()` | Liste les valeurs d’une dimension. Essayez `gho_dimensions("MCV2", dimension = "SpatialDimType")`. |
 | `gho_data()` | Télécharge les observations. Indiquez le code, `area` et les années. Utilisez `clean = FALSE` pour obtenir les colonnes d’origine. Pour comparer l’incidence de la tuberculose dans le GHO aux données officielles de l’OMS, utilisez `check_freshness = TRUE`. Voir l’[exemple sur la tuberculose](ghe-xmart.html). |
 | `gho_clean()` | Met une table GHO existante au format DSIR. Utilisez `gho_clean(raw, keep_dimensions = TRUE, keep_metadata = TRUE)` pour garder les détails. |

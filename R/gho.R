@@ -17,8 +17,11 @@
 #'   * a character vector, whose elements are used as terms verbatim
 #'     (whitespace inside an element is treated as part of the term).
 #'
-#'   Search terms are matched literally; they are not download identifiers.
-#' @inheritParams gho_data
+#'   In dual-directory mode a single string can also be an exact,
+#'   case-sensitive indicator code.
+#' @param backend Character scalar. Explicitly set `"both"` to search xMart
+#'   and legacy together. Otherwise `"auto"`, `"xmart"`, `"legacy"` and the
+#'   default `NULL` follow the selection rules in [gho_data()].
 #'
 #' @return A [tibble][tibble::tibble] with columns `IndicatorCode`,
 #'   `IndicatorName` and `Language`. On a legacy request or parsing failure,
@@ -26,7 +29,17 @@
 #'   The `catalog_snapshot` attribute records its `backend`, `source` URL and
 #'   `retrieved` UTC time. The xMart backend still returns an empty tibble
 #'   with a warning when its service is unreachable.
+#'   With `backend = "both"`, a fourth column, `backend`, identifies the
+#'   provider. Inspect `dsir_metadata(result)$sources` for each directory's
+#'   retrieval status and time, including legacy snapshot use.
 #' @details
+#' In dual-directory mode a single exact code selects that code. Otherwise
+#' all search terms must match one provider name. Matching codes return all
+#' corresponding directory entries, ordered by code with xMart first.
+#' A shared code can have different names, releases and observation coverage.
+#' A failed directory lookup warns and results from the available directory
+#' are retained. Use the desired row's backend for subsequent data requests.
+#'
 #' With `backend = "auto"`, discovery searches the xMart directory only.
 #' A keyword search cannot prove that an individual indicator is absent.
 #' Use `backend = "legacy"` to inspect legacy-only codes or use the bundled
@@ -45,13 +58,18 @@
 #' results are not cached as a successful online catalog, so later calls can
 #' retry. Rebuild the snapshot using `data-raw/gho_indicators.R` in the source
 #' repository before a package release.
-#' @seealso [gho_data()], [gho_dimensions()].
+#' @seealso [gho_data()], [gho_dimensions()], [gho_catalog] for offline discovery.
 #' @export
 #'
 #' @examples
 #' \donttest{
 #' # All indicators
 #' inds <- gho_indicators()
+#'
+#' # Search both directories by exact code or by a provider's name
+#' gho_indicators("SDGSUICIDE", backend = "both")
+#' gho_indicators("MH_6", backend = "both")
+#' gho_indicators("crude suicide", backend = "both")
 #'
 #' # Single keyword
 #' gho_indicators("mortality")
@@ -64,7 +82,47 @@
 #' }
 #' @inheritSection dsir_metadata Retrieval metadata
 gho_indicators <- function(search = NULL, backend = NULL) {
+  if (identical(backend, "both")) return(.gho_both_indicators(search))
   .who_gho("indicators", search = search, backend = backend)
+}
+
+.gho_both_indicators <- function(search) {
+  .who_codes(search, "search")
+  providers <- c("xmart", "legacy")
+  catalogs <- lapply(providers, function(provider) {
+    .who_gho("indicators", search = NULL, backend = provider)
+  })
+  sources <- .dsi_source_rows(catalogs)
+  parts <- Map(function(catalog, provider) {
+    rows <- .dsi_data_plain(catalog)
+    rows$backend <- rep(provider, nrow(rows))
+    rows
+  }, catalogs, providers)
+  rows <- vctrs::vec_rbind(!!!parts)
+  if (!is.null(search)) {
+    codes <- if (length(search) == 1L && search %in% rows$IndicatorCode) {
+      search
+    } else {
+      .who_search(rows, "IndicatorName", search)$IndicatorCode
+    }
+    rows <- rows[rows$IndicatorCode %in% codes, ]
+  }
+  rows <- rows[order(rows$IndicatorCode, match(rows$backend, providers), rows$Language), ]
+  missing <- sources$backend[sources$retrieval_status == "not_retrieved"]
+  if (length(missing)) {
+    cli::cli_warn("Could not search the {missing} GHO directory. Its indicator membership is unknown.")
+  }
+  status <- if (length(missing) == length(providers)) {
+    "failed"
+  } else if (length(missing)) {
+    "partial"
+  } else if (nrow(rows)) {
+    "success"
+  } else {
+    "empty"
+  }
+  .dsi_result(rows, "gho", "indicators", sources = sources, status = status,
+              query = list(search = search, requested_backend = "both"))
 }
 
 

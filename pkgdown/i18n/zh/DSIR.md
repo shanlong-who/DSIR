@@ -97,6 +97,8 @@ legacy 使用 `Date` 字段，xMart 使用 `Sys_CommitDateUtc`。DSIR 尚未确�
 
 从结果中选择 `IndicatorCode`，将它传给下一步的 `gho_data()`。
 
+用 `gho_indicators("SDGSUICIDE", backend = "both")` 可同时查询两个目录。同码按来源分别列出，xMart 在前。下载数据时传入所选行的后端。
+
 ### 第二步：获取数据
 
 <!-- chunk:14 -->

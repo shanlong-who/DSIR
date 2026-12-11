@@ -73,7 +73,7 @@ plot(mcv2, type = "trend", label_last = TRUE)
 
 Use `?gho_data` in the Console to see the full help for that function.
 If R cannot find a DSIR function, run `library(DSIR)` and check
-`packageVersion("DSIR")`. The examples below use version 0.17.0.
+`packageVersion("DSIR")`. The examples below use version 0.18.0.
 For a full reporting workflow, see the
 [country trend matrix tutorial](country-trend-matrix.html).
 
@@ -85,7 +85,7 @@ breakdown you need. The data functions in this section use the internet.
 
 | Function | What it does and how to use it |
 | --- | --- |
-| `gho_indicators()` | Finds indicators by keyword. Try `gho_indicators(search = "measles")` and use the returned indicator code. |
+| `gho_indicators()` | Finds indicators by keyword. Try `gho_indicators(search = "measles")` and use the returned indicator code. Use `gho_indicators("SDGSUICIDE", backend = "both")` to search both directories. Shared codes appear once per provider, xMart first. Use the selected row's backend to download data. |
 | `gho_dimensions()` | Lists available values for a dimension of an indicator. Try `gho_dimensions("MCV2", dimension = "SpatialDimType")`. |
 | `gho_data()` | Downloads observations. Supply the indicator, `area` and year range. Set `clean = FALSE` for provider columns. To compare the GHO tuberculosis incidence series with the official WHO release, use `check_freshness = TRUE`. See the [TB example](ghe-xmart.html). |
 | `gho_clean()` | Standardizes a GHO table you already have. Use `gho_clean(raw, keep_dimensions = TRUE, keep_metadata = TRUE)` to retain extra detail. |

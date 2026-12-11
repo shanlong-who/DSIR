@@ -19,6 +19,8 @@ GHO 原始观测包含 `Provider` 列和 `who_provenance` 属性。即使会话�
 
 xMart 目录与旧版目录包含的代码和发布版本可能不同。未知代码会触发警告，不会替换成相似代码。GHO 查询函数（包括更新时间查询）均接受 `backend`；显式参数优先于 `DSIR.who_backend`，但不会修改该选项。未设置选项时使用 auto。auto 模式的关键词检索只查询 xMart。使用 `gho_indicators(backend = 'legacy')` 可以查看旧版独有代码；旧版在线目录请求失败时会使用带有采集日期的内置目录。查询代码、维度、行数、覆盖范围和数据时，应使用同一个后端。
 
+用 `gho_indicators("SDGSUICIDE", backend = "both")` 可同时查询两个目录。同码按来源分别列出，xMart 在前。下载数据时传入所选行的后端。
+
 自动回退会发出警告，并在结果的 `who_provenance` 属性中记录 `requested_backend`、实际 `backend` 和 `fallback_reason`，行数和有无数据的标量结果也包含这些信息。回退保留已知 WHO ISO3／区域代码及年份筛选，但不会转换命名或位置维度，也不会转换 M49／原生地区代码。这些筛选会阻止回退，不会被丢弃。维度查询仅允许 `SpatialDim`、`SpatialDimType`、`TimeDim` 和 `TimeDimType` 自动回退。使用服务特有的约定时，请显式固定后端。缺少时间戳不会触发切换。每次调用都会重新检查选择条件。
 
 <!-- chunk:3 -->
