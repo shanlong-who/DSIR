@@ -25,7 +25,7 @@ output: rmarkdown::html_vignette
 
 <!-- chunk:4 -->
 
-想查函数的完整用法，可以在控制台输入 `?gho_data`。如果 R 提示找不到 DSIR 的函数，先运行 `library(DSIR)`，再用 `packageVersion("DSIR")` 查看版本。下文以 0.18.0 为例。要把多个国家和指标整理成报告，可接着读[国家趋势矩阵教程](country-trend-matrix.html)。
+想查函数的完整用法，可以在控制台输入 `?gho_data`。如果 R 提示找不到 DSIR 的函数，先运行 `library(DSIR)`，再用 `packageVersion("DSIR")` 查看版本。下文以 0.20.0 为例。要把多个国家和指标整理成报告，可接着读[国家趋势矩阵教程](country-trend-matrix.html)。
 
 ## 查询 WHO 全球卫生观察站数据
 
@@ -34,6 +34,8 @@ GHO 是 WHO 全球卫生观察站。一般先找指标代码，再选国家、�
 | 函数 | 什么时候用、怎么用 |
 | --- | --- |
 | `gho_indicators()` | 按关键词找指标。试试 `gho_indicators(search = "measles")`，然后从结果里找到要用的指标代码。 用 `gho_indicators("SDGSUICIDE", backend = "both")` 可同时查询两个目录。同码按来源分别列出，xMart 在前。下载数据时传入所选行的后端。 |
+| `gho_info()` | 按准确代码对照两个目录。指定地区可查覆盖情况，用 `details = TRUE` 下载观测并检查可用年份。 |
+| `gho_download()` | 传入代码或含 `indicator_code` 的表。先看 `batch$status`，再用 `batch$data`。用 `gho_download(batch)` 重试失败项。 |
 | `gho_dimensions()` | 查看某个指标的分组或地区类型有哪些可选值。例如 `gho_dimensions("MCV2", dimension = "SpatialDimType")`。 |
 | `gho_data()` | 下载指标数据。主要填指标代码、`area` 和年份范围。需要原始字段时设 `clean = FALSE`。下载结核病发病率时，可用 `check_freshness = TRUE` 与 WHO 官方发布核对。见[结核病例子](ghe-xmart.html)。 |
 | `gho_clean()` | 整理手头已有的 GHO 原始表。用 `gho_clean(raw, keep_dimensions = TRUE, keep_metadata = TRUE)` 保留更多细节。 |
@@ -78,6 +80,7 @@ GHE 是 WHO 全球卫生估计。比较前先确认国家、年份、死因、�
 | `bind_indicators()` | 把几个清洗好的表按行叠起来。例如 `bind_indicators(a, b)`。比较数据前仍需核对指标和单位。 |
 | `dsir_metadata()` | 查看已记录的数据来源、查询条件和清洗过程。例如下载完成后查看 `dsir_metadata(mcv2)$sources`。 |
 | `dsir_check_coverage()` | 逐个检查国家和年份。例如 `dsir_check_coverage(mcv2, "PHL", 2022:2024)`。可以分清有可用值、记录有但值缺失、没有匹配记录、请求失败和需要核查。 |
+| `dsir_profile()` | 查看单个指标的有效回答和同一地区同一年内的多条记录。用 `who_areas` 查会员国及其他地区。年份一致仍需核对口径。 |
 | `print()` | 快速预览清洗后的表和它的基本信息。试试 `print(clean)`，或直接输入表名。 |
 | `summary()` | 查看覆盖范围、人群分组和缺失值。试试 `summary(clean)`。 |
 | `iso3_to_m49()` | 把三字母国家代码转为联合国 M49 代码。例如 `iso3_to_m49("PHL")`。 |

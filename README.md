@@ -24,17 +24,52 @@ Documentation: <https://shanlong-who.github.io/DSIR/>
 
 ## Installation
 
-DSIR 0.18.0 is available from [GitHub](https://github.com/shanlong-who/DSIR).
-The current [CRAN](https://CRAN.R-project.org/package=DSIR) version is 0.15.0.
+Choose one installation. For the examples below use [GitHub 0.20.0](https://github.com/shanlong-who/DSIR).
 
 ```r
-# Current CRAN release
-install.packages("DSIR")
-
-# GitHub version 0.18.0
-# install.packages("remotes")
-# remotes::install_github("shanlong-who/DSIR")
+install.packages("remotes")
+remotes::install_github("shanlong-who/DSIR", upgrade = "never")
 ```
+
+The [CRAN release](https://CRAN.R-project.org/package=DSIR) does not yet include the new workflow.
+
+```r
+install.packages("DSIR")
+```
+
+## From a code to a chart
+
+```r
+library(DSIR)
+gho_indicators("measles", backend = "both")
+countries <- c("PHL", "LAO", "VNM")
+gho_info("MCV2", area = countries)
+x <- gho_data("MCV2", area = countries, backend = "xmart",
+              year_from = 2022, year_to = 2024, keep_dimensions = TRUE)
+summary(x)
+dsir_profile(x, area = countries)
+dsir_check_coverage(x, countries, 2022:2024)
+plot(x, type = "trend", label_last = TRUE, title = "MCV2", ylab = "%")
+```
+
+Check sources, units and breakdowns before comparing values. A directory match
+does not guarantee data for a particular country or year. For a workbook with
+an `indicator_code` column, install **readxl** and select the workbook below.
+
+```r
+library(readxl)
+inventory <- read_excel(file.choose())
+wpr <- subset(who_areas, who_region == "WPR")$iso3
+batch <- gho_download(inventory, area = wpr, backend = "legacy")
+batch$status
+batch <- gho_download(batch)  # Retry failed requests only
+names(batch$items)
+```
+
+Use `batch$data` for complete downloads, including text responses in `value`.
+Inspect `batch$items[[1]]` and `batch$metadata[[1]]` for individual results.
+Distinguish failed requests, empty selections and rows with only status labels.
+Keep a record of the release and retrieval date for reporting.
 
 New to R? Start with the function guide and make your first chart.
 [English](https://shanlong-who.github.io/DSIR/articles/function-guide.html)

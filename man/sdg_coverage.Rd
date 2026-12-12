@@ -19,7 +19,7 @@ sdg_coverage(
 
 \item{area}{Character vector of country/area codes. Accepts either
 ISO3 codes (e.g. \code{c("PHL", "FRA")}) — converted automatically via
-\code{\link[=iso3_to_m49]{iso3_to_m49()}} — or UN M49 numeric codes (e.g. \code{c("608", "250")})
+\link{who_areas} — or UN M49 numeric codes (e.g. \code{c("608", "250")})
 as returned by \code{\link[=sdg_areas]{sdg_areas()}}. Do not mix the two formats in a
 single call. Default \code{NULL} returns all areas. Unknown ISO3 codes
 are dropped with a warning before the network call.}

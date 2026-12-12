@@ -69,6 +69,7 @@ reference:
   contents:
   - as_dsir_data
   - dsir_metadata
+  - dsir_profile
   - dsir_check_coverage
   - plot.dsir_data
   - gho_catalog
@@ -78,6 +79,7 @@ reference:
   desc: Datasets and helpers for WHO Member States and regional groupings.
   contents:
   - who_countries
+  - who_areas
   - wpro_cty
   - afro_cty
   - amro_cty

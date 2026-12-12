@@ -41,7 +41,7 @@ enregistré le fichier.
 Tapez `?gho_data` dans la console pour ouvrir l’aide complète. Si R ne
 trouve pas une fonction DSIR, lancez `library(DSIR)` et vérifiez la
 version avec `packageVersion("DSIR")`. Les exemples utilisent la version
-0.18.0. Pour préparer un rapport, consultez le
+0.20.0. Pour préparer un rapport, consultez le
 [tutoriel sur la matrice des tendances par pays](country-trend-matrix.html).
 
 ## Rechercher et télécharger les données GHO de l’OMS
@@ -53,6 +53,8 @@ sous-groupes souhaités. Les fonctions de consultation utilisent Internet.
 | Fonction | À quoi elle sert et comment l’utiliser |
 | --- | --- |
 | `gho_indicators()` | Cherche des indicateurs par mot-clé. Essayez `gho_indicators(search = "measles")` et relevez le code de l’indicateur. Utilisez `gho_indicators("SDGSUICIDE", backend = "both")` pour consulter les deux répertoires. Un code partagé apparaît pour chaque source, xMart en premier. Pour télécharger les données, utilisez la source de la ligne choisie. |
+| `gho_info()` | Comparez les deux sources pour un code exact. Précisez le territoire pour connaître la couverture. Avec `details = TRUE`, téléchargez les observations et vérifiez les années utilisables. |
+| `gho_download()` | Passez des codes ou une table avec `indicator_code`. Vérifiez `batch$status` avant d’utiliser `batch$data`. Relancez les échecs avec `gho_download(batch)`. |
 | `gho_dimensions()` | Liste les valeurs d’une dimension. Essayez `gho_dimensions("MCV2", dimension = "SpatialDimType")`. |
 | `gho_data()` | Télécharge les observations. Indiquez le code, `area` et les années. Utilisez `clean = FALSE` pour obtenir les colonnes d’origine. Pour comparer l’incidence de la tuberculose dans le GHO aux données officielles de l’OMS, utilisez `check_freshness = TRUE`. Voir l’[exemple sur la tuberculose](ghe-xmart.html). |
 | `gho_clean()` | Met une table GHO existante au format DSIR. Utilisez `gho_clean(raw, keep_dimensions = TRUE, keep_metadata = TRUE)` pour garder les détails. |
@@ -100,6 +102,7 @@ quelles observations télécharger.
 | `bind_indicators()` | Empile les lignes de plusieurs tables nettoyées. Essayez `bind_indicators(a, b)`. Vérifiez l’indicateur et l’unité avant toute comparaison. |
 | `dsir_metadata()` | Affiche la source, les critères de requête et le nettoyage enregistrés. Après le téléchargement, essayez `dsir_metadata(mcv2)$sources`. |
 | `dsir_check_coverage()` | Vérifie chaque combinaison de pays et d’année. Essayez `dsir_check_coverage(mcv2, "PHL", 2022:2024)`. Le résultat distingue la valeur utilisable, la valeur manquante, l’absence d’observation, l’échec de requête et les cas à vérifier. |
+| `dsir_profile()` | Repérez les réponses utilisables et les années avec plusieurs lignes par territoire. Consultez `who_areas` pour inclure les autres territoires. Une année commune ne garantit pas la comparabilité. |
 | `print()` | Affiche un aperçu de la table et de son contexte. Essayez `print(clean)` ou tapez le nom de la table. |
 | `summary()` | Résume la couverture, les sous-groupes et les valeurs manquantes. Essayez `summary(clean)`. |
 | `iso3_to_m49()` | Convertit un code pays à trois lettres en code M49 de l’ONU. Essayez `iso3_to_m49("PHL")`. |

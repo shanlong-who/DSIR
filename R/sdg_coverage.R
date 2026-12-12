@@ -21,7 +21,7 @@
 #'   (e.g. `"3.4.1"`).
 #' @param area Character vector of country/area codes. Accepts either
 #'   ISO3 codes (e.g. `c("PHL", "FRA")`) — converted automatically via
-#'   [iso3_to_m49()] — or UN M49 numeric codes (e.g. `c("608", "250")`)
+#'   [who_areas] — or UN M49 numeric codes (e.g. `c("608", "250")`)
 #'   as returned by [sdg_areas()]. Do not mix the two formats in a
 #'   single call. Default `NULL` returns all areas. Unknown ISO3 codes
 #'   are dropped with a warning before the network call.

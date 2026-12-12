@@ -66,11 +66,9 @@ The mapping (SDG source → unified column) is:
 \item \code{seriesDescription}                  → \code{indicator} (human-readable
 label; \code{NA} if the API response does not include it)
 \item \code{geoAreaCode}                        → \code{location} (UN M49 numeric,
-as character); also \code{iso3} via \code{\link[=m49_to_iso3]{m49_to_iso3()}} for WHO Member
-States — region / world aggregates and non-Member areas get
-\code{iso3 = NA}
+as character) and \code{iso3} via \link{who_areas}. Aggregates retain \code{iso3 = NA}.
 \item \code{location_name} is resolved by looking up \code{iso3} against
-\code{\link{who_countries}} (so a WHO Member State has the same
+\link{who_areas} (so a recognized location has the same
 \code{location_name} here and in \code{\link[=gho_clean]{gho_clean()}} output), with a
 fallback to the SDG API's raw \code{geoAreaName} for non-Member-State
 rows (e.g. regional / world aggregates)

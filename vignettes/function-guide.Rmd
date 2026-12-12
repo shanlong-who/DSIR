@@ -73,7 +73,7 @@ plot(mcv2, type = "trend", label_last = TRUE)
 
 Use `?gho_data` in the Console to see the full help for that function.
 If R cannot find a DSIR function, run `library(DSIR)` and check
-`packageVersion("DSIR")`. The examples below use version 0.18.0.
+`packageVersion("DSIR")`. The examples below use version 0.20.0.
 For a full reporting workflow, see the
 [country trend matrix tutorial](country-trend-matrix.html).
 
@@ -86,6 +86,8 @@ breakdown you need. The data functions in this section use the internet.
 | Function | What it does and how to use it |
 | --- | --- |
 | `gho_indicators()` | Finds indicators by keyword. Try `gho_indicators(search = "measles")` and use the returned indicator code. Use `gho_indicators("SDGSUICIDE", backend = "both")` to search both directories. Shared codes appear once per provider, xMart first. Use the selected row's backend to download data. |
+| `gho_info()` | Compare both providers for one exact code. Add an area to check coverage. Use `details = TRUE` to download observations and inspect usable years. |
+| `gho_download()` | Supply codes or a table with `indicator_code`. Check `batch$status` before using `batch$data`. Use `gho_download(batch)` to retry failures. |
 | `gho_dimensions()` | Lists available values for a dimension of an indicator. Try `gho_dimensions("MCV2", dimension = "SpatialDimType")`. |
 | `gho_data()` | Downloads observations. Supply the indicator, `area` and year range. Set `clean = FALSE` for provider columns. To compare the GHO tuberculosis incidence series with the official WHO release, use `check_freshness = TRUE`. See the [TB example](ghe-xmart.html). |
 | `gho_clean()` | Standardizes a GHO table you already have. Use `gho_clean(raw, keep_dimensions = TRUE, keep_metadata = TRUE)` to retain extra detail. |
@@ -133,6 +135,7 @@ to download.
 | `bind_indicators()` | Stacks cleaned tables row by row. Use `bind_indicators(a, b)`. Check each indicator and unit before comparing values. |
 | `dsir_metadata()` | Shows recorded source, query and cleaning details when available. Try `dsir_metadata(mcv2)$sources` after downloading the example. |
 | `dsir_check_coverage()` | Checks each requested country and year. Try `dsir_check_coverage(mcv2, "PHL", 2022:2024)`. It distinguishes a usable value, a missing value, no matching row, a failed request and a cell that needs review. |
+| `dsir_profile()` | Inspect usable responses and repeated country-years for one indicator. Use `who_areas` for areas beyond Member States. A shared year alone does not establish comparability. |
 | `print()` | Previews the cleaned table and its context. Try `print(clean)` or type the table name on its own. |
 | `summary()` | Describes coverage, population breakdowns and missing values. Try `summary(clean)`. |
 | `iso3_to_m49()` | Converts a three-letter country code into a UN M49 code. Try `iso3_to_m49("PHL")`. |

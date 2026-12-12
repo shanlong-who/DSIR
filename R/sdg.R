@@ -35,11 +35,11 @@
 
   if (all(is_m49)) return(area)
 
-  converted <- iso3_to_m49(area)
+  converted <- .dsi_area_m49(area)
   bad <- area[is.na(converted)]
   if (length(bad) > 0L) {
     cli::cli_warn(
-      "{length(bad)} ISO3 code{?s} did not match a WHO Member State and {?was/were} dropped: {.val {bad}}"
+      "{length(bad)} ISO3 code{?s} did not match a known area and {?was/were} dropped: {.val {bad}}"
     )
     converted <- converted[!is.na(converted)]
   }
@@ -214,7 +214,7 @@ sdg_areas <- function() {
 #'   (e.g. `"1.1.1"`). Use [sdg_indicators()] to find codes.
 #' @param area Character vector of country/area codes. Accepts either
 #'   ISO3 codes (e.g. `c("PHL", "FRA")`) — converted automatically via
-#'   [iso3_to_m49()] — or UN M49 numeric codes (e.g. `c("608", "250")`)
+#'   [who_areas] — or UN M49 numeric codes (e.g. `c("608", "250")`)
 #'   as returned by [sdg_areas()]. Do not mix the two formats in a
 #'   single call. Default `NULL` returns all areas.
 #' @param year_from Numeric. Start year filter (inclusive).
@@ -336,9 +336,9 @@ sdg_data <- function(indicator, area = NULL,
 
   out <- rep(NA_character_, length(iso3))
 
-  iso3_match <- match(iso3, who_countries$iso3)
+  iso3_match <- match(iso3, who_areas$iso3)
   has_iso3 <- !is.na(iso3_match)
-  out[has_iso3] <- who_countries$name_short[iso3_match[has_iso3]]
+  out[has_iso3] <- who_areas$name_short[iso3_match[has_iso3]]
 
   if (!is.null(raw_geo_area_name)) {
     still_na <- is.na(out)
@@ -362,11 +362,9 @@ sdg_data <- function(indicator, area = NULL,
 #' * `seriesDescription`                  → `indicator` (human-readable
 #'   label; `NA` if the API response does not include it)
 #' * `geoAreaCode`                        → `location` (UN M49 numeric,
-#'   as character); also `iso3` via [m49_to_iso3()] for WHO Member
-#'   States — region / world aggregates and non-Member areas get
-#'   `iso3 = NA`
+#'   as character) and `iso3` via [who_areas]. Aggregates retain `iso3 = NA`.
 #' * `location_name` is resolved by looking up `iso3` against
-#'   [`who_countries`] (so a WHO Member State has the same
+#'   [who_areas] (so a recognized location has the same
 #'   `location_name` here and in [gho_clean()] output), with a
 #'   fallback to the SDG API's raw `geoAreaName` for non-Member-State
 #'   rows (e.g. regional / world aggregates)
@@ -479,7 +477,7 @@ sdg_clean <- function(df, keep_dimensions = FALSE, keep_metadata = FALSE,
   }
 
   location <- pick_chr("geoAreaCode")
-  iso3 <- m49_to_iso3(location)
+  iso3 <- .dsi_area_iso(location)
   value_chr <- pick_chr("value")
 
   out <- tibble::tibble(

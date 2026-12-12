@@ -62,9 +62,12 @@ dsir_check_coverage <- function(data, area, year) {
   keys <- data[c("iso3", "year")]
   # Older cleaned GHO tables carry territories only in the location field.
   if (identical(source, "gho")) {
-    missing <- is.na(keys$iso3) & data$location %in% grid$iso3 &
-      !data$location %in% c("AFR", "AMR", "EUR", "EMR", "WPR")
+    missing <- is.na(keys$iso3) & data$location %in% who_areas$iso3
     keys$iso3[missing] <- data$location[missing]
+  }
+  if (identical(source, "sdg")) {
+    missing <- is.na(keys$iso3)
+    keys$iso3[missing] <- .dsi_area_iso(data$location[missing])
   }
   cell <- vctrs::vec_match(keys, grid)
   groups <- split(which(!is.na(cell)), cell[!is.na(cell)])
@@ -126,7 +129,7 @@ dsir_check_coverage <- function(data, area, year) {
 .dsi_coverage_scope <- function(grid, query, source) {
   if (!length(query) || is.na(source)) return(rep(NA, nrow(grid)))
   if (source == "sdg") {
-    codes <- iso3_to_m49(grid$iso3)
+    codes <- .dsi_area_m49(grid$iso3)
     requested <- query$area_codes
     if (!is.null(requested)) {
       # UN requests can use bare or zero-padded M49 identifiers.
@@ -137,13 +140,14 @@ dsir_check_coverage <- function(data, area, year) {
   } else {
     requested <- toupper(as.character(query$area))
     m49 <- grepl("^[0-9]{1,3}$", requested)
-    requested[m49] <- m49_to_iso3(sprintf("%03d", as.integer(requested[m49])))
+    requested[m49] <- .dsi_area_iso(requested[m49])
     area <- !length(requested) | grid$iso3 %in% requested
     if (source == "gho") {
       country <- tolower(query$spatial_type %||% if (length(requested)) "country" else "")
       if (!identical(country, "country")) area[] <- NA
     }
   }
-  area & (is.null(query$year) | grid$year %in% query$year) &
+  area[!grid$iso3 %in% who_areas$iso3] <- NA
+  area & (is.null(query[["year"]]) | grid$year %in% query[["year"]]) &
     grid$year >= (query$year_from %||% -Inf) & grid$year <= (query$year_to %||% Inf)
 }

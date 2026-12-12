@@ -2,6 +2,14 @@
 
 For full source, see <https://github.com/shanlong-who/DSIR>.
 
+# DSIR 0.20.0 (2026-12-12)
+
+* Use `who_areas` to resolve 245 active WHO geography codes, including all
+  38 Western Pacific countries and areas. Member-only lookups retain their scope.
+* Inspect usable years, country-year multiplicity, response categories and
+  available breakdowns with `dsir_profile()`. Plot diagnostics now show
+  available codes and suggest how to select observed totals.
+
 # DSIR 0.19.0 (2026-12-12)
 
 * Inspect an exact GHO code across providers with `gho_info()`. Add area

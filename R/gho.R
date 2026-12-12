@@ -513,9 +513,9 @@ Math.dsir_gho_query <- function(x, ...) {
 
   out <- rep(NA_character_, length(location))
 
-  iso3_match <- match(location, who_countries$iso3)
+  iso3_match <- match(location, who_areas$iso3)
   has_iso3 <- !is.na(iso3_match)
-  out[has_iso3] <- who_countries$name_short[iso3_match[has_iso3]]
+  out[has_iso3] <- who_areas$name_short[iso3_match[has_iso3]]
 
   region_match <- match(location, names(region_names))
   has_region <- !is.na(region_match)
@@ -568,8 +568,8 @@ Math.dsir_gho_query <- function(x, ...) {
 #' * `IndicatorCode` resolved against the GHO indicator catalog →
 #'   `indicator` (the human-readable name; cached at session level
 #'   after the first call)
-#' * `SpatialDim`    → `location`; also `iso3` when it matches a WHO
-#'   Member State, otherwise `iso3 = NA`
+#' * `SpatialDim`    → `location` and `iso3` for entries in [who_areas].
+#'   Aggregates retain `iso3 = NA`.
 #' * `TimeDim`       → `year` (integer)
 #' * `Value`         → `value` (character; raw)
 #' * `NumericValue`  → `value_num` (numeric)
@@ -579,7 +579,7 @@ Math.dsir_gho_query <- function(x, ...) {
 #' The `series` column is always `NA` for GHO output (it is an SDG-only
 #' concept; GHE uses it for measure codes). The `location_name` column is populated by looking up
 #' `location` (an ISO3 code or a WHO region code) against the
-#' [`who_countries`] dataset and a hardcoded set of WHO regional names;
+#' [who_areas] dataset and a set of WHO regional names;
 #' other locations use a published `SpatialName` when available, otherwise
 #' they remain `NA`.
 #'
@@ -686,7 +686,7 @@ gho_clean <- function(df, keep_dimensions = FALSE, keep_metadata = FALSE,
   }
 
   location <- pick_chr("SpatialDim")
-  iso3     <- ifelse(location %in% who_countries$iso3,
+  iso3     <- ifelse(location %in% who_areas$iso3,
                      location, NA_character_)
 
   out <- tibble::tibble(

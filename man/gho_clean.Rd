@@ -67,8 +67,8 @@ The mapping (GHO source → unified column) is:
 \item \code{IndicatorCode} resolved against the GHO indicator catalog →
 \code{indicator} (the human-readable name; cached at session level
 after the first call)
-\item \code{SpatialDim}    → \code{location}; also \code{iso3} when it matches a WHO
-Member State, otherwise \code{iso3 = NA}
+\item \code{SpatialDim}    → \code{location} and \code{iso3} for entries in \link{who_areas}.
+Aggregates retain \code{iso3 = NA}.
 \item \code{TimeDim}       → \code{year} (integer)
 \item \code{Value}         → \code{value} (character; raw)
 \item \code{NumericValue}  → \code{value_num} (numeric)
@@ -79,7 +79,7 @@ Member State, otherwise \code{iso3 = NA}
 The \code{series} column is always \code{NA} for GHO output (it is an SDG-only
 concept; GHE uses it for measure codes). The \code{location_name} column is populated by looking up
 \code{location} (an ISO3 code or a WHO region code) against the
-\code{\link{who_countries}} dataset and a hardcoded set of WHO regional names;
+\link{who_areas} dataset and a set of WHO regional names;
 other locations use a published \code{SpatialName} when available, otherwise
 they remain \code{NA}.
 

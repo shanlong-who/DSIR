@@ -307,8 +307,10 @@ plot.dsir_data <- function(x, y = NULL, ..., type = c("auto", "trend", "compare"
   varying <- varying[!duplicated(canonical(varying))]
   remaining <- varying[!canonical(varying) %in% canonical(c(group, facet))]
   if (length(remaining) > 1L) {
+    hint <- .dsi_selection_hint(data, remaining)
     cli::cli_abort(c("Unresolved plot dimensions: {.val {remaining}}.",
-      "i" = "Choose a {.arg group} or {.arg facet}, or filter to one stratum."))
+      "i" = "Choose a {.arg group} or {.arg facet}, or filter to one stratum.",
+      "i" = "{hint}"))
   }
   if (length(remaining)) {
     slot <- if (is.null(group)) "group" else "facet"
