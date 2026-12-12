@@ -1,0 +1,123 @@
+id|zh|fr
+year|整数年份。|Années entières.
+value|与年份对应的指标值。|Valeurs correspondant aux années.
+method|regression 用对数线性回归，endpoint 只用起止点。|Régression log-linéaire (regression) ou première et dernière valeurs (endpoint).
+na.rm|是否剔除缺失项。|Exclure les observations manquantes.
+ci|是否计算置信区间。|Calculer un intervalle de confiance.
+conf_level|介于 0 与 1 之间的置信水平。|Niveau de confiance entre 0 et 1.
+count|各年龄组事件数。|Nombre d’événements par âge.
+pop|各年龄组人口。|Population par âge.
+stdpop|与年龄组对应的标准人口。|Population type correspondant aux groupes d’âge.
+per|结果的报告基数。|Base de population du taux.
+x|清洗后的指标表或受支持的对象。|Table d’indicateurs nettoyée ou objet pris en charge.
+as_dsir_data.x|具有 DSIR 核心 15 列及相应类型的表。|Table conforme aux 15 colonnes et types du schéma DSIR.
+...|传递给相应方法的参数。|Arguments transmis à la méthode concernée.
+bind_indicators....|要合并的清洗表。|Tables nettoyées à empiler.
+object|dsir_data 对象。|Objet dsir_data.
+old, new|前后两份快照对象或 RDS 路径。|Ancien et nouvel instantanés ou chemins RDS.
+fields|比较的非键字段。|Champs à comparer hors clés.
+tolerance|非负绝对误差容限。|Tolérance absolue non négative.
+data|待处理的数据表。|Table à traiter.
+data_snapshot.data|原始 GHO 或 SDG 表，或 GHE 结果。|Table brute GHO ou ODD, ou résultat GHE.
+file|本地 RDS 文件路径。|Chemin local du fichier RDS.
+source|数据来源。|Source des données.
+indicator|指标代码。|Code d’indicateur.
+backend|数据后端。GHO 可选择 auto、xmart 或 legacy。|Source des données. Pour GHO, choisissez auto, xmart ou legacy.
+gho_indicators.backend|用 both 查双目录，或指定单一后端。|Utilisez both pour consulter les deux répertoires ou choisissez une seule source.
+scope|描述本次筛选范围的查询条件。|Critères définissant le périmètre de la requête.
+key|用于区分记录的额外键列。|Colonnes de clé supplémentaires.
+value_fields|数值或回答字段。|Champs des valeurs ou réponses.
+overwrite|是否允许覆盖已有文件。|Autoriser le remplacement du fichier existant.
+font_size|字号。|Taille de police.
+font_family|字体。|Famille de caractères.
+font_color|文字颜色。|Couleur du texte.
+border_color|边框颜色。|Couleur des bordures.
+padding|单元格内边距。|Marge interne des cellules.
+area|国家或地区代码向量。|Vecteur de codes de pays ou territoires.
+dsir_check_coverage.area|需要核查的三字母大写代码。|Codes à trois lettres majuscules à vérifier.
+dsir_profile.area|共同年份必须覆盖的三字母代码，默认使用表内地区。|Codes à trois lettres requis pour l’année commune. Par défaut, les territoires présents.
+dsir_map.value|数值列名。|Nom de la colonne numérique.
+dsir_map.country|地区键列名。|Nom de la colonne identifiant les territoires.
+dsir_map.year|选取一个年份。|Sélection d’une année.
+boundaries|可选 sf 多边形边界。|Polygones sf facultatifs.
+boundary_key|边界中的地区键。|Clé géographique des polygones.
+download|下载策略，ask 询问、allow 允许、never 禁止。|Politique de téléchargement, demander (ask), autoriser (allow) ou interdire (never).
+cache_dir|本地边界缓存目录。|Dossier local de cache des limites.
+refresh|是否强制刷新缓存。|Forcer le renouvellement du cache.
+crs|地图显示使用的坐标参考系。|Système de coordonnées de la carte.
+type|图形类型。|Type de graphique.
+dsir_map.type|polygon 面状图或 point 点图。|Carte en polygones (polygon) ou en points (point).
+repel|使用 ggrepel 减少标签重叠。|Limiter les chevauchements avec ggrepel.
+auto_refresh|是否定期检查边界更新。|Vérifier périodiquement les mises à jour des limites.
+update_interval|检查间隔天数。|Intervalle entre vérifications en jours.
+label_digits|标签保留的小数位数。|Nombre de décimales des étiquettes.
+geomean.x|数值向量。|Vecteur numérique.
+w|可选的等长权重向量。|Poids facultatifs de même longueur.
+df|输入数据表。|Table d’entrée.
+.x|分类列名。|Nom de la colonne des catégories.
+.y|数值列名。|Nom de la colonne des valeurs.
+.offset|标签位置偏移，取正值。|Décalage positif des étiquettes.
+.color|扇区边线颜色。|Couleur du contour des secteurs.
+.legend|是否显示图例。|Afficher la légende.
+.label|是否显示标签。|Afficher les étiquettes.
+.label_size|标签字号。|Taille des étiquettes.
+search|可选的检索关键词。|Terme de recherche facultatif.
+keep_dimensions|是否保留额外分组字段。|Conserver les ventilations supplémentaires.
+output|返回 dsir_data 或普通 tibble。|Renvoyer un objet dsir_data ou un tibble simple.
+year_from, year_to|含首尾的年份范围，不能同时指定 year。|Années limites incluses, incompatibles avec year.
+sex|确切的性别代码，如 TOTAL、FEMALE 或 MALE。|Code exact du sexe, par exemple TOTAL, FEMALE ou MALE.
+age|确切的年龄组代码，如 TOTAL 或 Y40T44。|Code exact de la tranche d’âge, par exemple TOTAL ou Y40T44.
+cause|死因代码，0 表示全死因。|Code de cause, 0 pour toutes les causes.
+measure|度量代码，使用 ghe_dimensions("measure") 查询。|Code de mesure à rechercher avec ghe_dimensions("measure").
+clean|TRUE 返回清洗表，FALSE 保留数据源格式。|TRUE pour une table nettoyée, FALSE pour le format source.
+dimension|需要列出取值的维度名。|Nom de la dimension à explorer.
+keep_metadata|是否保留更多来源和观测属性。|Conserver les attributs supplémentaires de provenance et d’observation.
+spatial_type|空间层级，country、region、global 或 NULL。|Niveau géographique, country, region, global ou NULL.
+year_from|起始年份，含当年。|Première année incluse.
+year_to|结束年份，含当年。|Dernière année incluse.
+dim1, dim2, dim3|按顺序设置分组筛选代码。|Codes de filtrage des ventilations par position.
+dimensions|指定维度名称和取值的列表。|Liste nommée de dimensions et de modalités.
+check_freshness|是否核对受支持指标的官方发布。|Comparer les indicateurs pris en charge à la publication officielle.
+gho_download.indicator|代码向量、含 indicator_code 或 IndicatorCode 的表，或要重试的批次。清除空值并去重。|Codes, table avec indicator_code ou IndicatorCode, ou lot à relancer. Les entrées vides et doublons sont ignorés.
+progress|是否逐项显示进度。|Afficher la progression par indicateur.
+gho_info.indicator|单个准确代码，区分大小写。|Un code exact, sensible à la casse.
+area, year_from, year_to|地区及起止年份。指定筛选条件会默认检查覆盖。|Territoires et années limites incluses. Un filtre active la vérification de couverture par défaut.
+coverage|是否检查已列出指标的覆盖情况。|Vérifier la couverture des indicateurs répertoriés.
+details|下载观测以检查单位、分组和有效年份。未筛选时可能下载全球数据。|Télécharger les observations pour examiner unités, ventilations et années utilisables. Sans filtre, la requête peut couvrir le monde entier.
+diagnostics|是否包含查询诊断。|Inclure le diagnostic de la requête.
+iso3|三字母会员国代码。|Codes à trois lettres des États Membres.
+long|是否返回区域全称。|Renvoyer les noms complets des régions.
+life_table.age|严格递增的年龄组下限，最后一组开放。|Bornes inférieures strictement croissantes. La dernière classe est ouverte.
+mx|各年龄组死亡率，以每人为单位。|Taux de mortalité par âge et par personne.
+life_table.sex|选择 total、male 或 female。|Choisir total, male ou female.
+ax|组内死亡者在该组平均生存年数。|Années moyennes vécues dans la classe par les personnes décédées.
+radix|寿命表初始人口。|Effectif initial de la table.
+m49|联合国 M49 代码。|Codes M49 de l’ONU.
+y|保留为 NULL。|Laisser à NULL.
+plot.dsir_data....|保留为空，用加号修改返回的图。|Laisser vide. Ajoutez des éléments au graphique avec le signe plus.
+plot.dsir_data.type|auto 自动选择，trend 画趋势，compare 比较同一年。|Choix automatique (auto), tendance (trend) ou comparaison sur une année (compare).
+country|筛选表内的 ISO3 代码。|Codes ISO3 à sélectionner dans la table.
+group|用于颜色分组的列名。|Colonne définissant les groupes de couleur.
+facet|用于分面的列名。|Colonne définissant les facettes.
+interval|是否显示来源提供的区间。|Afficher les bornes rapportées par la source.
+label_last|仅标注每条趋势线最后一个有效值。|Étiqueter la dernière valeur valide de chaque courbe.
+country_order|同年比较的国家排列顺序。|Ordre des pays pour la comparaison annuelle.
+title|自定义标题。|Titre personnalisé.
+subtitle|自定义副标题。|Sous-titre personnalisé.
+ylab|数值轴标签。|Libellé de l’axe numérique.
+caption|来源说明。|Mention de la source.
+series, dimensions|系列代码与分组筛选条件。|Codes de série et filtres de ventilation.
+page_size|每页请求的记录数。|Nombre de lignes par page.
+series|筛选系列代码。|Codes de série à retenir.
+include_attributes|包括单位等属性。|Inclure les attributs tels que les unités.
+include_children|包括下一级条目。|Inclure le niveau inférieur.
+expr|要缓存结果的 R 表达式。|Expression R à mettre en cache.
+max_age|缓存有效天数，Inf 不设期限。|Durée de validité en jours, Inf sans limite.
+base_size|基础字号。|Taille de base.
+base_family|基础字体。|Famille de caractères de base.
+accent|强调色。|Couleur d’accent.
+grid_color|网格线颜色。|Couleur du quadrillage.
+grid|主网格方向。|Direction du quadrillage principal.
+legend_position|图例位置。|Position de la légende.
+strip_fill|分面条带背景。|Fond des bandeaux de facettes.
+strip_color|分面条带文字颜色。|Couleur du texte des bandeaux.

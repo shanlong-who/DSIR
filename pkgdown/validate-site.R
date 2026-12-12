@@ -14,14 +14,37 @@ validate_multilingual_site <- function(destination = "docs") {
     if (!isTRUE(condition)) failures <<- c(failures, message)
   }
 
+  base.url <- read_yaml("_pkgdown.yml")$url
+  sitemap <- read_xml(path(destination, "sitemap.xml"))
+  urls <- xml_text(xml_find_all(sitemap, "//*[local-name()='loc']"))
+  topics <- translations(".", "topics")
   for (language in c("en", "zh", "fr")) {
     prefix <- if (language == "en") "" else paste0(language, "/")
+    search <- paste(read_utf8(path(destination, prefix, "search.json")), collapse = "")
+    for (topic in c("gho_info", "gho_download", "dsir_profile", "who_areas")) {
+      target <- paste0(base.url, prefix, "reference/", topic, ".html")
+      check(grepl(target, search, fixed = TRUE), paste("Missing search result:", target))
+    }
     for (page in translated_pages) {
       relative <- paste0(prefix, page)
       file <- path(destination, relative)
       check(file_exists(file), paste("Missing page:", relative))
       if (!file_exists(file)) next
       document <- read_html(file, encoding = "UTF-8")
+      check(paste0(base.url, relative) %in% urls, paste("Missing sitemap entry:", relative))
+      if (language != "en" && startsWith(page, "reference/") && page != "reference/index.html") {
+        id <- tools::file_path_sans_ext(basename(page))
+        title <- topics[[language]][match(id, topics$id)]
+        check(grepl(title, xml_text(xml_find_first(document, "//main//h1")), fixed = TRUE),
+              paste("Missing localized reference title:", relative))
+        # pkgdown adds a localized comment above each S3 signature.
+        examples <- function(doc) {
+          code <- xml_text(xml_find_all(doc, "//main//pre"))
+          gsub("(?m)^# [^\\n]*S3[^\\n]*", "", code, perl = TRUE)
+        }
+        original <- read_html(path(destination, page), encoding = "UTF-8")
+        check(identical(examples(document), examples(original)), paste("Changed usage or examples:", relative))
+      }
       if (page == "index.html") {
         release <- xml_text(xml_find_first(document, "//*[@id='development-roadmap']"))
         check(grepl(version, release, fixed = TRUE), paste("Incorrect release on homepage:", relative))
@@ -79,7 +102,10 @@ validate_multilingual_site <- function(destination = "docs") {
       check(length(menu) == 3L, paste("Incorrect language menu:", relative))
       if (length(menu) == 3L) {
         for (i in seq_along(menu)) {
-          target <- path_norm(path(path_dir(file), xml_attr(menu[[i]], "href")))
+          link <- xml_attr(menu[[i]], "href")
+          target <- if (startsWith(link, base.url)) {
+            path_norm(path(destination, substring(link, nchar(base.url) + 1L)))
+          } else path_norm(path(path_dir(file), link))
           expected <- path_norm(path(destination, c("", "zh/", "fr/")[i], page))
           check(target == expected, paste("Language switch loses current page:", relative))
         }

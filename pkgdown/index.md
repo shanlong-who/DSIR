@@ -40,6 +40,36 @@
 </figure>
 </section>
 
+<section class="dsi-section dsi-example" aria-labelledby="chart-example">
+<div>
+<p class="dsi-eyebrow">Try a real example</p>
+<h2 id="chart-example">Second-dose measles vaccination coverage</h2>
+<p>Compare Lao PDR, the Philippines and Viet Nam from 2022 to 2024. Check the years and breakdowns before plotting.</p>
+
+```r
+library(DSIR)
+areas <- c("LAO", "PHL", "VNM")
+x <- gho_data("MCV2", area = areas,
+  year_from = 2022, year_to = 2024,
+  backend = "xmart", keep_dimensions = TRUE)
+dsir_profile(x, area = areas)
+plot(x, type = "trend", label_last = TRUE,
+  title = "MCV2", subtitle = "", ylab = "%",
+  caption = "WHO GHO / xMart")
+```
+
+<p class="dsi-small">WHO GHO, xMart · 2026-12-12. Live values may change.</p>
+</div>
+<figure><img src="man/figures/mcv2-preview.png" width="975" height="600" alt="MCV2, 2024 (%) — LAO 66, PHL 71, VNM 95"></figure>
+</section>
+
+<nav class="dsi-tasks">
+<a href="reference/gho_info.html">Compare data sources</a>
+<a href="reference/gho_download.html">Download a list of indicators</a>
+<a href="reference/dsir_profile.html">Check usable years</a>
+<a href="articles/country-trend-matrix.html">Prepare a country report</a>
+</nav>
+
 <section class="dsi-section dsi-why" aria-labelledby="why-dsir">
 <div>
 <p class="dsi-eyebrow">The everyday challenge</p>
@@ -74,7 +104,7 @@
 <p class="dsi-card-number" aria-hidden="true">03 / ANALYSE</p>
 <h3>Analyse Health Indicators</h3>
 <p>Use life tables, direct age standardization and measures of annual progress to support mortality analysis and indicator monitoring.</p>
-<a href="reference/index.html#demographic-methods">Explore analytical methods <span aria-hidden="true">&rarr;</span></a>
+<a href="reference/age_standardize.html">Explore analytical methods <span aria-hidden="true">&rarr;</span></a>
 </article>
 <article class="dsi-capability">
 <p class="dsi-card-number" aria-hidden="true">04 / PRESENT</p>
@@ -104,9 +134,9 @@
 <div class="dsi-section dsi-about-grid">
 <section class="dsi-roadmap" aria-labelledby="development-roadmap">
 <p class="dsi-eyebrow">Package updates</p>
-<h2 id="development-roadmap">New in DSIR 0.18.0</h2>
-<p>Search both GHO directories by indicator code or name.</p>
-<p class="dsi-small">Shared codes keep both provider names, with xMart first.</p>
+<h2 id="development-roadmap">New in DSIR 0.20.0</h2>
+<p>Compare sources, retry failed downloads and inspect usable years.</p>
+<p class="dsi-small">Look up 245 countries and areas with who_areas.</p>
 <a href="articles/ghe-xmart.html">Explore GHO directories <span aria-hidden="true">&rarr;</span></a>
 </section>
 <section class="dsi-developer" aria-labelledby="developer">
@@ -122,19 +152,20 @@
 <div>
 <p class="dsi-eyebrow">Start with the package</p>
 <h2 id="getting-started">Getting started</h2>
-<p>Install DSIR 0.18.0 from GitHub or version 0.15.0 from CRAN.</p>
+<p>Choose one version. Use GitHub for the examples on this page.</p>
 <div class="dsi-install" aria-label="R installation commands">
+<strong>GitHub · 0.20.0</strong>
 
 ```r
-# CRAN version 0.15.0
+install.packages("remotes")
+remotes::install_github("shanlong-who/DSIR", upgrade = "never")
+library(DSIR)
+```
+
+<strong>CRAN</strong>
+
+```r
 install.packages("DSIR")
-
-# GitHub version 0.18.0
-# install.packages("remotes")
-# remotes::install_github("shanlong-who/DSIR")
-
-# Optional dependency for dsir_map()
-# install.packages("sf")
 library(DSIR)
 ```
 

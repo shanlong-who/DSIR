@@ -1,0 +1,39 @@
+id|zh|fr
+1|二选一。本页新功能请使用 GitHub 版。|Choisissez une seule version. Pour les nouveautés de cette page, utilisez GitHub.
+2|如只需要已收录到 CRAN 的功能，可改用以下命令。|Pour les seules fonctions publiées sur le CRAN, utilisez cette commande.
+3|先找代码，核实数据来源，再对照三国的年份和分组。只有覆盖检查通过后才宜比较数值。|Trouvez le code et vérifiez la source, les années et les ventilations dans les trois pays avant de comparer les valeurs.
+4|安装 readxl，选择含 indicator_code 的工作簿。西太区 38 个国家和地区来自 who_areas。检查 status，重试失败项。文字回答在 value 列。|Installez readxl et sélectionnez un classeur contenant indicator_code. Les 38 pays et territoires proviennent de who_areas. Vérifiez status, relancez les échecs et lisez les réponses textuelles dans value.
+5|默认清洗 GHO 和 SDG 数据。保留附加维度有助于识别人群和单位。|GHO et ODD renvoient des données nettoyées par défaut. Conservez les dimensions pour identifier populations et unités.
+6|离线检查当前记录和元数据。筛选后的表可能无法说明原查询的完整性。|Examinez les lignes et métadonnées hors ligne. Un sous-ensemble ne permet pas toujours de vérifier la requête initiale.
+7|先按实际分组选择口径。不要将不同性别或年龄组相加得到率。|Sélectionnez les modalités observées. N’additionnez pas des taux par sexe ou par âge.
+8|趋势图需要多年的观测。横向比较使用同一年。|Une tendance demande plusieurs années. Pour comparer les pays, retenez une année commune.
+9|随包目录可离线搜索。实际可用年份须向数据源核实。|Les catalogues locaux se consultent hors ligne. Vérifiez les années disponibles auprès de la source.
+10|安装 sf，选定同一年的唯一观测，再决定是否下载边界。|Installez sf, retenez une observation par territoire pour la même année et choisissez si les limites peuvent être téléchargées.
+11|提供自己的多边形时，检查地区键能否一一匹配。|Avec vos propres polygones, vérifiez la correspondance des clés géographiques.
+12|覆盖表区分无记录、缺值、失败和需要核查的单元。|Distinguez les absences, valeurs manquantes, échecs et cellules à vérifier.
+13|对照查询条件和实际来源。来源更新时间与观测年份含义不同。|Vérifiez les filtres et la source effective. Distinguez date de mise à jour et année observée.
+14|who_countries 只含会员国。用 who_areas 纳入其他地区。|who_countries couvre les États Membres. Utilisez who_areas pour les autres territoires.
+15|按三字母代码查询 WHO 区域。|Recherchez la région OMS par code à trois lettres.
+16|会员国代码转换函数保持原范围，SDG 内部使用范围更大的 who_areas。|Les conversions publiques concernent les États Membres. Les ODD utilisent le répertoire élargi who_areas.
+17|用同一主题绘制单图和分面图。|Harmonisez graphiques simples et à facettes.
+18|根据柱形方向调整数值轴。|Choisissez l’axe numérique selon l’orientation des barres.
+19|在创建 flextable 表格之前设置默认样式。|Définissez le style avant de créer les tableaux flextable.
+20|饼图适合展示互斥类别的构成。|Réservez les diagrammes circulaires aux catégories qui ne se chevauchent pas.
+21|保持来源和筛选条件相同，区分修订、增加和删除。|Gardez les mêmes sources et filtres pour distinguer révisions, ajouts et suppressions.
+22|计算几何平均数时核对权重。|Vérifiez les poids avant de calculer la moyenne géométrique.
+23|每年使用一个正值。将结果乘以 100 得到百分比。|Retenez une valeur positive par an. Multipliez le résultat par 100 pour obtenir un pourcentage.
+24|记录条数可能包含多个分组，查询失败也需要单独处理。|Le décompte peut inclure plusieurs groupes. Traitez les échecs séparément.
+25|检查来源报告的更新时间。|Examinez la date de mise à jour rapportée par la source.
+26|同码保留两个目录的结果。下载时只指定一个后端。|Conservez les deux lignes pour un code commun. Choisissez une seule source lors du téléchargement.
+27|清洗原始表时保留必要的维度和来源属性。|Préservez les dimensions et attributs nécessaires au nettoyage.
+28|数据库时间戳只能说明总体更新。|La date de mise à jour concerne la base entière.
+29|按目标、具体目标、指标和地理范围逐级查找。|Explorez objectifs, cibles, indicateurs et territoires.
+30|先查看原始系列和人口分组。|Examinez d’abord les séries et les ventilations brutes.
+31|查代码表确认单位和维度定义。|Consultez le dictionnaire pour les unités et dimensions.
+32|保留复核所需的字段。|Conservez les colonnes utiles aux vérifications.
+33|相同的表结构便于合并，仍需要核对定义和估计方法。|Un schéma commun facilite l’empilement. Vérifiez ensuite les définitions et les méthodes d’estimation.
+34|一个指标可含多个系列。先选定要研究的系列。|Un indicateur peut contenir plusieurs séries. Choisissez celle à analyser.
+35|默认优先 xMart。复现旧报告时明确指定来源。|Le mode automatique privilégie xMart. Indiquez la source pour reproduire un ancien rapport.
+36|记录实际使用的数据源和筛选条件。|Consignez la source effective et les critères de sélection.
+37|选择死因、年龄、性别和度量。报告时区分 WHO 估计与登记死亡。|Choisissez cause, âge, sexe et mesure. Distinguez estimations OMS et décès enregistrés.
+38|年龄组须与标准人口对齐，跨版本比较请确认所用权重。|Alignez les classes d’âge sur la population type et vérifiez les poids entre versions.

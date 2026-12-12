@@ -15,5 +15,7 @@ stopifnot(startsWith(readme_lines[1], "# DSIR "))
 readme_lines[1] <- "**DSIR**"
 readme_lines <- gsub('src="man/figures/', 'src="../man/figures/',
                      readme_lines, fixed = TRUE)
+readme_lines <- sub("(vignettes/data-snapshots.Rmd)", "(data-snapshots.html)",
+                    readme_lines, fixed = TRUE)
 cat(paste(readme_lines, collapse = "\n"), "\n")
 ```

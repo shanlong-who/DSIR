@@ -1,4 +1,4 @@
-# Build the English site and the maintained Chinese and French reading guides.
+# Build English, Chinese and French editions of the DSIR website.
 # Run from the package root: Rscript pkgdown/build-site.R [destination]
 library(pkgdown)
 library(rmarkdown)
@@ -8,6 +8,7 @@ library(digest)
 library(fs)
 library(withr)
 source("pkgdown/site-sources.R")
+source("pkgdown/localize.R")
 
 translated_articles <- c("DSIR", "ghe-xmart", "visualizing-indicators",
   "function-guide", "country-trend-matrix", "data-snapshots")
@@ -91,7 +92,10 @@ translate_home <- function(root, language) {
   text
 }
 
-translated_pages <- c("index.html", "articles/index.html",
+translated_pages <- c("index.html", "articles/index.html", "news/index.html",
+  "404.html", "authors.html", "LICENSE-text.html",
+  "reference/index.html", "articles/technical-overview.html",
+  paste0("reference/", translations(".", "topics")$id, ".html"),
   paste0("articles/", translated_articles, ".html"))
 
 relative_link <- function(target, current) {
@@ -112,7 +116,10 @@ finish_language_pages <- function(destination, language, labels, base.url) {
     document <- read_html(file, encoding = "UTF-8")
     # pkgdown also emits minimal redirect documents without a page template.
     if (length(xml_find_all(document, "//meta[translate(@http-equiv, 'REFSH', 'refsh')='refresh']"))) next
-    code.before <- xml_text(xml_find_all(document, "//pre | //code[not(ancestor::pre)]"))
+    # The source badge is a link label, separate from the code users copy.
+    code.text <- function() xml_text(xml_find_all(document,
+      "//pre | //code[not(ancestor::pre) and not(ancestor::a[contains(@href, '/blob/HEAD/')])]"))
+    code.before <- code.text()
     xml_set_attr(xml_find_first(document, "//html"), "lang", labels$html_lang)
 
     menu <- xml_find_first(document, "//ul[li/a[normalize-space(.)='English']]")
@@ -127,6 +134,20 @@ finish_language_pages <- function(destination, language, labels, base.url) {
     }
 
     if (language != "en") {
+      # Point to maintained translations, not temporary build inputs.
+      for (link in xml_find_all(document, "//a[contains(@href, '/blob/HEAD/')]")) {
+        target <- sub("^.*/blob/HEAD/", "", xml_attr(link, "href"))
+        translated <- if (target == "vignettes/technical-overview.Rmd") {
+          "pkgdown/i18n/steps.txt"
+        } else if (target == "NEWS.md") {
+          "pkgdown/i18n/news.txt"
+        } else if (startsWith(target, "vignettes/") && endsWith(target, ".Rmd")) {
+          paste0("pkgdown/i18n/", language, "/", tools::file_path_sans_ext(basename(target)), ".md")
+        } else next
+        xml_set_attr(link, "href", sub(target, translated, xml_attr(link, "href"), fixed = TRUE))
+        badge <- xml_find_first(link, "./code")
+        if (identical(xml_text(badge), target)) xml_set_text(badge, translated)
+      }
       # Resolve links against their generated location, then route untranslated
       # package pages to the English original. Assets stay inside the locale.
       links <- xml_find_all(document, "//a[@href and not(ancestor::ul[@aria-labelledby='dropdown-language'])]")
@@ -137,6 +158,11 @@ finish_language_pages <- function(destination, language, labels, base.url) {
         suffix <- substring(href, nchar(target) + 1L)
         resolved <- path_norm(path(path_dir(page), target))
         resolved <- sub("^\\./", "", as.character(resolved))
+        # The local reference links back to the full English topic explicitly.
+        if (startsWith(href, "../../reference/")) {
+          xml_set_attr(link, "hreflang", "en")
+          next
+        }
         if (grepl("\\.html$", resolved) && !resolved %in% translated_pages) {
           xml_set_attr(link, "href", paste0(relative_link(resolved, relative), suffix))
           xml_set_attr(link, "hreflang", "en")
@@ -184,7 +210,15 @@ finish_language_pages <- function(destination, language, labels, base.url) {
       xml_add_child(head, "link", rel = "alternate", hreflang = "x-default",
                     href = paste0(base.url, page))
     }
-    code.after <- xml_text(xml_find_all(document, "//pre | //code[not(ancestor::pre)]"))
+    if (page == "404.html") {
+      # Error documents can be served from any URL depth.
+      for (item in items) {
+        xml_set_attr(item, "href", paste0(base.url, path_norm(path(path_dir(relative), xml_attr(item, "href")))))
+      }
+      xml_set_attr(xml_find_first(head, "link[@rel='icon']"), "href",
+                   paste0(base.url, prefix, "favicon-96x96.png"))
+    }
+    code.after <- code.text()
     stopifnot(identical(code.before, code.after))
     write_html(document, file, options = "format")
   }
@@ -197,6 +231,7 @@ build_multilingual_site <- function(root = ".", destination = "docs", build.engl
   # pkgdown renders extra root Markdown files, including ignored local files.
   # Build from the maintained sources without moving or editing the originals.
   root <- stage_site_source(root)
+  file_copy(path(root, "pkgdown/mcv2-preview.png"), path(root, "man/figures/mcv2-preview.png"))
   labels <- read_yaml(path(root, "pkgdown/i18n/navigation.yml"))
   config <- read_yaml(path(root, "_pkgdown.yml"))
   base.url <- config$url
@@ -215,7 +250,7 @@ build_multilingual_site <- function(root = ".", destination = "docs", build.engl
     for (name in c("DESCRIPTION", "NAMESPACE", "LICENSE", "LICENSE.md", "README.md")) {
       if (file_exists(path(root, name))) file_copy(path(root, name), path(stage, name))
     }
-    for (name in c("R", "man", "data")) dir_copy(path(root, name), path(stage, name))
+    for (name in c("R", "man", "data", "inst")) dir_copy(path(root, name), path(stage, name))
     dir_create(path(stage, "pkgdown"))
     dir_create(path(stage, "vignettes"))
     file_copy(path(root, "pkgdown/extra.css"), path(stage, "pkgdown/extra.css"))
@@ -226,8 +261,11 @@ build_multilingual_site <- function(root = ".", destination = "docs", build.engl
                                   path(root, "vignettes", paste0(article, ".Rmd")))
       writeLines(content, path(stage, "vignettes", paste0(article, ".Rmd")), useBytes = TRUE)
     }
-    local.config <- config
+    local.config <- local_sections(config, root, language)
     local.labels <- labels[[language]]
+    local_reference(root, stage, language)
+    local_news(root, stage, language)
+    local_overview(root, stage, language, local.labels$overview)
     local.config$lang <- local.labels$pkgdown_lang
     local.config$url <- paste0(base.url, language, "/")
     local.config$destination <- path(destination, language)
@@ -244,13 +282,17 @@ build_multilingual_site <- function(root = ".", destination = "docs", build.engl
     }
     local.config$articles <- list(list(title = local.labels$tutorials,
                                       navbar = NULL,
-                                      contents = translated_articles))
+                                      contents = c(translated_articles, "technical-overview")))
     write_yaml(local.config, path(stage, "_pkgdown.yml"))
     render_locale <- function() {
       init_site(stage)
       dir_copy(path(root, "man/figures"), path(destination, language, "reference/figures"), overwrite = TRUE)
-      build_home_index(stage)
-      build_articles(stage, lazy = FALSE)
+      build_home(stage)
+      build_reference(stage, examples = FALSE, lazy = FALSE)
+      build_news(stage)
+      # Localized articles are website inputs without a package vignette index.
+      with_options(list(rmarkdown.html_vignette.check_title = FALSE),
+                   build_articles(stage, lazy = FALSE))
       build_search(stage)
     }
     if (.Platform$OS.type == "windows") {
@@ -265,6 +307,14 @@ build_multilingual_site <- function(root = ".", destination = "docs", build.engl
     }
     finish_language_pages(destination, language, local.labels, base.url)
   }
+  sitemap <- read_xml(path(destination, "sitemap.xml"))
+  urls <- xml_text(xml_find_all(sitemap, "//*[local-name()='loc']"))
+  urls <- unique(c(urls, unlist(lapply(c("", "zh/", "fr/"), function(prefix) {
+    paste0(base.url, prefix, translated_pages)
+  }))))
+  map <- xml_new_root("urlset", xmlns = "http://www.sitemaps.org/schemas/sitemap/0.9")
+  for (url in urls) xml_add_child(xml_add_child(map, "url"), "loc", url)
+  write_xml(map, path(destination, "sitemap.xml"))
   file_create(path(destination, ".nojekyll"))
   validate_site_sources(destination)
   invisible(destination)

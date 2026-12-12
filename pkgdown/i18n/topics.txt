@@ -1,0 +1,56 @@
+id|zh|fr|value_zh|value_fr
+DSIR-package|全球卫生数据分析工具|Outils pour la santé mondiale|获取 WHO 和联合国指标，检查覆盖、计算卫生指标并制作图表。|Accédez aux indicateurs de l’OMS et de l’ONU, vérifiez la couverture et produisez des tableaux et graphiques.
+aarr|年均下降率|Taux annuel moyen de réduction|结果用小数表示，0.024 相当于每年下降 2.4％。回归法可报告趋势置信区间。|Le résultat est une fraction. Par exemple, 0,024 correspond à une baisse annuelle de 2,4 pour cent. La régression permet de calculer un intervalle de confiance.
+age_standardize|直接年龄标化|Standardisation directe selon l’âge|返回每 per 人的标化率。ci 为 TRUE 时还返回区间上下限。请对齐所有年龄组。|Taux standardisé pour le nombre de personnes défini par per, avec bornes si ci vaut TRUE. Alignez les classes d’âge.
+as_dsir_data|创建 DSIR 数据对象|Créer un objet de données DSIR|返回带元数据的 dsir_data 表，保留额外列。print 和 summary 描述当前记录。|Table dsir_data avec métadonnées et colonnes supplémentaires. Les méthodes print et summary décrivent les lignes présentes.
+bind_indicators|合并指标表|Empiler les tables d’indicateurs|按行合并后的表。请核实定义、单位、时间和分组。|Table obtenue par empilement. Vérifiez définitions, unités, périodes et ventilations.
+compare_snapshots|比较两次取数|Comparer deux extractions|dsir_snapshot_comparison 列表，区分新增、移除和修改的记录。|Liste dsir_snapshot_comparison distinguant ajouts, suppressions et révisions.
+data_snapshot|保存数据及查询条件|Conserver les données et la requête|返回快照对象。指定文件时写入磁盘并隐式返回。|Instantané renvoyé de façon invisible si un fichier est fourni.
+dsi_flextable_defaults|设置表格默认样式|Définir le style des tableaux|影响本次会话随后创建的 flextable 表格。|Les réglages s’appliquent aux prochains tableaux flextable de la session.
+dsir_check_coverage|检查地区和年度覆盖|Vérifier la couverture par territoire et année|每个请求的地区和年份一行。无记录、缺值、请求失败和需复核的记录分别标记。|Une ligne par territoire et année demandés. Les absences, valeurs manquantes, échecs et cas à vérifier sont distingués.
+dsir_map|绘制指标地图|Cartographier un indicateur|返回 ggplot 地图。请核对地区代码和边界来源，每个地区只保留一条观测。|Carte ggplot. Vérifiez les identifiants et la source des limites. Gardez une seule observation par territoire.
+dsir_metadata|查看数据来源和查询记录|Consulter la provenance et la requête|返回记录来源、获取状态和处理过程的元数据。|Métadonnées sur la provenance, l’état de la requête et les transformations.
+dsir_profile|分析前检查单个指标|Examiner un indicateur avant analyse|coverage 按地区汇总。latest_common_year 要求每地恰有一行且有效。multiple 列出多行情况。responses 区分文字回答与缺失状态，dimensions 为观测到的分组。|La liste contient coverage par territoire, latest_common_year avec une seule ligne utilisable par territoire et aucune autre ligne, multiple pour les lignes multiples, responses pour les réponses textuelles et statuts, et dimensions pour les ventilations observées.
+geomean|几何平均数|Moyenne géométrique|返回一个数，忽略权重为零的观测。|Nombre unique. Les observations de poids nul sont ignorées.
+ggpie|绘制饼图|Créer un diagramme circulaire|返回 ggplot 图形，保留对旧脚本的支持。|Graphique ggplot compatible avec les anciens scripts.
+ghe_catalog|全球卫生估计离线目录|Catalogue local des estimations sanitaires mondiales|随包提供的 GHE 死因和分类目录。查询当前数据请用 ghe_causes()。|Table locale des causes et classifications GHE. Utilisez ghe_causes() pour actualiser la recherche.
+ghe_causes|查找死因代码|Rechercher des causes de décès|匹配的 GHE 死因及其代码表。|Table des causes GHE correspondantes et de leurs codes.
+ghe_clean|整理全球卫生估计|Préparer les estimations sanitaires mondiales|返回清洗表。请保留度量和单位的区别。|Table nettoyée. Distinguez les mesures et les unités.
+ghe_coverage|检查 GHE 年份覆盖|Vérifier la couverture des GHE|各地的观测年份及记录数。年份范围内可能有空缺。|Années observées et effectifs par territoire. Des années peuvent manquer entre les extrêmes.
+ghe_data|下载全球卫生估计|Télécharger les estimations sanitaires mondiales|默认返回长表。估计数与登记数来源不同，请注明口径。|Table longue par défaut. Distinguez les estimations des décès enregistrés.
+ghe_dimensions|列出 GHE 维度|Lister les dimensions GHE|所选维度的可用代码和说明。|Codes et libellés disponibles pour la dimension choisie.
+gho_catalog|全球卫生观察站离线双目录|Catalogue local des deux sources GHO|含 IndicatorCode、IndicatorName、Language 和 backend 的表。目录快照不保证有观测值。|Table contenant IndicatorCode, IndicatorName, Language et backend. Une entrée ne garantit pas la présence d’observations.
+gho_clean|清洗 GHO 数据|Nettoyer les données GHO|返回清洗表。文字回答请查看 value，只有数值估计才使用 value_num。|Table nettoyée. Consultez value pour les réponses textuelles et value_num pour les estimations numériques.
+gho_count|统计 GHO 记录|Compter les observations GHO|符合条件的记录数。请区别零条记录和查询失败。|Nombre de lignes correspondantes. Distinguez zéro résultat et échec de la requête.
+gho_coverage|检查 GHO 覆盖|Vérifier la couverture GHO|各地观测年份和行数。含缺失状态的行也可能计入。|Années et lignes par territoire. Les lignes avec un statut de valeur manquante peuvent être incluses.
+gho_data|下载 GHO 观测|Télécharger les observations GHO|默认返回清洗表。自动选择优先 xMart。同码在不同数据源的含义可能不同，用 dsir_metadata() 查看实际来源。|Table nettoyée par défaut. Le mode automatique privilégie xMart. Un même code peut changer de sens selon la source. Consultez dsir_metadata().
+gho_dimensions|查询 GHO 维度值|Examiner les modalités GHO|排序去重的字符向量。服务不可用时也可能返回空向量。|Vecteur de chaînes triées sans doublons. Une panne peut aussi produire un vecteur vide.
+gho_download|批量下载并重试|Télécharger par lot et relancer les échecs|gho_batch 列表包含 status、data、items、metadata 和 selection。data 只含完整请求。success、empty、status_only 和 failed 分别表示有有效值、无行、无有效回答和失败。零、Yes 和 No 都有效。|La liste gho_batch contient status, data, items, metadata et selection. Seules les requêtes complètes alimentent data. Les états success, empty, status_only et failed indiquent des réponses utilisables, aucune ligne, aucune réponse utilisable ou un échec. Zéro, Yes et No sont valides.
+gho_has_data|检查 GHO 是否有记录|Vérifier la présence de données GHO|有记录为 TRUE，无记录为 FALSE，查询失败为 NA。|TRUE en présence de lignes, FALSE sinon, NA en cas d’échec.
+gho_indicators|搜索 GHO 指标目录|Rechercher des indicateurs GHO|按来源列出代码和名称。同码保留两行，下载时请选择单个来源。|Codes et noms par source. Les codes communs figurent sur deux lignes. Choisissez une source pour le téléchargement.
+gho_info|对照两个目录中的同一代码|Comparer un code entre les deux répertoires|每个来源一行。latest_year 包含无有效回答的行，latest_usable 只统计有效值。未查或未知的覆盖留空。|Une ligne par source. latest_year inclut les lignes sans réponse utilisable. latest_usable ne compte que les réponses utilisables. La couverture inconnue ou non vérifiée reste manquante.
+gho_last_updated|检查 GHO 更新时间|Consulter la date de mise à jour GHO|单行表。数据源时间戳与最新观测年份含义不同。|Table à une ligne. La date de mise à jour diffère de la dernière année observée.
+iso3_to_m49|将会员国 ISO3 转为 M49|Convertir les codes ISO3 des États Membres en M49|按输入顺序返回代码。其他地区请查 who_areas。|Codes dans l’ordre fourni. Pour les autres territoires, consultez who_areas.
+iso3_to_region|查询会员国所属区域|Identifier la région d’un État Membre|返回与输入等长的区域字符向量。|Vecteur de régions de même longueur que les données fournies.
+life_table|编制时期寿命表|Construire une table de mortalité du moment|按年龄返回死亡概率、生存人数、人年和期望寿命等。请检查末组及年龄区间。|Probabilités de décès, survivants, années-personnes et espérance de vie par âge. Vérifiez les intervalles et le dernier groupe.
+m49_to_iso3|将会员国 M49 转为 ISO3|Convertir les codes M49 des États Membres en ISO3|按输入顺序返回三字母代码。其他地区请查 who_areas。|Codes à trois lettres dans l’ordre fourni. Consultez who_areas pour les autres territoires.
+pic_cty|太平洋岛国代码|Codes des pays insulaires du Pacifique|供筛选用的三字母代码向量。|Vecteur de codes à trois lettres pour le filtrage.
+plot.dsir_data|绘制趋势图和同年比较图|Tracer des tendances et comparer une même année|返回可继续编辑的 ggplot 图。先选择一个指标、单位和可比较的分组，避免把不同人群连成同一条线。|Graphique ggplot modifiable. Sélectionnez un indicateur, une unité et des groupes comparables pour éviter de relier des populations différentes.
+scale_dsi_col|将柱形与坐标轴对齐|Aligner les barres sur l’axe|添加到 ggplot 图中的连续坐标轴设置。|Échelle continue à ajouter au graphique ggplot.
+sdg_areas|列出联合国地理代码|Lister les codes géographiques de l’ONU|地区及 M49 代码表。|Table des territoires et codes M49.
+sdg_catalog|可持续发展目标离线目录|Catalogue local des ODD|随包提供的指标和系列表。用 sdg_indicators() 查询当前目录。|Table locale des indicateurs et séries. Consultez le répertoire courant avec sdg_indicators().
+sdg_clean|清洗联合国 SDG 数据|Nettoyer les données des ODD|返回清洗表。比较时应保留系列和分组信息。|Table nettoyée. Conservez les séries et les ventilations pour les comparaisons.
+sdg_coverage|检查 SDG 覆盖|Vérifier la couverture des ODD|按地区和系列返回记录数及年份范围。|Nombre de lignes et plage des années par territoire et série.
+sdg_data|下载 SDG 观测|Télécharger les observations des ODD|默认返回清洗表。同一指标下可能有多个系列。|Table nettoyée par défaut. Un indicateur peut recouvrir plusieurs séries.
+sdg_dimensions|列出 SDG 维度|Lister les dimensions des ODD|按系列列出维度及其取值。|Dimensions et modalités par série.
+sdg_goals|列出可持续发展目标|Lister les objectifs de développement durable|目标表，可包含下级具体目标。|Table des objectifs, avec leurs cibles sur demande.
+sdg_indicators|搜索 SDG 指标|Rechercher des indicateurs des ODD|匹配的联合国指标目录。|Répertoire des indicateurs correspondants de l’ONU.
+sdg_last_updated|查看 SDG 数据库更新时间|Consulter la mise à jour de la base des ODD|数据库级时间戳，不能推断具体国家的最新年份。|Horodatage de la base. Il ne donne pas la dernière année d’un pays.
+sdg_targets|列出 SDG 具体目标|Lister les cibles des ODD|具体目标表，可包含对应指标。|Table des cibles avec leurs indicateurs sur demande.
+snapshot|缓存计算结果|Mettre un résultat en cache|返回现有缓存或重新计算的对象。|Objet lu dans le cache ou recalculé.
+theme_dsi|应用 DSIR 图形主题|Appliquer le thème DSIR|可添加到 ggplot 图形的主题对象。|Thème à ajouter à un graphique ggplot.
+theme_dsi_facet|应用 DSIR 分面主题|Appliquer le thème DSIR aux facettes|含分面条带样式的 ggplot 主题。|Thème ggplot avec mise en forme des bandeaux de facettes.
+who_areas|WHO 国家和地区代码表|Répertoire OMS des pays et territoires|245 个现行三字母代码。who_region 覆盖会员国和西太区另外 10 个地区，其余未核实的归属留空。valid_from 和 valid_to 缺失时无法推断历史边界。|245 codes actuels à trois lettres. who_region couvre les États Membres et dix autres territoires du Pacifique occidental. Les autres rattachements non vérifiés restent manquants. Les dates absentes ne permettent pas de déduire des limites historiques.
+who_countries|WHO 会员国|États Membres de l’OMS|194 个会员国的名称、代码和区域。其他地区请查 who_areas。|Noms, codes et régions des 194 États Membres. Consultez who_areas pour les autres territoires.
+who_region_vectors|WHO 区域会员国代码|Codes des États Membres par région OMS|六个区域的会员国代码向量。wpro_cty 含 28 个会员国。|Vecteurs des codes des États Membres des six régions. wpro_cty comprend 28 États Membres.
+who_std_pop|WHO 2026 标准人口|Population type de l’OMS de 2026|用于直接年龄标化的标准人口。复现历史结果时请核对标准版本及分组。|Population de référence pour la standardisation directe. Vérifiez la version et les tranches d’âge pour reproduire des résultats antérieurs.

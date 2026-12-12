@@ -1,0 +1,17 @@
+id|zh|fr
+1|安装与版本|Installation et versions
+3|从目录到图表|Du répertoire au graphique
+5|检查数据对象|Examiner les objets de données
+9|离线目录|Catalogues locaux
+10|绘制地图|Cartographie
+12|核实覆盖与来源|Vérifier la couverture et la provenance
+14|国家和地区代码|Codes des pays et territoires
+17|图表与报告|Graphiques et rapports
+21|保存与比较快照|Conserver et comparer des instantanés
+22|几何平均与年均下降率|Moyenne géométrique et réduction annuelle
+24|全球卫生观察站|Observatoire mondial de la santé
+28|联合国可持续发展目标|Objectifs de développement durable
+33|合并多个来源|Rassembler des sources
+35|选择 GHO 数据源|Choisir une source GHO
+37|全球卫生估计|Estimations sanitaires mondiales
+38|2026 标准人口|Population type de 2026

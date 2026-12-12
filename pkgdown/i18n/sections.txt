@@ -1,0 +1,10 @@
+id|zh|fr|desc_zh|desc_fr
+Experimental data objects and discovery catalogs|数据对象与离线目录（试验性）|Objets et catalogues expérimentaux|核对来源、分组和覆盖情况，制作图表。|Vérifier la provenance, les ventilations et la couverture avant de tracer un graphique.
+WHO country metadata|国家与地区|Pays et territoires|查询 WHO 会员国、其他地区和区域分组。|Consulter les États Membres de l’OMS, les autres territoires et les régions.
+Demographic methods|人口统计方法|Méthodes démographiques|编制寿命表、计算标化率。|Construire des tables de mortalité et standardiser des taux.
+GHO indicator data|全球卫生观察站|Observatoire mondial de la santé|搜索两个目录，比较来源并批量下载 GHO 指标。|Interroger deux répertoires, comparer les sources et télécharger des indicateurs GHO par lot.
+GHE estimates|全球卫生估计|Estimations sanitaires mondiales|按死因、年龄、性别及度量筛选 WHO 估计。|Sélectionner les estimations de l’OMS par cause, âge, sexe et mesure.
+SDG indicator data|可持续发展目标指标|Indicateurs des ODD|查找联合国指标、系列和地区数据。|Explorer les indicateurs, séries et territoires de l’ONU.
+Experimental polygon and point maps|地图（试验性）|Cartes expérimentales|使用自己的边界或明确允许下载 WHO 边界。|Utiliser ses propres limites ou autoriser le téléchargement des limites OMS.
+Visual themes|图表样式|Styles de présentation|设置 ggplot2 和 flextable 样式。|Mettre en forme les graphiques ggplot2 et tableaux flextable.
+Utilities|计算与快照|Calculs et instantanés|计算年均下降率、保存数据并比较修订。|Calculer le taux de réduction, conserver des extractions et comparer les révisions.

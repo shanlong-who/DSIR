@@ -1,0 +1,25 @@
+id|zh|fr
+0.20.0|新增 `who_areas`，含 245 个现行代码，覆盖西太区 38 个国家和地区。会员国专用函数范围不变。`dsir_profile()` 检查有效回答、共同年份及重复分组。绘图提示显示可用的分组代码。|Le répertoire `who_areas` contient 245 codes dont 38 dans le Pacifique occidental. Les fonctions réservées aux États Membres gardent leur périmètre. `dsir_profile()` examine réponses, années communes et lignes multiples. Les graphiques suggèrent des codes de ventilation.
+0.19.0|用 `gho_info()` 对照同一代码的来源和覆盖情况。用 `gho_download()` 下载清单，保留每个结果并只重试失败项。|Comparez les sources et la couverture avec `gho_info()`. Téléchargez une liste avec `gho_download()`, conservez chaque résultat et ne relancez que les échecs.
+0.18.1|修正因子型年份和数值转换、M49 和地区覆盖判断。图表支持长标题换行、单国说明和自定义文字。|Correction des conversions de facteurs et de la couverture des codes M49 et des territoires. Titres sur plusieurs lignes, indication du pays et textes personnalisés.
+0.18.0|用 `gho_indicators(backend = "both")` 同时查询两个目录。同码保留两行，xMart 在前。|Avec `gho_indicators(backend = "both")`, interrogez les deux répertoires. Un code commun apparaît deux fois, xMart en premier.
+0.17.0|年均下降率可选回归置信区间。国家代码转换接受混合大小写。默认测试禁止外部网络请求。|Intervalles de confiance facultatifs pour la réduction annuelle par régression, codes de pays insensibles à la casse et tests hors ligne.
+0.16.0|覆盖表统计不同年份，GHE 支持可选清洗，图表支持设置小数位数。|Nombre d’années distinctes, nettoyage facultatif des GHE et réglage des décimales.
+0.15.3|改进寿命表、加权几何平均和置信水平的输入检查。|Contrôles renforcés des tables de mortalité, moyennes géométriques pondérées et niveaux de confiance.
+0.15.2|保留 ggpie，支持自动更新 WHO 边界缓存，并可核对结核病数据时效。|Maintien de ggpie, actualisation facultative des limites OMS et vérification des données sur la tuberculose.
+0.15.1|改进 WHO ADM0 地图边界读取和下载失败诊断。|Lecture améliorée des limites OMS ADM0 et diagnostic des échecs.
+0.15.0|默认行为改变。GHO 和 SDG 默认返回清洗表，用 clean = FALSE 获取原始表。打印和汇总显示当前分组。|Changement de comportement. GHO et ODD renvoient par défaut une table nettoyée. Utilisez clean = FALSE pour les données brutes. Affichage des ventilations.
+0.14.0|新增试验性地图、数据对象、自动绘图、取数元数据和离线目录。|Introduction des cartes expérimentales, objets de données, graphiques, métadonnées et catalogues locaux.
+0.13.0|GHO 默认使用自动选择，优先 xMart，并保留显式指定来源的选项。|Le choix automatique de la source GHO privilégie xMart. La sélection explicite reste possible.
+0.12.0|新增 GHO 指标和 SDG 数据库更新时间查询。|Consultation des dates de mise à jour des indicateurs GHO et de la base des ODD.
+0.11.0|加强 WHO 下载完整性检查，引入全球卫生估计及 2026 标准人口。|Vérification des téléchargements OMS, estimations sanitaires mondiales et population type de 2026.
+0.10.0|支持 SDG 维度目录，并可在清洗时保留更多分组和元数据。|Répertoire des dimensions des ODD et conservation facultative des ventilations et métadonnées.
+0.9.0|新增直接年龄标化、标准人口及时期寿命表。|Standardisation directe, population type et tables de mortalité du moment.
+0.8.0|新增年均下降率和指标可视化教程。|Taux annuel moyen de réduction et tutoriel de visualisation.
+0.7.1|更正维护者 ORCID。|Correction de l’identifiant ORCID du responsable.
+0.7.0|统一 GHO 和 SDG 的 15 列结构，新增指标合并与 M49 转换。|Schéma commun à 15 colonnes pour GHO et ODD, empilement et conversion M49.
+0.6.0|调整网格方向，新增柱形图坐标轴设置。|Réglage du quadrillage et des axes des diagrammes en barres.
+0.5.0|调整主题参数，修复长地区清单查询，新增 GHO 清洗工具。|Révision des thèmes, correction des listes longues de territoires et nettoyage GHO.
+0.4.0|引入 194 个会员国的数据集及区域向量，西太区改为 28 个会员国。|Données des 194 États Membres et vecteurs régionaux, dont 28 États dans le Pacifique occidental.
+0.3.0|GHO 和 SDG 网络查询改为返回 tibble 表。|Les requêtes GHO et ODD renvoient des tibbles.
+0.2.0|新增 GHO 维度、SDG 具体目标查询并改进默认样式。|Dimensions GHO, cibles des ODD et amélioration des styles par défaut.
