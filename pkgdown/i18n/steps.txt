@@ -9,31 +9,32 @@ id|zh|fr
 8|趋势图需要多年的观测。横向比较使用同一年。|Une tendance demande plusieurs années. Pour comparer les pays, retenez une année commune.
 9|随包目录可离线搜索。实际可用年份须向数据源核实。|Les catalogues locaux se consultent hors ligne. Vérifiez les années disponibles auprès de la source.
 10|安装 sf，每个地区保留同一年一条观测。download = "allow" 默认在绘图时每隔七天检查更新。用 dsir_map_cache() 离线查看文件，用 dsir_map_status("PHL") 在线检查菲律宾国界。要保存新文件，直接用 dsir_map_update("PHL")。|Installez sf et gardez une observation par territoire pour une même année. Avec download = "allow", le tracé déclenche un contrôle tous les sept jours. Consultez le cache avec dsir_map_cache(). Vérifiez les limites des Philippines en ligne avec dsir_map_status("PHL"). Pour les enregistrer, lancez directement dsir_map_update("PHL").
-11|提供自己的多边形时，检查地区键能否一一匹配。|Avec vos propres polygones, vérifiez la correspondance des clés géographiques.
-12|覆盖表区分无记录、缺值、失败和需要核查的单元。|Distinguez les absences, valeurs manquantes, échecs et cellules à vérifier.
-13|对照查询条件和实际来源。来源更新时间与观测年份含义不同。|Vérifiez les filtres et la source effective. Distinguez date de mise à jour et année observée.
-14|who_countries 只含会员国。用 who_areas 纳入其他地区。|who_countries couvre les États Membres. Utilisez who_areas pour les autres territoires.
-15|按三字母代码查询 WHO 区域。|Recherchez la région OMS par code à trois lettres.
-16|会员国代码转换函数保持原范围，SDG 内部使用范围更大的 who_areas。|Les conversions publiques concernent les États Membres. Les ODD utilisent le répertoire élargi who_areas.
-17|用同一主题绘制单图和分面图。|Harmonisez graphiques simples et à facettes.
-18|根据柱形方向调整数值轴。|Choisissez l’axe numérique selon l’orientation des barres.
-19|在创建 flextable 表格之前设置默认样式。|Définissez le style avant de créer les tableaux flextable.
-20|饼图适合展示互斥类别的构成。|Réservez les diagrammes circulaires aux catégories qui ne se chevauchent pas.
-21|保持来源和筛选条件相同，区分修订、增加和删除。|Gardez les mêmes sources et filtres pour distinguer révisions, ajouts et suppressions.
-22|计算几何平均数时核对权重。|Vérifiez les poids avant de calculer la moyenne géométrique.
-23|每年使用一个正值。将结果乘以 100 得到百分比。|Retenez une valeur positive par an. Multipliez le résultat par 100 pour obtenir un pourcentage.
-24|记录条数可能包含多个分组，查询失败也需要单独处理。|Le décompte peut inclure plusieurs groupes. Traitez les échecs séparément.
-25|检查来源报告的更新时间。|Examinez la date de mise à jour rapportée par la source.
-26|同码保留两个目录的结果。下载时只指定一个后端。|Conservez les deux lignes pour un code commun. Choisissez une seule source lors du téléchargement.
-27|清洗原始表时保留必要的维度和来源属性。|Préservez les dimensions et attributs nécessaires au nettoyage.
-28|数据库时间戳只能说明总体更新。|La date de mise à jour concerne la base entière.
-29|按目标、具体目标、指标和地理范围逐级查找。|Explorez objectifs, cibles, indicateurs et territoires.
-30|先查看原始系列和人口分组。|Examinez d’abord les séries et les ventilations brutes.
-31|查代码表确认单位和维度定义。|Consultez le dictionnaire pour les unités et dimensions.
-32|保留复核所需的字段。|Conservez les colonnes utiles aux vérifications.
-33|相同的表结构便于合并，仍需要核对定义和估计方法。|Un schéma commun facilite l’empilement. Vérifiez ensuite les définitions et les méthodes d’estimation.
-34|一个指标可含多个系列。先选定要研究的系列。|Un indicateur peut contenir plusieurs séries. Choisissez celle à analyser.
-35|默认优先 xMart。复现旧报告时明确指定来源。|Le mode automatique privilégie xMart. Indiquez la source pour reproduire un ancien rapport.
-36|记录实际使用的数据源和筛选条件。|Consignez la source effective et les critères de sélection.
-37|选择死因、年龄、性别和度量。报告时区分 WHO 估计与登记死亡。|Choisissez cause, âge, sexe et mesure. Distinguez estimations OMS et décès enregistrés.
-38|年龄组须与标准人口对齐，跨版本比较请确认所用权重。|Alignez les classes d’âge sur la population type et vérifiez les poids entre versions.
+11|提供自备多边形时，检查地区键能否一一匹配。只有在获准修改时才设置 repair = TRUE。使用 dsir_metadata(map)$boundaries$repair 核对原图和校验结果。|Vérifiez la correspondance des clés. Activez repair = TRUE uniquement pour les polygones que vous avez le droit de modifier. Consultez les originaux et les contrôles dans dsir_metadata(map)$boundaries$repair.
+12|用 WHO 中心坐标绘制点图。绘图本身不会下载详细边界。|Tracez les centres de l’OMS. Le tracé des points ne télécharge pas les polygones.
+13|检查西太区全部 38 个国家和地区。outside_extent 表示坐标超出范围，unverified 表示无法核对。|Vérifiez les 38 pays et territoires du Pacifique occidental. outside_extent signale un centre hors emprise et unverified un contrôle impossible.
+14|从 who_countries 筛选西太区会员国。要纳入其他地区，请用 who_areas。|Sélectionnez les États Membres du Pacifique occidental dans who_countries. Utilisez who_areas pour inclure les autres territoires.
+15|区域代码向量只包含会员国。例如 wpro_cty 包含 28 个会员国。|Les vecteurs régionaux comprennent uniquement les États Membres. Par exemple, wpro_cty en compte 28.
+16|按三字母代码查询 WHO 区域。|Recherchez la région OMS par code à trois lettres.
+17|会员国代码转换函数保持原范围，SDG 内部使用范围更大的 who_areas。|Les conversions publiques concernent les États Membres. Les ODD utilisent le répertoire élargi who_areas.
+18|用同一主题绘制单图和分面图。|Harmonisez graphiques simples et à facettes.
+19|根据柱形方向调整数值轴。|Choisissez l’axe numérique selon l’orientation des barres.
+20|在创建 flextable 表格之前设置默认样式。|Définissez le style avant de créer les tableaux flextable.
+21|饼图适合展示互斥类别的构成。|Réservez les diagrammes circulaires aux catégories qui ne se chevauchent pas.
+22|保持来源和筛选条件相同，区分修订、增加和删除。|Gardez les mêmes sources et filtres pour distinguer révisions, ajouts et suppressions.
+23|计算几何平均数时核对权重。|Vérifiez les poids avant de calculer la moyenne géométrique.
+24|每年使用一个正值。将结果乘以 100 得到百分比。|Retenez une valeur positive par an. Multipliez le résultat par 100 pour obtenir un pourcentage.
+25|记录条数可能包含多个分组，查询失败也需要单独处理。|Le décompte peut inclure plusieurs groupes. Traitez les échecs séparément.
+26|检查来源报告的更新时间。|Examinez la date de mise à jour rapportée par la source.
+27|同码保留两个目录的结果。下载时只指定一个后端。|Conservez les deux lignes pour un code commun. Choisissez une seule source lors du téléchargement.
+28|清洗原始表时保留必要的维度和来源属性。|Préservez les dimensions et attributs nécessaires au nettoyage.
+29|数据库时间戳只能说明总体更新。|La date de mise à jour concerne la base entière.
+30|按目标、具体目标、指标和地理范围逐级查找。|Explorez objectifs, cibles, indicateurs et territoires.
+31|先查看原始系列和人口分组。|Examinez d’abord les séries et les ventilations brutes.
+32|查代码表确认单位和维度定义。|Consultez le dictionnaire pour les unités et dimensions.
+33|保留复核所需的字段。|Conservez les colonnes utiles aux vérifications.
+34|相同的表结构便于合并，仍需要核对定义和估计方法。|Un schéma commun facilite l’empilement. Vérifiez ensuite les définitions et les méthodes d’estimation.
+35|一个指标可含多个系列。先选定要研究的系列。|Un indicateur peut contenir plusieurs séries. Choisissez celle à analyser.
+36|默认优先 xMart。复现旧报告时明确指定来源。|Le mode automatique privilégie xMart. Indiquez la source pour reproduire un ancien rapport.
+37|记录实际使用的数据源和筛选条件。|Consignez la source effective et les critères de sélection.
+38|选择死因、年龄、性别和度量。报告时区分 WHO 估计与登记死亡。|Choisissez cause, âge, sexe et mesure. Distinguez estimations OMS et décès enregistrés.
+39|年龄组须与标准人口对齐，跨版本比较请确认所用权重。|Alignez les classes d’âge sur la population type et vérifiez les poids entre versions.

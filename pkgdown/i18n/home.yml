@@ -166,18 +166,18 @@
 - en: Package updates
   zh: 版本更新
   fr: Mises à jour du package
-- en: New in DSIR 0.21.0
-  zh: DSIR 0.21.0 新功能
-  fr: Nouveautés de DSIR 0.21.0
-- en: Inspect local maps, check WHO boundaries and update selected countries.
-  zh: 查看本地地图，核验 WHO 边界，按国家或地区更新缓存。
-  fr: Consultez les cartes locales, vérifiez les limites de l’OMS et actualisez les pays sélectionnés.
-- en: Allowing downloads now enables a check for edits every seven days when drawing maps.
-  zh: 允许下载后，绘图时默认每隔七天检查一次图层更新。
-  fr: Si les téléchargements sont autorisés, DSIR vérifie les mises à jour tous les sept jours lors du tracé.
-- en: Manage map updates
-  zh: 管理地图更新
-  fr: Gérer les mises à jour des cartes
+- en: New in DSIR 0.22.0
+  zh: DSIR 0.22.0 新功能
+  fr: Nouveautés de DSIR 0.22.0
+- en: Check boundaries and centre coordinates for a whole WHO region.
+  zh: 一次核查整个 WHO 区域的边界和中心坐标。
+  fr: Vérifiez les limites et les coordonnées des centres pour toute une région de l’OMS.
+- en: Flag misplaced centres across the date line. Repair your own polygons only when you choose.
+  zh: 检查跨日期变更线的中心点偏移。自备边界的修复由你选择，默认关闭。
+  fr: Repérez les centres décalés de part et d’autre de la ligne de changement de date. La réparation de vos polygones est facultative.
+- en: Check a region
+  zh: 检查整个区域
+  fr: Vérifier une région
 - en: The person behind the project
   zh: 项目维护者
   fr: La personne à l'origine du projet

@@ -4,29 +4,53 @@
 \alias{dsir_map_status}
 \title{Check Live WHO Map Data Without Changing the Cache}
 \usage{
-dsir_map_status(iso3, type = c("polygon", "point"))
+dsir_map_status(
+  iso3 = NULL,
+  type = c("polygon", "point", "both"),
+  region = NULL,
+  spatial = TRUE
+)
 }
 \arguments{
 \item{iso3}{One or more three-letter country or area codes. Case and
 surrounding spaces are normalized and duplicate codes are checked once.}
 
-\item{type}{Request \code{"polygon"} boundaries (default) or \code{"point"} centres.}
+\item{type}{Request \code{"polygon"} boundaries (default), \code{"point"} centres
+or \code{"both"} for two rows per area, polygon first.}
+
+\item{region}{A WHO region code (AFR, AMR, EMR, EUR, SEAR or WPR).
+Includes all countries and areas assigned to that region in \link{who_areas}.}
+
+\item{spatial}{For points, also download the detailed boundary and check
+the centre against its latitude and longitude ranges (default \code{TRUE}).
+Use \code{FALSE} with \code{type = "point"} for a light check without \code{sf}.}
 }
 \value{
-A tibble with one row per code, type, status (\code{available} or
-\code{failed}), check time in UTC, issue code and message. A failed check
-can indicate a network error, missing data or invalid geometry.
+A tibble with code, type, status, UTC check time, issue and message.
+Status is \code{available}, \code{failed} or \code{review} (centre outside the extent).
+Point results include original longitude and latitude. \code{spatial_check}
+is \code{within_extent}, \code{outside_extent}, \code{unverified} or \code{not_checked}.
+A readable but unverified point retains status \code{available} with an issue.
 }
 \description{
 Request and validate the current WHO ADM0 response for each code.
 Calling this function explicitly requests network access. Detailed
-polygons can be large and require \code{sf}. A point check tests only centre
-coordinates. Local cache files and automatic check times are untouched.
+polygons can be large and require \code{sf}. Local files and automatic check
+times are untouched. Supply exactly one of \code{iso3} and \code{region}.
+}
+\details{
+The check accounts for the date line. A centre between islands
+can be offshore. Passing this screen does not prove land containment.
+Even when topology fails, readable vertices can provide an extent.
+A missing or ambiguous extent leaves the position unverified.
+Use \code{type = "both"} to see the separate geometry diagnosis.
 }
 \examples{
 \dontrun{
 dsir_map_status("PHL")
-dsir_map_status(c("PHL", "LAO"), type = "point")
+dsir_map_status(c("PHL", "LAO"), type = "point", spatial = FALSE)
+audit <- dsir_map_status(region = "WPR", type = "both")
+audit[!is.na(audit$issue), ]
 }
 }
 \seealso{

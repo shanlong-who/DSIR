@@ -32,6 +32,16 @@ validate_multilingual_site <- function(destination = "docs") {
       check(file_exists(file), paste("Missing page:", relative))
       if (!file_exists(file)) next
       document <- read_html(file, encoding = "UTF-8")
+      if (page %in% c("reference/dsir_map_status.html", "reference/dsir_map.html",
+                      "articles/visualizing-indicators.html")) {
+        required <- switch(page,
+          "reference/dsir_map_status.html" = c("outside_extent", "unverified", "spatial", "WPR"),
+          "reference/dsir_map.html" = c("repair", "FALSE"),
+          c("outside_extent", "WPR", "repair", "unverified"))
+        content <- xml_text(xml_find_first(document, "//main"))
+        for (term in required) check(grepl(term, content, fixed = TRUE),
+          paste("Missing map guidance:", term, relative))
+      }
       check(paste0(base.url, relative) %in% urls, paste("Missing sitemap entry:", relative))
       if (language != "en" && startsWith(page, "reference/") && page != "reference/index.html") {
         id <- tools::file_path_sans_ext(basename(page))

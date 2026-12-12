@@ -25,7 +25,7 @@ output: rmarkdown::html_vignette
 
 <!-- chunk:4 -->
 
-想查函数的完整用法，可以在控制台输入 `?gho_data`。如果 R 提示找不到 DSIR 的函数，先运行 `library(DSIR)`，再用 `packageVersion("DSIR")` 查看版本。下文以 0.21.0 为例。要把多个国家和指标整理成报告，可接着读[国家趋势矩阵教程](country-trend-matrix.html)。
+想查函数的完整用法，可以在控制台输入 `?gho_data`。如果 R 提示找不到 DSIR 的函数，先运行 `library(DSIR)`，再用 `packageVersion("DSIR")` 查看版本。下文以 0.22.0 为例。要把多个国家和指标整理成报告，可接着读[国家趋势矩阵教程](country-trend-matrix.html)。
 
 ## 查询 WHO 全球卫生观察站数据
 
@@ -103,9 +103,9 @@ GHE 是 WHO 全球卫生估计。比较前先确认国家、年份、死因、�
 | 函数 | 什么时候用、怎么用 |
 | --- | --- |
 | `plot()` | 给 DSIR 数据画图。`type = "trend"` 画时间趋势，`type = "compare", year = 2024` 比较同一年。如果比较数据里有中国和菲律宾，用 `country_order = c("CHN", "PHL")` 可以把两国依次排到最上面。`repel = TRUE` 让数值标签错开，`label_last = TRUE` 只标趋势序列的最后一个有效值。 |
-| `dsir_map()` | 用 sf 绘制同一年的各国指标。例如 `dsir_map(mcv2, year = 2024, type = "point", download = "allow")`。允许下载时，默认在画图时每隔七天检查一次更新。用 `auto_refresh = FALSE` 关闭检查，或用 `download = "never"` 完全离线绘图。见[地图示例](visualizing-indicators.html)。 |
+| `dsir_map()` | 用 sf 绘制同一年的各国指标。例如 `dsir_map(mcv2, year = 2024, type = "point", download = "allow")`。允许下载时，默认在画图时每隔七天检查一次更新。用 `auto_refresh = FALSE` 关闭检查，或用 `download = "never"` 完全离线绘图。见[地图示例](visualizing-indicators.html)。 修复默认关闭。仅对有权修改的自备边界使用 `repair = TRUE`。 |
 | `dsir_map_cache()` | 离线检查本地地图文件。用 `dsir_map_cache("PHL")` 查看菲律宾的边界和中心坐标。校验通过的文件仍可能过时。 |
-| `dsir_map_status()` | 在线验证 WHO 数据，不改动缓存。用 `dsir_map_status("PHL")` 检查菲律宾国界，或加上 `type = "point"` 检查中心坐标。会下载实际数据。 |
+| `dsir_map_status()` | 用 `dsir_map_status("PHL")` 检查国界，或用 `dsir_map_status(region = "WPR", type = "both")` 检查全区。点检查默认下载详细边界。只查坐标时设 `type = "point", spatial = FALSE`。不改缓存。 |
 | `dsir_map_update()` | 只更新选定的地图文件，无需绘图。例如 `dsir_map_update(c("PHL", "LAO"), type = "point")`。请逐个核对更新状态。更新失败的地区保留旧文件。 |
 | `theme_dsi()` | 给 ggplot 图加上 DSIR 样式。在绘图代码后写 `+ theme_dsi(base_size = 12)`。 |
 | `theme_dsi_facet()` | 调整分面图的样式。在带多个面板的图后加 `+ theme_dsi_facet()`，可用 `base_size` 调整字体。 |

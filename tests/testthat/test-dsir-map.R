@@ -889,7 +889,7 @@ test_that("manual point updates share the map checkpoint and keep polygons separ
     writes <<- writes + 1L
     writer(...)
   }, .package = "DSIR")
-  map_test_with_responses(list(map_test_item(), centre), status <- dsir_map_status("PHL", "point"))
+  map_test_with_responses(list(map_test_item(), centre), status <- dsir_map_status("PHL", "point", spatial = FALSE))
   expect_equal(writes, 0L)
   expect_identical(status$status, "available")
   map_test_with_responses(list(layer, map_test_item(), centre, layer),
@@ -917,4 +917,87 @@ test_that("write failures cannot be reported as updates", {
     out <- dsir_map_update("PHL", "point", tempfile()))
   expect_equal(out$status, "failed")
   expect_equal(out$issue, "write_failed")
+})
+
+test_that("regional requests use the full roster and validate before any request", {
+  codes <- .dsi_map_scope(NULL, " wpr ")
+  expect_length(codes, 38)
+  expect_true(all(c("HKG", "MAC", "PCN", "PHL") %in% codes))
+  expect_setequal(codes, DSIR::who_areas$iso3[DSIR::who_areas$who_region %in% "WPR"])
+  expect_error(dsir_map_status("PHL", region = "WPR"), "exactly one")
+  expect_error(dsir_map_status(), "exactly one")
+  for (bad in list("", NA_character_, c("EUR","AFR"), "ABC", 3))
+    expect_error(dsir_map_status(region = bad), "region")
+  expect_error(dsir_map_status("FJI", spatial = NA), "spatial")
+})
+
+test_that("date line and Greenwich screens handle both signs and latitude", {
+  box <- function(west, east) {
+    ring <- cbind(c(west, east, east, west, west), c(-1, -1, 1, 1, -1))
+    .dsi_map_extent(sf::st_sf(OBJECTID = 1, geometry = sf::st_sfc(sf::st_polygon(list(ring)), crs = 4326)))
+  }
+  crosses <- box(175, -175)
+  greenwich <- box(-5, 5)
+  expect_equal(crosses$width, 10)
+  expect_null(box(-90, 90))
+  codes <- LETTERS[1:9]
+  poly <- tibble::tibble(iso3 = codes, issue = NA_character_,
+    extent = list(crosses, crosses, crosses, crosses, greenwich, greenwich, greenwich, NULL, crosses))
+  pts <- tibble::tibble(iso3 = codes, object_id = c(rep(1, 8), 2), status = "available",
+    issue = NA_character_, message = NA_character_, longitude = c(179, -179, 160, 180, -5, 5, 177, 170, 179),
+    latitude = c(0, 0, 0, 2, 1, -1, 0, 0, 0))
+  answer <- .dsi_map_screen(pts, poly)
+  expect_identical(which(answer$status == "review"), c(3L, 4L, 7L))
+  expect_identical(which(answer$spatial_check == "unverified"), 8:9)
+  expect_identical(answer$longitude, pts$longitude)
+})
+
+test_that("live pairs keep raw topology errors separate from spatial checks", {
+  map_test_streaming()
+  bad <- '{"type":"Polygon","coordinates":[[[0,0],[1,1],[0,1],[1,0],[0,0]]]}'
+  map_test_with_responses(list(map_test_item(), map_test_ids(),
+    map_test_response(map_test_feature("FJI", bad)), map_test_item(), map_test_centres("FJI", 160, -17)),
+    x <- dsir_map_status("FJI", "both"))
+  expect_identical(x$type, c("polygon", "point"))
+  expect_identical(x$status, c("failed", "review"))
+  expect_identical(x$issue, c("invalid_geometry", "outside_extent"))
+  expect_equal(x$longitude[2], 160)
+  map_test_with_responses(list(map_test_item(), map_test_ids(),
+    map_test_response(map_test_feature("PHL", "null")), map_test_item(), map_test_centres("PHL", 122, 12)),
+    x <- dsir_map_status("PHL", "point"))
+  expect_identical(x$status, "available")
+  expect_identical(x$spatial_check, "unverified")
+  expect_match(x$message, "empty_geometry")
+  map_test_with_responses(list(map_test_item(), map_test_ids(), map_test_response(map_test_feature()),
+    map_test_item(), map_test_centres("LAO", 0.5, 0.5)), x <- dsir_map_status("LAO", "point"))
+  expect_identical(x$spatial_check, "within_extent")
+  expect_true(is.na(x$issue))
+})
+
+test_that("repairs are opt-in, revalidated and traceable for supplied polygons only", {
+  areas <- sf::st_sf(iso3 = c("A", "B"), value_num = 1:2, geometry = sf::st_as_sfc(c(
+    "POLYGON((0 0,2 2,0 2,2 0,0 0))", "POLYGON((4 0,5 0,5 1,4 1,4 0))"), crs = 3857))
+  raw <- sf::st_as_binary(sf::st_geometry(areas))
+  expect_error(dsir_map(areas), class = "dsir_map_boundary_error")
+  p <- dsir_map(areas, repair = TRUE)
+  log <- dsir_metadata(p)$boundaries$repair
+  expect_identical(log$keys, "A")
+  expect_equal(log$before$checks$valid, c(FALSE, TRUE))
+  expect_true(all(log$after$checks$valid))
+  expect_identical(sf::st_as_binary(log$original)[[1]], raw[[1]])
+  expect_identical(sf::st_as_binary(sf::st_geometry(areas)), raw)
+  expect_identical(sf::st_as_binary(sf::st_geometry(p$data))[[2]], raw[[2]])
+  expect_match(p$labels$caption, "Locally repaired")
+  expect_no_warning(ggplot2::ggplot_build(p))
+  geographic <- sf::st_set_crs(sf::st_set_crs(areas, NA), 4326)
+  p2 <- dsir_map(sf::st_drop_geometry(geographic), boundaries = geographic, repair = TRUE)
+  expect_true(all(sf::st_is_valid(p2$data)))
+  expect_identical(dsir_metadata(p2)$boundaries$repair$split_crossing_edges, sf::sf_use_s2())
+  d <- data.frame(iso3 = "PHL", value_num = 1)
+  expect_error(dsir_map(d, download = "allow", repair = TRUE), "unmodified")
+  expect_error(dsir_map(d, type = "point", repair = TRUE), "repair")
+  expect_error(dsir_map(d, repair = 1), "repair")
+  expect_error(dsir_map(d, boundaries = areas, repair = TRUE), "missing")
+  sf::st_geometry(areas)[[1]] <- sf::st_polygon()
+  expect_error(dsir_map(areas, repair = TRUE), "Empty")
 })

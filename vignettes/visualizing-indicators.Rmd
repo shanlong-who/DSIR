@@ -319,3 +319,17 @@ saving them. A failed update warns and uses the earlier cache if it
 covers the whole map. If a requested area lacks a valid record, the
 map reports an error. The layer edit time is available as
 `layer_data_edited_at` when known.
+
+## Check a whole region before plotting
+
+Use either area codes or one region from `who_areas`. WPR includes 28 members and 10 other areas. A regional check can download large files. The following example returns 76 rows, with each polygon followed by its centre. No cache files change.
+
+```{r map-region, eval = FALSE}
+audit <- dsir_map_status(region = "WPR", type = "both")
+audit[!is.na(audit$issue), c("iso3", "type", "status", "issue", "spatial_check")]
+dsir_map_status("FJI", type = "point", spatial = FALSE)
+```
+
+Point checks use sf and the raw boundary extent by default. The longitude range accounts for the date line. `outside_extent` means the centre needs review. A point `within_extent` may sit between islands. Even a polygon with repeated vertices can supply a range. If the geometry is empty, the centre can be readable but `unverified`. The final call skips the extent check and reports `not_checked`. Plotting and cache updates do not perform this audit.
+
+Repair is off by default. If you have permission to change your own polygons, try `map <- dsir_map(values, boundaries = borders, repair = TRUE)`. Inspect `dsir_metadata(map)$boundaries$repair` for the original invalid geometries and both checks. DSIR rejects empty or still invalid results. WHO ADM0 downloads and cache files remain unmodified.

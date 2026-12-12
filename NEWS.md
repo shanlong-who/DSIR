@@ -2,6 +2,18 @@
 
 For full source, see <https://github.com/shanlong-who/DSIR>.
 
+# DSIR 0.22.0 (2026-12-12)
+
+* Check an entire WHO region with `dsir_map_status(region = "WPR", type = "both")`.
+  Each area gets separate boundary and centre results.
+* Point checks now download detailed polygons by default and require sf.
+  The date-line-aware check flags centres outside the boundary extent for
+  review. Use `spatial = FALSE` for the previous lightweight point request.
+  Point plotting and cache updates still use the original coordinates.
+* `dsir_map(repair = TRUE)` can repair supplied polygons you have permission
+  to modify. Repair is off by default. Inspect the original geometry and
+  before and after checks in the map metadata. WHO ADM0 stays unmodified.
+
 # DSIR 0.21.0 (2026-12-12)
 
 * `dsir_map(download = "allow")` now checks WHO ADM0 for edits by default

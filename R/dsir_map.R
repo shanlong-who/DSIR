@@ -20,6 +20,12 @@
 #'   non-missing year. No latest-year selection or aggregation occurs.
 #' @param boundaries Optional `sf` polygons. If omitted, use geometry in
 #'   `data`, or obtain WHO ADM0 polygons. No other source is used to fill gaps.
+#' @param repair Default `FALSE`. With `TRUE`, attempt [sf::st_make_valid()]
+#'   on invalid polygons in supplied `sf` data you have permission to modify.
+#'   Missing and empty features cannot be repaired. WHO downloads and
+#'   cache files are excluded because the layer requires unmodified use.
+#'   Inspect `dsir_metadata(map)$boundaries$repair` for the original invalid
+#'   geometries and checks. Review the result before using it.
 #' @param boundary_key Key column in `boundaries`. Defaults to `country` when
 #'   present, otherwise `"ISO_3_CODE"`. Each requested key must match exactly
 #'   one polygon or multipolygon row. Extra, unrequested areas are not drawn.
@@ -69,14 +75,17 @@
 #' provide a constant `unit` column when units are known. A matching key alone
 #' does not establish geographic or temporal comparability.
 #'
-#' Empty or invalid geometries, unknown coordinate systems, missing areas and
-#' duplicate keys cause errors. Geometries are used as supplied. If WHO ADM0
+#' Empty geometries, unknown coordinate systems, missing areas and duplicate
+#' keys cause errors. Invalid polygons fail by default. With `repair = TRUE`,
+#' DSIR rechecks every repaired feature and labels the map. If WHO ADM0
 #' returns empty or invalid geometry, obtain a corrected WHO boundary or
 #' provide a complete, validated `sf` table using `boundaries`. After a
 #' correction to the WHO service, set `refresh = TRUE` to request a fresh copy.
 #'
 #' Point maps require one finite, in-range coordinate pair per requested
-#' ISO3 code. They cache coordinates separately and emit a message with the
+#' ISO3 code. Run `dsir_map_status(region = "WPR", type = "both")` before
+#' plotting to check spatial plausibility. Point maps do not download
+#' polygons. They cache coordinates separately and emit a message with the
 #' UTC retrieval date or dates and the unverified WHO GIS release status.
 #' These dates also appear in the caption and the map metadata as records
 #' of coordinate retrieval.
@@ -162,12 +171,17 @@ dsir_map <- function(data, value = "value_num", country = "iso3", year = NULL,
                      boundaries = NULL, boundary_key = NULL,
                      download = c("ask", "allow", "never"), cache_dir = NULL,
                      refresh = FALSE, crs = NULL, type = c("polygon", "point"),
-                     repel = FALSE, auto_refresh = NULL, update_interval = 7, label_digits = NULL) {
+                     repel = FALSE, auto_refresh = NULL, update_interval = 7, label_digits = NULL,
+                     repair = FALSE) {
   if (!requireNamespace("sf", quietly = TRUE)) {
     cli::cli_abort("Mapping requires the optional {.pkg sf} package; install it with {.code install.packages('sf')}.")
   }
   download <- match.arg(download)
   type <- match.arg(type)
+  .dsi_check_flag(repair, "repair")
+  if (repair && (type != "polygon" || (is.null(boundaries) && !inherits(data, "sf")))) {
+    cli::cli_abort("{.arg repair} requires supplied sf polygons you may modify. WHO ADM0 must be used unmodified.")
+  }
   .dsi_check_flag(refresh, "refresh")
   .dsi_check_label_digits(label_digits)
   .dsi_check_flag(repel, "repel")
@@ -259,11 +273,12 @@ dsir_map <- function(data, value = "value_num", country = "iso3", year = NULL,
     if (refresh) cli::cli_abort("{.arg refresh} applies only to downloaded WHO boundaries.")
     if (auto_refresh) cli::cli_abort("{.arg auto_refresh} applies only to downloaded WHO boundaries.")
     if (is.null(boundary_key)) boundary_key <- if (country %in% names(boundaries)) country else "ISO_3_CODE"
-    borders <- .dsi_map_select_boundaries(boundaries, boundary_key, keys)
+    borders <- .dsi_map_select_boundaries(boundaries, boundary_key, keys, repair = repair)
     boundary.metadata <- list(origin = "user_supplied", key = boundary_key,
       countries = keys, crs = sf::st_crs(borders)$wkt,
       validation = list(attr(borders, "dsir_boundary_validation", exact = TRUE)),
       supplied_metadata = attr(boundaries, "dsir_metadata", exact = TRUE))
+    boundary.metadata$repair <- attr(borders, "dsir_repair", exact = TRUE)
   }
   map.data <- sf::st_sf(plain, geometry = sf::st_geometry(borders))
   missing <- sum(is.na(map.data[[value]]))
@@ -276,6 +291,10 @@ dsir_map <- function(data, value = "value_num", country = "iso3", year = NULL,
     message(boundary.metadata$note)
   } else {
     geo.caption <- if (boundary.metadata$origin == "who_gis") "Boundaries: WHO ADM0" else "Boundaries: user supplied"
+    if (!is.null(boundary.metadata$repair)) {
+      geo.caption <- c(geo.caption, paste("Locally repaired polygons:",
+        paste(boundary.metadata$repair$keys, collapse = ", ")))
+    }
     p <- ggplot2::ggplot(map.data, ggplot2::aes(fill = .data[[value]])) +
       ggplot2::geom_sf(colour = "grey50", linewidth = 0.2) +
       ggplot2::scale_fill_viridis_c(end = 0.9, na.value = "grey85", name = context$unit) +
@@ -336,7 +355,8 @@ dsir_map <- function(data, value = "value_num", country = "iso3", year = NULL,
   as.character(x)
 }
 
-.dsi_map_select_boundaries <- function(boundaries, key, keys, source = list(origin = "user_supplied")) {
+.dsi_map_select_boundaries <- function(boundaries, key, keys, source = list(origin = "user_supplied"),
+                                       repair = FALSE) {
   if (!inherits(boundaries, "sf")) cli::cli_abort("{.arg boundaries} must be an sf table.")
   if (!is.character(key) || length(key) != 1L || is.na(key) || !key %in% names(boundaries)) {
     cli::cli_abort("{.arg boundary_key} must name a column in the boundary table.")
@@ -348,6 +368,7 @@ dsir_map <- function(data, value = "value_num", country = "iso3", year = NULL,
   if (length(absent)) .dsi_map_structure_abort("Boundary geometry is missing.", absent,
     "No matching boundary key.", source, "missing_feature")
   out <- boundaries[match(keys, ids), , drop = FALSE]
+  attr(out, "dsir_repair") <- NULL
   if (is.na(sf::st_crs(out))) .dsi_map_structure_abort("Boundary coordinate reference system is missing; verify it before mapping.", keys, "Missing coordinate reference system.", source)
   empty <- sf::st_is_empty(out)
   if (any(empty)) {
@@ -364,6 +385,9 @@ dsir_map <- function(data, value = "value_num", country = "iso3", year = NULL,
   validation <- .dsi_map_validation(out, keys, source)
   if (any(!validation$checks$valid)) {
     validation$issue <- "invalid_geometry"
+    if (repair && identical(source$origin, "user_supplied")) {
+      return(.dsi_map_repair(out, key, keys, validation))
+    }
     message <- if (identical(source$stage, "download")) {
       "Invalid boundary geometry in the WHO ADM0 response. Obtain a corrected WHO boundary or supply complete, validated sf boundaries."
     } else "Invalid boundary geometry. Supply complete, validated sf boundaries for the requested areas."

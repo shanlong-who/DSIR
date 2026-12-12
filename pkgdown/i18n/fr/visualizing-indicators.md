@@ -93,4 +93,14 @@ Consultez le cache hors ligne. Pour vérifier une limite sans la conserver, util
 
 Si la couche a changé, DSIR télécharge les fichiers manquants ou obsolètes pour les pays de la carte et les valide avant de les enregistrer. Si la mise à jour échoue, DSIR affiche un avertissement et utilise le cache précédent s’il couvre toute la carte. Une zone sans données valides provoque une erreur. La date de modification de la couche figure dans `layer_data_edited_at` lorsqu’elle est connue.
 
+## Vérifier toute une région avant le tracé
+
+Choisissez des codes de territoire ou une région de `who_areas`. La région WPR comprend 28 membres et 10 autres territoires. Le téléchargement peut être volumineux. Cet exemple renvoie 76 lignes, avec les limites puis le centre de chaque territoire. Le cache reste inchangé.
+
+<!-- chunk:15 -->
+
+Par défaut, sf vérifie le centre par rapport à l’emprise des limites d’origine en tenant compte de la ligne de changement de date. Vérifiez les points marqués `outside_extent`. Un point `within_extent` peut se trouver entre des îles. Une limite avec des sommets répétés peut fournir une emprise. Si la géométrie est vide, les coordonnées lisibles restent `unverified`. Le dernier appel désactive le contrôle et indique `not_checked`. Le tracé et la mise à jour du cache ne font pas ce contrôle spatial.
+
+La réparation est désactivée par défaut. Si vous avez le droit de modifier vos polygones, essayez `map <- dsir_map(values, boundaries = borders, repair = TRUE)`. Consultez les géométries originales et les deux contrôles dans `dsir_metadata(map)$boundaries$repair`. DSIR refuse les géométries vides ou encore invalides. Les limites ADM0 de l’OMS téléchargées ou en cache restent inchangées.
+
 Pour poursuivre : [WHO xMart et estimations sanitaires mondiales](ghe-xmart.html).

@@ -1,3 +1,32 @@
+.dsi_map_repair <- function(data, key, keys, validation) {
+  invalid <- !validation$checks$valid
+  if (any(grepl("^Validation (returned NA|exception)", validation$checks$reason[invalid]))) {
+    .dsi_map_boundary_abort("Cannot repair geometry of unknown validity.", validation)
+  }
+  original <- sf::st_geometry(data)[invalid]
+  spherical <- identical(validation$engine, "S2")
+  fixed <- tryCatch({
+    if (spherical) {
+      sf::st_make_valid(original, s2_options = s2::s2_options(split_crossing_edges = TRUE))
+    } else {
+      sf::st_make_valid(original)
+    }
+  }, error = function(e) {
+    .dsi_map_boundary_abort(paste("Boundary repair failed.", conditionMessage(e)), validation)
+  })
+  if (length(fixed) != length(original) || any(sf::st_is_empty(fixed)) ||
+      !all(as.character(sf::st_geometry_type(fixed)) %in% c("POLYGON", "MULTIPOLYGON")) ||
+      !isTRUE(sf::st_crs(fixed) == sf::st_crs(original))) {
+    .dsi_map_boundary_abort("Repair did not return one non-empty polygonal feature per area.", validation)
+  }
+  sf::st_geometry(data)[invalid] <- fixed
+  checked <- .dsi_map_select_boundaries(data, key, keys)
+  attr(checked, "dsir_repair") <- list(keys = keys[invalid], method = "sf::st_make_valid",
+    split_crossing_edges = spherical, original = original, before = validation,
+    after = attr(checked, "dsir_boundary_validation", exact = TRUE))
+  checked
+}
+
 .dsi_map_validation <- function(boundaries, keys, source) {
   spherical <- isTRUE(sf::st_is_longlat(boundaries)) && sf::sf_use_s2()
   engine <- if (spherical) "S2" else "GEOS"

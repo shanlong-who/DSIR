@@ -79,7 +79,7 @@
   sf::st_read(file, quiet = TRUE, stringsAsFactors = FALSE)
 }
 
-.dsi_map_fetch_country <- function(code, source, item) {
+.dsi_map_fetch_country <- function(code, source, item, spatial = FALSE) {
   cli::cli_inform("Downloading WHO ADM0 boundary for {.val {code}}.")
   query.url <- paste0(source$endpoint, "/query")
   where <- paste0("ISO_3_CODE = '", code, "'")
@@ -152,6 +152,11 @@
       !isTRUE(as.character(data[[ids$objectIdFieldName]]) == as.character(object.ids))) {
     .dsi_map_structure_abort("WHO boundary feature identifiers changed or the response was incomplete.",
       code, "Expected the one previously verified feature identifier.", context, "feature_mismatch")
+  }
+  # Preserve the raw extent for diagnostics even when topology fails.
+  if (spatial && isTRUE(data$ISO_3_CODE == code) &&
+      isTRUE(sf::st_crs(data) == sf::st_crs(4326))) {
+    context$extent <- .dsi_map_extent(data)
   }
   data <- .dsi_map_select_boundaries(data, "ISO_3_CODE", code, source = context)
   if (!isTRUE(sf::st_crs(data) == sf::st_crs(4326))) {

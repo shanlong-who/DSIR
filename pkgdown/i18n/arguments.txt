@@ -54,7 +54,10 @@ dsir_map_cache.iso3|国家或地区的三字母代码。省略时仅列出已有
 dsir_map_cache.type|默认 both 查两类缓存。可选 polygon 边界或 point 中心坐标。|Par défaut, both examine les deux caches. Choisissez polygon pour les limites ou point pour les centres.
 dsir_map_status.iso3|一个或多个三字母地区代码，自动去除首尾空格、统一大小写并去重。|Un ou plusieurs codes à trois lettres. Les espaces en début et fin, la casse et les doublons sont normalisés.
 dsir_map_update.iso3|一个或多个三字母地区代码，自动去除首尾空格、统一大小写并去重。|Un ou plusieurs codes à trois lettres. Les espaces en début et fin, la casse et les doublons sont normalisés.
-dsir_map_status.type|默认 polygon 检查国界，point 检查中心坐标。|Par défaut, polygon vérifie les limites. Utilisez point pour les centres.
+dsir_map_status.type|默认 polygon 检查边界，point 检查中心坐标，both 按地区先返回边界再返回中心。|polygon vérifie les limites par défaut, point les centres et both les deux, limites en premier pour chaque territoire.
+dsir_map_status.region|WHO 区域代码 AFR、AMR、EMR、EUR、SEAR 或 WPR。与 iso3 二选一，覆盖 who_areas 中该区域的全部国家和地区。|Code OMS parmi AFR, AMR, EMR, EUR, SEAR ou WPR. Choisissez region ou iso3. La liste inclut tous les pays et territoires de la région dans who_areas.
+dsir_map_status.spatial|默认 TRUE，用 sf 下载详细边界核对中心点，包括跨日期变更线的地区。用 point 配合 FALSE 可只查坐标。|Par défaut TRUE, télécharge les limites détaillées avec sf pour contrôler les centres, y compris à la ligne de changement de date. Avec point, FALSE limite la requête aux coordonnées.
+dsir_map.repair|默认 FALSE。仅当你有权修改自备 sf 多边形时，才用 TRUE 尝试修复。缺失、空几何以及 WHO 下载和缓存均不修复。|FALSE par défaut. TRUE tente de réparer uniquement les polygones sf fournis que vous avez le droit de modifier. Les géométries vides ou absentes et les limites de l’OMS téléchargées ou en cache sont exclues.
 dsir_map_update.type|默认 polygon 更新国界，point 更新中心坐标。|Par défaut, polygon actualise les limites. Utilisez point pour les centres.
 label_digits|标签保留的小数位数。|Nombre de décimales des étiquettes.
 geomean.x|数值向量。|Vecteur numérique.

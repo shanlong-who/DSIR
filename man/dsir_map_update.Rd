@@ -10,7 +10,7 @@ dsir_map_update(iso3, type = c("polygon", "point"), cache_dir = NULL)
 \item{iso3}{One or more three-letter country or area codes. Case and
 surrounding spaces are normalized and duplicate codes are checked once.}
 
-\item{type}{Request \code{"polygon"} boundaries (default) or \code{"point"} centres.}
+\item{type}{Update \code{"polygon"} boundaries (default) or \code{"point"} centres.}
 
 \item{cache_dir}{Directory for the country cache. Defaults to the \code{maps}
 subdirectory of \code{tools::R_user_dir("DSIR", "cache")}. Supply a project

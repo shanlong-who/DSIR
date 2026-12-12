@@ -41,7 +41,7 @@ enregistré le fichier.
 Tapez `?gho_data` dans la console pour ouvrir l’aide complète. Si R ne
 trouve pas une fonction DSIR, lancez `library(DSIR)` et vérifiez la
 version avec `packageVersion("DSIR")`. Les exemples utilisent la version
-0.21.0. Pour préparer un rapport, consultez le
+0.22.0. Pour préparer un rapport, consultez le
 [tutoriel sur la matrice des tendances par pays](country-trend-matrix.html).
 
 ## Rechercher et télécharger les données GHO de l’OMS
@@ -129,9 +129,9 @@ les noms et codes des pays. `wpro_cty`, `afro_cty`, `amro_cty`, `emro_cty`,
 | Fonction | À quoi elle sert et comment l’utiliser |
 | --- | --- |
 | `plot()` | Trace des observations DSIR. Choisissez `type = "trend"` pour une évolution ou `type = "compare", year = 2024` pour une même année. Dans une comparaison qui inclut la Chine et les Philippines, `country_order = c("CHN", "PHL")` les place en haut du graphique. Utilisez `repel = TRUE` pour espacer les étiquettes et `label_last = TRUE` pour les limiter au dernier point de chaque série. |
-| `dsir_map()` | Cartographiez une estimation par pays pour une même année avec sf. Essayez `dsir_map(mcv2, year = 2024, type = "point", download = "allow")`. Les mises à jour sont vérifiées tous les sept jours lors du tracé. Utilisez `auto_refresh = FALSE` pour désactiver ce contrôle ou `download = "never"` pour travailler hors ligne. Voir l’[exemple](visualizing-indicators.html). |
+| `dsir_map()` | Cartographiez une estimation par pays pour une même année avec sf. Essayez `dsir_map(mcv2, year = 2024, type = "point", download = "allow")`. Les mises à jour sont vérifiées tous les sept jours lors du tracé. Utilisez `auto_refresh = FALSE` pour désactiver ce contrôle ou `download = "never"` pour travailler hors ligne. Voir l’[exemple](visualizing-indicators.html). La réparation est désactivée par défaut. Réservez `repair = TRUE` aux polygones fournis que vous avez le droit de modifier. |
 | `dsir_map_cache()` | Consultez les fichiers locaux hors ligne. Utilisez `dsir_map_cache("PHL")` pour les limites et le centre des Philippines. Un fichier valide peut être obsolète. |
-| `dsir_map_status()` | Vérifiez les données de l’OMS sans modifier le cache. Utilisez `dsir_map_status("PHL")` pour les limites ou ajoutez `type = "point"` pour le centre. La vérification télécharge les données réelles. |
+| `dsir_map_status()` | Vérifiez une limite avec `dsir_map_status("PHL")` ou une région avec `dsir_map_status(region = "WPR", type = "both")`. Le contrôle des centres télécharge les limites détaillées par défaut. Utilisez `type = "point", spatial = FALSE` pour les coordonnées seules. Le cache reste inchangé. |
 | `dsir_map_update()` | Téléchargez uniquement les fichiers choisis sans tracer de carte. Essayez `dsir_map_update(c("PHL", "LAO"), type = "point")`. Vérifiez chaque résultat. En cas d’échec, le fichier précédent est conservé. |
 | `theme_dsi()` | Applique le style DSIR à un graphique ggplot. Ajoutez `+ theme_dsi(base_size = 12)`. |
 | `theme_dsi_facet()` | Applique le style aux graphiques composés de panneaux. Ajoutez `+ theme_dsi_facet()` et utilisez `base_size` pour régler le texte. |
