@@ -257,8 +257,11 @@ plot.dsir_data <- function(x, y = NULL, ..., type = c("auto", "trend", "compare"
       p + ggrepel::geom_text_repel(mapping.label, data = label.data,
         seed = 1L, point.padding = 0.15, show.legend = FALSE)
     } else {
-      p + ggplot2::geom_text(mapping.label, data = label.data, vjust = -0.7,
-        show.legend = FALSE)
+      # Text height is not part of the data range. Leave room above the
+      # highest endpoint, especially when the plot is shown in a small panel.
+      p + ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0.05, 0.20))) +
+        ggplot2::geom_text(mapping.label, data = label.data, vjust = -0.55,
+          show.legend = FALSE)
     }
   }
   if (!is.null(facet)) p <- p + ggplot2::facet_wrap(ggplot2::vars(.data$.dsir_panel))

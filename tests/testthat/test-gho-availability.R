@@ -53,7 +53,10 @@ test_that("gho_count returns 0L when no rows match", {
   skip_if(Sys.getenv("DSIR_RUN_LIVE_TESTS") != "true", "Live API tests require explicit opt-in")
   skip_if_offline()
 
-  expect_identical(gho_count("WHOSIS_000001", area = "FRA", year_from = 9999), 0L)
+  count <- gho_count("WHOSIS_000001", area = "FRA", year_from = 9999)
+  expect_s3_class(count, "dsir_gho_query")
+  expect_identical(as.vector(count), 0L)
+  expect_true(dsir_metadata(count)$result$complete)
 })
 
 test_that("the GHO server accepts Dim1 'in' filters (dim1 argument)", {

@@ -161,7 +161,9 @@ test_that("trend endpoint labels use the last finite estimate per series", {
   x <- gho_clean(raw)
   expect_warning(p <- plot(x, facet = "iso3", label_last = TRUE), "Omitting 1")
   built <- ggplot2::layer_data(p, length(p$layers))
-  expect_equal(sort(built$x), c(2023, 2025))
+    expect_equal(sort(built$x), c(2023, 2025))
+    limits <- ggplot2::ggplot_build(p)$layout$panel_params[[1L]]$y.range
+    expect_gt((limits[2L] - max(built$y)) / diff(limits), 0.10)
   expect_equal(sort(as.numeric(built$label)), c(10, 12))
   expect_warning(formatted <- plot(x, facet = "iso3", label_last = TRUE, label_digits = 2), "Omitting 1")
   labels <- ggplot2::layer_data(formatted, length(formatted$layers))
