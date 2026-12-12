@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.21.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>DSIR function guide for beginners</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.21.0/vignettes/function-guide.Rmd" class="external-link"><code>vignettes/function-guide.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/function-guide.Rmd" class="external-link"><code>vignettes/function-guide.Rmd</code></a></small>
       <div class="d-none name"><code>function-guide.Rmd</code></div>
     </div>
 
@@ -198,7 +198,7 @@ range.</li>
 that function. If R cannot find a DSIR function, run
 <code><a href="https://github.com/shanlong-who/DSIR" class="external-link">library(DSIR)</a></code> and check
 <code>packageVersion("DSIR")</code>. The examples below use version
-0.21.0. For a full reporting workflow, see the <a href="country-trend-matrix.html">country trend matrix tutorial</a>.</p>
+0.22.0. For a full reporting workflow, see the <a href="country-trend-matrix.html">country trend matrix tutorial</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="find-and-download-who-gho-data">Find and download WHO GHO data<a class="anchor" aria-label="anchor" href="#find-and-download-who-gho-data"></a>
@@ -556,7 +556,9 @@ places China and the Philippines at the top when both are selected. Use
 <code>dsir_map(mcv2, year = 2024, type = "point", download = "allow")</code>.
 This checks for edits every seven days when drawing. Use
 <code>auto_refresh = FALSE</code> to opt out, or
-<code>download = "never"</code> to stay offline. See the <a href="visualizing-indicators.html">map example</a>.</td>
+<code>download = "never"</code> to stay offline. See the <a href="visualizing-indicators.html">map example</a>. Repair is off by
+default. Use <code>repair = TRUE</code> only for supplied polygons you
+may modify.</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../reference/dsir_map_cache.html">dsir_map_cache()</a></code></td>
@@ -566,10 +568,11 @@ files may still be outdated.</td>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/dsir_map_status.html">dsir_map_status()</a></code></td>
-<td>Check live WHO data without changing the cache. Try
-<code>dsir_map_status("PHL")</code> for a polygon or add
-<code>type = "point"</code> for the centre. This downloads the actual
-data.</td>
+<td>Check a polygon with <code>dsir_map_status("PHL")</code> or a region
+with <code>dsir_map_status(region = "WPR", type = "both")</code>. Centre
+checks download detailed boundaries by default. Use
+<code>type = "point", spatial = FALSE</code> for coordinates alone. No
+cache changes.</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../reference/dsir_map_update.html">dsir_map_update()</a></code></td>

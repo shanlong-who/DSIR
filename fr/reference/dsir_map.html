@@ -15,8 +15,8 @@
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="Cartographier un indicateur — dsir_map">
-<meta name="description" content="Cartographiez une estimation par pays pour une même année avec sf. Essayez dsir_map(mcv2, year = 2024, type = &quot;point&quot;, download = &quot;allow&quot;). Les mises à jour sont vérifiées tous les sept jours lors du tracé. Utilisez auto_refresh = FALSE pour désactiver ce contrôle ou download = &quot;never&quot; pour travailler hors ligne. Voir l’exemple.">
-<meta property="og:description" content="Cartographiez une estimation par pays pour une même année avec sf. Essayez dsir_map(mcv2, year = 2024, type = &quot;point&quot;, download = &quot;allow&quot;). Les mises à jour sont vérifiées tous les sept jours lors du tracé. Utilisez auto_refresh = FALSE pour désactiver ce contrôle ou download = &quot;never&quot; pour travailler hors ligne. Voir l’exemple.">
+<meta name="description" content="Cartographiez une estimation par pays pour une même année avec sf. Essayez dsir_map(mcv2, year = 2024, type = &quot;point&quot;, download = &quot;allow&quot;). Les mises à jour sont vérifiées tous les sept jours lors du tracé. Utilisez auto_refresh = FALSE pour désactiver ce contrôle ou download = &quot;never&quot; pour travailler hors ligne. Voir l’exemple. La réparation est désactivée par défaut. Réservez repair = TRUE aux polygones fournis que vous avez le droit de modifier.">
+<meta property="og:description" content="Cartographiez une estimation par pays pour une même année avec sf. Essayez dsir_map(mcv2, year = 2024, type = &quot;point&quot;, download = &quot;allow&quot;). Les mises à jour sont vérifiées tous les sept jours lors du tracé. Utilisez auto_refresh = FALSE pour désactiver ce contrôle ou download = &quot;never&quot; pour travailler hors ligne. Voir l’exemple. La réparation est désactivée par défaut. Réservez repair = TRUE aux polygones fournis que vous avez le droit de modifier.">
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/fr/logo.png">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/fr/reference/dsir_map.html">
@@ -33,7 +33,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.21.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -84,7 +84,7 @@
     </div>
 
     <div class="ref-description section level2">
-    <p>Cartographiez une estimation par pays pour une même année avec sf. Essayez <code>dsir_map(mcv2, year = 2024, type = "point", download = "allow")</code>. Les mises à jour sont vérifiées tous les sept jours lors du tracé. Utilisez <code>auto_refresh = FALSE</code> pour désactiver ce contrôle ou <code>download = "never"</code> pour travailler hors ligne. Voir l’exemple.</p>
+    <p>Cartographiez une estimation par pays pour une même année avec sf. Essayez <code>dsir_map(mcv2, year = 2024, type = "point", download = "allow")</code>. Les mises à jour sont vérifiées tous les sept jours lors du tracé. Utilisez <code>auto_refresh = FALSE</code> pour désactiver ce contrôle ou <code>download = "never"</code> pour travailler hors ligne. Voir l’exemple. La réparation est désactivée par défaut. Réservez <code>repair = TRUE</code> aux polygones fournis que vous avez le droit de modifier.</p>
     </div>
 
     <div class="section level2">
@@ -105,7 +105,8 @@
 <span>  repel <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  auto_refresh <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  update_interval <span class="op">=</span> <span class="fl">7</span>,</span>
-<span>  label_digits <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  label_digits <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  repair <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -175,12 +176,16 @@
 </dt>
 <dd><p>Nombre de décimales des étiquettes.</p></dd>
 
+<dt id="arg-repair">repair<a class="anchor" aria-label="anchor" href="#arg-repair"></a>
+</dt>
+<dd><p>FALSE par défaut. TRUE tente de réparer uniquement les polygones sf fournis que vous avez le droit de modifier. Les géométries vides ou absentes et les limites de l’OMS téléchargées ou en cache sont exclues.</p></dd>
+
 </dl>
 </div>
     <div class="section level2">
     <h2 id="valeur-de-retour">Valeur de retour<a class="anchor" aria-label="anchor" href="#valeur-de-retour"></a>
 </h2>
-    <p>Carte ggplot. Vérifiez les identifiants et la source des limites. Gardez une seule observation par territoire.</p>
+    <p>Carte ggplot avec une observation par territoire. Après réparation, consultez les géométries originales et les contrôles avant et après dans dsir_metadata(map)$boundaries$repair. Vérifiez le résultat avant utilisation.</p>
     </div>
     <div class="section level2">
     <h2 id="voir-galement">Voir également<a class="anchor" aria-label="anchor" href="#voir-galement"></a>

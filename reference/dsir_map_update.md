@@ -22,7 +22,7 @@ dsir_map_update(iso3, type = c("polygon", "point"), cache_dir = NULL)
 
 - type:
 
-  Request `"polygon"` boundaries (default) or `"point"` centres.
+  Update `"polygon"` boundaries (default) or `"point"` centres.
 
 - cache_dir:
 

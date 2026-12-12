@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.21.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Présentation technique</h1>
             
       
-      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/v0.21.0/vignettes/technical-overview.Rmd" class="external-link"><code>vignettes/technical-overview.Rmd</code></a></small>
+      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/technical-overview.Rmd" class="external-link"><code>vignettes/technical-overview.Rmd</code></a></small>
       <div class="d-none name"><code>technical-overview.Rmd</code></div>
     </div>
 
@@ -242,28 +242,37 @@ enregistrer, lancez directement dsir_map_update(“PHL”).</p>
 <span><span class="co"># Later calls reuse the cache without contacting WHO.</span></span>
 <span><span class="va">map.cached</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_map.html">dsir_map</a></span><span class="op">(</span><span class="va">data.map</span>, year <span class="op">=</span> <span class="va">map.year</span>,</span>
 <span>  download <span class="op">=</span> <span class="st">"never"</span>, cache_dir <span class="op">=</span> <span class="va">cache.dir</span><span class="op">)</span></span></code></pre></div>
-<p>Avec vos propres polygones, vérifiez la correspondance des clés
-géographiques.</p>
+<p>Vérifiez la correspondance des clés. Activez repair = TRUE uniquement
+pour les polygones que vous avez le droit de modifier. Consultez les
+originaux et les contrôles dans
+dsir_metadata(map)<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>o</mi><mi>u</mi><mi>n</mi><mi>d</mi><mi>a</mi><mi>r</mi><mi>i</mi><mi>e</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">boundaries</annotation></semantics></math>repair.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Ordinary tables can use any character/factor area key and supplied sf polygons.</span></span>
 <span><span class="co"># analysis has columns area_code, rate and unit; borders has area_code and geometry.</span></span>
 <span><span class="va">map</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_map.html">dsir_map</a></span><span class="op">(</span><span class="va">analysis</span>, value <span class="op">=</span> <span class="st">"rate"</span>, country <span class="op">=</span> <span class="st">"area_code"</span>,</span>
 <span>                boundaries <span class="op">=</span> <span class="va">borders</span>, boundary_key <span class="op">=</span> <span class="st">"area_code"</span><span class="op">)</span></span></code></pre></div>
-</div>
-<div class="section level2">
-<h2 id="vérifier-la-couverture-et-la-provenance">Vérifier la couverture et la provenance<a class="anchor" aria-label="anchor" href="#v%C3%A9rifier-la-couverture-et-la-provenance"></a>
-</h2>
-<p>Distinguez les absences, valeurs manquantes, échecs et cellules à
-vérifier.</p>
+<p>Tracez les centres de l’OMS. Le tracé des points ne télécharge pas
+les polygones.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mcv2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, <span class="st">"country"</span>, <span class="va">wpro_cty</span>, year_from <span class="op">=</span> <span class="fl">2024</span>,</span>
 <span>                year_to <span class="op">=</span> <span class="fl">2024</span>, backend <span class="op">=</span> <span class="st">"xmart"</span><span class="op">)</span></span>
 <span><span class="va">map</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_map.html">dsir_map</a></span><span class="op">(</span><span class="va">mcv2</span>, year <span class="op">=</span> <span class="fl">2024</span>, type <span class="op">=</span> <span class="st">"point"</span>, download <span class="op">=</span> <span class="st">"allow"</span><span class="op">)</span></span>
 <span><span class="va">map</span></span>
 <span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">map</span><span class="op">)</span><span class="op">$</span><span class="va">boundaries</span><span class="op">$</span><span class="va">outliers</span></span></code></pre></div>
-<p>Vérifiez les filtres et la source effective. Distinguez date de mise
-à jour et année observée.</p>
+<p>Vérifiez les 38 pays et territoires du Pacifique occidental.
+outside_extent signale un centre hors emprise et unverified un contrôle
+impossible.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">audit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_map_status.html">dsir_map_status</a></span><span class="op">(</span>region <span class="op">=</span> <span class="st">"WPR"</span>, type <span class="op">=</span> <span class="st">"both"</span><span class="op">)</span></span>
+<span><span class="va">audit</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">audit</span><span class="op">$</span><span class="va">issue</span><span class="op">)</span>, <span class="op">]</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="codes-des-pays-et-territoires">Codes des pays et territoires<a class="anchor" aria-label="anchor" href="#codes-des-pays-et-territoires"></a>
+</h2>
+<p>Sélectionnez les États Membres du Pacifique occidental dans
+who_countries. Utilisez who_areas pour inclure les autres
+territoires.</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span></span>
@@ -273,13 +282,9 @@ vérifier.</p>
 <span><span class="va">who_countries</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">who_region</span> <span class="op">==</span> <span class="st">"WPR"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">iso3</span>, <span class="va">name_short</span>, <span class="va">is_pic</span><span class="op">)</span></span></code></pre></div>
-</div>
-<div class="section level2">
-<h2 id="codes-des-pays-et-territoires">Codes des pays et territoires<a class="anchor" aria-label="anchor" href="#codes-des-pays-et-territoires"></a>
-</h2>
-<p>who_countries couvre les États Membres. Utilisez who_areas pour les
-autres territoires.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<p>Les vecteurs régionaux comprennent uniquement les États Membres. Par
+exemple, wpro_cty en compte 28.</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">wpro_cty</span>   <span class="co"># 28 Western Pacific Member States (since May 2025)</span></span>
 <span><span class="va">afro_cty</span>   <span class="co"># 47 African Region Member States</span></span>
 <span><span class="va">amro_cty</span>   <span class="co"># 35 Region of the Americas Member States</span></span>
@@ -288,12 +293,12 @@ autres territoires.</p>
 <span><span class="va">emro_cty</span>   <span class="co"># 21 Eastern Mediterranean Region Member States</span></span>
 <span><span class="va">pic_cty</span>    <span class="co"># 14 Pacific Island Country Member States (subset of WPR)</span></span></code></pre></div>
 <p>Recherchez la région OMS par code à trois lettres.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/iso3_to_region.html">iso3_to_region</a></span><span class="op">(</span><span class="st">"phl"</span><span class="op">)</span>                          <span class="co"># "WPR"</span></span>
 <span><span class="fu"><a href="../reference/iso3_to_region.html">iso3_to_region</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"FRA"</span>, <span class="st">"ZAF"</span>, <span class="st">"XYZ"</span><span class="op">)</span><span class="op">)</span>  <span class="co"># "WPR" "EUR" "AFR" NA</span></span></code></pre></div>
 <p>Les conversions publiques concernent les États Membres. Les ODD
 utilisent le répertoire élargi who_areas.</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/iso3_to_m49.html">iso3_to_m49</a></span><span class="op">(</span><span class="st">"PHL"</span><span class="op">)</span>                             <span class="co"># "608"</span></span>
 <span><span class="fu"><a href="../reference/iso3_to_m49.html">iso3_to_m49</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"FRA"</span>, <span class="st">"JPN"</span><span class="op">)</span><span class="op">)</span>            <span class="co"># "608" "250" "392"</span></span>
 <span><span class="fu"><a href="../reference/iso3_to_m49.html">iso3_to_m49</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PRI"</span>, <span class="st">"PHL"</span><span class="op">)</span><span class="op">)</span>                   <span class="co"># NA "608"</span></span>
@@ -306,7 +311,7 @@ utilisent le répertoire élargi who_areas.</p>
 <h2 id="graphiques-et-rapports">Graphiques et rapports<a class="anchor" aria-label="anchor" href="#graphiques-et-rapports"></a>
 </h2>
 <p>Harmonisez graphiques simples et à facettes.</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span></span>
@@ -336,7 +341,7 @@ utilisent le répertoire élargi who_areas.</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"WHO Member States by region and PIC status"</span>,</span>
 <span>       x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
 <p>Choisissez l’axe numérique selon l’orientation des barres.</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Vertical bars</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">cyl</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html" class="external-link">geom_bar</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="st">"#0093D5"</span><span class="op">)</span> <span class="op">+</span></span>
@@ -344,11 +349,11 @@ utilisent le répertoire élargi who_areas.</p>
 <span>  <span class="fu"><a href="../reference/theme_dsi.html">theme_dsi</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Cars by cylinder count"</span>, x <span class="op">=</span> <span class="st">"Cylinders"</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
 <p>Définissez le style avant de créer les tableaux flextable.</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/dsi_flextable_defaults.html">dsi_flextable_defaults</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>Réservez les diagrammes circulaires aux catégories qui ne se
 chevauchent pas.</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  region <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"AFR"</span>, <span class="st">"AMR"</span>, <span class="st">"EUR"</span>, <span class="st">"WPR"</span>, <span class="st">"SEAR"</span>, <span class="st">"EMR"</span><span class="op">)</span>,</span>
 <span>  countries <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">47</span>, <span class="fl">35</span>, <span class="fl">53</span>, <span class="fl">28</span>, <span class="fl">10</span>, <span class="fl">21</span><span class="op">)</span></span>
@@ -360,7 +365,7 @@ chevauchent pas.</p>
 </h2>
 <p>Gardez les mêmes sources et filtres pour distinguer révisions, ajouts
 et suppressions.</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Repeat exactly the same query later, using the same backend.</span></span>
 <span><span class="va">old_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"WHS4_100"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, backend <span class="op">=</span> <span class="st">"xmart"</span>, clean <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/data_snapshot.html">data_snapshot</a></span><span class="op">(</span><span class="va">old_data</span>, file <span class="op">=</span> <span class="st">"snapshots/gho_old.rds"</span><span class="op">)</span></span>
@@ -376,12 +381,12 @@ et suppressions.</p>
 <h2 id="moyenne-géométrique-et-réduction-annuelle">Moyenne géométrique et réduction annuelle<a class="anchor" aria-label="anchor" href="#moyenne-g%C3%A9om%C3%A9trique-et-r%C3%A9duction-annuelle"></a>
 </h2>
 <p>Vérifiez les poids avant de calculer la moyenne géométrique.</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/geomean.html">geomean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.6</span>, <span class="fl">0.8</span>, <span class="fl">0.95</span><span class="op">)</span><span class="op">)</span>                      <span class="co"># ~0.772</span></span>
 <span><span class="fu"><a href="../reference/geomean.html">geomean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.6</span>, <span class="fl">0.8</span>, <span class="fl">0.95</span><span class="op">)</span>, w <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span>      <span class="co"># weighted version</span></span></code></pre></div>
 <p>Retenez une valeur positive par an. Multipliez le résultat par 100
 pour obtenir un pourcentage.</p>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">years</span>  <span class="op">&lt;-</span> <span class="fl">2000</span><span class="op">:</span><span class="fl">2015</span></span>
 <span><span class="va">values</span> <span class="op">&lt;-</span> <span class="fl">100</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="fl">0.024</span><span class="op">)</span> <span class="op">^</span> <span class="op">(</span><span class="va">years</span> <span class="op">-</span> <span class="fl">2000</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/aarr.html">aarr</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">values</span><span class="op">)</span>                             <span class="co"># 0.024 = 2.4%/yr decline</span></span>
@@ -399,7 +404,7 @@ pour obtenir un pourcentage.</p>
 </h2>
 <p>Le décompte peut inclure plusieurs groupes. Traitez les échecs
 séparément.</p>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Yes / no for a given indicator + filter (TRUE / FALSE / NA on failure)</span></span>
 <span><span class="fu"><a href="../reference/gho_has_data.html">gho_has_data</a></span><span class="op">(</span><span class="st">"WHOSIS_000001"</span>, area <span class="op">=</span> <span class="st">"FRA"</span><span class="op">)</span></span>
 <span></span>
@@ -409,7 +414,7 @@ séparément.</p>
 <span><span class="co"># Per-country year coverage and observation counts</span></span>
 <span><span class="fu"><a href="../reference/gho_coverage.html">gho_coverage</a></span><span class="op">(</span><span class="st">"WHOSIS_000001"</span>, area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"FRA"</span>, <span class="st">"DEU"</span>, <span class="st">"JPN"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p>Examinez la date de mise à jour rapportée par la source.</p>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gho_last_updated.html">gho_last_updated</a></span><span class="op">(</span><span class="st">"WHS4_100"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/gho_last_updated.html">gho_last_updated</a></span><span class="op">(</span><span class="st">"WHS4_100"</span>, backend <span class="op">=</span> <span class="st">"xmart"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/gho_last_updated.html">gho_last_updated</a></span><span class="op">(</span><span class="st">"WHS4_100"</span>, backend <span class="op">=</span> <span class="st">"xmart"</span>, diagnostics <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
@@ -420,7 +425,7 @@ séparément.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="va">updates</span><span class="op">)</span></span></code></pre></div>
 <p>Conservez les deux lignes pour un code commun. Choisissez une seule
 source lors du téléchargement.</p>
-<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Look up an existing code in both directories</span></span>
 <span><span class="fu"><a href="../reference/gho_indicators.html">gho_indicators</a></span><span class="op">(</span><span class="st">"SDGSUICIDE"</span>, backend <span class="op">=</span> <span class="st">"both"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/gho_indicators.html">gho_indicators</a></span><span class="op">(</span><span class="st">"MH_6"</span>, backend <span class="op">=</span> <span class="st">"both"</span><span class="op">)</span></span>
@@ -451,7 +456,7 @@ source lors du téléchargement.</p>
 <span><span class="va">raw</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"NCDMORT3070"</span>, spatial_type <span class="op">=</span> <span class="st">"country"</span>, area <span class="op">=</span> <span class="va">wpro_cty</span>, clean <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/gho_clean.html">gho_clean</a></span><span class="op">(</span><span class="va">raw</span><span class="op">)</span></span></code></pre></div>
 <p>Préservez les dimensions et attributs nécessaires au nettoyage.</p>
-<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">raw</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"FINANCIALHARDSHIP_PROPORTIONOFPOP"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>,</span>
 <span>                backend <span class="op">=</span> <span class="st">"legacy"</span>, clean <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="va">gho_detailed</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_clean.html">gho_clean</a></span><span class="op">(</span><span class="va">raw</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
@@ -462,10 +467,10 @@ source lors du téléchargement.</p>
 <h2 id="objectifs-de-développement-durable">Objectifs de développement durable<a class="anchor" aria-label="anchor" href="#objectifs-de-d%C3%A9veloppement-durable"></a>
 </h2>
 <p>La date de mise à jour concerne la base entière.</p>
-<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/sdg_last_updated.html">sdg_last_updated</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>Explorez objectifs, cibles, indicateurs et territoires.</p>
-<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Browse goals, targets, indicators, and geographic areas</span></span>
 <span><span class="fu"><a href="../reference/sdg_goals.html">sdg_goals</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/sdg_targets.html">sdg_targets</a></span><span class="op">(</span><span class="op">)</span></span>
@@ -491,7 +496,7 @@ source lors du téléchargement.</p>
 <span><span class="va">raw</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_data.html">sdg_data</a></span><span class="op">(</span><span class="st">"3.2.1"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, clean <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/sdg_clean.html">sdg_clean</a></span><span class="op">(</span><span class="va">raw</span><span class="op">)</span></span></code></pre></div>
 <p>Examinez d’abord les séries et les ventilations brutes.</p>
-<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">raw</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_data.html">sdg_data</a></span><span class="op">(</span><span class="st">"3.8.2"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, clean <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">raw</span><span class="op">$</span><span class="va">dimensions</span><span class="op">)</span> <span class="co"># Inspect actual dimension names and codes</span></span>
 <span><span class="va">financial_hardship</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_clean.html">sdg_clean</a></span><span class="op">(</span></span>
@@ -510,12 +515,12 @@ source lors du téléchargement.</p>
 <span>  keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>Consultez le dictionnaire pour les unités et dimensions.</p>
-<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">codebook</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_dimensions.html">sdg_dimensions</a></span><span class="op">(</span><span class="st">"3.8.2"</span>, include_attributes <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">codebook</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">series</span>, <span class="va">kind</span>, <span class="va">dimension</span>, <span class="va">code</span>, <span class="va">label</span>, <span class="va">sdmx</span><span class="op">)</span></span></code></pre></div>
 <p>Conservez les colonnes utiles aux vérifications.</p>
-<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">financial_hardship</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/all_of.html" class="external-link">any_of</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>    <span class="st">"iso3"</span>, <span class="st">"year"</span>, <span class="st">"value_num"</span>, <span class="st">"attr_units"</span>, <span class="st">"attr_nature"</span>, <span class="st">"data_source"</span></span>
@@ -527,13 +532,13 @@ source lors du téléchargement.</p>
 </h2>
 <p>Un schéma commun facilite l’empilement. Vérifiez ensuite les
 définitions et les méthodes d’estimation.</p>
-<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">gho</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"NCDMORT3070"</span>, area <span class="op">=</span> <span class="va">wpro_cty</span><span class="op">)</span></span>
 <span><span class="va">sdg</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_data.html">sdg_data</a></span><span class="op">(</span><span class="st">"3.4.1"</span>,        area <span class="op">=</span> <span class="va">wpro_cty</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/bind_indicators.html">bind_indicators</a></span><span class="op">(</span><span class="va">gho</span>, <span class="va">sdg</span><span class="op">)</span></span></code></pre></div>
 <p>Un indicateur peut contenir plusieurs séries. Choisissez celle à
 analyser.</p>
-<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># 3.b.1 (vaccine coverage) is published as four separate series</span></span>
 <span><span class="va">cov</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_coverage.html">sdg_coverage</a></span><span class="op">(</span><span class="st">"3.b.1"</span>, area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"156"</span>, <span class="st">"608"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">cov</span><span class="op">)</span></span>
@@ -544,7 +549,7 @@ analyser.</p>
 </h2>
 <p>Le mode automatique privilégie xMart. Indiquez la source pour
 reproduire un ancien rapport.</p>
-<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gho_indicators.html">gho_indicators</a></span><span class="op">(</span><span class="st">'mortality'</span>, backend <span class="op">=</span> <span class="st">'xmart'</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/gho_dimensions.html">gho_dimensions</a></span><span class="op">(</span><span class="st">'NCDMORT3070'</span>, <span class="st">'DIM_SEX'</span>, backend <span class="op">=</span> <span class="st">'xmart'</span><span class="op">)</span></span>
 <span><span class="va">ncd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">'NCDMORT3070'</span>, area <span class="op">=</span> <span class="st">'PHL'</span>, year_from <span class="op">=</span> <span class="fl">2020</span>,</span>
@@ -552,7 +557,7 @@ reproduire un ancien rapport.</p>
 <span>                backend <span class="op">=</span> <span class="st">'xmart'</span>, clean <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/gho_clean.html">gho_clean</a></span><span class="op">(</span><span class="va">ncd</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p>Consignez la source effective et les critères de sélection.</p>
-<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mortality_indicators</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_indicators.html">gho_indicators</a></span><span class="op">(</span><span class="st">'mortality'</span>, backend <span class="op">=</span> <span class="st">'legacy'</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
@@ -560,7 +565,7 @@ reproduire un ancien rapport.</p>
 </h2>
 <p>Choisissez cause, âge, sexe et mesure. Distinguez estimations OMS et
 décès enregistrés.</p>
-<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/ghe_dimensions.html">ghe_dimensions</a></span><span class="op">(</span><span class="st">'sex'</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/ghe_dimensions.html">ghe_dimensions</a></span><span class="op">(</span><span class="st">'age'</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/ghe_dimensions.html">ghe_dimensions</a></span><span class="op">(</span><span class="st">'measure'</span><span class="op">)</span></span>
@@ -586,7 +591,7 @@ décès enregistrés.</p>
 </h2>
 <p>Alignez les classes d’âge sur la population type et vérifiez les
 poids entre versions.</p>
-<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">who_std_pop</span></span>
 <span><span class="va">count</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">who_std_pop</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">population</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">10000</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">who_std_pop</span><span class="op">)</span><span class="op">)</span></span>

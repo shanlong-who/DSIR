@@ -17,12 +17,12 @@
 <meta property="og:title" content="Check Live WHO Map Data Without Changing the Cache — dsir_map_status">
 <meta name="description" content="Request and validate the current WHO ADM0 response for each code.
 Calling this function explicitly requests network access. Detailed
-polygons can be large and require sf. A point check tests only centre
-coordinates. Local cache files and automatic check times are untouched.">
+polygons can be large and require sf. Local files and automatic check
+times are untouched. Supply exactly one of iso3 and region.">
 <meta property="og:description" content="Request and validate the current WHO ADM0 response for each code.
 Calling this function explicitly requests network access. Detailed
-polygons can be large and require sf. A point check tests only centre
-coordinates. Local cache files and automatic check times are untouched.">
+polygons can be large and require sf. Local files and automatic check
+times are untouched. Supply exactly one of iso3 and region.">
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/logo.png">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/reference/dsir_map_status.html">
@@ -39,7 +39,7 @@ coordinates. Local cache files and automatic check times are untouched.">
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.21.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -85,21 +85,26 @@ coordinates. Local cache files and automatic check times are untouched.">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Check Live WHO Map Data Without Changing the Cache</h1>
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.21.0/R/map_tools.R" class="external-link"><code>R/map_tools.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/R/map_tools.R" class="external-link"><code>R/map_tools.R</code></a></small>
       <div class="d-none name"><code>dsir_map_status.Rd</code></div>
     </div>
 
     <div class="ref-description section level2">
     <p>Request and validate the current WHO ADM0 response for each code.
 Calling this function explicitly requests network access. Detailed
-polygons can be large and require <code>sf</code>. A point check tests only centre
-coordinates. Local cache files and automatic check times are untouched.</p>
+polygons can be large and require <code>sf</code>. Local files and automatic check
+times are untouched. Supply exactly one of <code>iso3</code> and <code>region</code>.</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a>
 </h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">dsir_map_status</span><span class="op">(</span><span class="va">iso3</span>, type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"polygon"</span>, <span class="st">"point"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">dsir_map_status</span><span class="op">(</span></span>
+<span>  iso3 <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"polygon"</span>, <span class="st">"point"</span>, <span class="st">"both"</span><span class="op">)</span>,</span>
+<span>  region <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  spatial <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -116,16 +121,41 @@ surrounding spaces are normalized and duplicate codes are checked once.</p></dd>
 
 <dt id="arg-type">type<a class="anchor" aria-label="anchor" href="#arg-type"></a>
 </dt>
-<dd><p>Request <code>"polygon"</code> boundaries (default) or <code>"point"</code> centres.</p></dd>
+<dd><p>Request <code>"polygon"</code> boundaries (default), <code>"point"</code> centres
+or <code>"both"</code> for two rows per area, polygon first.</p></dd>
+
+
+<dt id="arg-region">region<a class="anchor" aria-label="anchor" href="#arg-region"></a>
+</dt>
+<dd><p>A WHO region code (AFR, AMR, EMR, EUR, SEAR or WPR).
+Includes all countries and areas assigned to that region in <a href="who_areas.html">who_areas</a>.</p></dd>
+
+
+<dt id="arg-spatial">spatial<a class="anchor" aria-label="anchor" href="#arg-spatial"></a>
+</dt>
+<dd><p>For points, also download the detailed boundary and check
+the centre against its latitude and longitude ranges (default <code>TRUE</code>).
+Use <code>FALSE</code> with <code>type = "point"</code> for a light check without <code>sf</code>.</p></dd>
 
 </dl>
 </div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a>
 </h2>
-    <p>A tibble with one row per code, type, status (<code>available</code> or
-<code>failed</code>), check time in UTC, issue code and message. A failed check
-can indicate a network error, missing data or invalid geometry.</p>
+    <p>A tibble with code, type, status, UTC check time, issue and message.
+Status is <code>available</code>, <code>failed</code> or <code>review</code> (centre outside the extent).
+Point results include original longitude and latitude. <code>spatial_check</code>
+is <code>within_extent</code>, <code>outside_extent</code>, <code>unverified</code> or <code>not_checked</code>.
+A readable but unverified point retains status <code>available</code> with an issue.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a>
+</h2>
+    <p>The check accounts for the date line. A centre between islands
+can be offshore. Passing this screen does not prove land containment.
+Even when topology fails, readable vertices can provide an extent.
+A missing or ambiguous extent leaves the position unverified.
+Use <code>type = "both"</code> to see the separate geometry diagnosis.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a>
@@ -138,7 +168,9 @@ can indicate a network error, missing data or invalid geometry.</p>
 </h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span>
 <span><span class="fu">dsir_map_status</span><span class="op">(</span><span class="st">"PHL"</span><span class="op">)</span></span>
-<span><span class="fu">dsir_map_status</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"point"</span><span class="op">)</span></span>
+<span><span class="fu">dsir_map_status</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"point"</span>, spatial <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">audit</span> <span class="op">&lt;-</span> <span class="fu">dsir_map_status</span><span class="op">(</span>region <span class="op">=</span> <span class="st">"WPR"</span>, type <span class="op">=</span> <span class="st">"both"</span><span class="op">)</span></span>
+<span><span class="va">audit</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">audit</span><span class="op">$</span><span class="va">issue</span><span class="op">)</span>, <span class="op">]</span></span>
 <span><span class="op">}</span> <span class="co"># }</span></span></code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

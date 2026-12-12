@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.21.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>DSIR 入门与函数指南</h1>
             
       
-      <small class="dont-index">来源： <a href="https://github.com/shanlong-who/DSIR/blob/v0.21.0/vignettes/function-guide.Rmd" class="external-link"><code>vignettes/function-guide.Rmd</code></a></small>
+      <small class="dont-index">来源： <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/function-guide.Rmd" class="external-link"><code>vignettes/function-guide.Rmd</code></a></small>
       <div class="d-none name"><code>function-guide.Rmd</code></div>
     </div>
 
@@ -189,7 +189,7 @@ Plots（绘图）窗口。</p>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">mcv2</span>, type <span class="op">=</span> <span class="st">"trend"</span>, label_last <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p>想查函数的完整用法，可以在控制台输入 <code><a href="../reference/gho_data.html">?gho_data</a></code>。如果 R
 提示找不到 DSIR 的函数，先运行 <code><a href="https://github.com/shanlong-who/DSIR" class="external-link">library(DSIR)</a></code>，再用
-<code>packageVersion("DSIR")</code> 查看版本。下文以 0.21.0
+<code>packageVersion("DSIR")</code> 查看版本。下文以 0.22.0
 为例。要把多个国家和指标整理成报告，可接着读<a href="country-trend-matrix.html">国家趋势矩阵教程</a>。</p>
 </div>
 <div class="section level2">
@@ -521,7 +521,9 @@ Plots（绘图）窗口。</p>
 <td>用 sf 绘制同一年的各国指标。例如
 <code>dsir_map(mcv2, year = 2024, type = "point", download = "allow")</code>。允许下载时，默认在画图时每隔七天检查一次更新。用
 <code>auto_refresh = FALSE</code> 关闭检查，或用
-<code>download = "never"</code> 完全离线绘图。见<a href="visualizing-indicators.html">地图示例</a>。</td>
+<code>download = "never"</code> 完全离线绘图。见<a href="visualizing-indicators.html">地图示例</a>。
+修复默认关闭。仅对有权修改的自备边界使用
+<code>repair = TRUE</code>。</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../reference/dsir_map_cache.html">dsir_map_cache()</a></code></td>
@@ -530,9 +532,10 @@ Plots（绘图）窗口。</p>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/dsir_map_status.html">dsir_map_status()</a></code></td>
-<td>在线验证 WHO 数据，不改动缓存。用
-<code>dsir_map_status("PHL")</code> 检查菲律宾国界，或加上
-<code>type = "point"</code> 检查中心坐标。会下载实际数据。</td>
+<td>用 <code>dsir_map_status("PHL")</code> 检查国界，或用
+<code>dsir_map_status(region = "WPR", type = "both")</code>
+检查全区。点检查默认下载详细边界。只查坐标时设
+<code>type = "point", spatial = FALSE</code>。不改缓存。</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../reference/dsir_map_update.html">dsir_map_update()</a></code></td>

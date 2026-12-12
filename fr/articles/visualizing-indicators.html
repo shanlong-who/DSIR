@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.21.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Visualiser les indicateurs</h1>
             
       
-      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/v0.21.0/vignettes/visualizing-indicators.Rmd" class="external-link"><code>vignettes/visualizing-indicators.Rmd</code></a></small>
+      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/visualizing-indicators.Rmd" class="external-link"><code>vignettes/visualizing-indicators.Rmd</code></a></small>
       <div class="d-none name"><code>visualizing-indicators.Rmd</code></div>
     </div>
 
@@ -447,6 +447,34 @@ utilise le cache précédent s’il couvre toute la carte. Une zone sans
 données valides provoque une erreur. La date de modification de la
 couche figure dans <code>layer_data_edited_at</code> lorsqu’elle est
 connue.</p>
+</div>
+<div class="section level2">
+<h2 id="vérifier-toute-une-région-avant-le-tracé">Vérifier toute une région avant le tracé<a class="anchor" aria-label="anchor" href="#v%C3%A9rifier-toute-une-r%C3%A9gion-avant-le-trac%C3%A9"></a>
+</h2>
+<p>Choisissez des codes de territoire ou une région de
+<code>who_areas</code>. La région WPR comprend 28 membres et 10 autres
+territoires. Le téléchargement peut être volumineux. Cet exemple renvoie
+76 lignes, avec les limites puis le centre de chaque territoire. Le
+cache reste inchangé.</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">audit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_map_status.html">dsir_map_status</a></span><span class="op">(</span>region <span class="op">=</span> <span class="st">"WPR"</span>, type <span class="op">=</span> <span class="st">"both"</span><span class="op">)</span></span>
+<span><span class="va">audit</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">audit</span><span class="op">$</span><span class="va">issue</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"iso3"</span>, <span class="st">"type"</span>, <span class="st">"status"</span>, <span class="st">"issue"</span>, <span class="st">"spatial_check"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="fu"><a href="../reference/dsir_map_status.html">dsir_map_status</a></span><span class="op">(</span><span class="st">"FJI"</span>, type <span class="op">=</span> <span class="st">"point"</span>, spatial <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<p>Par défaut, sf vérifie le centre par rapport à l’emprise des limites
+d’origine en tenant compte de la ligne de changement de date. Vérifiez
+les points marqués <code>outside_extent</code>. Un point
+<code>within_extent</code> peut se trouver entre des îles. Une limite
+avec des sommets répétés peut fournir une emprise. Si la géométrie est
+vide, les coordonnées lisibles restent <code>unverified</code>. Le
+dernier appel désactive le contrôle et indique <code>not_checked</code>.
+Le tracé et la mise à jour du cache ne font pas ce contrôle spatial.</p>
+<p>La réparation est désactivée par défaut. Si vous avez le droit de
+modifier vos polygones, essayez
+<code>map &lt;- dsir_map(values, boundaries = borders, repair = TRUE)</code>.
+Consultez les géométries originales et les deux contrôles dans
+<code>dsir_metadata(map)$boundaries$repair</code>. DSIR refuse les
+géométries vides ou encore invalides. Les limites ADM0 de l’OMS
+téléchargées ou en cache restent inchangées.</p>
 <p>Pour poursuivre : <a href="ghe-xmart.html">WHO xMart et estimations
 sanitaires mondiales</a>.</p>
 </div>

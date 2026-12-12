@@ -127,7 +127,7 @@ Use
 in the Console to see the full help for that function. If R cannot find
 a DSIR function, run
 [`library(DSIR)`](https://github.com/shanlong-who/DSIR) and check
-`packageVersion("DSIR")`. The examples below use version 0.21.0. For a
+`packageVersion("DSIR")`. The examples below use version 0.22.0. For a
 full reporting workflow, see the [country trend matrix
 tutorial](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.md).
 
@@ -217,9 +217,9 @@ weights.
 | Function | What it does and how to use it |
 |----|----|
 | [`plot()`](https://rdrr.io/r/graphics/plot.default.html) | Plots DSIR observations. Use `type = "trend"` for changes over time or `type = "compare", year = 2024` for a common year. For comparisons, `country_order = c("CHN", "PHL")` places China and the Philippines at the top when both are selected. Use `repel = TRUE` to space out value labels or `label_last = TRUE` to label trend endpoints. |
-| [`dsir_map()`](https://shanlong-who.github.io/DSIR/reference/dsir_map.md) | Map one estimate per country for a common year with sf. Try `dsir_map(mcv2, year = 2024, type = "point", download = "allow")`. This checks for edits every seven days when drawing. Use `auto_refresh = FALSE` to opt out, or `download = "never"` to stay offline. See the [map example](https://shanlong-who.github.io/DSIR/articles/visualizing-indicators.md). |
+| [`dsir_map()`](https://shanlong-who.github.io/DSIR/reference/dsir_map.md) | Map one estimate per country for a common year with sf. Try `dsir_map(mcv2, year = 2024, type = "point", download = "allow")`. This checks for edits every seven days when drawing. Use `auto_refresh = FALSE` to opt out, or `download = "never"` to stay offline. See the [map example](https://shanlong-who.github.io/DSIR/articles/visualizing-indicators.md). Repair is off by default. Use `repair = TRUE` only for supplied polygons you may modify. |
 | [`dsir_map_cache()`](https://shanlong-who.github.io/DSIR/reference/dsir_map_cache.md) | List local records without going online. Try `dsir_map_cache("PHL")` for boundaries and points. Valid files may still be outdated. |
-| [`dsir_map_status()`](https://shanlong-who.github.io/DSIR/reference/dsir_map_status.md) | Check live WHO data without changing the cache. Try `dsir_map_status("PHL")` for a polygon or add `type = "point"` for the centre. This downloads the actual data. |
+| [`dsir_map_status()`](https://shanlong-who.github.io/DSIR/reference/dsir_map_status.md) | Check a polygon with `dsir_map_status("PHL")` or a region with `dsir_map_status(region = "WPR", type = "both")`. Centre checks download detailed boundaries by default. Use `type = "point", spatial = FALSE` for coordinates alone. No cache changes. |
 | [`dsir_map_update()`](https://shanlong-who.github.io/DSIR/reference/dsir_map_update.md) | Download selected records without plotting. Try `dsir_map_update(c("PHL", "LAO"), type = "point")`. Review the status of each country. Failed replacements leave old files intact. |
 | [`theme_dsi()`](https://shanlong-who.github.io/DSIR/reference/theme_dsi.md) | Applies the DSIR style to a ggplot. Add `+ theme_dsi(base_size = 12)` to your plot. |
 | [`theme_dsi_facet()`](https://shanlong-who.github.io/DSIR/reference/theme_dsi_facet.md) | Styles plots split into panels. Add `+ theme_dsi_facet()` to a faceted plot. Set `base_size` to adjust text size. |

@@ -15,8 +15,8 @@
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="绘制指标地图 — dsir_map">
-<meta name="description" content="用 sf 绘制同一年的各国指标。例如 dsir_map(mcv2, year = 2024, type = &quot;point&quot;, download = &quot;allow&quot;)。允许下载时，默认在画图时每隔七天检查一次更新。用 auto_refresh = FALSE 关闭检查，或用 download = &quot;never&quot; 完全离线绘图。见地图示例。">
-<meta property="og:description" content="用 sf 绘制同一年的各国指标。例如 dsir_map(mcv2, year = 2024, type = &quot;point&quot;, download = &quot;allow&quot;)。允许下载时，默认在画图时每隔七天检查一次更新。用 auto_refresh = FALSE 关闭检查，或用 download = &quot;never&quot; 完全离线绘图。见地图示例。">
+<meta name="description" content="用 sf 绘制同一年的各国指标。例如 dsir_map(mcv2, year = 2024, type = &quot;point&quot;, download = &quot;allow&quot;)。允许下载时，默认在画图时每隔七天检查一次更新。用 auto_refresh = FALSE 关闭检查，或用 download = &quot;never&quot; 完全离线绘图。见地图示例。 修复默认关闭。仅对有权修改的自备边界使用 repair = TRUE。">
+<meta property="og:description" content="用 sf 绘制同一年的各国指标。例如 dsir_map(mcv2, year = 2024, type = &quot;point&quot;, download = &quot;allow&quot;)。允许下载时，默认在画图时每隔七天检查一次更新。用 auto_refresh = FALSE 关闭检查，或用 download = &quot;never&quot; 完全离线绘图。见地图示例。 修复默认关闭。仅对有权修改的自备边界使用 repair = TRUE。">
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/zh/logo.png">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/zh/reference/dsir_map.html">
@@ -33,7 +33,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.21.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -84,7 +84,7 @@
     </div>
 
     <div class="ref-description section level2">
-    <p>用 sf 绘制同一年的各国指标。例如 <code>dsir_map(mcv2, year = 2024, type = "point", download = "allow")</code>。允许下载时，默认在画图时每隔七天检查一次更新。用 <code>auto_refresh = FALSE</code> 关闭检查，或用 <code>download = "never"</code> 完全离线绘图。见地图示例。</p>
+    <p>用 sf 绘制同一年的各国指标。例如 <code>dsir_map(mcv2, year = 2024, type = "point", download = "allow")</code>。允许下载时，默认在画图时每隔七天检查一次更新。用 <code>auto_refresh = FALSE</code> 关闭检查，或用 <code>download = "never"</code> 完全离线绘图。见地图示例。 修复默认关闭。仅对有权修改的自备边界使用 <code>repair = TRUE</code>。</p>
     </div>
 
     <div class="section level2">
@@ -105,7 +105,8 @@
 <span>  repel <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  auto_refresh <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  update_interval <span class="op">=</span> <span class="fl">7</span>,</span>
-<span>  label_digits <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  label_digits <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  repair <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -175,12 +176,16 @@
 </dt>
 <dd><p>标签保留的小数位数。</p></dd>
 
+<dt id="arg-repair">repair<a class="anchor" aria-label="anchor" href="#arg-repair"></a>
+</dt>
+<dd><p>默认 FALSE。仅当你有权修改自备 sf 多边形时，才用 TRUE 尝试修复。缺失、空几何以及 WHO 下载和缓存均不修复。</p></dd>
+
 </dl>
 </div>
     <div class="section level2">
     <h2 id="--1">值<a class="anchor" aria-label="anchor" href="#--1"></a>
 </h2>
-    <p>返回 ggplot 地图。请核对地区代码和边界来源，每个地区只保留一条观测。</p>
+    <p>每个地区保留一条观测，返回 ggplot 地图。修复后用 dsir_metadata(map)$boundaries$repair 查看原几何和修复前后的校验结果。请检查后再使用。</p>
     </div>
     <div class="section level2">
     <h2 id="--2">相关话题<a class="anchor" aria-label="anchor" href="#--2"></a>

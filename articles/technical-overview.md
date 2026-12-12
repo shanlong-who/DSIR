@@ -26,7 +26,7 @@ Documentation: <https://shanlong-who.github.io/DSIR/>
 ## Installation
 
 Choose one installation. For the examples below use [GitHub
-0.21.0](https://github.com/shanlong-who/DSIR).
+0.22.0](https://github.com/shanlong-who/DSIR).
 
 ``` r
 
@@ -357,15 +357,35 @@ data, so choose one when working with large polygons. Check the returned
 `status`, `issue` and `message` per country. Add `type = "point"` to
 check or update the separate centre coordinates.
 
-WHO source terms require use without modification. The function does not
-repair, simplify or combine source geometries. The service returned
-empty Philippine geometry during development: mapping the Philippines
-therefore requires corrected official data or complete user-supplied
-boundaries. A matching ISO3 code alone does not establish geographic
-comparability. Missing estimates are grey; missing or invalid boundaries
-cause an error. Map metadata describes creation and retains input and
-boundary records, including original retrieval times; it does not track
-later ggplot edits.
+Check a WHO region before plotting. This downloads detailed boundaries
+and uses sf. The Western Pacific roster includes all 38 countries and
+areas.
+
+``` r
+
+audit <- dsir_map_status(region = "WPR", type = "both")
+audit[!is.na(audit$issue), ]
+```
+
+The centre check handles the date line. Review `outside_extent` results
+and inspect the polygon row if a centre is `unverified`. A centre within
+the extent can be between islands. For coordinates alone without
+polygons use `dsir_map_status("FJI", type = "point", spatial = FALSE)`.
+Plotting and cache updates do not run the spatial audit.
+
+For supplied sf polygons you may modify, set `repair = TRUE` in
+[`dsir_map()`](https://shanlong-who.github.io/DSIR/reference/dsir_map.md)
+to try repairing invalid geometry. The default is `FALSE`. Inspect
+originals and validation results in
+`dsir_metadata(map)$boundaries$repair`. WHO source terms require use
+without modification. DSIR never repairs downloaded or cached WHO
+boundaries. The service returned empty Philippine geometry during
+development: mapping the Philippines therefore requires corrected
+official data or complete user-supplied boundaries. A matching ISO3 code
+alone does not establish geographic comparability. Missing estimates are
+grey; missing or invalid boundaries cause an error. Map metadata
+describes creation and retains input and boundary records, including
+original retrieval times; it does not track later ggplot edits.
 
 ## Added in 0.13.0
 

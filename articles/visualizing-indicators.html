@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.21.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Visualizing indicators</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.21.0/vignettes/visualizing-indicators.Rmd" class="external-link"><code>vignettes/visualizing-indicators.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/visualizing-indicators.Rmd" class="external-link"><code>vignettes/visualizing-indicators.Rmd</code></a></small>
       <div class="d-none name"><code>visualizing-indicators.Rmd</code></div>
     </div>
 
@@ -415,6 +415,33 @@ before saving them. A failed update warns and uses the earlier cache if
 it covers the whole map. If a requested area lacks a valid record, the
 map reports an error. The layer edit time is available as
 <code>layer_data_edited_at</code> when known.</p>
+</div>
+<div class="section level2">
+<h2 id="check-a-whole-region-before-plotting">Check a whole region before plotting<a class="anchor" aria-label="anchor" href="#check-a-whole-region-before-plotting"></a>
+</h2>
+<p>Use either area codes or one region from <code>who_areas</code>. WPR
+includes 28 members and 10 other areas. A regional check can download
+large files. The following example returns 76 rows, with each polygon
+followed by its centre. No cache files change.</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">audit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_map_status.html">dsir_map_status</a></span><span class="op">(</span>region <span class="op">=</span> <span class="st">"WPR"</span>, type <span class="op">=</span> <span class="st">"both"</span><span class="op">)</span></span>
+<span><span class="va">audit</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">audit</span><span class="op">$</span><span class="va">issue</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"iso3"</span>, <span class="st">"type"</span>, <span class="st">"status"</span>, <span class="st">"issue"</span>, <span class="st">"spatial_check"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="fu"><a href="../reference/dsir_map_status.html">dsir_map_status</a></span><span class="op">(</span><span class="st">"FJI"</span>, type <span class="op">=</span> <span class="st">"point"</span>, spatial <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<p>Point checks use sf and the raw boundary extent by default. The
+longitude range accounts for the date line. <code>outside_extent</code>
+means the centre needs review. A point <code>within_extent</code> may
+sit between islands. Even a polygon with repeated vertices can supply a
+range. If the geometry is empty, the centre can be readable but
+<code>unverified</code>. The final call skips the extent check and
+reports <code>not_checked</code>. Plotting and cache updates do not
+perform this audit.</p>
+<p>Repair is off by default. If you have permission to change your own
+polygons, try
+<code>map &lt;- dsir_map(values, boundaries = borders, repair = TRUE)</code>.
+Inspect <code>dsir_metadata(map)$boundaries$repair</code> for the
+original invalid geometries and both checks. DSIR rejects empty or still
+invalid results. WHO ADM0 downloads and cache files remain
+unmodified.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

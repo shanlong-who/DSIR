@@ -25,7 +25,8 @@ dsir_map(
   repel = FALSE,
   auto_refresh = NULL,
   update_interval = 7,
-  label_digits = NULL
+  label_digits = NULL,
+  repair = FALSE
 )
 ```
 
@@ -128,6 +129,16 @@ dsir_map(
   keeps the default display. Formatting affects only label text and does
   not enable labels.
 
+- repair:
+
+  Default `FALSE`. With `TRUE`, attempt
+  [`sf::st_make_valid()`](https://r-spatial.github.io/sf/reference/valid.html)
+  on invalid polygons in supplied `sf` data you have permission to
+  modify. Missing and empty features cannot be repaired. WHO downloads
+  and cache files are excluded because the layer requires unmodified
+  use. Inspect `dsir_metadata(map)$boundaries$repair` for the original
+  invalid geometries and checks. Review the result before using it.
+
 ## Value
 
 A ggplot using
@@ -148,15 +159,18 @@ fields absent from such tables cannot be verified. Ordinary tables
 should provide a constant `unit` column when units are known. A matching
 key alone does not establish geographic or temporal comparability.
 
-Empty or invalid geometries, unknown coordinate systems, missing areas
-and duplicate keys cause errors. Geometries are used as supplied. If WHO
-ADM0 returns empty or invalid geometry, obtain a corrected WHO boundary
-or provide a complete, validated `sf` table using `boundaries`. After a
-correction to the WHO service, set `refresh = TRUE` to request a fresh
-copy.
+Empty geometries, unknown coordinate systems, missing areas and
+duplicate keys cause errors. Invalid polygons fail by default. With
+`repair = TRUE`, DSIR rechecks every repaired feature and labels the
+map. If WHO ADM0 returns empty or invalid geometry, obtain a corrected
+WHO boundary or provide a complete, validated `sf` table using
+`boundaries`. After a correction to the WHO service, set
+`refresh = TRUE` to request a fresh copy.
 
 Point maps require one finite, in-range coordinate pair per requested
-ISO3 code. They cache coordinates separately and emit a message with the
+ISO3 code. Run `dsir_map_status(region = "WPR", type = "both")` before
+plotting to check spatial plausibility. Point maps do not download
+polygons. They cache coordinates separately and emit a message with the
 UTC retrieval date or dates and the unverified WHO GIS release status.
 These dates also appear in the caption and the map metadata as records
 of coordinate retrieval. For Western Pacific codes in

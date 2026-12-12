@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.21.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>卫生指标可视化</h1>
             
       
-      <small class="dont-index">来源： <a href="https://github.com/shanlong-who/DSIR/blob/v0.21.0/vignettes/visualizing-indicators.Rmd" class="external-link"><code>vignettes/visualizing-indicators.Rmd</code></a></small>
+      <small class="dont-index">来源： <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/visualizing-indicators.Rmd" class="external-link"><code>vignettes/visualizing-indicators.Rmd</code></a></small>
       <div class="d-none name"><code>visualizing-indicators.Rmd</code></div>
     </div>
 
@@ -395,6 +395,28 @@ WHO ADM0 的更新。缓存完整且已知是最新时，满 7 天后下次绘�
 <p>发现图层更新后，DSIR
 只下载这张图需要的、缺失或已过期的记录，并在通过校验后保存。更新失败时，如果旧缓存足够画出完整地图，就发出警告并继续使用它。如果有地区缺少可用记录，就会报错。已知的图层编辑时间可以在
 <code>layer_data_edited_at</code> 里查看。</p>
+</div>
+<div class="section level2">
+<h2 id="绘图前检查整个区域">绘图前检查整个区域<a class="anchor" aria-label="anchor" href="#%E7%BB%98%E5%9B%BE%E5%89%8D%E6%A3%80%E6%9F%A5%E6%95%B4%E4%B8%AA%E5%8C%BA%E5%9F%9F"></a>
+</h2>
+<p>地区代码和 <code>who_areas</code> 中的区域代码二选一。WPR 包含 28
+个成员国和 10 个其他地区。区域检查可能下载较大的文件。下例返回 76
+行，每个地区先列边界，再列中心点，不改缓存。</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">audit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_map_status.html">dsir_map_status</a></span><span class="op">(</span>region <span class="op">=</span> <span class="st">"WPR"</span>, type <span class="op">=</span> <span class="st">"both"</span><span class="op">)</span></span>
+<span><span class="va">audit</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">audit</span><span class="op">$</span><span class="va">issue</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"iso3"</span>, <span class="st">"type"</span>, <span class="st">"status"</span>, <span class="st">"issue"</span>, <span class="st">"spatial_check"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="fu"><a href="../reference/dsir_map_status.html">dsir_map_status</a></span><span class="op">(</span><span class="st">"FJI"</span>, type <span class="op">=</span> <span class="st">"point"</span>, spatial <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<p>默认的点检查用 sf
+核对原始边界范围，计算经度范围时会处理跨日期变更线的情况。<code>outside_extent</code>
+表示点超出范围，需复核。<code>within_extent</code>
+表示在范围内，仍可能落在岛屿之间的海面上。存在重复顶点的边界也可能提供范围。边界为空时，坐标即使可读取也会标为
+<code>unverified</code>。最后一行跳过范围检查，结果为
+<code>not_checked</code>。绘图和更新缓存时不会执行这项空间检查。</p>
+<p>修复默认关闭。对有权修改的自备多边形，可尝试
+<code>map &lt;- dsir_map(values, boundaries = borders, repair = TRUE)</code>。用
+<code>dsir_metadata(map)$boundaries$repair</code>
+查看原始无效几何和修复前后的校验结果。空几何和修复后仍无效的边界会被拒绝。下载或缓存的
+WHO ADM0 边界始终保持原样。</p>
 <p>继续阅读：<a href="ghe-xmart.html">WHO xMart 与全球卫生估计</a>。</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="目录"><h2>该页面</h2>

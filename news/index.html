@@ -31,7 +31,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.21.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -77,9 +77,19 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.21.0/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.22.0" id="dsir-0220-2026-12-12">DSIR 0.22.0 (2026-12-12)<a class="anchor" aria-label="anchor" href="#dsir-0220-2026-12-12"></a>
+</h2>
+<ul>
+<li>Check an entire WHO region with <code>dsir_map_status(region = "WPR", type = "both")</code>. Each area gets separate boundary and centre results.</li>
+<li>Point checks now download detailed polygons by default and require sf. The date-line-aware check flags centres outside the boundary extent for review. Use <code>spatial = FALSE</code> for the previous lightweight point request. Point plotting and cache updates still use the original coordinates.</li>
+<li>
+<code>dsir_map(repair = TRUE)</code> can repair supplied polygons you have permission to modify. Repair is off by default. Inspect the original geometry and before and after checks in the map metadata. WHO ADM0 stays unmodified.</li>
+</ul>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.21.0" id="dsir-0210-2026-12-12">DSIR 0.21.0 (2026-12-12)<a class="anchor" aria-label="anchor" href="#dsir-0210-2026-12-12"></a>
 </h2>

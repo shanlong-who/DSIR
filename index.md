@@ -171,14 +171,14 @@ by WHO.
 
 Package updates
 
-## New in DSIR 0.21.0
+## New in DSIR 0.22.0
 
-Inspect local maps, check WHO boundaries and update selected countries.
+Check boundaries and centre coordinates for a whole WHO region.
 
-Allowing downloads now enables a check for edits every seven days when
-drawing maps.
+Flag misplaced centres across the date line. Repair your own polygons
+only when you choose.
 
-[Manage map updates
+[Check a region
 →](https://shanlong-who.github.io/DSIR/articles/visualizing-indicators.md)
 
 The person behind the project
@@ -199,7 +199,7 @@ Start with the package
 
 Choose one version. Use GitHub for the examples on this page.
 
-**GitHub · 0.21.0**
+**GitHub · 0.22.0**
 
 ``` r
 

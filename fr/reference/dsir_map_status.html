@@ -15,8 +15,8 @@
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="Vérifier en ligne les données cartographiques de l’OMS — dsir_map_status">
-<meta name="description" content="Vérifiez les données de l’OMS sans modifier le cache. Utilisez dsir_map_status(&quot;PHL&quot;) pour les limites ou ajoutez type = &quot;point&quot; pour le centre. La vérification télécharge les données réelles.">
-<meta property="og:description" content="Vérifiez les données de l’OMS sans modifier le cache. Utilisez dsir_map_status(&quot;PHL&quot;) pour les limites ou ajoutez type = &quot;point&quot; pour le centre. La vérification télécharge les données réelles.">
+<meta name="description" content="Vérifiez une limite avec dsir_map_status(&quot;PHL&quot;) ou une région avec dsir_map_status(region = &quot;WPR&quot;, type = &quot;both&quot;). Le contrôle des centres télécharge les limites détaillées par défaut. Utilisez type = &quot;point&quot;, spatial = FALSE pour les coordonnées seules. Le cache reste inchangé.">
+<meta property="og:description" content="Vérifiez une limite avec dsir_map_status(&quot;PHL&quot;) ou une région avec dsir_map_status(region = &quot;WPR&quot;, type = &quot;both&quot;). Le contrôle des centres télécharge les limites détaillées par défaut. Utilisez type = &quot;point&quot;, spatial = FALSE pour les coordonnées seules. Le cache reste inchangé.">
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/fr/logo.png">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/fr/reference/dsir_map_status.html">
@@ -33,7 +33,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.21.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -84,13 +84,18 @@
     </div>
 
     <div class="ref-description section level2">
-    <p>Vérifiez les données de l’OMS sans modifier le cache. Utilisez <code>dsir_map_status("PHL")</code> pour les limites ou ajoutez <code>type = "point"</code> pour le centre. La vérification télécharge les données réelles.</p>
+    <p>Vérifiez une limite avec <code>dsir_map_status("PHL")</code> ou une région avec <code>dsir_map_status(region = "WPR", type = "both")</code>. Le contrôle des centres télécharge les limites détaillées par défaut. Utilisez <code>type = "point", spatial = FALSE</code> pour les coordonnées seules. Le cache reste inchangé.</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-usage">Utilisation<a class="anchor" aria-label="anchor" href="#ref-usage"></a>
 </h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">dsir_map_status</span><span class="op">(</span><span class="va">iso3</span>, type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"polygon"</span>, <span class="st">"point"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">dsir_map_status</span><span class="op">(</span></span>
+<span>  iso3 <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"polygon"</span>, <span class="st">"point"</span>, <span class="st">"both"</span><span class="op">)</span>,</span>
+<span>  region <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  spatial <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -105,14 +110,22 @@
 
 <dt id="arg-type">type<a class="anchor" aria-label="anchor" href="#arg-type"></a>
 </dt>
-<dd><p>Par défaut, polygon vérifie les limites. Utilisez point pour les centres.</p></dd>
+<dd><p>polygon vérifie les limites par défaut, point les centres et both les deux, limites en premier pour chaque territoire.</p></dd>
+
+<dt id="arg-region">region<a class="anchor" aria-label="anchor" href="#arg-region"></a>
+</dt>
+<dd><p>Code OMS parmi AFR, AMR, EMR, EUR, SEAR ou WPR. Choisissez region ou iso3. La liste inclut tous les pays et territoires de la région dans who_areas.</p></dd>
+
+<dt id="arg-spatial">spatial<a class="anchor" aria-label="anchor" href="#arg-spatial"></a>
+</dt>
+<dd><p>Par défaut TRUE, télécharge les limites détaillées avec sf pour contrôler les centres, y compris à la ligne de changement de date. Avec point, FALSE limite la requête aux coordonnées.</p></dd>
 
 </dl>
 </div>
     <div class="section level2">
     <h2 id="valeur-de-retour">Valeur de retour<a class="anchor" aria-label="anchor" href="#valeur-de-retour"></a>
 </h2>
-    <p>Pour chaque territoire, la table indique available ou failed, l’heure UTC du contrôle, un code et un message. Les polygones nécessitent sf. Le code empty_geometry indique une géométrie vide. Un centre valide ne garantit pas la validité des limites.</p>
+    <p>Chaque ligne indique le territoire, le type, le statut, l’heure UTC, le code et le message. Les coordonnées originales sont conservées. Dans spatial_check, within_extent indique un centre dans l’emprise, parfois en mer. outside_extent donne le statut review. unverified indique une vérification impossible et not_checked un contrôle désactivé. Consultez issue même si le centre est disponible (available).</p>
     </div>
     <div class="section level2">
     <h2 id="voir-galement">Voir également<a class="anchor" aria-label="anchor" href="#voir-galement"></a>
@@ -125,7 +138,9 @@
 </h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span>
 <span><span class="fu">dsir_map_status</span><span class="op">(</span><span class="st">"PHL"</span><span class="op">)</span></span>
-<span><span class="fu">dsir_map_status</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"point"</span><span class="op">)</span></span>
+<span><span class="fu">dsir_map_status</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"point"</span>, spatial <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">audit</span> <span class="op">&lt;-</span> <span class="fu">dsir_map_status</span><span class="op">(</span>region <span class="op">=</span> <span class="st">"WPR"</span>, type <span class="op">=</span> <span class="st">"both"</span><span class="op">)</span></span>
+<span><span class="va">audit</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">audit</span><span class="op">$</span><span class="va">issue</span><span class="op">)</span>, <span class="op">]</span></span>
 <span><span class="op">}</span> <span class="co"># }</span></span></code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table des matières"><h2>Sur cette page</h2>

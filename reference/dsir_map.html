@@ -41,7 +41,7 @@ outside the package. Return a standard ggplot.">
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.21.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -87,7 +87,7 @@ outside the package. Return a standard ggplot.">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Map an Indicator with Recorded or User-Supplied Boundaries</h1>
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.21.0/R/dsir_map.R" class="external-link"><code>R/dsir_map.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/R/dsir_map.R" class="external-link"><code>R/dsir_map.R</code></a></small>
       <div class="d-none name"><code>dsir_map.Rd</code></div>
     </div>
 
@@ -117,7 +117,8 @@ outside the package. Return a standard ggplot.</p>
 <span>  repel <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  auto_refresh <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  update_interval <span class="op">=</span> <span class="fl">7</span>,</span>
-<span>  label_digits <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  label_digits <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  repair <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -236,6 +237,16 @@ up-to-date cache, default 7. Applies only when automatic checks are enabled.</p>
 numeric labels. <code>NULL</code> keeps the default display. Formatting affects
 only label text and does not enable labels.</p></dd>
 
+
+<dt id="arg-repair">repair<a class="anchor" aria-label="anchor" href="#arg-repair"></a>
+</dt>
+<dd><p>Default <code>FALSE</code>. With <code>TRUE</code>, attempt <code><a href="https://r-spatial.github.io/sf/reference/valid.html" class="external-link">sf::st_make_valid()</a></code>
+on invalid polygons in supplied <code>sf</code> data you have permission to modify.
+Missing and empty features cannot be repaired. WHO downloads and
+cache files are excluded because the layer requires unmodified use.
+Inspect <code>dsir_metadata(map)$boundaries$repair</code> for the original invalid
+geometries and checks. Review the result before using it.</p></dd>
+
 </dl>
 </div>
     <div class="section level2">
@@ -256,13 +267,16 @@ mapping. Known semantic fields in ordinary tables are checked as well;
 fields absent from such tables cannot be verified. Ordinary tables should
 provide a constant <code>unit</code> column when units are known. A matching key alone
 does not establish geographic or temporal comparability.</p>
-<p>Empty or invalid geometries, unknown coordinate systems, missing areas and
-duplicate keys cause errors. Geometries are used as supplied. If WHO ADM0
+<p>Empty geometries, unknown coordinate systems, missing areas and duplicate
+keys cause errors. Invalid polygons fail by default. With <code>repair = TRUE</code>,
+DSIR rechecks every repaired feature and labels the map. If WHO ADM0
 returns empty or invalid geometry, obtain a corrected WHO boundary or
 provide a complete, validated <code>sf</code> table using <code>boundaries</code>. After a
 correction to the WHO service, set <code>refresh = TRUE</code> to request a fresh copy.</p>
 <p>Point maps require one finite, in-range coordinate pair per requested
-ISO3 code. They cache coordinates separately and emit a message with the
+ISO3 code. Run <code>dsir_map_status(region = "WPR", type = "both")</code> before
+plotting to check spatial plausibility. Point maps do not download
+polygons. They cache coordinates separately and emit a message with the
 UTC retrieval date or dates and the unverified WHO GIS release status.
 These dates also appear in the caption and the map metadata as records
 of coordinate retrieval.

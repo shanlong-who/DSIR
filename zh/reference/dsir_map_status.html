@@ -15,8 +15,8 @@
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="在线检查 WHO 地图数据 — dsir_map_status">
-<meta name="description" content="在线验证 WHO 数据，不改动缓存。用 dsir_map_status(&quot;PHL&quot;) 检查菲律宾国界，或加上 type = &quot;point&quot; 检查中心坐标。会下载实际数据。">
-<meta property="og:description" content="在线验证 WHO 数据，不改动缓存。用 dsir_map_status(&quot;PHL&quot;) 检查菲律宾国界，或加上 type = &quot;point&quot; 检查中心坐标。会下载实际数据。">
+<meta name="description" content="用 dsir_map_status(&quot;PHL&quot;) 检查国界，或用 dsir_map_status(region = &quot;WPR&quot;, type = &quot;both&quot;) 检查全区。点检查默认下载详细边界。只查坐标时设 type = &quot;point&quot;, spatial = FALSE。不改缓存。">
+<meta property="og:description" content="用 dsir_map_status(&quot;PHL&quot;) 检查国界，或用 dsir_map_status(region = &quot;WPR&quot;, type = &quot;both&quot;) 检查全区。点检查默认下载详细边界。只查坐标时设 type = &quot;point&quot;, spatial = FALSE。不改缓存。">
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/zh/logo.png">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/zh/reference/dsir_map_status.html">
@@ -33,7 +33,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.21.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -84,13 +84,18 @@
     </div>
 
     <div class="ref-description section level2">
-    <p>在线验证 WHO 数据，不改动缓存。用 <code>dsir_map_status("PHL")</code> 检查菲律宾国界，或加上 <code>type = "point"</code> 检查中心坐标。会下载实际数据。</p>
+    <p>用 <code>dsir_map_status("PHL")</code> 检查国界，或用 <code>dsir_map_status(region = "WPR", type = "both")</code> 检查全区。点检查默认下载详细边界。只查坐标时设 <code>type = "point", spatial = FALSE</code>。不改缓存。</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-usage">用法<a class="anchor" aria-label="anchor" href="#ref-usage"></a>
 </h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">dsir_map_status</span><span class="op">(</span><span class="va">iso3</span>, type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"polygon"</span>, <span class="st">"point"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">dsir_map_status</span><span class="op">(</span></span>
+<span>  iso3 <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"polygon"</span>, <span class="st">"point"</span>, <span class="st">"both"</span><span class="op">)</span>,</span>
+<span>  region <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  spatial <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -105,14 +110,22 @@
 
 <dt id="arg-type">type<a class="anchor" aria-label="anchor" href="#arg-type"></a>
 </dt>
-<dd><p>默认 polygon 检查国界，point 检查中心坐标。</p></dd>
+<dd><p>默认 polygon 检查边界，point 检查中心坐标，both 按地区先返回边界再返回中心。</p></dd>
+
+<dt id="arg-region">region<a class="anchor" aria-label="anchor" href="#arg-region"></a>
+</dt>
+<dd><p>WHO 区域代码 AFR、AMR、EMR、EUR、SEAR 或 WPR。与 iso3 二选一，覆盖 who_areas 中该区域的全部国家和地区。</p></dd>
+
+<dt id="arg-spatial">spatial<a class="anchor" aria-label="anchor" href="#arg-spatial"></a>
+</dt>
+<dd><p>默认 TRUE，用 sf 下载详细边界核对中心点，包括跨日期变更线的地区。用 point 配合 FALSE 可只查坐标。</p></dd>
 
 </dl>
 </div>
     <div class="section level2">
     <h2 id="--1">值<a class="anchor" aria-label="anchor" href="#--1"></a>
 </h2>
-    <p>每个地区返回 available 或 failed、UTC 检查时间、问题代码和说明。检查国界需要 sf。empty_geometry 表示返回的边界为空。点坐标可用不代表国界可用。</p>
+    <p>每个地区按类型返回状态、UTC 时间、问题代码和说明。点结果保留原始经纬度。spatial_check 的 within_extent 表示在范围内，不能保证在陆地上。outside_extent 标为 review，unverified 表示无法核对，not_checked 表示未检查。可读取但无法核对的点仍标为 available，请同时查看 issue。</p>
     </div>
     <div class="section level2">
     <h2 id="--2">相关话题<a class="anchor" aria-label="anchor" href="#--2"></a>
@@ -125,7 +138,9 @@
 </h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span>
 <span><span class="fu">dsir_map_status</span><span class="op">(</span><span class="st">"PHL"</span><span class="op">)</span></span>
-<span><span class="fu">dsir_map_status</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"point"</span><span class="op">)</span></span>
+<span><span class="fu">dsir_map_status</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"point"</span>, spatial <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">audit</span> <span class="op">&lt;-</span> <span class="fu">dsir_map_status</span><span class="op">(</span>region <span class="op">=</span> <span class="st">"WPR"</span>, type <span class="op">=</span> <span class="st">"both"</span><span class="op">)</span></span>
+<span><span class="va">audit</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">audit</span><span class="op">$</span><span class="va">issue</span><span class="op">)</span>, <span class="op">]</span></span>
 <span><span class="op">}</span> <span class="co"># }</span></span></code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="目录"><h2>该页面</h2>
