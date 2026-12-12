@@ -2,6 +2,13 @@
 
 For full source, see <https://github.com/shanlong-who/DSIR>.
 
+# DSIR 0.19.0 (2026-12-12)
+
+* Inspect an exact GHO code across providers with `gho_info()`. Add area
+  coverage or request observed dimensions and values explicitly.
+* Use `gho_download()` for a code vector or an indicator inventory. Inspect
+  each outcome, retain individual data objects and retry failed requests.
+
 # DSIR 0.18.1 (2026-12-12)
 
 * Read factor labels for GHO and SDG years, bounds and numeric fields.

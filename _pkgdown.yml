@@ -98,6 +98,8 @@ reference:
   desc: WHO Global Health Observatory queries with xMart-first automatic selection and explicit provider controls.
   contents:
   - gho_indicators
+  - gho_info
+  - gho_download
   - gho_dimensions
   - gho_data
   - gho_clean
