@@ -134,10 +134,10 @@ plot(x, type = "trend", label_last = TRUE,
 <div class="dsi-section dsi-about-grid">
 <section class="dsi-roadmap" aria-labelledby="development-roadmap">
 <p class="dsi-eyebrow">Package updates</p>
-<h2 id="development-roadmap">New in DSIR 0.20.0</h2>
-<p>Compare sources, retry failed downloads and inspect usable years.</p>
-<p class="dsi-small">Look up 245 countries and areas with who_areas.</p>
-<a href="articles/ghe-xmart.html">Explore GHO directories <span aria-hidden="true">&rarr;</span></a>
+<h2 id="development-roadmap">New in DSIR 0.21.0</h2>
+<p>Inspect local maps, check WHO boundaries and update selected countries.</p>
+<p class="dsi-small">Allowing downloads now enables a check for edits every seven days when drawing maps.</p>
+<a href="articles/visualizing-indicators.html">Manage map updates <span aria-hidden="true">&rarr;</span></a>
 </section>
 <section class="dsi-developer" aria-labelledby="developer">
 <p class="dsi-eyebrow">The person behind the project</p>
@@ -154,7 +154,7 @@ plot(x, type = "trend", label_last = TRUE,
 <h2 id="getting-started">Getting started</h2>
 <p>Choose one version. Use GitHub for the examples on this page.</p>
 <div class="dsi-install" aria-label="R installation commands">
-<strong>GitHub · 0.20.0</strong>
+<strong>GitHub · 0.21.0</strong>
 
 ```r
 install.packages("remotes")

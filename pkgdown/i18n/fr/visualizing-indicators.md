@@ -85,7 +85,9 @@ Les points utilisent les coordonnées des centres de la couche ADM0 de l’OMS. 
 
 ## Vérifier les mises à jour des données cartographiques
 
-Ajoutez `auto_refresh = TRUE` et `download = "allow"` pour que DSIR vérifie la couche ADM0 de l’OMS lorsque vous appelez `dsir_map()`. Si le cache est complet et à jour, le délai entre deux contrôles est de sept jours par défaut. Vous pouvez le modifier avec `update_interval`, en jours.
+Depuis la version 0.21.0, `download = "allow"` active la vérification des données ADM0 de l’OMS au moment du tracé. Pour un cache complet et à jour, le prochain contrôle a lieu au premier tracé après sept jours. Modifiez ce délai avec `update_interval`. Utilisez `auto_refresh = FALSE` pour désactiver ce contrôle, `refresh = TRUE` pour forcer un téléchargement et `download = "never"` pour travailler hors ligne. Les anciens fichiers sans horodatage peuvent nécessiter un nouveau téléchargement.
+
+Consultez le cache hors ligne. Pour vérifier une limite sans la conserver, utilisez `dsir_map_status()`. Pour remplacer le fichier, utilisez directement `dsir_map_update()`. Ces deux fonctions téléchargent les données demandées. Les centres sont conservés séparément des polygones.
 
 <!-- chunk:14 -->
 

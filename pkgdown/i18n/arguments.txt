@@ -48,8 +48,14 @@ crs|地图显示使用的坐标参考系。|Système de coordonnées de la carte
 type|图形类型。|Type de graphique.
 dsir_map.type|polygon 面状图或 point 点图。|Carte en polygones (polygon) ou en points (point).
 repel|使用 ggrepel 减少标签重叠。|Limiter les chevauchements avec ggrepel.
-auto_refresh|是否定期检查边界更新。|Vérifier périodiquement les mises à jour des limites.
-update_interval|检查间隔天数。|Intervalle entre vérifications en jours.
+auto_refresh|默认 NULL。允许下载时自动检查，强制刷新或自带边界时除外。FALSE 关闭检查。显式 TRUE 要求允许下载且未强制刷新。|Par défaut, NULL active les contrôles si le téléchargement est autorisé, sauf en cas de mise à jour forcée ou de limites fournies. FALSE désactive les contrôles. TRUE exige une autorisation sans mise à jour forcée.
+update_interval|缓存完整且已知为最新时的检查间隔天数，默认 7 天。|Délai en jours entre contrôles pour un cache complet et à jour, sept par défaut.
+dsir_map_cache.iso3|国家或地区的三字母代码。省略时仅列出已有文件，指定时也显示缺失项。|Codes à trois lettres. Sans code, seuls les fichiers existants sont affichés. Avec des codes, les absences sont aussi signalées.
+dsir_map_cache.type|默认 both 查两类缓存。可选 polygon 边界或 point 中心坐标。|Par défaut, both examine les deux caches. Choisissez polygon pour les limites ou point pour les centres.
+dsir_map_status.iso3|一个或多个三字母地区代码，自动去除首尾空格、统一大小写并去重。|Un ou plusieurs codes à trois lettres. Les espaces en début et fin, la casse et les doublons sont normalisés.
+dsir_map_update.iso3|一个或多个三字母地区代码，自动去除首尾空格、统一大小写并去重。|Un ou plusieurs codes à trois lettres. Les espaces en début et fin, la casse et les doublons sont normalisés.
+dsir_map_status.type|默认 polygon 检查国界，point 检查中心坐标。|Par défaut, polygon vérifie les limites. Utilisez point pour les centres.
+dsir_map_update.type|默认 polygon 更新国界，point 更新中心坐标。|Par défaut, polygon actualise les limites. Utilisez point pour les centres.
 label_digits|标签保留的小数位数。|Nombre de décimales des étiquettes.
 geomean.x|数值向量。|Vecteur numérique.
 w|可选的等长权重向量。|Poids facultatifs de même longueur.

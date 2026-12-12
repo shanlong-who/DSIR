@@ -8,7 +8,7 @@ id|zh|fr
 7|先按实际分组选择口径。不要将不同性别或年龄组相加得到率。|Sélectionnez les modalités observées. N’additionnez pas des taux par sexe ou par âge.
 8|趋势图需要多年的观测。横向比较使用同一年。|Une tendance demande plusieurs années. Pour comparer les pays, retenez une année commune.
 9|随包目录可离线搜索。实际可用年份须向数据源核实。|Les catalogues locaux se consultent hors ligne. Vérifiez les années disponibles auprès de la source.
-10|安装 sf，选定同一年的唯一观测，再决定是否下载边界。|Installez sf, retenez une observation par territoire pour la même année et choisissez si les limites peuvent être téléchargées.
+10|安装 sf，每个地区保留同一年一条观测。download = "allow" 默认在绘图时每隔七天检查更新。用 dsir_map_cache() 离线查看文件，用 dsir_map_status("PHL") 在线检查菲律宾国界。要保存新文件，直接用 dsir_map_update("PHL")。|Installez sf et gardez une observation par territoire pour une même année. Avec download = "allow", le tracé déclenche un contrôle tous les sept jours. Consultez le cache avec dsir_map_cache(). Vérifiez les limites des Philippines en ligne avec dsir_map_status("PHL"). Pour les enregistrer, lancez directement dsir_map_update("PHL").
 11|提供自己的多边形时，检查地区键能否一一匹配。|Avec vos propres polygones, vérifiez la correspondance des clés géographiques.
 12|覆盖表区分无记录、缺值、失败和需要核查的单元。|Distinguez les absences, valeurs manquantes, échecs et cellules à vérifier.
 13|对照查询条件和实际来源。来源更新时间与观测年份含义不同。|Vérifiez les filtres et la source effective. Distinguez date de mise à jour et année observée.

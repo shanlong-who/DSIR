@@ -134,6 +134,9 @@ reference:
   desc: Checked choropleths with user-supplied polygons or explicitly downloaded WHO ADM0 boundaries.
   contents:
   - dsir_map
+  - dsir_map_cache
+  - dsir_map_status
+  - dsir_map_update
 - title: Visual themes
   desc: ggplot2 and flextable styling helpers for WHO-style outputs.
   contents:

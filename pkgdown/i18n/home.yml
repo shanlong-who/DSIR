@@ -166,18 +166,18 @@
 - en: Package updates
   zh: 版本更新
   fr: Mises à jour du package
-- en: New in DSIR 0.20.0
-  zh: DSIR 0.20.0 新功能
-  fr: Nouveautés de DSIR 0.20.0
-- en: Compare sources, retry failed downloads and inspect usable years.
-  zh: 对照数据源、重试下载失败的指标、检查可用年份。
-  fr: Comparez les sources, relancez les téléchargements échoués et vérifiez les années utilisables.
-- en: Look up 245 countries and areas with who_areas.
-  zh: 用 who_areas 查询 245 个国家和地区。
-  fr: Retrouvez 245 pays et territoires avec who_areas.
-- en: Explore GHO directories
-  zh: 查看 GHO 指标目录
-  fr: Explorer les répertoires GHO
+- en: New in DSIR 0.21.0
+  zh: DSIR 0.21.0 新功能
+  fr: Nouveautés de DSIR 0.21.0
+- en: Inspect local maps, check WHO boundaries and update selected countries.
+  zh: 查看本地地图，核验 WHO 边界，按国家或地区更新缓存。
+  fr: Consultez les cartes locales, vérifiez les limites de l’OMS et actualisez les pays sélectionnés.
+- en: Allowing downloads now enables a check for edits every seven days when drawing maps.
+  zh: 允许下载后，绘图时默认每隔七天检查一次图层更新。
+  fr: Si les téléchargements sont autorisés, DSIR vérifie les mises à jour tous les sept jours lors du tracé.
+- en: Manage map updates
+  zh: 管理地图更新
+  fr: Gérer les mises à jour des cartes
 - en: The person behind the project
   zh: 项目维护者
   fr: La personne à l'origine du projet

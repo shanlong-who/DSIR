@@ -85,7 +85,9 @@ output: rmarkdown::html_document
 
 ## 检查地图数据有没有更新
 
-加上 `auto_refresh = TRUE` 和 `download = "allow"`，调用 `dsir_map()` 时就可以检查 WHO ADM0。已有缓存完整且为已知的最新记录时，默认每隔 7 天，等你下次画图再查。用 `update_interval` 可以改间隔，单位是天。
+从 0.21.0 起，设置 `download = "allow"` 后，绘图时默认检查 WHO ADM0 的更新。缓存完整且已知是最新时，满 7 天后下次绘图才再查。可用 `update_interval` 修改间隔天数。设置 `auto_refresh = FALSE` 可关闭检查，`refresh = TRUE` 强制下载，`download = "never"` 仅使用本地数据。没有图层时间戳的旧记录可能需要重新下载一次。
+
+先离线查看缓存。只想验证国界时用 `dsir_map_status()`，它不会保存文件。要替换缓存可直接用 `dsir_map_update()`。两者都会联网请求实际数据。中心坐标与边界分开保存。
 
 <!-- chunk:14 -->
 

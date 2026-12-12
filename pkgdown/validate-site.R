@@ -21,7 +21,8 @@ validate_multilingual_site <- function(destination = "docs") {
   for (language in c("en", "zh", "fr")) {
     prefix <- if (language == "en") "" else paste0(language, "/")
     search <- paste(read_utf8(path(destination, prefix, "search.json")), collapse = "")
-    for (topic in c("gho_info", "gho_download", "dsir_profile", "who_areas")) {
+    for (topic in c("gho_info", "gho_download", "dsir_profile", "who_areas",
+                    "dsir_map_cache", "dsir_map_status", "dsir_map_update")) {
       target <- paste0(base.url, prefix, "reference/", topic, ".html")
       check(grepl(target, search, fixed = TRUE), paste("Missing search result:", target))
     }
