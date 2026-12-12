@@ -16,8 +16,8 @@ codes (region aggregates, non-Member areas) return \code{NA}.
 \description{
 Maps UN M49 numeric area codes to ISO 3166-1 alpha-3 country codes
 using the \code{\link{who_countries}} dataset shipped with DSIR. Counterpart
-to \code{\link[=iso3_to_m49]{iso3_to_m49()}} and used internally by \code{\link[=sdg_clean]{sdg_clean()}} to populate
-the \code{iso3} column on SDG output.
+to \code{\link[=iso3_to_m49]{iso3_to_m49()}}. For broader area coverage, \code{\link[=sdg_clean]{sdg_clean()}} uses
+\link{who_areas} to populate the \code{iso3} column.
 }
 \details{
 M49 codes that do not correspond to a WHO Member State return \code{NA}.

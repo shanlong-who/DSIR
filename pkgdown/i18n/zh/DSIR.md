@@ -163,13 +163,13 @@ DSIR 提供两个相配的 `ggplot2` 主题，用于 WHO 风格图形：简洁�
 
 <!-- chunk:22 -->
 
-`sdg_data()` 和 `sdg_coverage()` 的 `area` 可接受 ISO3 代码（内部通过 `iso3_to_m49()` 转换）或联合国 M49 数字代码。因此 `wpro_cty`、`afro_cty` 等区域向量可直接使用。一次调用中不要混用两种格式。
+`sdg_data()` 和 `sdg_coverage()` 的 `area` 可接受 ISO3 代码（内部通过 `who_areas` 转换）或联合国 M49 数字代码。因此 `wpro_cty`、`afro_cty` 等区域向量可直接使用。一次调用中不要混用两种格式。
 
 <!-- chunk:23 -->
 
 <!-- chunk:24 -->
 
-默认情况下，`sdg_clean()` 与 `gho_clean()` 都生成 15 列结构，可通过 `bind_indicators()` 合并。SDG 数据填入 `series`；会员国的 `iso3` 通过 `m49_to_iso3()` 解析。GHO 专用的 `dim1`–`dim3` 保持为 `NA`。
+默认情况下，`sdg_clean()` 与 `gho_clean()` 都生成 15 列结构，可通过 `bind_indicators()` 合并。SDG 数据填入 `series`；国家和地区的 `iso3` 通过 `who_areas` 解析。GHO 专用的 `dim1`–`dim3` 保持为 `NA`。
 
 ### 保留有名称的 SDG 维度
 

@@ -114,8 +114,9 @@ gho_info <- function(indicator, area = NULL, year_from = NULL, year_to = NULL,
 #' @param progress Show one progress message per request.
 #' @inheritParams gho_data
 #' @return A `gho_batch` list. `data` is a combined table, `status` has one
-#'   row per code with actual backend, row counts, latest usable year and
-#'   diagnostics. `items` retains named [dsir_data][as_dsir_data] objects,
+#'   row per code with actual backend, row counts, last recorded year
+#'   (`latest_year`), last usable year (`latest_usable`) and diagnostics.
+#'   `items` retains named [dsir_data][as_dsir_data] objects,
 #'   `metadata` retains their retrieval records and `selection` records the
 #'   settings. Outcomes are `success`, `empty`, `status_only` (rows without
 #'   usable responses) or `failed` (including incomplete requests). Only
@@ -197,7 +198,8 @@ gho_download <- function(indicator, spatial_type = "country", area = NULL,
   }
   row <- tibble::tibble(code = code, backend = metadata$query$actual_backend %||% NA_character_,
     status = status, rows = if (complete) nrow(item) else NA_integer_,
-    latest_year = if (complete) .dsi_last_usable(item) else NA_integer_,
+    latest_year = if (complete && any(!is.na(item$year))) max(item$year, na.rm = TRUE) else NA_integer_,
+    latest_usable = if (complete) .dsi_last_usable(item) else NA_integer_,
     message = paste(unique(diagnostics), collapse = " | "))
   list(item = if (!error) item, metadata = metadata, status = row)
 }

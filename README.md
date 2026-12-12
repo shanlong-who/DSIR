@@ -401,8 +401,8 @@ m49_to_iso3("900")                             # NA  (world aggregate)
 
 In practice you rarely need to call these directly: `sdg_data()` and
 `sdg_coverage()` accept ISO3 codes for their `area` argument and
-convert via `iso3_to_m49()` internally, and `sdg_clean()` populates
-its `iso3` column via `m49_to_iso3()`.
+convert using `who_areas`. The cleaner uses the same lookup for its
+`iso3` column, including recognized non-Member areas.
 
 ### Visualization
 
@@ -743,8 +743,8 @@ By default, `sdg_clean()` produces the same **unified 15-column schema** as
 `location_name`, `year`, `value`, `value_num`, `low`, `high`, `series`,
 `dim1`–`dim3`. SDG-side fields populate `id` (the indicator code, e.g.
 `"3.4.1"`), `indicator` (the human-readable series description),
-`location` (UN M49 numeric code), `iso3` (via `m49_to_iso3()` — `NA`
-for region / world aggregates and non-Member areas), `location_name`,
+`location` (UN M49 numeric code), `iso3` (via `who_areas`, with `NA`
+for aggregates and unmatched codes), `location_name`,
 and `series`. The GHO-only `dim1`–`dim3` columns are `NA` for SDG
 rows. `value` is kept as character to preserve non-numeric entries
 (`"<0.1"`, aggregate notes); `value_num` is the numeric coercion

@@ -163,13 +163,13 @@ Le paramètre facultatif `search` de `sdg_indicators()` fonctionne comme celui d
 
 <!-- chunk:22 -->
 
-Le paramètre `area` de `sdg_data()` et `sdg_coverage()` accepte soit des codes ISO3, convertis en interne avec `iso3_to_m49()`, soit des codes M49. Les vecteurs régionaux tels que `wpro_cty` et `afro_cty` sont donc utilisables directement. Ne mélangez pas les deux formats dans un même appel.
+Le paramètre `area` de `sdg_data()` et `sdg_coverage()` accepte soit des codes ISO3, convertis en interne avec `who_areas`, soit des codes M49. Les vecteurs régionaux tels que `wpro_cty` et `afro_cty` sont donc utilisables directement. Ne mélangez pas les deux formats dans un même appel.
 
 <!-- chunk:23 -->
 
 <!-- chunk:24 -->
 
-Par défaut, `sdg_clean()` et `gho_clean()` produisent la même structure à 15 colonnes, combinable avec `bind_indicators()`. Les lignes ODD renseignent `series` et, pour les États Membres, `iso3` via `m49_to_iso3()`. Les colonnes GHO `dim1`–`dim3` restent à `NA`.
+Par défaut, `sdg_clean()` et `gho_clean()` produisent la même structure à 15 colonnes, combinable avec `bind_indicators()`. Les lignes ODD renseignent `series` et, pour les pays et territoires reconnus, `iso3` via `who_areas`. Les colonnes GHO `dim1`–`dim3` restent à `NA`.
 
 ### Conserver les dimensions nommées des ODD
 

@@ -23,7 +23,9 @@
 "who_areas"
 
 .dsi_area_iso <- function(code) {
-  padded <- sprintf("%03d", suppressWarnings(as.integer(code)))
+  code <- trimws(as.character(code))
+  code[!grepl("^[0-9]{1,3}$", code)] <- NA_character_
+  padded <- sprintf("%03d", as.integer(code))
   who_areas$iso3[match(padded, who_areas$m49_code)]
 }
 

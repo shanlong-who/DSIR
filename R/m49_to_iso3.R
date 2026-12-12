@@ -2,8 +2,8 @@
 #'
 #' Maps UN M49 numeric area codes to ISO 3166-1 alpha-3 country codes
 #' using the [`who_countries`] dataset shipped with DSIR. Counterpart
-#' to [iso3_to_m49()] and used internally by [sdg_clean()] to populate
-#' the `iso3` column on SDG output.
+#' to [iso3_to_m49()]. For broader area coverage, [sdg_clean()] uses
+#' [who_areas] to populate the `iso3` column.
 #'
 #' M49 codes that do not correspond to a WHO Member State return `NA`.
 #' This includes region / world aggregates (e.g. `"900"` for World,

@@ -3,6 +3,7 @@ test_that("area coverage separates status, zero, missing areas and repeated stra
   expect_equal(sum(who_areas$who_region %in% "WPR"), 38L)
   expect_equal(.dsi_area_iso(c("316", "608")), c("GUM", "PHL"))
   expect_equal(.dsi_area_m49("GUM"), "316")
+  expect_true(all(is.na(.dsi_area_iso(c("316.1", "608e0", NA, "")))))
   raw <- data.frame(IndicatorCode = "X", IndicatorName = "Policy",
     SpatialDim = c("GUM","PHL","PHL","GUM","GUM"), TimeDim = c(2020,2020,2021,2021,2021),
     Value = c("Yes","No","0","Not available","Yes"), NumericValue = c(NA,NA,0,NA,NA))

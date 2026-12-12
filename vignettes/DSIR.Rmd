@@ -415,7 +415,7 @@ sdg_indicators(c("maternal", "mortality"))
 ```
 
 The `area` argument of `sdg_data()` and `sdg_coverage()` accepts
-either ISO3 codes (converted internally via `iso3_to_m49()`) or UN
+either ISO3 codes (converted internally via `who_areas`) or UN
 M49 numeric codes — so DSIR's regional vectors (`wpro_cty`,
 `afro_cty`, etc.) work directly, the same way they do with the GHO
 client. Do not mix the two formats in a single call.
@@ -440,7 +440,7 @@ sdg_clean(sdg)
 By default, `sdg_clean()` produces the same 15-column schema as `gho_clean()`,
 so the two outputs can be combined directly with `bind_indicators()`.
 SDG rows populate the `series` column (and the `iso3` column via
-[`m49_to_iso3()`] for Member States), while leaving the GHO-only
+`who_areas` for matched countries and areas), while leaving the GHO-only
 `dim1`–`dim3` columns as `NA`.
 
 ### Keeping named SDG dimensions

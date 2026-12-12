@@ -64,8 +64,9 @@ changing it. Use the same backend for discovery and retrieval.}
 }
 \value{
 A \code{gho_batch} list. \code{data} is a combined table, \code{status} has one
-row per code with actual backend, row counts, latest usable year and
-diagnostics. \code{items} retains named \link[=as_dsir_data]{dsir_data} objects,
+row per code with actual backend, row counts, last recorded year
+(\code{latest_year}), last usable year (\code{latest_usable}) and diagnostics.
+\code{items} retains named \link[=as_dsir_data]{dsir_data} objects,
 \code{metadata} retains their retrieval records and \code{selection} records the
 settings. Outcomes are \code{success}, \code{empty}, \code{status_only} (rows without
 usable responses) or \code{failed} (including incomplete requests). Only
