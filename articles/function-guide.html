@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.21.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>DSIR function guide for beginners</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.20.0/vignettes/function-guide.Rmd" class="external-link"><code>vignettes/function-guide.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/function-guide.Rmd" class="external-link"><code>vignettes/function-guide.Rmd</code></a></small>
       <div class="d-none name"><code>function-guide.Rmd</code></div>
     </div>
 
@@ -198,7 +198,7 @@ range.</li>
 that function. If R cannot find a DSIR function, run
 <code><a href="https://github.com/shanlong-who/DSIR" class="external-link">library(DSIR)</a></code> and check
 <code>packageVersion("DSIR")</code>. The examples below use version
-0.20.0. For a full reporting workflow, see the <a href="country-trend-matrix.html">country trend matrix tutorial</a>.</p>
+0.21.0. For a full reporting workflow, see the <a href="country-trend-matrix.html">country trend matrix tutorial</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="find-and-download-who-gho-data">Find and download WHO GHO data<a class="anchor" aria-label="anchor" href="#find-and-download-who-gho-data"></a>
@@ -552,41 +552,60 @@ places China and the Philippines at the top when both are selected. Use
 </tr>
 <tr class="even">
 <td><code><a href="../reference/dsir_map.html">dsir_map()</a></code></td>
-<td>Maps one estimate per country for a common year. Try
+<td>Map one estimate per country for a common year with sf. Try
 <code>dsir_map(mcv2, year = 2024, type = "point", download = "allow")</code>.
-Mapping requires sf. Add <code>repel = TRUE</code> to space out labels
-with ggrepel, or <code>auto_refresh = TRUE</code> to check for WHO ADM0
-updates. See the <a href="visualizing-indicators.html">map
-example</a>.</td>
+This checks for edits every seven days when drawing. Use
+<code>auto_refresh = FALSE</code> to opt out, or
+<code>download = "never"</code> to stay offline. See the <a href="visualizing-indicators.html">map example</a>.</td>
 </tr>
 <tr class="odd">
+<td><code><a href="../reference/dsir_map_cache.html">dsir_map_cache()</a></code></td>
+<td>List local records without going online. Try
+<code>dsir_map_cache("PHL")</code> for boundaries and points. Valid
+files may still be outdated.</td>
+</tr>
+<tr class="even">
+<td><code><a href="../reference/dsir_map_status.html">dsir_map_status()</a></code></td>
+<td>Check live WHO data without changing the cache. Try
+<code>dsir_map_status("PHL")</code> for a polygon or add
+<code>type = "point"</code> for the centre. This downloads the actual
+data.</td>
+</tr>
+<tr class="odd">
+<td><code><a href="../reference/dsir_map_update.html">dsir_map_update()</a></code></td>
+<td>Download selected records without plotting. Try
+<code>dsir_map_update(c("PHL", "LAO"), type = "point")</code>. Review
+the status of each country. Failed replacements leave old files
+intact.</td>
+</tr>
+<tr class="even">
 <td><code><a href="../reference/theme_dsi.html">theme_dsi()</a></code></td>
 <td>Applies the DSIR style to a ggplot. Add
 <code>+ theme_dsi(base_size = 12)</code> to your plot.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code><a href="../reference/theme_dsi_facet.html">theme_dsi_facet()</a></code></td>
 <td>Styles plots split into panels. Add <code>+ theme_dsi_facet()</code>
 to a faceted plot. Set <code>base_size</code> to adjust text size.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code><a href="../reference/ggpie.html">ggpie()</a></code></td>
 <td>Makes a pie chart. Existing scripts can keep using
 <code>DSIR::ggpie(table, "category", "value")</code>. Set
 <code>.label = FALSE</code> to hide slice labels. For new projects, try
 <code>ggforma::ggpie(table, "category", "value")</code> from <a href="https://github.com/shanlong-who/ggforma" class="external-link">ggforma</a>.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code><a href="../reference/scale_dsi_col.html">scale_x_dsi_col()</a></code></td>
 <td>Aligns horizontal bars with the axis when x is numeric. Add
 <code>+ scale_x_dsi_col()</code> to your ggplot.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code><a href="../reference/scale_dsi_col.html">scale_y_dsi_col()</a></code></td>
 <td>Aligns vertical bars with the axis when y is numeric. Add
 <code>+ scale_y_dsi_col()</code> to your ggplot.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code><a href="../reference/dsi_flextable_defaults.html">dsi_flextable_defaults()</a></code></td>
 <td>Sets DSIR formatting defaults for new flextables in the current R
 session. Call <code>dsi_flextable_defaults(font_size = 11)</code> before

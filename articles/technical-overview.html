@@ -33,7 +33,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.21.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -85,7 +85,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Technical Overview</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.20.0/vignettes/articles/technical-overview.Rmd" class="external-link"><code>vignettes/articles/technical-overview.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/articles/technical-overview.Rmd" class="external-link"><code>vignettes/articles/technical-overview.Rmd</code></a></small>
       <div class="d-none name"><code>technical-overview.Rmd</code></div>
     </div>
 
@@ -109,7 +109,7 @@ tables produced from this data look consistent across reports.</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>Choose one installation. For the examples below use <a href="https://github.com/shanlong-who/DSIR" class="external-link">GitHub 0.20.0</a>.</p>
+<p>Choose one installation. For the examples below use <a href="https://github.com/shanlong-who/DSIR" class="external-link">GitHub 0.21.0</a>.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"shanlong-who/DSIR"</span>, upgrade <span class="op">=</span> <span class="st">"never"</span><span class="op">)</span></span></code></pre></div>
@@ -363,6 +363,21 @@ downloads. Detailed polygons can be large. No boundary files are bundled
 with DSIR. Use <code>cache_dir</code> for a project-specific cache and
 <code>refresh = TRUE</code> for an explicit refresh. Failed or invalid
 downloads do not replace an existing valid country cache.</p>
+<p>From 0.21.0, <code>download = "allow"</code> also checks WHO ADM0 for
+edits when you draw a map. With a complete, current cache the next check
+is due after seven days. The edit timestamp covers the whole layer. Old
+records without a timestamp may need one download. Set
+<code>auto_refresh = FALSE</code> to reuse valid files without checking
+for edits, or <code>download = "never"</code> for offline use. Explicit
+refreshes and user-supplied geometry keep their previous behaviour.</p>
+<p>Use <code><a href="../reference/dsir_map_cache.html">dsir_map_cache()</a></code> for an offline inventory. Use
+<code>dsir_map_status("PHL")</code> for a live polygon check without
+saving. Use <code>dsir_map_update("PHL")</code> to download and save a
+validated replacement. Each online call requests the actual data, so
+choose one when working with large polygons. Check the returned
+<code>status</code>, <code>issue</code> and <code>message</code> per
+country. Add <code>type = "point"</code> to check or update the separate
+centre coordinates.</p>
 <p>WHO source terms require use without modification. The function does
 not repair, simplify or combine source geometries. The service returned
 empty Philippine geometry during development: mapping the Philippines

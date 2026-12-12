@@ -347,16 +347,26 @@ yet to be verified.
 
 ## Check for updates to the map data
 
-Add `auto_refresh = TRUE` and `download = "allow"` to let DSIR check the
-WHO ADM0 layer when you call
-[`dsir_map()`](https://shanlong-who.github.io/DSIR/reference/dsir_map.md).
-The default interval for a complete, up-to-date cache is seven days. You
-can change it with `update_interval`, in days.
+From 0.21.0, `download = "allow"` checks WHO ADM0 for edits when you
+draw a map. For a complete, current cache, the next check occurs on the
+first call after seven days. Change the interval in days with
+`update_interval`. Use `auto_refresh = FALSE` to skip edit checks,
+`refresh = TRUE` to force a download, or `download = "never"` for
+offline use. Older cached records without a layer timestamp may need one
+download.
+
+Inspect the cache offline. To test a polygon without saving, run the
+status check. To replace a record, run the update directly. Both online
+commands download the requested data. Point records are independent.
 
 ``` r
 
-mcv2.map <- dsir_map(mcv2, year = 2024, type = "point",
-                    auto_refresh = TRUE, download = "allow")
+dsir_map_cache("PHL")
+dsir_map_status("PHL")
+result <- dsir_map_update(c("PHL", "LAO"), type = "point")
+result[, c("iso3", "status", "issue", "message")]
+
+mcv2.map <- dsir_map(mcv2, year = 2024, type = "point", download = "allow")
 mcv2.map
 dsir_metadata(mcv2.map)$boundaries$sources
 ```

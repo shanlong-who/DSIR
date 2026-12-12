@@ -15,8 +15,8 @@
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="绘制指标地图 — dsir_map">
-<meta name="description" content="按同一年份绘制各国估计值。例如 dsir_map(mcv2, year = 2024, type = &quot;point&quot;, download = &quot;allow&quot;)。绘制地图需要 sf。安装 ggrepel 后可用 repel = TRUE 让标签错开；用 auto_refresh = TRUE 可检查 WHO ADM0 是否更新。见地图例子。">
-<meta property="og:description" content="按同一年份绘制各国估计值。例如 dsir_map(mcv2, year = 2024, type = &quot;point&quot;, download = &quot;allow&quot;)。绘制地图需要 sf。安装 ggrepel 后可用 repel = TRUE 让标签错开；用 auto_refresh = TRUE 可检查 WHO ADM0 是否更新。见地图例子。">
+<meta name="description" content="用 sf 绘制同一年的各国指标。例如 dsir_map(mcv2, year = 2024, type = &quot;point&quot;, download = &quot;allow&quot;)。允许下载时，默认在画图时每隔七天检查一次更新。用 auto_refresh = FALSE 关闭检查，或用 download = &quot;never&quot; 完全离线绘图。见地图示例。">
+<meta property="og:description" content="用 sf 绘制同一年的各国指标。例如 dsir_map(mcv2, year = 2024, type = &quot;point&quot;, download = &quot;allow&quot;)。允许下载时，默认在画图时每隔七天检查一次更新。用 auto_refresh = FALSE 关闭检查，或用 download = &quot;never&quot; 完全离线绘图。见地图示例。">
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/zh/logo.png">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/zh/reference/dsir_map.html">
@@ -33,7 +33,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.21.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -84,7 +84,7 @@
     </div>
 
     <div class="ref-description section level2">
-    <p>按同一年份绘制各国估计值。例如 <code>dsir_map(mcv2, year = 2024, type = "point", download = "allow")</code>。绘制地图需要 sf。安装 ggrepel 后可用 <code>repel = TRUE</code> 让标签错开；用 <code>auto_refresh = TRUE</code> 可检查 WHO ADM0 是否更新。见地图例子。</p>
+    <p>用 sf 绘制同一年的各国指标。例如 <code>dsir_map(mcv2, year = 2024, type = "point", download = "allow")</code>。允许下载时，默认在画图时每隔七天检查一次更新。用 <code>auto_refresh = FALSE</code> 关闭检查，或用 <code>download = "never"</code> 完全离线绘图。见地图示例。</p>
     </div>
 
     <div class="section level2">
@@ -103,7 +103,7 @@
 <span>  crs <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"polygon"</span>, <span class="st">"point"</span><span class="op">)</span>,</span>
 <span>  repel <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  auto_refresh <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  auto_refresh <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  update_interval <span class="op">=</span> <span class="fl">7</span>,</span>
 <span>  label_digits <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -165,11 +165,11 @@
 
 <dt id="arg-auto-refresh">auto_refresh<a class="anchor" aria-label="anchor" href="#arg-auto-refresh"></a>
 </dt>
-<dd><p>是否定期检查边界更新。</p></dd>
+<dd><p>默认 NULL。允许下载时自动检查，强制刷新或自带边界时除外。FALSE 关闭检查。显式 TRUE 要求允许下载且未强制刷新。</p></dd>
 
 <dt id="arg-update-interval">update_interval<a class="anchor" aria-label="anchor" href="#arg-update-interval"></a>
 </dt>
-<dd><p>检查间隔天数。</p></dd>
+<dd><p>缓存完整且已知为最新时的检查间隔天数，默认 7 天。</p></dd>
 
 <dt id="arg-label-digits">label_digits<a class="anchor" aria-label="anchor" href="#arg-label-digits"></a>
 </dt>

@@ -31,7 +31,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.21.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -77,9 +77,18 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.20.0/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.21.0" id="dsir-0210-2026-12-12">DSIR 0.21.0 (2026-12-12)<a class="anchor" aria-label="anchor" href="#dsir-0210-2026-12-12"></a>
+</h2>
+<ul>
+<li>
+<code>dsir_map(download = "allow")</code> now checks WHO ADM0 for edits by default when a map is drawn. Complete, current caches are checked every seven days. Use <code>auto_refresh = FALSE</code> for the previous behaviour, or <code>download = "never"</code> for a fully offline map. Supplied geometries and explicit refreshes are unchanged.</li>
+<li>Inspect local files with <code><a href="../reference/dsir_map_cache.html">dsir_map_cache()</a></code>, validate a live WHO response without changing the cache with <code><a href="../reference/dsir_map_status.html">dsir_map_status()</a></code>, or replace selected records with <code><a href="../reference/dsir_map_update.html">dsir_map_update()</a></code>. Polygon and point caches stay separate.</li>
+</ul>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.20.0" id="dsir-0200-2026-12-12">DSIR 0.20.0 (2026-12-12)<a class="anchor" aria-label="anchor" href="#dsir-0200-2026-12-12"></a>
 </h2>

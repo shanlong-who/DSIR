@@ -26,7 +26,7 @@ Documentation: <https://shanlong-who.github.io/DSIR/>
 ## Installation
 
 Choose one installation. For the examples below use [GitHub
-0.20.0](https://github.com/shanlong-who/DSIR).
+0.21.0](https://github.com/shanlong-who/DSIR).
 
 ``` r
 
@@ -339,6 +339,23 @@ polygons can be large. No boundary files are bundled with DSIR. Use
 `cache_dir` for a project-specific cache and `refresh = TRUE` for an
 explicit refresh. Failed or invalid downloads do not replace an existing
 valid country cache.
+
+From 0.21.0, `download = "allow"` also checks WHO ADM0 for edits when
+you draw a map. With a complete, current cache the next check is due
+after seven days. The edit timestamp covers the whole layer. Old records
+without a timestamp may need one download. Set `auto_refresh = FALSE` to
+reuse valid files without checking for edits, or `download = "never"`
+for offline use. Explicit refreshes and user-supplied geometry keep
+their previous behaviour.
+
+Use
+[`dsir_map_cache()`](https://shanlong-who.github.io/DSIR/reference/dsir_map_cache.md)
+for an offline inventory. Use `dsir_map_status("PHL")` for a live
+polygon check without saving. Use `dsir_map_update("PHL")` to download
+and save a validated replacement. Each online call requests the actual
+data, so choose one when working with large polygons. Check the returned
+`status`, `issue` and `message` per country. Add `type = "point"` to
+check or update the separate centre coordinates.
 
 WHO source terms require use without modification. The function does not
 repair, simplify or combine source geometries. The service returned

@@ -171,14 +171,15 @@ by WHO.
 
 Package updates
 
-## New in DSIR 0.20.0
+## New in DSIR 0.21.0
 
-Compare sources, retry failed downloads and inspect usable years.
+Inspect local maps, check WHO boundaries and update selected countries.
 
-Look up 245 countries and areas with who_areas.
+Allowing downloads now enables a check for edits every seven days when
+drawing maps.
 
-[Explore GHO directories
-→](https://shanlong-who.github.io/DSIR/articles/ghe-xmart.md)
+[Manage map updates
+→](https://shanlong-who.github.io/DSIR/articles/visualizing-indicators.md)
 
 The person behind the project
 
@@ -198,7 +199,7 @@ Start with the package
 
 Choose one version. Use GitHub for the examples on this page.
 
-**GitHub · 0.20.0**
+**GitHub · 0.21.0**
 
 ``` r
 

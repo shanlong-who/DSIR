@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.21.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>DSIR 入门与函数指南</h1>
             
       
-      <small class="dont-index">来源： <a href="https://github.com/shanlong-who/DSIR/blob/v0.20.0/vignettes/function-guide.Rmd" class="external-link"><code>vignettes/function-guide.Rmd</code></a></small>
+      <small class="dont-index">来源： <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/function-guide.Rmd" class="external-link"><code>vignettes/function-guide.Rmd</code></a></small>
       <div class="d-none name"><code>function-guide.Rmd</code></div>
     </div>
 
@@ -189,7 +189,7 @@ Plots（绘图）窗口。</p>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">mcv2</span>, type <span class="op">=</span> <span class="st">"trend"</span>, label_last <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p>想查函数的完整用法，可以在控制台输入 <code><a href="../reference/gho_data.html">?gho_data</a></code>。如果 R
 提示找不到 DSIR 的函数，先运行 <code><a href="https://github.com/shanlong-who/DSIR" class="external-link">library(DSIR)</a></code>，再用
-<code>packageVersion("DSIR")</code> 查看版本。下文以 0.20.0
+<code>packageVersion("DSIR")</code> 查看版本。下文以 0.21.0
 为例。要把多个国家和指标整理成报告，可接着读<a href="country-trend-matrix.html">国家趋势矩阵教程</a>。</p>
 </div>
 <div class="section level2">
@@ -518,40 +518,56 @@ Plots（绘图）窗口。</p>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/dsir_map.html">dsir_map()</a></code></td>
-<td>按同一年份绘制各国估计值。例如
-<code>dsir_map(mcv2, year = 2024, type = "point", download = "allow")</code>。绘制地图需要
-sf。安装 ggrepel 后可用 <code>repel = TRUE</code> 让标签错开；用
-<code>auto_refresh = TRUE</code> 可检查 WHO ADM0 是否更新。见<a href="visualizing-indicators.html">地图例子</a>。</td>
+<td>用 sf 绘制同一年的各国指标。例如
+<code>dsir_map(mcv2, year = 2024, type = "point", download = "allow")</code>。允许下载时，默认在画图时每隔七天检查一次更新。用
+<code>auto_refresh = FALSE</code> 关闭检查，或用
+<code>download = "never"</code> 完全离线绘图。见<a href="visualizing-indicators.html">地图示例</a>。</td>
 </tr>
 <tr class="odd">
+<td><code><a href="../reference/dsir_map_cache.html">dsir_map_cache()</a></code></td>
+<td>离线检查本地地图文件。用 <code>dsir_map_cache("PHL")</code>
+查看菲律宾的边界和中心坐标。校验通过的文件仍可能过时。</td>
+</tr>
+<tr class="even">
+<td><code><a href="../reference/dsir_map_status.html">dsir_map_status()</a></code></td>
+<td>在线验证 WHO 数据，不改动缓存。用
+<code>dsir_map_status("PHL")</code> 检查菲律宾国界，或加上
+<code>type = "point"</code> 检查中心坐标。会下载实际数据。</td>
+</tr>
+<tr class="odd">
+<td><code><a href="../reference/dsir_map_update.html">dsir_map_update()</a></code></td>
+<td>只更新选定的地图文件，无需绘图。例如
+<code>dsir_map_update(c("PHL", "LAO"), type = "point")</code>。请逐个核对更新状态。更新失败的地区保留旧文件。</td>
+</tr>
+<tr class="even">
 <td><code><a href="../reference/theme_dsi.html">theme_dsi()</a></code></td>
 <td>给 ggplot 图加上 DSIR 样式。在绘图代码后写
 <code>+ theme_dsi(base_size = 12)</code>。</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code><a href="../reference/theme_dsi_facet.html">theme_dsi_facet()</a></code></td>
 <td>调整分面图的样式。在带多个面板的图后加
 <code>+ theme_dsi_facet()</code>，可用 <code>base_size</code>
 调整字体。</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code><a href="../reference/ggpie.html">ggpie()</a></code></td>
 <td>画饼图。已有脚本可以继续用
 <code>DSIR::ggpie(table, "category", "value")</code>，用
 <code>.label = FALSE</code> 可以关掉标签。新项目可以用 <a href="https://github.com/shanlong-who/ggforma" class="external-link">ggforma</a> 的
 <code>ggforma::ggpie(table, "category", "value")</code>，把后两个参数换成实际列名。</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code><a href="../reference/scale_dsi_col.html">scale_x_dsi_col()</a></code></td>
 <td>横向条形图的数值轴是 x 时，在图后加
 <code>+ scale_x_dsi_col()</code>，让条形贴着轴起画。</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code><a href="../reference/scale_dsi_col.html">scale_y_dsi_col()</a></code></td>
 <td>纵向柱状图的数值轴是 y 时，在图后加
 <code>+ scale_y_dsi_col()</code>，让柱子贴着轴起画。</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code><a href="../reference/dsi_flextable_defaults.html">dsi_flextable_defaults()</a></code></td>
 <td>为当前 R 会话中新建的 flextable 设置 DSIR 样式。建表前可运行
 <code>dsi_flextable_defaults(font_size = 11)</code>。</td>

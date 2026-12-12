@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.21.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Visualiser les indicateurs</h1>
             
       
-      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/v0.20.0/vignettes/visualizing-indicators.Rmd" class="external-link"><code>vignettes/visualizing-indicators.Rmd</code></a></small>
+      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/visualizing-indicators.Rmd" class="external-link"><code>vignettes/visualizing-indicators.Rmd</code></a></small>
       <div class="d-none name"><code>visualizing-indicators.Rmd</code></div>
     </div>
 
@@ -417,15 +417,27 @@ récente du SIG de l’OMS reste à vérifier.</p>
 <div class="section level2">
 <h2 id="vérifier-les-mises-à-jour-des-données-cartographiques">Vérifier les mises à jour des données cartographiques<a class="anchor" aria-label="anchor" href="#v%C3%A9rifier-les-mises-%C3%A0-jour-des-donn%C3%A9es-cartographiques"></a>
 </h2>
-<p>Ajoutez <code>auto_refresh = TRUE</code> et
-<code>download = "allow"</code> pour que DSIR vérifie la couche ADM0 de
-l’OMS lorsque vous appelez <code><a href="../reference/dsir_map.html">dsir_map()</a></code>. Si le cache est
-complet et à jour, le délai entre deux contrôles est de sept jours par
-défaut. Vous pouvez le modifier avec <code>update_interval</code>, en
-jours.</p>
+<p>Depuis la version 0.21.0, <code>download = "allow"</code> active la
+vérification des données ADM0 de l’OMS au moment du tracé. Pour un cache
+complet et à jour, le prochain contrôle a lieu au premier tracé après
+sept jours. Modifiez ce délai avec <code>update_interval</code>.
+Utilisez <code>auto_refresh = FALSE</code> pour désactiver ce contrôle,
+<code>refresh = TRUE</code> pour forcer un téléchargement et
+<code>download = "never"</code> pour travailler hors ligne. Les anciens
+fichiers sans horodatage peuvent nécessiter un nouveau
+téléchargement.</p>
+<p>Consultez le cache hors ligne. Pour vérifier une limite sans la
+conserver, utilisez <code><a href="../reference/dsir_map_status.html">dsir_map_status()</a></code>. Pour remplacer le
+fichier, utilisez directement <code><a href="../reference/dsir_map_update.html">dsir_map_update()</a></code>. Ces deux
+fonctions téléchargent les données demandées. Les centres sont conservés
+séparément des polygones.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">mcv2.map</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_map.html">dsir_map</a></span><span class="op">(</span><span class="va">mcv2</span>, year <span class="op">=</span> <span class="fl">2024</span>, type <span class="op">=</span> <span class="st">"point"</span>,</span>
-<span>                    auto_refresh <span class="op">=</span> <span class="cn">TRUE</span>, download <span class="op">=</span> <span class="st">"allow"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/dsir_map_cache.html">dsir_map_cache</a></span><span class="op">(</span><span class="st">"PHL"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/dsir_map_status.html">dsir_map_status</a></span><span class="op">(</span><span class="st">"PHL"</span><span class="op">)</span></span>
+<span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_map_update.html">dsir_map_update</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"point"</span><span class="op">)</span></span>
+<span><span class="va">result</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"iso3"</span>, <span class="st">"status"</span>, <span class="st">"issue"</span>, <span class="st">"message"</span><span class="op">)</span><span class="op">]</span></span>
+<span></span>
+<span><span class="va">mcv2.map</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_map.html">dsir_map</a></span><span class="op">(</span><span class="va">mcv2</span>, year <span class="op">=</span> <span class="fl">2024</span>, type <span class="op">=</span> <span class="st">"point"</span>, download <span class="op">=</span> <span class="st">"allow"</span><span class="op">)</span></span>
 <span><span class="va">mcv2.map</span></span>
 <span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">mcv2.map</span><span class="op">)</span><span class="op">$</span><span class="va">boundaries</span><span class="op">$</span><span class="va">sources</span></span></code></pre></div>
 <p>Si la couche a changé, DSIR télécharge les fichiers manquants ou

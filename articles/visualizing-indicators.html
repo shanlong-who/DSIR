@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.21.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Visualizing indicators</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.20.0/vignettes/visualizing-indicators.Rmd" class="external-link"><code>vignettes/visualizing-indicators.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/visualizing-indicators.Rmd" class="external-link"><code>vignettes/visualizing-indicators.Rmd</code></a></small>
       <div class="d-none name"><code>visualizing-indicators.Rmd</code></div>
     </div>
 
@@ -390,14 +390,23 @@ yet to be verified.</p>
 <div class="section level2">
 <h2 id="check-for-updates-to-the-map-data">Check for updates to the map data<a class="anchor" aria-label="anchor" href="#check-for-updates-to-the-map-data"></a>
 </h2>
-<p>Add <code>auto_refresh = TRUE</code> and
-<code>download = "allow"</code> to let DSIR check the WHO ADM0 layer
-when you call <code><a href="../reference/dsir_map.html">dsir_map()</a></code>. The default interval for a
-complete, up-to-date cache is seven days. You can change it with
-<code>update_interval</code>, in days.</p>
+<p>From 0.21.0, <code>download = "allow"</code> checks WHO ADM0 for
+edits when you draw a map. For a complete, current cache, the next check
+occurs on the first call after seven days. Change the interval in days
+with <code>update_interval</code>. Use <code>auto_refresh = FALSE</code>
+to skip edit checks, <code>refresh = TRUE</code> to force a download, or
+<code>download = "never"</code> for offline use. Older cached records
+without a layer timestamp may need one download.</p>
+<p>Inspect the cache offline. To test a polygon without saving, run the
+status check. To replace a record, run the update directly. Both online
+commands download the requested data. Point records are independent.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">mcv2.map</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_map.html">dsir_map</a></span><span class="op">(</span><span class="va">mcv2</span>, year <span class="op">=</span> <span class="fl">2024</span>, type <span class="op">=</span> <span class="st">"point"</span>,</span>
-<span>                    auto_refresh <span class="op">=</span> <span class="cn">TRUE</span>, download <span class="op">=</span> <span class="st">"allow"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/dsir_map_cache.html">dsir_map_cache</a></span><span class="op">(</span><span class="st">"PHL"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/dsir_map_status.html">dsir_map_status</a></span><span class="op">(</span><span class="st">"PHL"</span><span class="op">)</span></span>
+<span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_map_update.html">dsir_map_update</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"point"</span><span class="op">)</span></span>
+<span><span class="va">result</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"iso3"</span>, <span class="st">"status"</span>, <span class="st">"issue"</span>, <span class="st">"message"</span><span class="op">)</span><span class="op">]</span></span>
+<span></span>
+<span><span class="va">mcv2.map</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_map.html">dsir_map</a></span><span class="op">(</span><span class="va">mcv2</span>, year <span class="op">=</span> <span class="fl">2024</span>, type <span class="op">=</span> <span class="st">"point"</span>, download <span class="op">=</span> <span class="st">"allow"</span><span class="op">)</span></span>
 <span><span class="va">mcv2.map</span></span>
 <span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">mcv2.map</span><span class="op">)</span><span class="op">$</span><span class="va">boundaries</span><span class="op">$</span><span class="va">sources</span></span></code></pre></div>
 <p>When the layer changes, DSIR downloads any missing or outdated

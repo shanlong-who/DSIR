@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.21.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Premiers pas et guide des fonctions DSIR</h1>
             
       
-      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/v0.20.0/vignettes/function-guide.Rmd" class="external-link"><code>vignettes/function-guide.Rmd</code></a></small>
+      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/function-guide.Rmd" class="external-link"><code>vignettes/function-guide.Rmd</code></a></small>
       <div class="d-none name"><code>function-guide.Rmd</code></div>
     </div>
 
@@ -198,7 +198,7 @@ définissent les années à télécharger.</li>
 complète. Si R ne trouve pas une fonction DSIR, lancez
 <code><a href="https://github.com/shanlong-who/DSIR" class="external-link">library(DSIR)</a></code> et vérifiez la version avec
 <code>packageVersion("DSIR")</code>. Les exemples utilisent la version
-0.20.0. Pour préparer un rapport, consultez le <a href="country-trend-matrix.html">tutoriel sur la matrice des tendances
+0.21.0. Pour préparer un rapport, consultez le <a href="country-trend-matrix.html">tutoriel sur la matrice des tendances
 par pays</a>.</p>
 </div>
 <div class="section level2">
@@ -560,24 +560,45 @@ point de chaque série.</td>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/dsir_map.html">dsir_map()</a></code></td>
-<td>Cartographie une estimation par pays pour une année commune. Essayez
+<td>Cartographiez une estimation par pays pour une même année avec sf.
+Essayez
 <code>dsir_map(mcv2, year = 2024, type = "point", download = "allow")</code>.
-Les cartes nécessitent sf. Ajoutez <code>repel = TRUE</code> pour
-espacer les étiquettes avec ggrepel, ou <code>auto_refresh = TRUE</code>
-pour vérifier les mises à jour de la couche ADM0 de l’OMS. Voir l’<a href="visualizing-indicators.html">exemple de carte</a>.</td>
+Les mises à jour sont vérifiées tous les sept jours lors du tracé.
+Utilisez <code>auto_refresh = FALSE</code> pour désactiver ce contrôle
+ou <code>download = "never"</code> pour travailler hors ligne. Voir l’<a href="visualizing-indicators.html">exemple</a>.</td>
 </tr>
 <tr class="odd">
+<td><code><a href="../reference/dsir_map_cache.html">dsir_map_cache()</a></code></td>
+<td>Consultez les fichiers locaux hors ligne. Utilisez
+<code>dsir_map_cache("PHL")</code> pour les limites et le centre des
+Philippines. Un fichier valide peut être obsolète.</td>
+</tr>
+<tr class="even">
+<td><code><a href="../reference/dsir_map_status.html">dsir_map_status()</a></code></td>
+<td>Vérifiez les données de l’OMS sans modifier le cache. Utilisez
+<code>dsir_map_status("PHL")</code> pour les limites ou ajoutez
+<code>type = "point"</code> pour le centre. La vérification télécharge
+les données réelles.</td>
+</tr>
+<tr class="odd">
+<td><code><a href="../reference/dsir_map_update.html">dsir_map_update()</a></code></td>
+<td>Téléchargez uniquement les fichiers choisis sans tracer de carte.
+Essayez <code>dsir_map_update(c("PHL", "LAO"), type = "point")</code>.
+Vérifiez chaque résultat. En cas d’échec, le fichier précédent est
+conservé.</td>
+</tr>
+<tr class="even">
 <td><code><a href="../reference/theme_dsi.html">theme_dsi()</a></code></td>
 <td>Applique le style DSIR à un graphique ggplot. Ajoutez
 <code>+ theme_dsi(base_size = 12)</code>.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code><a href="../reference/theme_dsi_facet.html">theme_dsi_facet()</a></code></td>
 <td>Applique le style aux graphiques composés de panneaux. Ajoutez
 <code>+ theme_dsi_facet()</code> et utilisez <code>base_size</code> pour
 régler le texte.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code><a href="../reference/ggpie.html">ggpie()</a></code></td>
 <td>Crée un diagramme circulaire. Les scripts existants peuvent
 continuer à utiliser
@@ -586,17 +607,17 @@ continuer à utiliser
 projet, essayez <code>ggforma::ggpie(table, "category", "value")</code>
 du package <a href="https://github.com/shanlong-who/ggforma" class="external-link">ggforma</a>.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code><a href="../reference/scale_dsi_col.html">scale_x_dsi_col()</a></code></td>
 <td>Aligne les barres horizontales sur l’axe lorsque x est numérique.
 Ajoutez <code>+ scale_x_dsi_col()</code>.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code><a href="../reference/scale_dsi_col.html">scale_y_dsi_col()</a></code></td>
 <td>Aligne les colonnes verticales sur l’axe lorsque y est numérique.
 Ajoutez <code>+ scale_y_dsi_col()</code>.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code><a href="../reference/dsi_flextable_defaults.html">dsi_flextable_defaults()</a></code></td>
 <td>Définit le style DSIR pour les nouveaux tableaux flextable de la
 session. Lancez <code>dsi_flextable_defaults(font_size = 11)</code>

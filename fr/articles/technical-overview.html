@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.21.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Présentation technique</h1>
             
       
-      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/v0.20.0/vignettes/technical-overview.Rmd" class="external-link"><code>vignettes/technical-overview.Rmd</code></a></small>
+      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/technical-overview.Rmd" class="external-link"><code>vignettes/technical-overview.Rmd</code></a></small>
       <div class="d-none name"><code>technical-overview.Rmd</code></div>
     </div>
 
@@ -193,8 +193,11 @@ disponibles auprès de la source.</p>
 <div class="section level2">
 <h2 id="cartographie">Cartographie<a class="anchor" aria-label="anchor" href="#cartographie"></a>
 </h2>
-<p>Installez sf, retenez une observation par territoire pour la même
-année et choisissez si les limites peuvent être téléchargées.</p>
+<p>Installez sf et gardez une observation par territoire pour une même
+année. Avec download = “allow”, le tracé déclenche un contrôle tous les
+sept jours. Consultez le cache avec dsir_map_cache(). Vérifiez les
+limites des Philippines en ligne avec dsir_map_status(“PHL”). Pour les
+enregistrer, lancez directement dsir_map_update(“PHL”).</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>

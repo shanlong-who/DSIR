@@ -41,7 +41,7 @@ outside the package. Return a standard ggplot.">
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.21.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -87,7 +87,7 @@ outside the package. Return a standard ggplot.">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Map an Indicator with Recorded or User-Supplied Boundaries</h1>
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.20.0/R/dsir_map.R" class="external-link"><code>R/dsir_map.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/R/dsir_map.R" class="external-link"><code>R/dsir_map.R</code></a></small>
       <div class="d-none name"><code>dsir_map.Rd</code></div>
     </div>
 
@@ -115,7 +115,7 @@ outside the package. Return a standard ggplot.</p>
 <span>  crs <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"polygon"</span>, <span class="st">"point"</span><span class="op">)</span>,</span>
 <span>  repel <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  auto_refresh <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  auto_refresh <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  update_interval <span class="op">=</span> <span class="fl">7</span>,</span>
 <span>  label_digits <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -217,15 +217,17 @@ some labels.</p></dd>
 
 <dt id="arg-auto-refresh">auto_refresh<a class="anchor" aria-label="anchor" href="#arg-auto-refresh"></a>
 </dt>
-<dd><p>Logical, default <code>FALSE</code>. With <code>download = "allow"</code>,
-check the WHO ADM0 layer for data edits when drawing a map. Requires
-downloaded WHO data and cannot be combined with <code>refresh = TRUE</code>.</p></dd>
+<dd><p>Check the WHO ADM0 layer for data edits when drawing
+a map. The default <code>NULL</code> enables checks with <code>download = "allow"</code> unless
+geometry is supplied or <code>refresh = TRUE</code>. Set <code>FALSE</code> to reuse valid
+files without checking for edits. Explicit <code>TRUE</code> requires permission,
+WHO data and <code>refresh = FALSE</code>.</p></dd>
 
 
 <dt id="arg-update-interval">update_interval<a class="anchor" aria-label="anchor" href="#arg-update-interval"></a>
 </dt>
 <dd><p>Positive number of days between checks of a complete,
-up-to-date cache, default 7. Applies only when <code>auto_refresh = TRUE</code>.</p></dd>
+up-to-date cache, default 7. Applies only when automatic checks are enabled.</p></dd>
 
 
 <dt id="arg-label-digits">label_digits<a class="anchor" aria-label="anchor" href="#arg-label-digits"></a>
@@ -296,11 +298,13 @@ your output. Permission to download does not certify geometry completeness.</p>
 checks the returned country, coordinate system and geometry before caching.
 Each cache records its endpoint, query, retrieval time, item modification
 time, source terms and download checksum. Item modification time is not an
-official boundary reference date. By default, a cache hit preserves the
-retrieval time and makes no network calls. Cached countries may have
+official boundary reference date. A cache hit preserves the retrieval
+time. Use <code>download = "never"</code> for offline use. Cached countries may have
 different retrieval dates; inspect the boundary records when a common
 snapshot is required.</p>
-<p>With <code>auto_refresh = TRUE</code>, DSIR checks when you call <code>dsir_map()</code> and saves
+<p>Use <code><a href="dsir_map_cache.html">dsir_map_cache()</a></code> to inspect local files, <code><a href="dsir_map_status.html">dsir_map_status()</a></code> to
+test the live service and <code><a href="dsir_map_update.html">dsir_map_update()</a></code> to refresh without plotting.
+When enabled, DSIR checks when you call <code>dsir_map()</code> and saves
 the last successful check in <code>cache_dir</code>. It compares the layer's data edit timestamp
 with the timestamp recorded for each requested country. The WHO layer
 provides this signal for the whole layer. On the first automatic refresh,

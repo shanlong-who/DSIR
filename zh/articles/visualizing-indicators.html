@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.21.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>卫生指标可视化</h1>
             
       
-      <small class="dont-index">来源： <a href="https://github.com/shanlong-who/DSIR/blob/v0.20.0/vignettes/visualizing-indicators.Rmd" class="external-link"><code>vignettes/visualizing-indicators.Rmd</code></a></small>
+      <small class="dont-index">来源： <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/visualizing-indicators.Rmd" class="external-link"><code>vignettes/visualizing-indicators.Rmd</code></a></small>
       <div class="d-none name"><code>visualizing-indicators.Rmd</code></div>
     </div>
 
@@ -373,14 +373,23 @@ WHO GIS 最新版本未经核实。</p>
 <div class="section level2">
 <h2 id="检查地图数据有没有更新">检查地图数据有没有更新<a class="anchor" aria-label="anchor" href="#%E6%A3%80%E6%9F%A5%E5%9C%B0%E5%9B%BE%E6%95%B0%E6%8D%AE%E6%9C%89%E6%B2%A1%E6%9C%89%E6%9B%B4%E6%96%B0"></a>
 </h2>
-<p>加上 <code>auto_refresh = TRUE</code> 和
-<code>download = "allow"</code>，调用 <code><a href="../reference/dsir_map.html">dsir_map()</a></code>
-时就可以检查 WHO ADM0。已有缓存完整且为已知的最新记录时，默认每隔 7
-天，等你下次画图再查。用 <code>update_interval</code>
-可以改间隔，单位是天。</p>
+<p>从 0.21.0 起，设置 <code>download = "allow"</code> 后，绘图时默认检查
+WHO ADM0 的更新。缓存完整且已知是最新时，满 7 天后下次绘图才再查。可用
+<code>update_interval</code> 修改间隔天数。设置
+<code>auto_refresh = FALSE</code>
+可关闭检查，<code>refresh = TRUE</code>
+强制下载，<code>download = "never"</code>
+仅使用本地数据。没有图层时间戳的旧记录可能需要重新下载一次。</p>
+<p>先离线查看缓存。只想验证国界时用
+<code><a href="../reference/dsir_map_status.html">dsir_map_status()</a></code>，它不会保存文件。要替换缓存可直接用
+<code><a href="../reference/dsir_map_update.html">dsir_map_update()</a></code>。两者都会联网请求实际数据。中心坐标与边界分开保存。</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">mcv2.map</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_map.html">dsir_map</a></span><span class="op">(</span><span class="va">mcv2</span>, year <span class="op">=</span> <span class="fl">2024</span>, type <span class="op">=</span> <span class="st">"point"</span>,</span>
-<span>                    auto_refresh <span class="op">=</span> <span class="cn">TRUE</span>, download <span class="op">=</span> <span class="st">"allow"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/dsir_map_cache.html">dsir_map_cache</a></span><span class="op">(</span><span class="st">"PHL"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/dsir_map_status.html">dsir_map_status</a></span><span class="op">(</span><span class="st">"PHL"</span><span class="op">)</span></span>
+<span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_map_update.html">dsir_map_update</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"point"</span><span class="op">)</span></span>
+<span><span class="va">result</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"iso3"</span>, <span class="st">"status"</span>, <span class="st">"issue"</span>, <span class="st">"message"</span><span class="op">)</span><span class="op">]</span></span>
+<span></span>
+<span><span class="va">mcv2.map</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_map.html">dsir_map</a></span><span class="op">(</span><span class="va">mcv2</span>, year <span class="op">=</span> <span class="fl">2024</span>, type <span class="op">=</span> <span class="st">"point"</span>, download <span class="op">=</span> <span class="st">"allow"</span><span class="op">)</span></span>
 <span><span class="va">mcv2.map</span></span>
 <span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">mcv2.map</span><span class="op">)</span><span class="op">$</span><span class="va">boundaries</span><span class="op">$</span><span class="va">sources</span></span></code></pre></div>
 <p>发现图层更新后，DSIR

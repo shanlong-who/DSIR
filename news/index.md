@@ -1,5 +1,20 @@
 # Changelog
 
+## DSIR 0.21.0 (2026-12-12)
+
+- `dsir_map(download = "allow")` now checks WHO ADM0 for edits by
+  default when a map is drawn. Complete, current caches are checked
+  every seven days. Use `auto_refresh = FALSE` for the previous
+  behaviour, or `download = "never"` for a fully offline map. Supplied
+  geometries and explicit refreshes are unchanged.
+- Inspect local files with
+  [`dsir_map_cache()`](https://shanlong-who.github.io/DSIR/reference/dsir_map_cache.md),
+  validate a live WHO response without changing the cache with
+  [`dsir_map_status()`](https://shanlong-who.github.io/DSIR/reference/dsir_map_status.md),
+  or replace selected records with
+  [`dsir_map_update()`](https://shanlong-who.github.io/DSIR/reference/dsir_map_update.md).
+  Polygon and point caches stay separate.
+
 ## DSIR 0.20.0 (2026-12-12)
 
 - Use `who_areas` to resolve 245 active WHO geography codes, including

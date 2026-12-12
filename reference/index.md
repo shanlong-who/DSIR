@@ -134,6 +134,12 @@ WHO ADM0 boundaries.
 
 - [`dsir_map()`](https://shanlong-who.github.io/DSIR/reference/dsir_map.md)
   : Map an Indicator with Recorded or User-Supplied Boundaries
+- [`dsir_map_cache()`](https://shanlong-who.github.io/DSIR/reference/dsir_map_cache.md)
+  : Inspect the Local WHO Map Cache
+- [`dsir_map_status()`](https://shanlong-who.github.io/DSIR/reference/dsir_map_status.md)
+  : Check Live WHO Map Data Without Changing the Cache
+- [`dsir_map_update()`](https://shanlong-who.github.io/DSIR/reference/dsir_map_update.md)
+  : Refresh Selected WHO Map Files Without Plotting
 
 ## Visual themes
 
