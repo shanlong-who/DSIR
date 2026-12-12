@@ -17,15 +17,19 @@
 <meta property="og:title" content="Convert UN M49 Numeric Codes to ISO3 Codes — m49_to_iso3">
 <meta name="description" content="Maps UN M49 numeric area codes to ISO 3166-1 alpha-3 country codes
 using the who_countries dataset shipped with DSIR. Counterpart
-to iso3_to_m49() and used internally by sdg_clean() to populate
-the iso3 column on SDG output.">
+to iso3_to_m49(). For broader area coverage, sdg_clean() uses
+who_areas to populate the iso3 column.">
 <meta property="og:description" content="Maps UN M49 numeric area codes to ISO 3166-1 alpha-3 country codes
 using the who_countries dataset shipped with DSIR. Counterpart
-to iso3_to_m49() and used internally by sdg_clean() to populate
-the iso3 column on SDG output.">
+to iso3_to_m49(). For broader area coverage, sdg_clean() uses
+who_areas to populate the iso3 column.">
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/logo.png">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/reference/m49_to_iso3.html">
+<link rel="alternate" hreflang="en" href="https://shanlong-who.github.io/DSIR/reference/m49_to_iso3.html">
+<link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/reference/m49_to_iso3.html">
+<link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/reference/m49_to_iso3.html">
+<link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/reference/m49_to_iso3.html">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -35,7 +39,7 @@ the iso3 column on SDG output.">
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -64,8 +68,8 @@ the iso3 column on SDG output.">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-language" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Language</button>
   <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdown-language">
 <li><a class="dropdown-item" href="m49_to_iso3.html" lang="en" hreflang="en" aria-current="true">English</a></li>
-    <li><a class="dropdown-item" href="../zh/articles/index.html" lang="zh-CN" hreflang="zh-CN">简体中文 · 教程</a></li>
-    <li><a class="dropdown-item" href="../fr/articles/index.html" lang="fr" hreflang="fr">Français · Tutoriels</a></li>
+    <li><a class="dropdown-item" href="../zh/reference/m49_to_iso3.html" lang="zh-CN" hreflang="zh-CN">简体中文</a></li>
+    <li><a class="dropdown-item" href="../fr/reference/m49_to_iso3.html" lang="fr" hreflang="fr">Français</a></li>
   </ul>
 </li>
 <li class="nav-item"><form class="form-inline" role="search">
@@ -81,15 +85,15 @@ the iso3 column on SDG output.">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Convert UN M49 Numeric Codes to ISO3 Codes</h1>
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.18.0/R/m49_to_iso3.R" class="external-link"><code>R/m49_to_iso3.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/R/m49_to_iso3.R" class="external-link"><code>R/m49_to_iso3.R</code></a></small>
       <div class="d-none name"><code>m49_to_iso3.Rd</code></div>
     </div>
 
     <div class="ref-description section level2">
     <p>Maps UN M49 numeric area codes to ISO 3166-1 alpha-3 country codes
 using the <code><a href="who_countries.html">who_countries</a></code> dataset shipped with DSIR. Counterpart
-to <code><a href="iso3_to_m49.html">iso3_to_m49()</a></code> and used internally by <code><a href="sdg_clean.html">sdg_clean()</a></code> to populate
-the <code>iso3</code> column on SDG output.</p>
+to <code><a href="iso3_to_m49.html">iso3_to_m49()</a></code>. For broader area coverage, <code><a href="sdg_clean.html">sdg_clean()</a></code> uses
+<a href="who_areas.html">who_areas</a> to populate the <code>iso3</code> column.</p>
     </div>
 
     <div class="section level2">

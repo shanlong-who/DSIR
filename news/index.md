@@ -1,5 +1,36 @@
 # Changelog
 
+## DSIR 0.20.0 (2026-12-12)
+
+- Use `who_areas` to resolve 245 active WHO geography codes, including
+  all 38 Western Pacific countries and areas. Member-only lookups retain
+  their scope.
+- Inspect usable years, country-year multiplicity, response categories
+  and available breakdowns with
+  [`dsir_profile()`](https://shanlong-who.github.io/DSIR/reference/dsir_profile.md).
+  Plot diagnostics now show available codes and suggest how to select
+  observed totals.
+
+## DSIR 0.19.0 (2026-12-12)
+
+- Inspect an exact GHO code across providers with
+  [`gho_info()`](https://shanlong-who.github.io/DSIR/reference/gho_info.md).
+  Add area coverage or request observed dimensions and values
+  explicitly.
+- Use
+  [`gho_download()`](https://shanlong-who.github.io/DSIR/reference/gho_download.md)
+  for a code vector or an indicator inventory. Inspect each outcome,
+  retain individual data objects and retry failed requests.
+
+## DSIR 0.18.1 (2026-12-12)
+
+- Read factor labels for GHO and SDG years, bounds and numeric fields.
+- Match M49 requests and GHO area records in country-year coverage
+  checks.
+- Wrap long chart labels, identify single-country trends and accept
+  custom `title`, `subtitle`, `ylab` and `caption` in
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html).
+
 ## DSIR 0.18.0 (2026-12-11)
 
 - Search both GHO directories with `gho_indicators(backend = "both")`.

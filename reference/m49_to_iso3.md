@@ -4,10 +4,12 @@ Maps UN M49 numeric area codes to ISO 3166-1 alpha-3 country codes using
 the
 [`who_countries`](https://shanlong-who.github.io/DSIR/reference/who_countries.md)
 dataset shipped with DSIR. Counterpart to
-[`iso3_to_m49()`](https://shanlong-who.github.io/DSIR/reference/iso3_to_m49.md)
-and used internally by
+[`iso3_to_m49()`](https://shanlong-who.github.io/DSIR/reference/iso3_to_m49.md).
+For broader area coverage,
 [`sdg_clean()`](https://shanlong-who.github.io/DSIR/reference/sdg_clean.md)
-to populate the `iso3` column on SDG output.
+uses
+[who_areas](https://shanlong-who.github.io/DSIR/reference/who_areas.md)
+to populate the `iso3` column.
 
 ## Usage
 

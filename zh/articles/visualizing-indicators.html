@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -40,8 +40,8 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li>
-<li class="nav-item"><a class="nav-link" href="../../articles/technical-overview.html" hreflang="en">技术概览（英文）</a></li>
-<li class="nav-item"><a class="nav-link" href="../../reference/index.html" hreflang="en">函数参考（英文）</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/technical-overview.html">技术概览</a></li>
+<li class="nav-item"><a class="nav-link" href="../reference/index.html">函数参考</a></li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown--" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">教程</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown--">
@@ -52,7 +52,7 @@
     <li><a class="dropdown-item" href="../articles/index.html">全部教程</a></li>
   </ul>
 </li>
-<li class="nav-item"><a class="nav-link" href="../../news/index.html" hreflang="en">更新记录（英文）</a></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">更新记录</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item dropdown">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>卫生指标可视化</h1>
             
       
-      <small class="dont-index">来源： <a href="https://github.com/shanlong-who/DSIR/blob/v0.18.0/vignettes/visualizing-indicators.Rmd" class="external-link"><code>vignettes/visualizing-indicators.Rmd</code></a></small>
+      <small class="dont-index">来源： <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/visualizing-indicators.Rmd" class="external-link"><code>vignettes/visualizing-indicators.Rmd</code></a></small>
       <div class="d-none name"><code>visualizing-indicators.Rmd</code></div>
     </div>
 
@@ -92,12 +92,12 @@
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span></code></pre></div>
-<p><code><a href="../../reference/gho_clean.html" hreflang="en">gho_clean()</a></code>、<code><a href="../../reference/sdg_clean.html" hreflang="en">sdg_clean()</a></code> 和
-<code><a href="../../reference/ghe_clean.html" hreflang="en">ghe_clean()</a></code> 默认返回 <code>dsir_data</code>
+<p><code><a href="../reference/gho_clean.html">gho_clean()</a></code>、<code><a href="../reference/sdg_clean.html">sdg_clean()</a></code> 和
+<code><a href="../reference/ghe_clean.html">ghe_clean()</a></code> 默认返回 <code>dsir_data</code>
 tibble，保留相同的 15 列核心结构。使用 <code>output = "tibble"</code>
 可返回普通 tibble。少量 <code>ggplot2</code>
 示例即可覆盖常见的卫生指标图形。本教程介绍带区间的趋势图、性别或年龄分层图、森林图式的国家比较、哑铃图，以及使用
-<code><a href="../../reference/aarr.html" hreflang="en">aarr()</a></code> 跟踪进展。</p>
+<code><a href="../reference/aarr.html">aarr()</a></code> 跟踪进展。</p>
 <p>试验性的 <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>
 方法支持带数据检查的年度趋势图和同年国家比较图。其余分析和自定义图形仍可使用下文的
 <code>ggplot2</code>
@@ -108,7 +108,7 @@ tibble，保留相同的 15 列核心结构。使用 <code>output = "tibble"</co
 </h2>
 <p>下列图形使用清洗后的数据结构。实际工作可从 API 获取数据：</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ncd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/gho_data.html" hreflang="en">gho_data</a></span><span class="op">(</span><span class="st">"NCDMORT3070"</span>, spatial_type <span class="op">=</span> <span class="st">"country"</span>,</span>
+<code class="sourceCode R"><span><span class="va">ncd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"NCDMORT3070"</span>, spatial_type <span class="op">=</span> <span class="st">"country"</span>,</span>
 <span>                area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"VNM"</span>, <span class="st">"KHM"</span>, <span class="st">"MNG"</span>, <span class="st">"FJI"</span>, <span class="st">"LAO"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p>为支持离线构建并保证可复现性，本文生成同样结构的模拟数据：六个西太平洋区域国家在
 2000–2023 年的非传染性疾病（NCD）过早死亡示例指标，<code>dim1</code>
@@ -181,7 +181,7 @@ tibble，保留相同的 15 列核心结构。使用 <code>output = "tibble"</co
 <code class="sourceCode R"><span><span class="va">data.plot</span> <span class="op">&lt;-</span> <span class="va">ncd</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">dim1</span> <span class="op">==</span> <span class="st">"SEX_BTSX"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>unit <span class="op">=</span> <span class="st">"percent"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="../../reference/as_dsir_data.html" hreflang="en">as_dsir_data</a></span><span class="op">(</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="../reference/as_dsir_data.html">as_dsir_data</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">data.plot</span>, country <span class="op">=</span> <span class="st">"PHL"</span>, interval <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p><img src="visualizing-indicators_files/figure-html/s3-trend-1.png" class="r-plt" alt="" width="624" style="display: block; margin: auto;"></p>
@@ -212,7 +212,7 @@ ggplot。原始数据提供的上下界显示为区间，不假定置信水平�
 <h2 id="带区间的趋势线">带区间的趋势线<a class="anchor" aria-label="anchor" href="#%E5%B8%A6%E5%8C%BA%E9%97%B4%E7%9A%84%E8%B6%8B%E5%8A%BF%E7%BA%BF"></a>
 </h2>
 <p><code>low</code> 和 <code>high</code> 可直接映射到
-<code><a href="https://ggplot2.tidyverse.org/reference/geom_ribbon.html" class="external-link">geom_ribbon()</a></code>。绘图前先筛选一个人群分层，这里使用男女合计（<code>dim1 == "SEX_BTSX"</code>）。<code><a href="../../reference/theme_dsi_facet.html" hreflang="en">theme_dsi_facet()</a></code>
+<code><a href="https://ggplot2.tidyverse.org/reference/geom_ribbon.html" class="external-link">geom_ribbon()</a></code>。绘图前先筛选一个人群分层，这里使用男女合计（<code>dim1 == "SEX_BTSX"</code>）。<code><a href="../reference/theme_dsi_facet.html">theme_dsi_facet()</a></code>
 是适用于分面图的主题。</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ncd</span> <span class="op">|&gt;</span></span>
@@ -227,7 +227,7 @@ ggplot。原始数据提供的上下界显示为区间，不假定置信水平�
 <span>    x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="st">"%"</span>,</span>
 <span>    caption  <span class="op">=</span> <span class="st">"Simulated data for illustration."</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="../../reference/theme_dsi_facet.html" hreflang="en">theme_dsi_facet</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span>  <span class="fu"><a href="../reference/theme_dsi_facet.html">theme_dsi_facet</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="visualizing-indicators_files/figure-html/ribbon-1.png" class="r-plt" alt="" width="624" style="display: block; margin: auto;"></p>
 <p>模拟区间用于演示绘图方式；用于真实分析时，应核对数据源对不确定性区间的定义。</p>
 </div>
@@ -254,7 +254,7 @@ xMart 命名维度时，应按实际字段调整。</p>
 <span>    x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="st">"%"</span>, color <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>    caption  <span class="op">=</span> <span class="st">"Simulated data for illustration."</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="../../reference/theme_dsi_facet.html" hreflang="en">theme_dsi_facet</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span>  <span class="fu"><a href="../reference/theme_dsi_facet.html">theme_dsi_facet</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="visualizing-indicators_files/figure-html/dim-breakdown-1.png" class="r-plt" alt="" width="624" style="display: block; margin: auto;"></p>
 </div>
 <div class="section level2">
@@ -275,7 +275,7 @@ xMart 命名维度时，应按实际字段调整。</p>
 <span>    x <span class="op">=</span> <span class="st">"%"</span>, y <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>    caption <span class="op">=</span> <span class="st">"Point estimate and 95% interval. Simulated data."</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="../../reference/theme_dsi.html" hreflang="en">theme_dsi</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span>  <span class="fu"><a href="../reference/theme_dsi.html">theme_dsi</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="visualizing-indicators_files/figure-html/forest-1.png" class="r-plt" alt="" width="624" style="display: block; margin: auto;"></p>
 </div>
 <div class="section level2">
@@ -311,20 +311,20 @@ Okabe–Ito 配色。</p>
 <span>    x <span class="op">=</span> <span class="st">"%"</span>, y <span class="op">=</span> <span class="cn">NULL</span>, color <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>    caption <span class="op">=</span> <span class="st">"Grey dot = 2000, colored dot = 2023. Simulated data."</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="../../reference/theme_dsi.html" hreflang="en">theme_dsi</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span>  <span class="fu"><a href="../reference/theme_dsi.html">theme_dsi</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="visualizing-indicators_files/figure-html/dumbbell-1.png" class="r-plt" alt="" width="624" style="display: block; margin: auto;"></p>
 </div>
 <div class="section level2">
 <h2 id="使用-aarr-跟踪进展">使用 aarr() 跟踪进展<a class="anchor" aria-label="anchor" href="#%E4%BD%BF%E7%94%A8-aarr-%E8%B7%9F%E8%B8%AA%E8%BF%9B%E5%B1%95"></a>
 </h2>
-<p><code><a href="../../reference/aarr.html" hreflang="en">aarr()</a></code> 计算平均年度下降率（AARR），是 WHO 和 UNICEF
+<p><code><a href="../reference/aarr.html">aarr()</a></code> 计算平均年度下降率（AARR），是 WHO 和 UNICEF
 常用的进展度量。可在清洗后的数据上直接通过带 <code>.by</code> 的
 <code><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise()</a></code>
 分组计算。请注意符号：<strong>正值表示指标下降</strong>。</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">progress</span> <span class="op">&lt;-</span> <span class="va">ncd</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">dim1</span> <span class="op">==</span> <span class="st">"SEX_BTSX"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>aarr <span class="op">=</span> <span class="fu"><a href="../../reference/aarr.html" hreflang="en">aarr</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">value_num</span><span class="op">)</span>, .by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">iso3</span>, <span class="va">location_name</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>aarr <span class="op">=</span> <span class="fu"><a href="../reference/aarr.html">aarr</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">value_num</span><span class="op">)</span>, .by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">iso3</span>, <span class="va">location_name</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">progress</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>aarr_pct <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fl">100</span> <span class="op">*</span> <span class="va">aarr</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -364,8 +364,8 @@ Okabe–Ito 配色。</p>
 sf，开启避让还需要安装 ggrepel。可以连接 WHO
 服务时，运行下面的代码。</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">mcv2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/gho_data.html" hreflang="en">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, spatial_type <span class="op">=</span> <span class="st">"country"</span>, area <span class="op">=</span> <span class="va">wpro_cty</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/dsir_map.html" hreflang="en">dsir_map</a></span><span class="op">(</span><span class="va">mcv2</span>, year <span class="op">=</span> <span class="fl">2024</span>, type <span class="op">=</span> <span class="st">"point"</span>, download <span class="op">=</span> <span class="st">"allow"</span>, repel <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">mcv2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, spatial_type <span class="op">=</span> <span class="st">"country"</span>, area <span class="op">=</span> <span class="va">wpro_cty</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/dsir_map.html">dsir_map</a></span><span class="op">(</span><span class="va">mcv2</span>, year <span class="op">=</span> <span class="fl">2024</span>, type <span class="op">=</span> <span class="st">"point"</span>, download <span class="op">=</span> <span class="st">"allow"</span>, repel <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p>点的位置来自 WHO ADM0
 图层的中心坐标。点图标签会显示国家或地区代码，有覆盖率数值时也会一并显示。地图会注明坐标获取日期，并说明
 WHO GIS 最新版本未经核实。</p>
@@ -374,15 +374,15 @@ WHO GIS 最新版本未经核实。</p>
 <h2 id="检查地图数据有没有更新">检查地图数据有没有更新<a class="anchor" aria-label="anchor" href="#%E6%A3%80%E6%9F%A5%E5%9C%B0%E5%9B%BE%E6%95%B0%E6%8D%AE%E6%9C%89%E6%B2%A1%E6%9C%89%E6%9B%B4%E6%96%B0"></a>
 </h2>
 <p>加上 <code>auto_refresh = TRUE</code> 和
-<code>download = "allow"</code>，调用 <code><a href="../../reference/dsir_map.html" hreflang="en">dsir_map()</a></code>
+<code>download = "allow"</code>，调用 <code><a href="../reference/dsir_map.html">dsir_map()</a></code>
 时就可以检查 WHO ADM0。已有缓存完整且为已知的最新记录时，默认每隔 7
 天，等你下次画图再查。用 <code>update_interval</code>
 可以改间隔，单位是天。</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">mcv2.map</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/dsir_map.html" hreflang="en">dsir_map</a></span><span class="op">(</span><span class="va">mcv2</span>, year <span class="op">=</span> <span class="fl">2024</span>, type <span class="op">=</span> <span class="st">"point"</span>,</span>
+<code class="sourceCode R"><span><span class="va">mcv2.map</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_map.html">dsir_map</a></span><span class="op">(</span><span class="va">mcv2</span>, year <span class="op">=</span> <span class="fl">2024</span>, type <span class="op">=</span> <span class="st">"point"</span>,</span>
 <span>                    auto_refresh <span class="op">=</span> <span class="cn">TRUE</span>, download <span class="op">=</span> <span class="st">"allow"</span><span class="op">)</span></span>
 <span><span class="va">mcv2.map</span></span>
-<span><span class="fu"><a href="../../reference/dsir_metadata.html" hreflang="en">dsir_metadata</a></span><span class="op">(</span><span class="va">mcv2.map</span><span class="op">)</span><span class="op">$</span><span class="va">boundaries</span><span class="op">$</span><span class="va">sources</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">mcv2.map</span><span class="op">)</span><span class="op">$</span><span class="va">boundaries</span><span class="op">$</span><span class="va">sources</span></span></code></pre></div>
 <p>发现图层更新后，DSIR
 只下载这张图需要的、缺失或已过期的记录，并在通过校验后保存。更新失败时，如果旧缓存足够画出完整地图，就发出警告并继续使用它。如果有地区缺少可用记录，就会报错。已知的图层编辑时间可以在
 <code>layer_data_edited_at</code> 里查看。</p>

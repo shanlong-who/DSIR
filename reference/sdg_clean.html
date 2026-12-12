@@ -28,6 +28,10 @@ directly with bind_indicators().">
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/logo.png">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/reference/sdg_clean.html">
+<link rel="alternate" hreflang="en" href="https://shanlong-who.github.io/DSIR/reference/sdg_clean.html">
+<link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/reference/sdg_clean.html">
+<link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/reference/sdg_clean.html">
+<link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/reference/sdg_clean.html">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -37,7 +41,7 @@ directly with bind_indicators().">
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -66,8 +70,8 @@ directly with bind_indicators().">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-language" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Language</button>
   <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdown-language">
 <li><a class="dropdown-item" href="sdg_clean.html" lang="en" hreflang="en" aria-current="true">English</a></li>
-    <li><a class="dropdown-item" href="../zh/articles/index.html" lang="zh-CN" hreflang="zh-CN">简体中文 · 教程</a></li>
-    <li><a class="dropdown-item" href="../fr/articles/index.html" lang="fr" hreflang="fr">Français · Tutoriels</a></li>
+    <li><a class="dropdown-item" href="../zh/reference/sdg_clean.html" lang="zh-CN" hreflang="zh-CN">简体中文</a></li>
+    <li><a class="dropdown-item" href="../fr/reference/sdg_clean.html" lang="fr" hreflang="fr">Français</a></li>
   </ul>
 </li>
 <li class="nav-item"><form class="form-inline" role="search">
@@ -83,7 +87,7 @@ directly with bind_indicators().">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Tidy an SDG Data Frame</h1>
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.18.0/R/sdg.R" class="external-link"><code>R/sdg.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/R/sdg.R" class="external-link"><code>R/sdg.R</code></a></small>
       <div class="d-none name"><code>sdg_clean.Rd</code></div>
     </div>
 
@@ -176,11 +180,9 @@ With <code>keep_metadata = TRUE</code>, source context follows those columns.</p
 <li><p><code>seriesDescription</code>                  → <code>indicator</code> (human-readable
 label; <code>NA</code> if the API response does not include it)</p></li>
 <li><p><code>geoAreaCode</code>                        → <code>location</code> (UN M49 numeric,
-as character); also <code>iso3</code> via <code><a href="m49_to_iso3.html">m49_to_iso3()</a></code> for WHO Member
-States — region / world aggregates and non-Member areas get
-<code>iso3 = NA</code></p></li>
+as character) and <code>iso3</code> via <a href="who_areas.html">who_areas</a>. Aggregates retain <code>iso3 = NA</code>.</p></li>
 <li><p><code>location_name</code> is resolved by looking up <code>iso3</code> against
-<code><a href="who_countries.html">who_countries</a></code> (so a WHO Member State has the same
+<a href="who_areas.html">who_areas</a> (so a recognized location has the same
 <code>location_name</code> here and in <code><a href="gho_clean.html">gho_clean()</a></code> output), with a
 fallback to the SDG API's raw <code>geoAreaName</code> for non-Member-State
 rows (e.g. regional / world aggregates)</p></li>

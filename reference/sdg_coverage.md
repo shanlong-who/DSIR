@@ -31,7 +31,7 @@ sdg_coverage(
 
   Character vector of country/area codes. Accepts either ISO3 codes
   (e.g. `c("PHL", "FRA")`) — converted automatically via
-  [`iso3_to_m49()`](https://shanlong-who.github.io/DSIR/reference/iso3_to_m49.md)
+  [who_areas](https://shanlong-who.github.io/DSIR/reference/who_areas.md)
   — or UN M49 numeric codes (e.g. `c("608", "250")`) as returned by
   [`sdg_areas()`](https://shanlong-who.github.io/DSIR/reference/sdg_areas.md).
   Do not mix the two formats in a single call. Default `NULL` returns

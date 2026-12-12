@@ -518,11 +518,10 @@ The `area` argument of
 [`sdg_data()`](https://shanlong-who.github.io/DSIR/reference/sdg_data.md)
 and
 [`sdg_coverage()`](https://shanlong-who.github.io/DSIR/reference/sdg_coverage.md)
-accepts either ISO3 codes (converted internally via
-[`iso3_to_m49()`](https://shanlong-who.github.io/DSIR/reference/iso3_to_m49.md))
-or UN M49 numeric codes — so DSIR’s regional vectors (`wpro_cty`,
-`afro_cty`, etc.) work directly, the same way they do with the GHO
-client. Do not mix the two formats in a single call.
+accepts either ISO3 codes (converted internally via `who_areas`) or UN
+M49 numeric codes — so DSIR’s regional vectors (`wpro_cty`, `afro_cty`,
+etc.) work directly, the same way they do with the GHO client. Do not
+mix the two formats in a single call.
 
 ``` r
 
@@ -550,9 +549,8 @@ produces the same 15-column schema as
 so the two outputs can be combined directly with
 [`bind_indicators()`](https://shanlong-who.github.io/DSIR/reference/bind_indicators.md).
 SDG rows populate the `series` column (and the `iso3` column via
-\[[`m49_to_iso3()`](https://shanlong-who.github.io/DSIR/reference/m49_to_iso3.md)\]
-for Member States), while leaving the GHO-only `dim1`–`dim3` columns as
-`NA`.
+`who_areas` for matched countries and areas), while leaving the GHO-only
+`dim1`–`dim3` columns as `NA`.
 
 ### Keeping named SDG dimensions
 

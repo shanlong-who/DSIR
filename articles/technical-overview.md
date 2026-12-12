@@ -25,19 +25,60 @@ Documentation: <https://shanlong-who.github.io/DSIR/>
 
 ## Installation
 
-DSIR 0.18.0 is available from
-[GitHub](https://github.com/shanlong-who/DSIR). The current
-[CRAN](https://CRAN.R-project.org/package=DSIR) version is 0.15.0.
+Choose one installation. For the examples below use [GitHub
+0.20.0](https://github.com/shanlong-who/DSIR).
 
 ``` r
 
-# Current CRAN release
-install.packages("DSIR")
-
-# GitHub version 0.18.0
-# install.packages("remotes")
-# remotes::install_github("shanlong-who/DSIR")
+install.packages("remotes")
+remotes::install_github("shanlong-who/DSIR", upgrade = "never")
 ```
+
+The [CRAN release](https://CRAN.R-project.org/package=DSIR) does not yet
+include the new workflow.
+
+``` r
+
+install.packages("DSIR")
+```
+
+## From a code to a chart
+
+``` r
+
+library(DSIR)
+gho_indicators("measles", backend = "both")
+countries <- c("PHL", "LAO", "VNM")
+gho_info("MCV2", area = countries)
+x <- gho_data("MCV2", area = countries, backend = "xmart",
+              year_from = 2022, year_to = 2024, keep_dimensions = TRUE)
+summary(x)
+dsir_profile(x, area = countries)
+dsir_check_coverage(x, countries, 2022:2024)
+plot(x, type = "trend", label_last = TRUE, title = "MCV2", ylab = "%")
+```
+
+Check sources, units and breakdowns before comparing values. A directory
+match does not guarantee data for a particular country or year. For a
+workbook with an `indicator_code` column, install **readxl** and select
+the workbook below.
+
+``` r
+
+library(readxl)
+inventory <- read_excel(file.choose())
+wpr <- subset(who_areas, who_region == "WPR")$iso3
+batch <- gho_download(inventory, area = wpr, backend = "legacy")
+batch$status
+batch <- gho_download(batch)  # Retry failed requests only
+names(batch$items)
+```
+
+Use `batch$data` for complete downloads, including text responses in
+`value`. Inspect `batch$items[[1]]` and `batch$metadata[[1]]` for
+individual results. Distinguish failed requests, empty selections and
+rows with only status labels. Keep a record of the release and retrieval
+date for reporting.
 
 New to R? Start with the function guide and make your first chart.
 [English](https://shanlong-who.github.io/DSIR/articles/function-guide.html)
@@ -424,12 +465,9 @@ In practice you rarely need to call these directly:
 [`sdg_data()`](https://shanlong-who.github.io/DSIR/reference/sdg_data.md)
 and
 [`sdg_coverage()`](https://shanlong-who.github.io/DSIR/reference/sdg_coverage.md)
-accept ISO3 codes for their `area` argument and convert via
-[`iso3_to_m49()`](https://shanlong-who.github.io/DSIR/reference/iso3_to_m49.md)
-internally, and
-[`sdg_clean()`](https://shanlong-who.github.io/DSIR/reference/sdg_clean.md)
-populates its `iso3` column via
-[`m49_to_iso3()`](https://shanlong-who.github.io/DSIR/reference/m49_to_iso3.md).
+accept ISO3 codes for their `area` argument and convert using
+`who_areas`. The cleaner uses the same lookup for its `iso3` column,
+including recognized non-Member areas.
 
 ### Visualization
 
@@ -562,7 +600,7 @@ directly, and for SDG use `sdg_data(..., clean = FALSE)`. A provider
 timestamp, retrieval time, UTC snapshot creation time and latest
 observation year are different concepts. Differences between extracts do
 not establish when or why WHO revised data. See the [offline snapshot
-tutorial](https://shanlong-who.github.io/DSIR/articles/vignettes/data-snapshots.Rmd)
+tutorial](https://shanlong-who.github.io/DSIR/articles/data-snapshots.md)
 for a reproducible simulation and the full comparison contract. The
 existing
 [`snapshot()`](https://shanlong-who.github.io/DSIR/reference/snapshot.md)
@@ -829,13 +867,11 @@ produces the same **unified 15-column schema** as
 `year`, `value`, `value_num`, `low`, `high`, `series`, `dim1`–`dim3`.
 SDG-side fields populate `id` (the indicator code, e.g. `"3.4.1"`),
 `indicator` (the human-readable series description), `location` (UN M49
-numeric code), `iso3` (via
-[`m49_to_iso3()`](https://shanlong-who.github.io/DSIR/reference/m49_to_iso3.md)
-— `NA` for region / world aggregates and non-Member areas),
-`location_name`, and `series`. The GHO-only `dim1`–`dim3` columns are
-`NA` for SDG rows. `value` is kept as character to preserve non-numeric
-entries (`"<0.1"`, aggregate notes); `value_num` is the numeric coercion
-(`NA` where coercion fails).
+numeric code), `iso3` (via `who_areas`, with `NA` for aggregates and
+unmatched codes), `location_name`, and `series`. The GHO-only
+`dim1`–`dim3` columns are `NA` for SDG rows. `value` is kept as
+character to preserve non-numeric entries (`"<0.1"`, aggregate notes);
+`value_num` is the numeric coercion (`NA` where coercion fails).
 
 **Preserving SDG dimensions.** `sdg_data(clean = FALSE)` retains named
 breakdowns inside `raw$dimensions`. They do not map to GHO’s three

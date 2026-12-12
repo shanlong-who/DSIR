@@ -32,6 +32,10 @@ committing to a downstream analysis.">
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/logo.png">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/reference/sdg_coverage.html">
+<link rel="alternate" hreflang="en" href="https://shanlong-who.github.io/DSIR/reference/sdg_coverage.html">
+<link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/reference/sdg_coverage.html">
+<link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/reference/sdg_coverage.html">
+<link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/reference/sdg_coverage.html">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -41,7 +45,7 @@ committing to a downstream analysis.">
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -70,8 +74,8 @@ committing to a downstream analysis.">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-language" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Language</button>
   <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdown-language">
 <li><a class="dropdown-item" href="sdg_coverage.html" lang="en" hreflang="en" aria-current="true">English</a></li>
-    <li><a class="dropdown-item" href="../zh/articles/index.html" lang="zh-CN" hreflang="zh-CN">简体中文 · 教程</a></li>
-    <li><a class="dropdown-item" href="../fr/articles/index.html" lang="fr" hreflang="fr">Français · Tutoriels</a></li>
+    <li><a class="dropdown-item" href="../zh/reference/sdg_coverage.html" lang="zh-CN" hreflang="zh-CN">简体中文</a></li>
+    <li><a class="dropdown-item" href="../fr/reference/sdg_coverage.html" lang="fr" hreflang="fr">Français</a></li>
   </ul>
 </li>
 <li class="nav-item"><form class="form-inline" role="search">
@@ -87,7 +91,7 @@ committing to a downstream analysis.">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Explore Series Coverage of an SDG Indicator</h1>
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.18.0/R/sdg_coverage.R" class="external-link"><code>R/sdg_coverage.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/R/sdg_coverage.R" class="external-link"><code>R/sdg_coverage.R</code></a></small>
       <div class="d-none name"><code>sdg_coverage.Rd</code></div>
     </div>
 
@@ -130,7 +134,7 @@ committing to a downstream analysis.</p>
 </dt>
 <dd><p>Character vector of country/area codes. Accepts either
 ISO3 codes (e.g. <code>c("PHL", "FRA")</code>) — converted automatically via
-<code><a href="iso3_to_m49.html">iso3_to_m49()</a></code> — or UN M49 numeric codes (e.g. <code>c("608", "250")</code>)
+<a href="who_areas.html">who_areas</a> — or UN M49 numeric codes (e.g. <code>c("608", "250")</code>)
 as returned by <code><a href="sdg_areas.html">sdg_areas()</a></code>. Do not mix the two formats in a
 single call. Default <code>NULL</code> returns all areas. Unknown ISO3 codes
 are dropped with a warning before the network call.</p></dd>

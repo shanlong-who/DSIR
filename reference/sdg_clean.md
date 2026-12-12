@@ -86,15 +86,14 @@ The mapping (SDG source → unified column) is:
 - `seriesDescription` → `indicator` (human-readable label; `NA` if the
   API response does not include it)
 
-- `geoAreaCode` → `location` (UN M49 numeric, as character); also `iso3`
+- `geoAreaCode` → `location` (UN M49 numeric, as character) and `iso3`
   via
-  [`m49_to_iso3()`](https://shanlong-who.github.io/DSIR/reference/m49_to_iso3.md)
-  for WHO Member States — region / world aggregates and non-Member areas
-  get `iso3 = NA`
+  [who_areas](https://shanlong-who.github.io/DSIR/reference/who_areas.md).
+  Aggregates retain `iso3 = NA`.
 
 - `location_name` is resolved by looking up `iso3` against
-  [`who_countries`](https://shanlong-who.github.io/DSIR/reference/who_countries.md)
-  (so a WHO Member State has the same `location_name` here and in
+  [who_areas](https://shanlong-who.github.io/DSIR/reference/who_areas.md)
+  (so a recognized location has the same `location_name` here and in
   [`gho_clean()`](https://shanlong-who.github.io/DSIR/reference/gho_clean.md)
   output), with a fallback to the SDG API's raw `geoAreaName` for
   non-Member-State rows (e.g. regional / world aggregates)

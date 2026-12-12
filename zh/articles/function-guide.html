@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -40,8 +40,8 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li>
-<li class="nav-item"><a class="nav-link" href="../../articles/technical-overview.html" hreflang="en">技术概览（英文）</a></li>
-<li class="nav-item"><a class="nav-link" href="../../reference/index.html" hreflang="en">函数参考（英文）</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/technical-overview.html">技术概览</a></li>
+<li class="nav-item"><a class="nav-link" href="../reference/index.html">函数参考</a></li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown--" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">教程</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown--">
@@ -52,7 +52,7 @@
     <li><a class="dropdown-item" href="../articles/index.html">全部教程</a></li>
   </ul>
 </li>
-<li class="nav-item"><a class="nav-link" href="../../news/index.html" hreflang="en">更新记录（英文）</a></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">更新记录</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item dropdown">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>DSIR 入门与函数指南</h1>
             
       
-      <small class="dont-index">来源： <a href="https://github.com/shanlong-who/DSIR/blob/v0.18.0/vignettes/function-guide.Rmd" class="external-link"><code>vignettes/function-guide.Rmd</code></a></small>
+      <small class="dont-index">来源： <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/function-guide.Rmd" class="external-link"><code>vignettes/function-guide.Rmd</code></a></small>
       <div class="d-none name"><code>function-guide.Rmd</code></div>
     </div>
 
@@ -119,7 +119,7 @@ Console（控制台）。安装命令只需运行一次。以后每次打开新�
 <span>  Unit <span class="op">=</span> <span class="st">"percent"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">clean</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/gho_clean.html" hreflang="en">gho_clean</a></span><span class="op">(</span><span class="va">practice</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">clean</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_clean.html">gho_clean</a></span><span class="op">(</span><span class="va">practice</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">clean</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## &lt;dsir_data&gt; EXAMPLE | gho | not recorded</span></span>
 <span><span class="co">## Coverage: 1 location | Years: 2022-2024</span></span>
@@ -183,13 +183,13 @@ Plots（绘图）窗口。</p>
 指定从哪年到哪年。</li>
 </ol>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">mcv2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/gho_data.html" hreflang="en">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year_from <span class="op">=</span> <span class="fl">2022</span>, year_to <span class="op">=</span> <span class="fl">2024</span>,</span>
+<code class="sourceCode R"><span><span class="va">mcv2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year_from <span class="op">=</span> <span class="fl">2022</span>, year_to <span class="op">=</span> <span class="fl">2024</span>,</span>
 <span>  keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">mcv2</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">mcv2</span>, type <span class="op">=</span> <span class="st">"trend"</span>, label_last <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p>想查函数的完整用法，可以在控制台输入 <code><a href="../../reference/gho_data.html" hreflang="en">?gho_data</a></code>。如果 R
+<p>想查函数的完整用法，可以在控制台输入 <code><a href="../reference/gho_data.html">?gho_data</a></code>。如果 R
 提示找不到 DSIR 的函数，先运行 <code><a href="https://github.com/shanlong-who/DSIR" class="external-link">library(DSIR)</a></code>，再用
-<code>packageVersion("DSIR")</code> 查看版本。下文以 0.18.0
+<code>packageVersion("DSIR")</code> 查看版本。下文以 0.20.0
 为例。要把多个国家和指标整理成报告，可接着读<a href="country-trend-matrix.html">国家趋势矩阵教程</a>。</p>
 </div>
 <div class="section level2">
@@ -208,7 +208,7 @@ Plots（绘图）窗口。</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td><code><a href="../../reference/gho_indicators.html" hreflang="en">gho_indicators()</a></code></td>
+<td><code><a href="../reference/gho_indicators.html">gho_indicators()</a></code></td>
 <td>按关键词找指标。试试
 <code>gho_indicators(search = "measles")</code>，然后从结果里找到要用的指标代码。
 用 <code>gho_indicators("SDGSUICIDE", backend = "both")</code>
@@ -216,41 +216,52 @@ Plots（绘图）窗口。</p>
 在前。下载数据时传入所选行的后端。</td>
 </tr>
 <tr class="even">
-<td><code><a href="../../reference/gho_dimensions.html" hreflang="en">gho_dimensions()</a></code></td>
+<td><code><a href="../reference/gho_info.html">gho_info()</a></code></td>
+<td>按准确代码对照两个目录。指定地区可查覆盖情况，用
+<code>details = TRUE</code> 下载观测并检查可用年份。</td>
+</tr>
+<tr class="odd">
+<td><code><a href="../reference/gho_download.html">gho_download()</a></code></td>
+<td>传入代码或含 <code>indicator_code</code> 的表。先看
+<code>batch$status</code>，再用 <code>batch$data</code>。用
+<code>gho_download(batch)</code> 重试失败项。</td>
+</tr>
+<tr class="even">
+<td><code><a href="../reference/gho_dimensions.html">gho_dimensions()</a></code></td>
 <td>查看某个指标的分组或地区类型有哪些可选值。例如
 <code>gho_dimensions("MCV2", dimension = "SpatialDimType")</code>。</td>
 </tr>
 <tr class="odd">
-<td><code><a href="../../reference/gho_data.html" hreflang="en">gho_data()</a></code></td>
+<td><code><a href="../reference/gho_data.html">gho_data()</a></code></td>
 <td>下载指标数据。主要填指标代码、<code>area</code>
 和年份范围。需要原始字段时设
 <code>clean = FALSE</code>。下载结核病发病率时，可用
 <code>check_freshness = TRUE</code> 与 WHO 官方发布核对。见<a href="ghe-xmart.html">结核病例子</a>。</td>
 </tr>
 <tr class="even">
-<td><code><a href="../../reference/gho_clean.html" hreflang="en">gho_clean()</a></code></td>
+<td><code><a href="../reference/gho_clean.html">gho_clean()</a></code></td>
 <td>整理手头已有的 GHO 原始表。用
 <code>gho_clean(raw, keep_dimensions = TRUE, keep_metadata = TRUE)</code>
 保留更多细节。</td>
 </tr>
 <tr class="odd">
-<td><code><a href="../../reference/gho_has_data.html" hreflang="en">gho_has_data()</a></code></td>
+<td><code><a href="../reference/gho_has_data.html">gho_has_data()</a></code></td>
 <td>快速检查筛选条件下有没有记录。例如
 <code>gho_has_data("MCV2", area = "PHL", year_from = 2024)</code>。请求失败时返回
 <code>NA</code>。</td>
 </tr>
 <tr class="even">
-<td><code><a href="../../reference/gho_count.html" hreflang="en">gho_count()</a></code></td>
+<td><code><a href="../reference/gho_count.html">gho_count()</a></code></td>
 <td>统计符合条件的记录数。例如
 <code>gho_count("MCV2", area = "PHL")</code>。同一年可能有多个人群分组，所以记录数可能多于年份数。</td>
 </tr>
 <tr class="odd">
-<td><code><a href="../../reference/gho_coverage.html" hreflang="en">gho_coverage()</a></code></td>
+<td><code><a href="../reference/gho_coverage.html">gho_coverage()</a></code></td>
 <td>按地区列出年份范围、实际年份数和记录数。下载不完整时不返回汇总。例如
 <code>gho_coverage("MCV2", area = c("PHL", "LAO"))</code>。</td>
 </tr>
 <tr class="even">
-<td><code><a href="../../reference/gho_last_updated.html" hreflang="en">gho_last_updated()</a></code></td>
+<td><code><a href="../reference/gho_last_updated.html">gho_last_updated()</a></code></td>
 <td>查询数据源报告的更新时间。用
 <code>gho_last_updated("MCV2", diagnostics = TRUE)</code>
 同时查看查询状态。</td>
@@ -274,29 +285,29 @@ Plots（绘图）窗口。</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td><code><a href="../../reference/ghe_causes.html" hreflang="en">ghe_causes()</a></code></td>
+<td><code><a href="../reference/ghe_causes.html">ghe_causes()</a></code></td>
 <td>搜索死因。试试
 <code>ghe_causes(search = "diabetes")</code>，从结果中找到死因代码。</td>
 </tr>
 <tr class="even">
-<td><code><a href="../../reference/ghe_dimensions.html" hreflang="en">ghe_dimensions()</a></code></td>
+<td><code><a href="../reference/ghe_dimensions.html">ghe_dimensions()</a></code></td>
 <td>查看一个维度有哪些可用选项。例如
 <code>ghe_dimensions("measure")</code> 会列出可以请求的度量。</td>
 </tr>
 <tr class="odd">
-<td><code><a href="../../reference/ghe_data.html" hreflang="en">ghe_data()</a></code></td>
+<td><code><a href="../reference/ghe_data.html">ghe_data()</a></code></td>
 <td>默认下载 GHE 长表。<code>clean = TRUE</code> 返回 DSIR 表，加上
 <code>keep_dimensions = TRUE</code> 可保留单位、人口等字段。例如
 <code>ghe_data("PHL", year = 2021, sex = "TOTAL", age = "TOTAL", cause = 0, measure = "deaths")</code>。死因代码
 0 表示全死因。</td>
 </tr>
 <tr class="even">
-<td><code><a href="../../reference/ghe_coverage.html" hreflang="en">ghe_coverage()</a></code></td>
+<td><code><a href="../reference/ghe_coverage.html">ghe_coverage()</a></code></td>
 <td>查看选定死因和人群有哪些年份的数据。例如
 <code>ghe_coverage("PHL", sex = "TOTAL", age = "TOTAL", cause = 0)</code>。</td>
 </tr>
 <tr class="odd">
-<td><code><a href="../../reference/ghe_clean.html" hreflang="en">ghe_clean()</a></code></td>
+<td><code><a href="../reference/ghe_clean.html">ghe_clean()</a></code></td>
 <td>把已有的 GHE 结果整理成 DSIR 通用格式。用
 <code>ghe_clean(estimates, keep_dimensions = TRUE)</code>
 保留性别、年龄组和单位等字段。</td>
@@ -320,49 +331,49 @@ Plots（绘图）窗口。</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td><code><a href="../../reference/sdg_goals.html" hreflang="en">sdg_goals()</a></code></td>
+<td><code><a href="../reference/sdg_goals.html">sdg_goals()</a></code></td>
 <td>列出各项目标。设 <code>include_children = TRUE</code>
 可同时查看具体目标。</td>
 </tr>
 <tr class="even">
-<td><code><a href="../../reference/sdg_targets.html" hreflang="en">sdg_targets()</a></code></td>
+<td><code><a href="../reference/sdg_targets.html">sdg_targets()</a></code></td>
 <td>列出具体目标。设 <code>include_children = TRUE</code>
 可同时查看对应指标。</td>
 </tr>
 <tr class="odd">
-<td><code><a href="../../reference/sdg_indicators.html" hreflang="en">sdg_indicators()</a></code></td>
+<td><code><a href="../reference/sdg_indicators.html">sdg_indicators()</a></code></td>
 <td>按关键词查找指标。例如
 <code>sdg_indicators(search = "mortality")</code>。</td>
 </tr>
 <tr class="even">
-<td><code><a href="../../reference/sdg_areas.html" hreflang="en">sdg_areas()</a></code></td>
+<td><code><a href="../reference/sdg_areas.html">sdg_areas()</a></code></td>
 <td>列出联合国使用的地理区域代码。括号内不用填参数。</td>
 </tr>
 <tr class="odd">
-<td><code><a href="../../reference/sdg_dimensions.html" hreflang="en">sdg_dimensions()</a></code></td>
+<td><code><a href="../reference/sdg_dimensions.html">sdg_dimensions()</a></code></td>
 <td>查看某个指标的人群分组代码和名称。例如
 <code>sdg_dimensions("3.6.1", include_attributes = TRUE)</code>
 也会列出单位等属性的代码。</td>
 </tr>
 <tr class="even">
-<td><code><a href="../../reference/sdg_coverage.html" hreflang="en">sdg_coverage()</a></code></td>
+<td><code><a href="../reference/sdg_coverage.html">sdg_coverage()</a></code></td>
 <td>按地区和系列查看年份范围及记录数。例如
 <code>sdg_coverage("3.6.1", area = "PHL")</code> 可以帮你选系列。</td>
 </tr>
 <tr class="odd">
-<td><code><a href="../../reference/sdg_data.html" hreflang="en">sdg_data()</a></code></td>
+<td><code><a href="../reference/sdg_data.html">sdg_data()</a></code></td>
 <td>下载观测。例如
 <code>sdg_data("3.6.1", area = "PHL", series = "SH_STA_TRAF")</code>
 获取道路交通伤害死亡率。一次查询请选择 ISO3 或联合国 M49
 中的一种地区代码。</td>
 </tr>
 <tr class="even">
-<td><code><a href="../../reference/sdg_clean.html" hreflang="en">sdg_clean()</a></code></td>
+<td><code><a href="../reference/sdg_clean.html">sdg_clean()</a></code></td>
 <td>整理已有的 SDG 原始表。设 <code>keep_dimensions = TRUE</code> 和
 <code>keep_metadata = TRUE</code> 可保留人群分组、单位等字段。</td>
 </tr>
 <tr class="odd">
-<td><code><a href="../../reference/sdg_last_updated.html" hreflang="en">sdg_last_updated()</a></code></td>
+<td><code><a href="../reference/sdg_last_updated.html">sdg_last_updated()</a></code></td>
 <td>查询数据库整体的更新时间。括号内不用填参数。某个系列可能有自己的更新时间。</td>
 </tr>
 </tbody>
@@ -382,48 +393,53 @@ Plots（绘图）窗口。</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td><code><a href="../../reference/as_dsir_data.html" hreflang="en">as_dsir_data()</a></code></td>
+<td><code><a href="../reference/as_dsir_data.html">as_dsir_data()</a></code></td>
 <td>把已经符合 DSIR 清洗格式的表转换为 DSIR
 数据对象。查清列名和数据类型后，用 <code>as_dsir_data(table)</code>
 转换。</td>
 </tr>
 <tr class="even">
-<td><code><a href="../../reference/bind_indicators.html" hreflang="en">bind_indicators()</a></code></td>
+<td><code><a href="../reference/bind_indicators.html">bind_indicators()</a></code></td>
 <td>把几个清洗好的表按行叠起来。例如
 <code>bind_indicators(a, b)</code>。比较数据前仍需核对指标和单位。</td>
 </tr>
 <tr class="odd">
-<td><code><a href="../../reference/dsir_metadata.html" hreflang="en">dsir_metadata()</a></code></td>
+<td><code><a href="../reference/dsir_metadata.html">dsir_metadata()</a></code></td>
 <td>查看已记录的数据来源、查询条件和清洗过程。例如下载完成后查看
 <code>dsir_metadata(mcv2)$sources</code>。</td>
 </tr>
 <tr class="even">
-<td><code><a href="../../reference/dsir_check_coverage.html" hreflang="en">dsir_check_coverage()</a></code></td>
+<td><code><a href="../reference/dsir_check_coverage.html">dsir_check_coverage()</a></code></td>
 <td>逐个检查国家和年份。例如
 <code>dsir_check_coverage(mcv2, "PHL", 2022:2024)</code>。可以分清有可用值、记录有但值缺失、没有匹配记录、请求失败和需要核查。</td>
 </tr>
 <tr class="odd">
+<td><code><a href="../reference/dsir_profile.html">dsir_profile()</a></code></td>
+<td>查看单个指标的有效回答和同一地区同一年内的多条记录。用
+<code>who_areas</code> 查会员国及其他地区。年份一致仍需核对口径。</td>
+</tr>
+<tr class="even">
 <td><code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code></td>
 <td>快速预览清洗后的表和它的基本信息。试试
 <code>print(clean)</code>，或直接输入表名。</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code></td>
 <td>查看覆盖范围、人群分组和缺失值。试试
 <code>summary(clean)</code>。</td>
 </tr>
-<tr class="odd">
-<td><code><a href="../../reference/iso3_to_m49.html" hreflang="en">iso3_to_m49()</a></code></td>
+<tr class="even">
+<td><code><a href="../reference/iso3_to_m49.html">iso3_to_m49()</a></code></td>
 <td>把三字母国家代码转为联合国 M49 代码。例如
 <code>iso3_to_m49("PHL")</code>。</td>
 </tr>
-<tr class="even">
-<td><code><a href="../../reference/m49_to_iso3.html" hreflang="en">m49_to_iso3()</a></code></td>
+<tr class="odd">
+<td><code><a href="../reference/m49_to_iso3.html">m49_to_iso3()</a></code></td>
 <td>把联合国 M49 代码转为三字母国家代码。例如
 <code>m49_to_iso3("608")</code>。</td>
 </tr>
-<tr class="odd">
-<td><code><a href="../../reference/iso3_to_region.html" hreflang="en">iso3_to_region()</a></code></td>
+<tr class="even">
+<td><code><a href="../reference/iso3_to_region.html">iso3_to_region()</a></code></td>
 <td>根据 ISO3 代码查 WHO 区域，不区分大小写。用
 <code>iso3_to_region("phl", long = TRUE)</code> 可得到区域全称。</td>
 </tr>
@@ -450,26 +466,26 @@ Plots（绘图）窗口。</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td><code><a href="../../reference/aarr.html" hreflang="en">aarr()</a></code></td>
+<td><code><a href="../reference/aarr.html">aarr()</a></code></td>
 <td>计算平均年下降率。用
 <code>100 * aarr(2019:2023, c(100, 94, 93, 87, 85), ci = TRUE)</code>
 可得到以百分比表示的趋势及其 95% 置信区间。每年提供一个值。</td>
 </tr>
 <tr class="even">
-<td><code><a href="../../reference/age_standardize.html" hreflang="en">age_standardize()</a></code></td>
+<td><code><a href="../reference/age_standardize.html">age_standardize()</a></code></td>
 <td>计算直接年龄标准化率。按相同的年龄组顺序填写事件数
 <code>count</code>、人口数 <code>pop</code> 和标准权重
 <code>stdpop</code>。<code>per</code>
 指定每多少人口，<code>ci = TRUE</code> 可计算区间。</td>
 </tr>
 <tr class="odd">
-<td><code><a href="../../reference/life_table.html" hreflang="en">life_table()</a></code></td>
+<td><code><a href="../reference/life_table.html">life_table()</a></code></td>
 <td>编制时期寿命表。<code>age</code>
 填各年龄组的起始年龄，<code>mx</code> 填对应的每人年死亡率。需要时指定
 <code>sex</code>。输出的 <code>ex</code> 是各年龄的剩余预期寿命。</td>
 </tr>
 <tr class="even">
-<td><code><a href="../../reference/geomean.html" hreflang="en">geomean()</a></code></td>
+<td><code><a href="../reference/geomean.html">geomean()</a></code></td>
 <td>求几何平均数。例如
 <code>geomean(c(0.6, 0.8, 0.95))</code>。需要加权时用
 <code>w</code>。</td>
@@ -501,49 +517,49 @@ Plots（绘图）窗口。</p>
 只标趋势序列的最后一个有效值。</td>
 </tr>
 <tr class="even">
-<td><code><a href="../../reference/dsir_map.html" hreflang="en">dsir_map()</a></code></td>
+<td><code><a href="../reference/dsir_map.html">dsir_map()</a></code></td>
 <td>按同一年份绘制各国估计值。例如
 <code>dsir_map(mcv2, year = 2024, type = "point", download = "allow")</code>。绘制地图需要
 sf。安装 ggrepel 后可用 <code>repel = TRUE</code> 让标签错开；用
 <code>auto_refresh = TRUE</code> 可检查 WHO ADM0 是否更新。见<a href="visualizing-indicators.html">地图例子</a>。</td>
 </tr>
 <tr class="odd">
-<td><code><a href="../../reference/theme_dsi.html" hreflang="en">theme_dsi()</a></code></td>
+<td><code><a href="../reference/theme_dsi.html">theme_dsi()</a></code></td>
 <td>给 ggplot 图加上 DSIR 样式。在绘图代码后写
 <code>+ theme_dsi(base_size = 12)</code>。</td>
 </tr>
 <tr class="even">
-<td><code><a href="../../reference/theme_dsi_facet.html" hreflang="en">theme_dsi_facet()</a></code></td>
+<td><code><a href="../reference/theme_dsi_facet.html">theme_dsi_facet()</a></code></td>
 <td>调整分面图的样式。在带多个面板的图后加
 <code>+ theme_dsi_facet()</code>，可用 <code>base_size</code>
 调整字体。</td>
 </tr>
 <tr class="odd">
-<td><code><a href="../../reference/ggpie.html" hreflang="en">ggpie()</a></code></td>
+<td><code><a href="../reference/ggpie.html">ggpie()</a></code></td>
 <td>画饼图。已有脚本可以继续用
 <code>DSIR::ggpie(table, "category", "value")</code>，用
 <code>.label = FALSE</code> 可以关掉标签。新项目可以用 <a href="https://github.com/shanlong-who/ggforma" class="external-link">ggforma</a> 的
 <code>ggforma::ggpie(table, "category", "value")</code>，把后两个参数换成实际列名。</td>
 </tr>
 <tr class="even">
-<td><code><a href="../../reference/scale_dsi_col.html" hreflang="en">scale_x_dsi_col()</a></code></td>
+<td><code><a href="../reference/scale_dsi_col.html">scale_x_dsi_col()</a></code></td>
 <td>横向条形图的数值轴是 x 时，在图后加
 <code>+ scale_x_dsi_col()</code>，让条形贴着轴起画。</td>
 </tr>
 <tr class="odd">
-<td><code><a href="../../reference/scale_dsi_col.html" hreflang="en">scale_y_dsi_col()</a></code></td>
+<td><code><a href="../reference/scale_dsi_col.html">scale_y_dsi_col()</a></code></td>
 <td>纵向柱状图的数值轴是 y 时，在图后加
 <code>+ scale_y_dsi_col()</code>，让柱子贴着轴起画。</td>
 </tr>
 <tr class="even">
-<td><code><a href="../../reference/dsi_flextable_defaults.html" hreflang="en">dsi_flextable_defaults()</a></code></td>
+<td><code><a href="../reference/dsi_flextable_defaults.html">dsi_flextable_defaults()</a></code></td>
 <td>为当前 R 会话中新建的 flextable 设置 DSIR 样式。建表前可运行
 <code>dsi_flextable_defaults(font_size = 11)</code>。</td>
 </tr>
 </tbody>
 </table>
-<p>DSIR 的饼图函数以后只做兼容性维护和错误修复。<code><a href="../../reference/theme_dsi.html" hreflang="en">theme_dsi()</a></code>
-和 <code><a href="../../reference/theme_dsi_facet.html" hreflang="en">theme_dsi_facet()</a></code> 两个主题继续维护。</p>
+<p>DSIR 的饼图函数以后只做兼容性维护和错误修复。<code><a href="../reference/theme_dsi.html">theme_dsi()</a></code>
+和 <code><a href="../reference/theme_dsi_facet.html">theme_dsi_facet()</a></code> 两个主题继续维护。</p>
 </div>
 <div class="section level2">
 <h2 id="保存数据和核对更新">保存数据和核对更新<a class="anchor" aria-label="anchor" href="#%E4%BF%9D%E5%AD%98%E6%95%B0%E6%8D%AE%E5%92%8C%E6%A0%B8%E5%AF%B9%E6%9B%B4%E6%96%B0"></a>
@@ -559,19 +575,19 @@ sf。安装 ggrepel 后可用 <code>repel = TRUE</code> 让标签错开；用
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td><code><a href="../../reference/snapshot.html" hreflang="en">snapshot()</a></code></td>
+<td><code><a href="../reference/snapshot.html">snapshot()</a></code></td>
 <td>把一段代码的结果缓存到本地 RDS 文件。例如
 <code>snapshot(1:3, "practice.rds")</code>。需要重新运行这段代码时设
 <code>refresh = TRUE</code>。</td>
 </tr>
 <tr class="even">
-<td><code><a href="../../reference/data_snapshot.html" hreflang="en">data_snapshot()</a></code></td>
+<td><code><a href="../reference/data_snapshot.html">data_snapshot()</a></code></td>
 <td>把原始数据和查询条件一起保存下来。例如
 <code>data_snapshot(raw, file = "old.rds")</code>。GHO 和 SDG
-传入原始表，GHE 传入 <code><a href="../../reference/ghe_data.html" hreflang="en">ghe_data()</a></code> 的结果。</td>
+传入原始表，GHE 传入 <code><a href="../reference/ghe_data.html">ghe_data()</a></code> 的结果。</td>
 </tr>
 <tr class="odd">
-<td><code><a href="../../reference/compare_snapshots.html" hreflang="en">compare_snapshots()</a></code></td>
+<td><code><a href="../reference/compare_snapshots.html">compare_snapshots()</a></code></td>
 <td>比较同一来源、同一筛选条件的两次取数。用
 <code>compare_snapshots("old.rds", "new.rds")</code>
 查看新增、消失和修订的记录。</td>

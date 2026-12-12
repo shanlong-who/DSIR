@@ -87,8 +87,9 @@ The mapping (GHO source → unified column) is:
   `indicator` (the human-readable name; cached at session level after
   the first call)
 
-- `SpatialDim` → `location`; also `iso3` when it matches a WHO Member
-  State, otherwise `iso3 = NA`
+- `SpatialDim` → `location` and `iso3` for entries in
+  [who_areas](https://shanlong-who.github.io/DSIR/reference/who_areas.md).
+  Aggregates retain `iso3 = NA`.
 
 - `TimeDim` → `year` (integer)
 
@@ -104,9 +105,9 @@ The `series` column is always `NA` for GHO output (it is an SDG-only
 concept; GHE uses it for measure codes). The `location_name` column is
 populated by looking up `location` (an ISO3 code or a WHO region code)
 against the
-[`who_countries`](https://shanlong-who.github.io/DSIR/reference/who_countries.md)
-dataset and a hardcoded set of WHO regional names; other locations use a
-published `SpatialName` when available, otherwise they remain `NA`.
+[who_areas](https://shanlong-who.github.io/DSIR/reference/who_areas.md)
+dataset and a set of WHO regional names; other locations use a published
+`SpatialName` when available, otherwise they remain `NA`.
 
 Source columns absent from `df` (e.g. `Low` / `High` for indicators
 without confidence intervals) are filled with typed `NA`, so the default

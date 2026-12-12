@@ -11,6 +11,8 @@ value labels and offline discovery catalogs.
   : Explicitly Create an Experimental DSIR Data Object
 - [`dsir_metadata()`](https://shanlong-who.github.io/DSIR/reference/dsir_metadata.md)
   : Inspect DSIR Data, Catalog and Retrieval Metadata
+- [`dsir_profile()`](https://shanlong-who.github.io/DSIR/reference/dsir_profile.md)
+  : Profile a Cleaned Indicator Before Analysis
 - [`dsir_check_coverage()`](https://shanlong-who.github.io/DSIR/reference/dsir_check_coverage.md)
   : Check Country and Year Coverage Before Comparing Estimates
 - [`plot(`*`<dsir_data>`*`)`](https://shanlong-who.github.io/DSIR/reference/plot.dsir_data.md)
@@ -28,6 +30,8 @@ Datasets and helpers for WHO Member States and regional groupings.
 
 - [`who_countries`](https://shanlong-who.github.io/DSIR/reference/who_countries.md)
   : WHO Member States with regional and Pacific classifications
+- [`who_areas`](https://shanlong-who.github.io/DSIR/reference/who_areas.md)
+  : Active WHO Countries and Areas With Three-Letter Codes
 - [`afro_cty`](https://shanlong-who.github.io/DSIR/reference/who_region_vectors.md)
   [`amro_cty`](https://shanlong-who.github.io/DSIR/reference/who_region_vectors.md)
   [`searo_cty`](https://shanlong-who.github.io/DSIR/reference/who_region_vectors.md)
@@ -62,6 +66,10 @@ selection and explicit provider controls.
 
 - [`gho_indicators()`](https://shanlong-who.github.io/DSIR/reference/gho_indicators.md)
   : List GHO Indicators
+- [`gho_info()`](https://shanlong-who.github.io/DSIR/reference/gho_info.md)
+  : Inspect a GHO Code Across Directories
+- [`gho_download()`](https://shanlong-who.github.io/DSIR/reference/gho_download.md)
+  : Download Multiple GHO Indicators and Track Each Outcome
 - [`gho_dimensions()`](https://shanlong-who.github.io/DSIR/reference/gho_dimensions.md)
   : List Dimensions of a GHO Indicator
 - [`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md)

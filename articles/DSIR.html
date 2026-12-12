@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>DSIR</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.18.0/vignettes/DSIR.Rmd" class="external-link"><code>vignettes/DSIR.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/DSIR.Rmd" class="external-link"><code>vignettes/DSIR.Rmd</code></a></small>
       <div class="d-none name"><code>DSIR.Rmd</code></div>
     </div>
 
@@ -520,7 +520,7 @@ OData.</p>
 <span><span class="fu"><a href="../reference/sdg_indicators.html">sdg_indicators</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"maternal"</span>, <span class="st">"mortality"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p>The <code>area</code> argument of <code><a href="../reference/sdg_data.html">sdg_data()</a></code> and
 <code><a href="../reference/sdg_coverage.html">sdg_coverage()</a></code> accepts either ISO3 codes (converted
-internally via <code><a href="../reference/iso3_to_m49.html">iso3_to_m49()</a></code>) or UN M49 numeric codes — so
+internally via <code>who_areas</code>) or UN M49 numeric codes — so
 DSIR’s regional vectors (<code>wpro_cty</code>, <code>afro_cty</code>,
 etc.) work directly, the same way they do with the GHO client. Do not
 mix the two formats in a single call.</p>
@@ -541,8 +541,8 @@ mix the two formats in a single call.</p>
 schema as <code><a href="../reference/gho_clean.html">gho_clean()</a></code>, so the two outputs can be combined
 directly with <code><a href="../reference/bind_indicators.html">bind_indicators()</a></code>. SDG rows populate the
 <code>series</code> column (and the <code>iso3</code> column via
-[<code><a href="../reference/m49_to_iso3.html">m49_to_iso3()</a></code>] for Member States), while leaving the
-GHO-only <code>dim1</code>–<code>dim3</code> columns as
+<code>who_areas</code> for matched countries and areas), while leaving
+the GHO-only <code>dim1</code>–<code>dim3</code> columns as
 <code>NA</code>.</p>
 <div class="section level3">
 <h3 id="keeping-named-sdg-dimensions">Keeping named SDG dimensions<a class="anchor" aria-label="anchor" href="#keeping-named-sdg-dimensions"></a>

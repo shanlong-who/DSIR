@@ -127,7 +127,7 @@ Use
 in the Console to see the full help for that function. If R cannot find
 a DSIR function, run
 [`library(DSIR)`](https://github.com/shanlong-who/DSIR) and check
-`packageVersion("DSIR")`. The examples below use version 0.18.0. For a
+`packageVersion("DSIR")`. The examples below use version 0.20.0. For a
 full reporting workflow, see the [country trend matrix
 tutorial](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.md).
 
@@ -140,6 +140,8 @@ breakdown you need. The data functions in this section use the internet.
 | Function | What it does and how to use it |
 |----|----|
 | [`gho_indicators()`](https://shanlong-who.github.io/DSIR/reference/gho_indicators.md) | Finds indicators by keyword. Try `gho_indicators(search = "measles")` and use the returned indicator code. Use `gho_indicators("SDGSUICIDE", backend = "both")` to search both directories. Shared codes appear once per provider, xMart first. Use the selected row’s backend to download data. |
+| [`gho_info()`](https://shanlong-who.github.io/DSIR/reference/gho_info.md) | Compare both providers for one exact code. Add an area to check coverage. Use `details = TRUE` to download observations and inspect usable years. |
+| [`gho_download()`](https://shanlong-who.github.io/DSIR/reference/gho_download.md) | Supply codes or a table with `indicator_code`. Check `batch$status` before using `batch$data`. Use `gho_download(batch)` to retry failures. |
 | [`gho_dimensions()`](https://shanlong-who.github.io/DSIR/reference/gho_dimensions.md) | Lists available values for a dimension of an indicator. Try `gho_dimensions("MCV2", dimension = "SpatialDimType")`. |
 | [`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md) | Downloads observations. Supply the indicator, `area` and year range. Set `clean = FALSE` for provider columns. To compare the GHO tuberculosis incidence series with the official WHO release, use `check_freshness = TRUE`. See the [TB example](https://shanlong-who.github.io/DSIR/articles/ghe-xmart.md). |
 | [`gho_clean()`](https://shanlong-who.github.io/DSIR/reference/gho_clean.md) | Standardizes a GHO table you already have. Use `gho_clean(raw, keep_dimensions = TRUE, keep_metadata = TRUE)` to retain extra detail. |
@@ -187,6 +189,7 @@ observations to download.
 | [`bind_indicators()`](https://shanlong-who.github.io/DSIR/reference/bind_indicators.md) | Stacks cleaned tables row by row. Use `bind_indicators(a, b)`. Check each indicator and unit before comparing values. |
 | [`dsir_metadata()`](https://shanlong-who.github.io/DSIR/reference/dsir_metadata.md) | Shows recorded source, query and cleaning details when available. Try `dsir_metadata(mcv2)$sources` after downloading the example. |
 | [`dsir_check_coverage()`](https://shanlong-who.github.io/DSIR/reference/dsir_check_coverage.md) | Checks each requested country and year. Try `dsir_check_coverage(mcv2, "PHL", 2022:2024)`. It distinguishes a usable value, a missing value, no matching row, a failed request and a cell that needs review. |
+| [`dsir_profile()`](https://shanlong-who.github.io/DSIR/reference/dsir_profile.md) | Inspect usable responses and repeated country-years for one indicator. Use `who_areas` for areas beyond Member States. A shared year alone does not establish comparability. |
 | [`print()`](https://rdrr.io/r/base/print.html) | Previews the cleaned table and its context. Try `print(clean)` or type the table name on its own. |
 | [`summary()`](https://rdrr.io/r/base/summary.html) | Describes coverage, population breakdowns and missing values. Try `summary(clean)`. |
 | [`iso3_to_m49()`](https://shanlong-who.github.io/DSIR/reference/iso3_to_m49.md) | Converts a three-letter country code into a UN M49 code. Try `iso3_to_m49("PHL")`. |

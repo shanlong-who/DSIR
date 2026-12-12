@@ -39,7 +39,7 @@ reusable charts and tables for public health reporting.
 
     <a class="navbar-brand me-2" href="index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -147,7 +147,32 @@ A consistent R workflow
 <p>
 Reusable tools for each stage of your analysis.
 </p>
-</figure></section><section class="dsi-section dsi-why" aria-labelledby="why-dsir"><div>
+</figure></section><section class="dsi-section dsi-example" aria-labelledby="chart-example"><div>
+<p class="dsi-eyebrow">
+Try a real example
+</p>
+<h2 id="chart-example">
+Second-dose measles vaccination coverage
+</h2>
+<p>
+Compare Lao PDR, the Philippines and Viet Nam from 2022 to 2024. Check the years and breakdowns before plotting.
+</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="va">areas</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"LAO"</span>, <span class="st">"PHL"</span>, <span class="st">"VNM"</span><span class="op">)</span></span>
+<span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, area <span class="op">=</span> <span class="va">areas</span>,</span>
+<span>  year_from <span class="op">=</span> <span class="fl">2022</span>, year_to <span class="op">=</span> <span class="fl">2024</span>,</span>
+<span>  backend <span class="op">=</span> <span class="st">"xmart"</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/dsir_profile.html">dsir_profile</a></span><span class="op">(</span><span class="va">x</span>, area <span class="op">=</span> <span class="va">areas</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, type <span class="op">=</span> <span class="st">"trend"</span>, label_last <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  title <span class="op">=</span> <span class="st">"MCV2"</span>, subtitle <span class="op">=</span> <span class="st">""</span>, ylab <span class="op">=</span> <span class="st">"%"</span>,</span>
+<span>  caption <span class="op">=</span> <span class="st">"WHO GHO / xMart"</span><span class="op">)</span></span></code></pre></div>
+<p class="dsi-small">
+WHO GHO, xMart · 2026-12-12. Live values may change.
+</p>
+</div>
+<figure><img src="reference/figures/mcv2-preview.png" width="975" height="600" alt="MCV2, 2024 (%) — LAO 66, PHL 71, VNM 95"></figure></section><nav class="dsi-tasks"><a href="reference/gho_info.html">Compare data sources</a> <a href="reference/gho_download.html">Download a list of indicators</a> <a href="reference/dsir_profile.html">Check usable years</a> <a href="articles/country-trend-matrix.html">Prepare a country report</a>
+</nav><section class="dsi-section dsi-why" aria-labelledby="why-dsir"><div>
 <p class="dsi-eyebrow">
 The everyday challenge
 </p>
@@ -204,7 +229,7 @@ Analyse Health Indicators
 <p>
 Use life tables, direct age standardization and measures of annual progress to support mortality analysis and indicator monitoring.
 </p>
-<a href="reference/index.html#demographic-methods">Explore analytical methods <span aria-hidden="true">→</span></a>
+<a href="reference/age_standardize.html">Explore analytical methods <span aria-hidden="true">→</span></a>
 </article><article class="dsi-capability"><p class="dsi-card-number" aria-hidden="true">
 04 / PRESENT
 </p>
@@ -273,13 +298,13 @@ These are potential uses of the package, not claims of official adoption by WHO.
 Package updates
 </p>
 <h2 id="development-roadmap">
-New in DSIR 0.18.0
+New in DSIR 0.20.0
 </h2>
 <p>
-Search both GHO directories by indicator code or name.
+Compare sources, retry failed downloads and inspect usable years.
 </p>
 <p class="dsi-small">
-Shared codes keep both provider names, with xMart first.
+Look up 245 countries and areas with who_areas.
 </p>
 <a href="articles/ghe-xmart.html">Explore GHO directories <span aria-hidden="true">→</span></a>
 </section><section class="dsi-developer" aria-labelledby="developer"><p class="dsi-eyebrow">
@@ -305,19 +330,17 @@ Start with the package
 Getting started
 </h2>
 <p>
-Install DSIR 0.18.0 from GitHub or version 0.15.0 from CRAN.
+Choose one version. Use GitHub for the examples on this page.
 </p>
 <div class="dsi-install" aria-label="R installation commands">
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># CRAN version 0.15.0</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># GitHub version 0.18.0</span></span>
-<span><span class="co"># install.packages("remotes")</span></span>
-<span><span class="co"># remotes::install_github("shanlong-who/DSIR")</span></span>
-<span></span>
-<span><span class="co"># Optional dependency for dsir_map()</span></span>
-<span><span class="co"># install.packages("sf")</span></span>
+<p><strong>GitHub · 0.20.0</strong></p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"shanlong-who/DSIR"</span>, upgrade <span class="op">=</span> <span class="st">"never"</span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span></code></pre></div>
+<p><strong>CRAN</strong></p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>

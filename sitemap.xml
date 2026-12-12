@@ -1,68 +1,624 @@
-<urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
-<url><loc>https://shanlong-who.github.io/DSIR/404.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/LICENSE-text.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/articles/DSIR.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/articles/data-snapshots.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/articles/function-guide.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/articles/ghe-xmart.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/articles/index.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/articles/technical-overview.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/articles/visualizing-indicators.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/authors.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/index.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/news/index.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/DSIR-package.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/aarr.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/age_standardize.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/as_dsir_data.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/bind_indicators.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/compare_snapshots.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/data_snapshot.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/dsi_flextable_defaults.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/dsir_check_coverage.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/dsir_map.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/dsir_metadata.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/geomean.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/ggpie.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/ghe_catalog.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/ghe_causes.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/ghe_clean.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/ghe_coverage.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/ghe_data.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/ghe_dimensions.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/gho_catalog.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/gho_clean.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/gho_count.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/gho_coverage.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/gho_data.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/gho_dimensions.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/gho_has_data.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/gho_indicators.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/gho_last_updated.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/index.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/iso3_to_m49.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/iso3_to_region.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/life_table.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/m49_to_iso3.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/pic_cty.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/plot.dsir_data.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/scale_dsi_col.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/sdg_areas.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/sdg_catalog.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/sdg_clean.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/sdg_coverage.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/sdg_data.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/sdg_dimensions.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/sdg_goals.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/sdg_indicators.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/sdg_last_updated.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/sdg_targets.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/snapshot.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/theme_dsi.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/theme_dsi_facet.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/who_countries.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/who_region_vectors.html</loc></url>
-<url><loc>https://shanlong-who.github.io/DSIR/reference/who_std_pop.html</loc></url>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/404.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/LICENSE-text.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/articles/DSIR.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/articles/data-snapshots.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/articles/function-guide.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/articles/ghe-xmart.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/articles/index.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/articles/technical-overview.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/articles/visualizing-indicators.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/authors.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/index.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/news/index.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/DSIR-package.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/aarr.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/age_standardize.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/as_dsir_data.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/bind_indicators.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/compare_snapshots.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/data_snapshot.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/dsi_flextable_defaults.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/dsir_check_coverage.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/dsir_map.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/dsir_metadata.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/dsir_profile.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/geomean.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/ggpie.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/ghe_catalog.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/ghe_causes.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/ghe_clean.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/ghe_coverage.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/ghe_data.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/ghe_dimensions.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/gho_catalog.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/gho_clean.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/gho_count.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/gho_coverage.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/gho_data.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/gho_dimensions.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/gho_download.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/gho_has_data.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/gho_indicators.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/gho_info.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/gho_last_updated.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/index.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/iso3_to_m49.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/iso3_to_region.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/life_table.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/m49_to_iso3.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/pic_cty.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/plot.dsir_data.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/scale_dsi_col.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/sdg_areas.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/sdg_catalog.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/sdg_clean.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/sdg_coverage.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/sdg_data.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/sdg_dimensions.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/sdg_goals.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/sdg_indicators.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/sdg_last_updated.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/sdg_targets.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/snapshot.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/theme_dsi.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/theme_dsi_facet.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/who_areas.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/who_countries.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/who_region_vectors.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/who_std_pop.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/index.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/articles/index.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/news/index.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/404.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/authors.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/LICENSE-text.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/index.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/articles/technical-overview.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/DSIR-package.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/aarr.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/age_standardize.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/as_dsir_data.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/bind_indicators.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/compare_snapshots.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/data_snapshot.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/dsi_flextable_defaults.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/dsir_check_coverage.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/dsir_map.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/dsir_metadata.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/dsir_profile.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/geomean.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/ggpie.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/ghe_catalog.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/ghe_causes.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/ghe_clean.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/ghe_coverage.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/ghe_data.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/ghe_dimensions.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/gho_catalog.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/gho_clean.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/gho_count.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/gho_coverage.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/gho_data.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/gho_dimensions.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/gho_download.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/gho_has_data.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/gho_indicators.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/gho_info.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/gho_last_updated.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/iso3_to_m49.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/iso3_to_region.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/life_table.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/m49_to_iso3.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/pic_cty.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/plot.dsir_data.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/scale_dsi_col.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/sdg_areas.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/sdg_catalog.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/sdg_clean.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/sdg_coverage.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/sdg_data.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/sdg_dimensions.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/sdg_goals.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/sdg_indicators.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/sdg_last_updated.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/sdg_targets.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/snapshot.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/theme_dsi.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/theme_dsi_facet.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/who_areas.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/who_countries.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/who_region_vectors.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/who_std_pop.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/articles/DSIR.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/articles/ghe-xmart.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/articles/visualizing-indicators.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/articles/function-guide.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/articles/country-trend-matrix.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/articles/data-snapshots.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/index.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/articles/index.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/news/index.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/404.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/authors.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/LICENSE-text.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/index.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/articles/technical-overview.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/DSIR-package.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/aarr.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/age_standardize.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/as_dsir_data.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/bind_indicators.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/compare_snapshots.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/data_snapshot.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/dsi_flextable_defaults.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/dsir_check_coverage.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/dsir_map.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/dsir_metadata.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/dsir_profile.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/geomean.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/ggpie.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/ghe_catalog.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/ghe_causes.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/ghe_clean.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/ghe_coverage.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/ghe_data.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/ghe_dimensions.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/gho_catalog.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/gho_clean.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/gho_count.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/gho_coverage.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/gho_data.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/gho_dimensions.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/gho_download.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/gho_has_data.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/gho_indicators.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/gho_info.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/gho_last_updated.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/iso3_to_m49.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/iso3_to_region.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/life_table.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/m49_to_iso3.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/pic_cty.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/plot.dsir_data.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/scale_dsi_col.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/sdg_areas.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/sdg_catalog.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/sdg_clean.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/sdg_coverage.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/sdg_data.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/sdg_dimensions.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/sdg_goals.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/sdg_indicators.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/sdg_last_updated.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/sdg_targets.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/snapshot.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/theme_dsi.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/theme_dsi_facet.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/who_areas.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/who_countries.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/who_region_vectors.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/who_std_pop.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/articles/DSIR.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/articles/ghe-xmart.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/articles/visualizing-indicators.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/articles/function-guide.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/articles/country-trend-matrix.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/articles/data-snapshots.html</loc>
+  </url>
 </urlset>
-

@@ -40,6 +40,40 @@ Reusable tools for each stage of your analysis.
 
 A consistent R workflow
 
+Try a real example
+
+## Second-dose measles vaccination coverage
+
+Compare Lao PDR, the Philippines and Viet Nam from 2022 to 2024. Check
+the years and breakdowns before plotting.
+
+``` r
+
+library(DSIR)
+areas <- c("LAO", "PHL", "VNM")
+x <- gho_data("MCV2", area = areas,
+  year_from = 2022, year_to = 2024,
+  backend = "xmart", keep_dimensions = TRUE)
+dsir_profile(x, area = areas)
+plot(x, type = "trend", label_last = TRUE,
+  title = "MCV2", subtitle = "", ylab = "%",
+  caption = "WHO GHO / xMart")
+```
+
+WHO GHO, xMart · 2026-12-12. Live values may change.
+
+![MCV2, 2024 (%) — LAO 66, PHL 71, VNM
+95](reference/figures/mcv2-preview.png)
+
+[Compare data
+sources](https://shanlong-who.github.io/DSIR/reference/gho_info.md)
+[Download a list of
+indicators](https://shanlong-who.github.io/DSIR/reference/gho_download.md)
+[Check usable
+years](https://shanlong-who.github.io/DSIR/reference/dsir_profile.md)
+[Prepare a country
+report](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.md)
+
 The everyday challenge
 
 ## Why DSIR?
@@ -90,7 +124,7 @@ Use life tables, direct age standardization and measures of annual
 progress to support mortality analysis and indicator monitoring.
 
 [Explore analytical methods
-→](https://shanlong-who.github.io/DSIR/reference/index.html#demographic-methods)
+→](https://shanlong-who.github.io/DSIR/reference/age_standardize.md)
 
 04 / PRESENT
 
@@ -137,11 +171,11 @@ by WHO.
 
 Package updates
 
-## New in DSIR 0.18.0
+## New in DSIR 0.20.0
 
-Search both GHO directories by indicator code or name.
+Compare sources, retry failed downloads and inspect usable years.
 
-Shared codes keep both provider names, with xMart first.
+Look up 245 countries and areas with who_areas.
 
 [Explore GHO directories
 →](https://shanlong-who.github.io/DSIR/articles/ghe-xmart.md)
@@ -162,19 +196,22 @@ Start with the package
 
 ## Getting started
 
-Install DSIR 0.18.0 from GitHub or version 0.15.0 from CRAN.
+Choose one version. Use GitHub for the examples on this page.
+
+**GitHub · 0.20.0**
 
 ``` r
 
-# CRAN version 0.15.0
+install.packages("remotes")
+remotes::install_github("shanlong-who/DSIR", upgrade = "never")
+library(DSIR)
+```
+
+**CRAN**
+
+``` r
+
 install.packages("DSIR")
-
-# GitHub version 0.18.0
-# install.packages("remotes")
-# remotes::install_github("shanlong-who/DSIR")
-
-# Optional dependency for dsir_map()
-# install.packages("sf")
 library(DSIR)
 ```
 

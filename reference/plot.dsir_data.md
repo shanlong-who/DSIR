@@ -21,7 +21,11 @@ plot(
   repel = FALSE,
   label_last = FALSE,
   country_order = NULL,
-  label_digits = NULL
+  label_digits = NULL,
+  title = NULL,
+  subtitle = NULL,
+  ylab = NULL,
+  caption = NULL
 )
 ```
 
@@ -105,6 +109,24 @@ plot(
   Optional number of decimal places (0 to 15) in numeric labels. `NULL`
   keeps the default display. Formatting affects only label text and does
   not enable labels.
+
+- title:
+
+  Chart title. Label overrides use `NULL` for automatic text or `""` to
+  suppress a label.
+
+- subtitle:
+
+  Subtitle, by default the selected country or year and strata.
+
+- ylab:
+
+  Numeric axis label, including in horizontal comparisons.
+
+- caption:
+
+  Source caption. Original details remain in
+  [`dsir_metadata()`](https://shanlong-who.github.io/DSIR/reference/dsir_metadata.md).
 
 ## Value
 

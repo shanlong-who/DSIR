@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -40,8 +40,8 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="../index.html">Accueil</a></li>
-<li class="nav-item"><a class="nav-link" href="../../articles/technical-overview.html" hreflang="en">Présentation technique (anglais)</a></li>
-<li class="nav-item"><a class="nav-link" href="../../reference/index.html" hreflang="en">Fonctions (anglais)</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/technical-overview.html">Présentation technique</a></li>
+<li class="nav-item"><a class="nav-link" href="../reference/index.html">Fonctions</a></li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutoriels" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutoriels</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-tutoriels">
@@ -52,7 +52,7 @@
     <li><a class="dropdown-item" href="../articles/index.html">Tous les tutoriels</a></li>
   </ul>
 </li>
-<li class="nav-item"><a class="nav-link" href="../../news/index.html" hreflang="en">Actualités (anglais)</a></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Actualités</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item dropdown">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>WHO xMart et estimations sanitaires mondiales</h1>
             
       
-      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/v0.18.0/vignettes/ghe-xmart.Rmd" class="external-link"><code>vignettes/ghe-xmart.Rmd</code></a></small>
+      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/ghe-xmart.Rmd" class="external-link"><code>vignettes/ghe-xmart.Rmd</code></a></small>
       <div class="d-none name"><code>ghe-xmart.Rmd</code></div>
     </div>
 
@@ -108,18 +108,18 @@ consultez les <a href="DSIR.html">premiers pas avec DSIR</a>.</p>
 <h2 id="rechercher-les-codes-gho-et-conserver-les-dimensions-nommées">Rechercher les codes GHO et conserver les dimensions nommées<a class="anchor" aria-label="anchor" href="#rechercher-les-codes-gho-et-conserver-les-dimensions-nomm%C3%A9es"></a>
 </h2>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../../reference/gho_indicators.html" hreflang="en">gho_indicators</a></span><span class="op">(</span><span class="st">'mortality'</span>, backend <span class="op">=</span> <span class="st">'xmart'</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/gho_dimensions.html" hreflang="en">gho_dimensions</a></span><span class="op">(</span><span class="st">'NCDMORT3070'</span>, <span class="st">'DIM_SEX'</span>, backend <span class="op">=</span> <span class="st">'xmart'</span><span class="op">)</span></span>
-<span><span class="va">ncd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/gho_data.html" hreflang="en">gho_data</a></span><span class="op">(</span><span class="st">'NCDMORT3070'</span>, area <span class="op">=</span> <span class="st">'PHL'</span>, year_from <span class="op">=</span> <span class="fl">2020</span>,</span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/gho_indicators.html">gho_indicators</a></span><span class="op">(</span><span class="st">'mortality'</span>, backend <span class="op">=</span> <span class="st">'xmart'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/gho_dimensions.html">gho_dimensions</a></span><span class="op">(</span><span class="st">'NCDMORT3070'</span>, <span class="st">'DIM_SEX'</span>, backend <span class="op">=</span> <span class="st">'xmart'</span><span class="op">)</span></span>
+<span><span class="va">ncd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">'NCDMORT3070'</span>, area <span class="op">=</span> <span class="st">'PHL'</span>, year_from <span class="op">=</span> <span class="fl">2020</span>,</span>
 <span>                year_to <span class="op">=</span> <span class="fl">2021</span>, dimensions <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>DIM_SEX <span class="op">=</span> <span class="st">'TOTAL'</span><span class="op">)</span>,</span>
 <span>                backend <span class="op">=</span> <span class="st">'xmart'</span>, clean <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/gho_clean.html" hreflang="en">gho_clean</a></span><span class="op">(</span><span class="va">ncd</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/gho_clean.html">gho_clean</a></span><span class="op">(</span><span class="va">ncd</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p>Le répertoire public fournit une route publiée et un identifiant
 d’indicateur. Les tables larges contiennent des dimensions nommées et
 des groupes de mesures numériques ; les tables longues contiennent des
 paires explicites de types et de membres de dimensions. DSIR convertit
 les deux formats vers ses colonnes brutes habituelles.
-<code><a href="../../reference/gho_clean.html" hreflang="en">gho_clean()</a></code> conserve 15 colonnes par défaut. Les champs
+<code><a href="../reference/gho_clean.html">gho_clean()</a></code> conserve 15 colonnes par défaut. Les champs
 nommés facultatifs préservent le sens des catégories ; les métadonnées
 facultatives conservent les unités et une colonne <code>provider</code>
 pour chaque ligne.</p>
@@ -160,16 +160,16 @@ basculement. Fixez le service pour utiliser ses conventions propres. Un
 horodatage manquant ne provoque pas de changement. La sélection est
 vérifiée à chaque appel.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">financial</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/gho_data.html" hreflang="en">gho_data</a></span><span class="op">(</span><span class="st">'FINANCIALHARDSHIP_PROPORTIONOFPOP'</span>, area <span class="op">=</span> <span class="st">'PHL'</span>,</span>
+<code class="sourceCode R"><span><span class="va">financial</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">'FINANCIALHARDSHIP_PROPORTIONOFPOP'</span>, area <span class="op">=</span> <span class="st">'PHL'</span>,</span>
 <span>                       backend <span class="op">=</span> <span class="st">'legacy'</span>, clean <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/gho_clean.html" hreflang="en">gho_clean</a></span><span class="op">(</span><span class="va">financial</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/gho_clean.html">gho_clean</a></span><span class="op">(</span><span class="va">financial</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Optional session default; explicit arguments still take precedence.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>DSIR.who_backend <span class="op">=</span> <span class="st">'xmart'</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/gho_indicators.html" hreflang="en">gho_indicators</a></span><span class="op">(</span><span class="st">'mortality'</span>, backend <span class="op">=</span> <span class="st">'legacy'</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/gho_indicators.html">gho_indicators</a></span><span class="op">(</span><span class="st">'mortality'</span>, backend <span class="op">=</span> <span class="st">'legacy'</span><span class="op">)</span></span></code></pre></div>
 <p>Une requête réussie sans observation correspondante produit un
-message d’information. Dans ce cas, <code><a href="../../reference/gho_has_data.html" hreflang="en">gho_has_data()</a></code> renvoie
-<code>FALSE</code> et <code><a href="../../reference/gho_count.html" hreflang="en">gho_count()</a></code> renvoie <code>0L</code>.
+message d’information. Dans ce cas, <code><a href="../reference/gho_has_data.html">gho_has_data()</a></code> renvoie
+<code>FALSE</code> et <code><a href="../reference/gho_count.html">gho_count()</a></code> renvoie <code>0L</code>.
 Les échecs de requête ou de lecture produisent un avertissement et une
 table vide ou <code>NA</code>. Un code inconnu du répertoire xMart
 produit un avertissement. Après une réponse HTTP 404 de l’ancien
@@ -182,19 +182,19 @@ automatique.</p>
 <h2 id="explorer-les-choix-disponibles-dans-les-ghe">Explorer les choix disponibles dans les GHE<a class="anchor" aria-label="anchor" href="#explorer-les-choix-disponibles-dans-les-ghe"></a>
 </h2>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../../reference/ghe_dimensions.html" hreflang="en">ghe_dimensions</a></span><span class="op">(</span><span class="st">'year'</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/ghe_dimensions.html" hreflang="en">ghe_dimensions</a></span><span class="op">(</span><span class="st">'area'</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/ghe_dimensions.html" hreflang="en">ghe_dimensions</a></span><span class="op">(</span><span class="st">'sex'</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/ghe_dimensions.html" hreflang="en">ghe_dimensions</a></span><span class="op">(</span><span class="st">'age'</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/ghe_dimensions.html" hreflang="en">ghe_dimensions</a></span><span class="op">(</span><span class="st">'measure'</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/ghe_causes.html" hreflang="en">ghe_causes</a></span><span class="op">(</span><span class="st">'diabetes'</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/ghe_causes.html" hreflang="en">ghe_causes</a></span><span class="op">(</span><span class="st">'stroke'</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/ghe_dimensions.html">ghe_dimensions</a></span><span class="op">(</span><span class="st">'year'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/ghe_dimensions.html">ghe_dimensions</a></span><span class="op">(</span><span class="st">'area'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/ghe_dimensions.html">ghe_dimensions</a></span><span class="op">(</span><span class="st">'sex'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/ghe_dimensions.html">ghe_dimensions</a></span><span class="op">(</span><span class="st">'age'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/ghe_dimensions.html">ghe_dimensions</a></span><span class="op">(</span><span class="st">'measure'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/ghe_causes.html">ghe_causes</a></span><span class="op">(</span><span class="st">'diabetes'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/ghe_causes.html">ghe_causes</a></span><span class="op">(</span><span class="st">'stroke'</span><span class="op">)</span></span></code></pre></div>
 <p>Les références officielles des années et des sexes sont petites. La
 liste géographique utilise les observations toutes causes, tous âges et
 sexes réunis de l’année la plus récente. Les listes d’âges et de causes
 utilisent un petit extrait du premier État Membre disponible selon
 l’ordre ISO3, afin d’éviter des regroupements coûteux sur toute la base.
-Ces listes servent à l’exploration ; <code><a href="../../reference/ghe_coverage.html" hreflang="en">ghe_coverage()</a></code> vérifie
+Ces listes servent à l’exploration ; <code><a href="../reference/ghe_coverage.html">ghe_coverage()</a></code> vérifie
 la couverture réelle de la sélection. Certains codes d’âge observés
 n’ont pas de libellé dans la référence publiée ; leurs libellés restent
 manquants.</p>
@@ -208,13 +208,13 @@ ne constitue pas un code parent. N’additionnez pas un total hiérarchique
 <h2 id="télécharger-les-mesures-choisies">Télécharger les mesures choisies<a class="anchor" aria-label="anchor" href="#t%C3%A9l%C3%A9charger-les-mesures-choisies"></a>
 </h2>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">phl_deaths</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/ghe_data.html" hreflang="en">ghe_data</a></span><span class="op">(</span><span class="st">'PHL'</span>, year <span class="op">=</span> <span class="fl">2023</span>, age <span class="op">=</span> <span class="st">'TOTAL'</span>, sex <span class="op">=</span> <span class="st">'TOTAL'</span>,</span>
+<code class="sourceCode R"><span><span class="va">phl_deaths</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ghe_data.html">ghe_data</a></span><span class="op">(</span><span class="st">'PHL'</span>, year <span class="op">=</span> <span class="fl">2023</span>, age <span class="op">=</span> <span class="st">'TOTAL'</span>, sex <span class="op">=</span> <span class="st">'TOTAL'</span>,</span>
 <span>                       cause <span class="op">=</span> <span class="fl">0</span>, measure <span class="op">=</span> <span class="st">'deaths'</span><span class="op">)</span></span>
-<span><span class="va">phl_rates</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/ghe_data.html" hreflang="en">ghe_data</a></span><span class="op">(</span><span class="st">'PHL'</span>, year <span class="op">=</span> <span class="fl">2023</span>, age <span class="op">=</span> <span class="st">'Y40T44'</span>,</span>
+<span><span class="va">phl_rates</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ghe_data.html">ghe_data</a></span><span class="op">(</span><span class="st">'PHL'</span>, year <span class="op">=</span> <span class="fl">2023</span>, age <span class="op">=</span> <span class="st">'Y40T44'</span>,</span>
 <span>                      sex <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">'FEMALE'</span>, <span class="st">'MALE'</span><span class="op">)</span>, cause <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>                      measure <span class="op">=</span> <span class="st">'death_rate'</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/ghe_coverage.html" hreflang="en">ghe_coverage</a></span><span class="op">(</span><span class="st">'PHL'</span>, age <span class="op">=</span> <span class="st">'TOTAL'</span>, sex <span class="op">=</span> <span class="st">'TOTAL'</span>, cause <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/ghe_clean.html" hreflang="en">ghe_clean</a></span><span class="op">(</span><span class="va">phl_rates</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/ghe_coverage.html">ghe_coverage</a></span><span class="op">(</span><span class="st">'PHL'</span>, age <span class="op">=</span> <span class="st">'TOTAL'</span>, sex <span class="op">=</span> <span class="st">'TOTAL'</span>, cause <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/ghe_clean.html">ghe_clean</a></span><span class="op">(</span><span class="va">phl_rates</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p>Les effectifs sont exprimés en décès ou en années, les taux pour 100
 000 habitants et les proportions en pourcentage. Les effectifs
 conservent les bornes d’incertitude publiées. L’API ne fournit pas de
@@ -237,14 +237,14 @@ interne une requête POST avec un corps texte.</p>
 <h2 id="téléchargements-reproductibles-et-révisions-des-estimations">Téléchargements reproductibles et révisions des estimations<a class="anchor" aria-label="anchor" href="#t%C3%A9l%C3%A9chargements-reproductibles-et-r%C3%A9visions-des-estimations"></a>
 </h2>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">phl</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/snapshot.html" hreflang="en">snapshot</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="../../reference/ghe_data.html" hreflang="en">ghe_data</a></span><span class="op">(</span><span class="st">'PHL'</span>, year <span class="op">=</span> <span class="fl">2023</span>, age <span class="op">=</span> <span class="st">'TOTAL'</span>, sex <span class="op">=</span> <span class="st">'TOTAL'</span>, cause <span class="op">=</span> <span class="fl">0</span>,</span>
+<code class="sourceCode R"><span><span class="va">phl</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/snapshot.html">snapshot</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="../reference/ghe_data.html">ghe_data</a></span><span class="op">(</span><span class="st">'PHL'</span>, year <span class="op">=</span> <span class="fl">2023</span>, age <span class="op">=</span> <span class="st">'TOTAL'</span>, sex <span class="op">=</span> <span class="st">'TOTAL'</span>, cause <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>            measure <span class="op">=</span> <span class="st">'deaths'</span><span class="op">)</span>,</span>
 <span>  <span class="st">'data/phl_ghe_2023.rds'</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">phl</span>, <span class="st">'who_provenance'</span><span class="op">)</span></span></code></pre></div>
 <p>Les références sont mises en cache en mémoire pendant dix minutes.
-<code><a href="../../reference/snapshot.html" hreflang="en">snapshot()</a></code> écrit uniquement dans le chemin choisi. Les
+<code><a href="../reference/snapshot.html">snapshot()</a></code> écrit uniquement dans le chemin choisi. Les
 versions des GHE peuvent réviser les années antérieures : les
 estimations de 2023 publiées par l’OMS en 2026 ne sont pas
 automatiquement comparables à l’ancienne publication de 2021. DSIR
@@ -284,7 +284,7 @@ proportionnels ramenés à un million, sans arrondi à l’entier.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">18</span> 85+              85   1.89      <span style="text-decoration: underline;">18</span>896.</span></span>
 <span><span class="va">count</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">who_std_pop</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">population</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">10000</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">who_std_pop</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/age_standardize.html" hreflang="en">age_standardize</a></span><span class="op">(</span><span class="va">count</span>, <span class="va">population</span>, <span class="va">who_std_pop</span><span class="op">$</span><span class="va">weight</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/age_standardize.html">age_standardize</a></span><span class="op">(</span><span class="va">count</span>, <span class="va">population</span>, <span class="va">who_std_pop</span><span class="op">$</span><span class="va">weight</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 79.68206</span></span></code></pre></div>
 <p>L’ancien objet est remplacé. Regroupez les âges observés selon les
 groupes publiés avant d’appliquer les poids. Aucun découpage plus fin de
@@ -301,10 +301,10 @@ d’incertitude aux <a href="https://www.who.int/teams/global-tuberculosis-progr
 officielles de l’OMS</a>. Les années antérieures sélectionnées sont
 également vérifiées.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">tb</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/gho_data.html" hreflang="en">gho_data</a></span><span class="op">(</span><span class="st">"MDG_0000000020"</span>, spatial_type <span class="op">=</span> <span class="st">"country"</span>,</span>
+<code class="sourceCode R"><span><span class="va">tb</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MDG_0000000020"</span>, spatial_type <span class="op">=</span> <span class="st">"country"</span>,</span>
 <span>               area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"CHN"</span>, <span class="st">"MNG"</span>, <span class="st">"PHL"</span><span class="op">)</span>, year_from <span class="op">=</span> <span class="fl">2023</span>,</span>
 <span>               year_to <span class="op">=</span> <span class="fl">2025</span>, backend <span class="op">=</span> <span class="st">"legacy"</span>, check_freshness <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="va">check</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/dsir_metadata.html" hreflang="en">dsir_metadata</a></span><span class="op">(</span><span class="va">tb</span><span class="op">)</span><span class="op">$</span><span class="va">freshness</span></span>
+<span><span class="va">check</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">tb</span><span class="op">)</span><span class="op">$</span><span class="va">freshness</span></span>
 <span><span class="va">check</span><span class="op">$</span><span class="va">status</span></span>
 <span><span class="va">check</span><span class="op">$</span><span class="va">missing</span></span>
 <span><span class="va">check</span><span class="op">$</span><span class="va">changed</span></span></code></pre></div>

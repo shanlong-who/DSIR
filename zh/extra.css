@@ -223,3 +223,21 @@ html[lang="zh-CN"] .dsi-landing h3 { line-height: 1.35; letter-spacing: 0; }
 @media (max-width: 767.98px) {
   .template-article aside { width: 100%; margin-left: 0; margin-right: 0; }
 }
+
+.dsi-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+.dsi-example figure { margin: 0; }
+.dsi-landing h1, .dsi-landing h2 { text-wrap: balance; }
+.dsi-hero-copy, .dsi-brand-lockup > div, .dsi-getting-started > div { min-width: 0; }
+.dsi-tasks { padding: 1.25rem 0; }
+.dsi-example img { width: 100%; height: auto; border-radius: 0.75rem; }
+.dsi-example pre, .dsi-install pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.dsi-tasks { display: flex; flex-wrap: wrap; gap: .7rem 1.5rem; }
+.dsi-tasks a { font-weight: 600; text-underline-offset: .25em; }
+@media (max-width: 850px) {
+  .dsi-example { grid-template-columns: minmax(0, 1fr); }
+}

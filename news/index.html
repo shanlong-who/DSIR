@@ -18,6 +18,10 @@
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/logo.png">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/news/index.html">
+<link rel="alternate" hreflang="en" href="https://shanlong-who.github.io/DSIR/news/index.html">
+<link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/news/index.html">
+<link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/news/index.html">
+<link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/news/index.html">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -27,7 +31,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -56,8 +60,8 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-language" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Language</button>
   <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdown-language">
 <li><a class="dropdown-item" href="index.html" lang="en" hreflang="en" aria-current="true">English</a></li>
-    <li><a class="dropdown-item" href="../zh/articles/index.html" lang="zh-CN" hreflang="zh-CN">简体中文 · 教程</a></li>
-    <li><a class="dropdown-item" href="../fr/articles/index.html" lang="fr" hreflang="fr">Français · Tutoriels</a></li>
+    <li><a class="dropdown-item" href="../zh/news/index.html" lang="zh-CN" hreflang="zh-CN">简体中文</a></li>
+    <li><a class="dropdown-item" href="../fr/news/index.html" lang="fr" hreflang="fr">Français</a></li>
   </ul>
 </li>
 <li class="nav-item"><form class="form-inline" role="search">
@@ -73,9 +77,34 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.18.0/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.20.0" id="dsir-0200-2026-12-12">DSIR 0.20.0 (2026-12-12)<a class="anchor" aria-label="anchor" href="#dsir-0200-2026-12-12"></a>
+</h2>
+<ul>
+<li>Use <code>who_areas</code> to resolve 245 active WHO geography codes, including all 38 Western Pacific countries and areas. Member-only lookups retain their scope.</li>
+<li>Inspect usable years, country-year multiplicity, response categories and available breakdowns with <code><a href="../reference/dsir_profile.html">dsir_profile()</a></code>. Plot diagnostics now show available codes and suggest how to select observed totals.</li>
+</ul>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.19.0" id="dsir-0190-2026-12-12">DSIR 0.19.0 (2026-12-12)<a class="anchor" aria-label="anchor" href="#dsir-0190-2026-12-12"></a>
+</h2>
+<ul>
+<li>Inspect an exact GHO code across providers with <code><a href="../reference/gho_info.html">gho_info()</a></code>. Add area coverage or request observed dimensions and values explicitly.</li>
+<li>Use <code><a href="../reference/gho_download.html">gho_download()</a></code> for a code vector or an indicator inventory. Inspect each outcome, retain individual data objects and retry failed requests.</li>
+</ul>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.18.1" id="dsir-0181-2026-12-12">DSIR 0.18.1 (2026-12-12)<a class="anchor" aria-label="anchor" href="#dsir-0181-2026-12-12"></a>
+</h2>
+<ul>
+<li>Read factor labels for GHO and SDG years, bounds and numeric fields.</li>
+<li>Match M49 requests and GHO area records in country-year coverage checks.</li>
+<li>Wrap long chart labels, identify single-country trends and accept custom <code>title</code>, <code>subtitle</code>, <code>ylab</code> and <code>caption</code> in <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>.</li>
+</ul>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.18.0" id="dsir-0180-2026-12-11">DSIR 0.18.0 (2026-12-11)<a class="anchor" aria-label="anchor" href="#dsir-0180-2026-12-11"></a>
 </h2>

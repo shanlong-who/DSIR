@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -40,8 +40,8 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="../index.html">Accueil</a></li>
-<li class="nav-item"><a class="nav-link" href="../../articles/technical-overview.html" hreflang="en">Présentation technique (anglais)</a></li>
-<li class="nav-item"><a class="nav-link" href="../../reference/index.html" hreflang="en">Fonctions (anglais)</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/technical-overview.html">Présentation technique</a></li>
+<li class="nav-item"><a class="nav-link" href="../reference/index.html">Fonctions</a></li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutoriels" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutoriels</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-tutoriels">
@@ -52,7 +52,7 @@
     <li><a class="dropdown-item" href="../articles/index.html">Tous les tutoriels</a></li>
   </ul>
 </li>
-<li class="nav-item"><a class="nav-link" href="../../news/index.html" hreflang="en">Actualités (anglais)</a></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Actualités</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item dropdown">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Visualiser les indicateurs</h1>
             
       
-      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/v0.18.0/vignettes/visualizing-indicators.Rmd" class="external-link"><code>vignettes/visualizing-indicators.Rmd</code></a></small>
+      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/visualizing-indicators.Rmd" class="external-link"><code>vignettes/visualizing-indicators.Rmd</code></a></small>
       <div class="d-none name"><code>visualizing-indicators.Rmd</code></div>
     </div>
 
@@ -92,14 +92,14 @@
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span></code></pre></div>
-<p><code><a href="../../reference/gho_clean.html" hreflang="en">gho_clean()</a></code>, <code><a href="../../reference/sdg_clean.html" hreflang="en">sdg_clean()</a></code> et
-<code><a href="../../reference/ghe_clean.html" hreflang="en">ghe_clean()</a></code> renvoient par défaut des tibbles
+<p><code><a href="../reference/gho_clean.html">gho_clean()</a></code>, <code><a href="../reference/sdg_clean.html">sdg_clean()</a></code> et
+<code><a href="../reference/ghe_clean.html">ghe_clean()</a></code> renvoient par défaut des tibbles
 <code>dsir_data</code> avec la même structure de base à 15 colonnes.
 Utilisez <code>output = "tibble"</code> pour obtenir un tibble
 ordinaire. Quelques exemples <code>ggplot2</code> couvrent ainsi les
 graphiques courants : tendances avec bandes d’incertitude, ventilations
 par sexe ou âge, comparaisons entre pays avec intervalles, graphiques en
-haltères et suivi des progrès avec <code><a href="../../reference/aarr.html" hreflang="en">aarr()</a></code>.</p>
+haltères et suivi des progrès avec <code><a href="../reference/aarr.html">aarr()</a></code>.</p>
 <p>La méthode expérimentale <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> permet de tracer des
 tendances annuelles et des comparaisons entre pays pour une même année,
 après vérification des données. Les exemples <code>ggplot2</code>
@@ -114,7 +114,7 @@ DSIR</a>.</p>
 <p>Les graphiques utilisent la structure nettoyée. Dans une analyse
 réelle, les données pourraient provenir des API :</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ncd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/gho_data.html" hreflang="en">gho_data</a></span><span class="op">(</span><span class="st">"NCDMORT3070"</span>, spatial_type <span class="op">=</span> <span class="st">"country"</span>,</span>
+<code class="sourceCode R"><span><span class="va">ncd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"NCDMORT3070"</span>, spatial_type <span class="op">=</span> <span class="st">"country"</span>,</span>
 <span>                area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"VNM"</span>, <span class="st">"KHM"</span>, <span class="st">"MNG"</span>, <span class="st">"FJI"</span>, <span class="st">"LAO"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p>Pour permettre la construction hors ligne et garantir la
 reproductibilité, nous simulons un petit jeu de données de même
@@ -195,7 +195,7 @@ cadre de la simulation.</p>
 <code class="sourceCode R"><span><span class="va">data.plot</span> <span class="op">&lt;-</span> <span class="va">ncd</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">dim1</span> <span class="op">==</span> <span class="st">"SEX_BTSX"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>unit <span class="op">=</span> <span class="st">"percent"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="../../reference/as_dsir_data.html" hreflang="en">as_dsir_data</a></span><span class="op">(</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="../reference/as_dsir_data.html">as_dsir_data</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">data.plot</span>, country <span class="op">=</span> <span class="st">"PHL"</span>, interval <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p><img src="visualizing-indicators_files/figure-html/s3-trend-1.png" class="r-plt" alt="" width="624" style="display: block; margin: auto;"></p>
@@ -242,7 +242,7 @@ utilisées ensemble.</p>
 <p><code>low</code> et <code>high</code> correspondent directement à
 <code><a href="https://ggplot2.tidyverse.org/reference/geom_ribbon.html" class="external-link">geom_ribbon()</a></code>. Filtrez d’abord une seule strate : ici, les
 deux sexes réunis (<code>dim1 == "SEX_BTSX"</code>).
-<code><a href="../../reference/theme_dsi_facet.html" hreflang="en">theme_dsi_facet()</a></code> est la variante du thème adaptée aux
+<code><a href="../reference/theme_dsi_facet.html">theme_dsi_facet()</a></code> est la variante du thème adaptée aux
 facettes.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ncd</span> <span class="op">|&gt;</span></span>
@@ -257,7 +257,7 @@ facettes.</p>
 <span>    x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="st">"%"</span>,</span>
 <span>    caption  <span class="op">=</span> <span class="st">"Simulated data for illustration."</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="../../reference/theme_dsi_facet.html" hreflang="en">theme_dsi_facet</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span>  <span class="fu"><a href="../reference/theme_dsi_facet.html">theme_dsi_facet</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="visualizing-indicators_files/figure-html/ribbon-1.png" class="r-plt" alt="" width="624" style="display: block; margin: auto;"></p>
 <p>Les intervalles simulés servent à illustrer le graphique. Pour une
 analyse réelle, vérifiez la définition des intervalles d’incertitude
@@ -286,7 +286,7 @@ colonnes aux dimensions nommées lorsque vous utilisez xMart.</p>
 <span>    x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="st">"%"</span>, color <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>    caption  <span class="op">=</span> <span class="st">"Simulated data for illustration."</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="../../reference/theme_dsi_facet.html" hreflang="en">theme_dsi_facet</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span>  <span class="fu"><a href="../reference/theme_dsi_facet.html">theme_dsi_facet</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="visualizing-indicators_files/figure-html/dim-breakdown-1.png" class="r-plt" alt="" width="624" style="display: block; margin: auto;"></p>
 </div>
 <div class="section level2">
@@ -310,7 +310,7 @@ vérifiez ce point avec des données réelles.</p>
 <span>    x <span class="op">=</span> <span class="st">"%"</span>, y <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>    caption <span class="op">=</span> <span class="st">"Point estimate and 95% interval. Simulated data."</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="../../reference/theme_dsi.html" hreflang="en">theme_dsi</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span>  <span class="fu"><a href="../reference/theme_dsi.html">theme_dsi</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="visualizing-indicators_files/figure-html/forest-1.png" class="r-plt" alt="" width="624" style="display: block; margin: auto;"></p>
 </div>
 <div class="section level2">
@@ -348,13 +348,13 @@ la palette Okabe–Ito, adaptée aux personnes daltoniennes.</p>
 <span>    x <span class="op">=</span> <span class="st">"%"</span>, y <span class="op">=</span> <span class="cn">NULL</span>, color <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>    caption <span class="op">=</span> <span class="st">"Grey dot = 2000, colored dot = 2023. Simulated data."</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="../../reference/theme_dsi.html" hreflang="en">theme_dsi</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span>  <span class="fu"><a href="../reference/theme_dsi.html">theme_dsi</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="visualizing-indicators_files/figure-html/dumbbell-1.png" class="r-plt" alt="" width="624" style="display: block; margin: auto;"></p>
 </div>
 <div class="section level2">
 <h2 id="suivre-les-progrès-avec-aarr">Suivre les progrès avec aarr()<a class="anchor" aria-label="anchor" href="#suivre-les-progr%C3%A8s-avec-aarr"></a>
 </h2>
-<p><code><a href="../../reference/aarr.html" hreflang="en">aarr()</a></code> calcule le taux annuel moyen de réduction (AARR),
+<p><code><a href="../reference/aarr.html">aarr()</a></code> calcule le taux annuel moyen de réduction (AARR),
 une mesure courante du suivi des progrès à l’OMS et à l’UNICEF. Elle
 s’utilise directement dans <code><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise()</a></code> avec
 <code>.by</code> sur les données nettoyées. Attention au signe :
@@ -363,7 +363,7 @@ l’indicateur</strong>.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">progress</span> <span class="op">&lt;-</span> <span class="va">ncd</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">dim1</span> <span class="op">==</span> <span class="st">"SEX_BTSX"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>aarr <span class="op">=</span> <span class="fu"><a href="../../reference/aarr.html" hreflang="en">aarr</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">value_num</span><span class="op">)</span>, .by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">iso3</span>, <span class="va">location_name</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>aarr <span class="op">=</span> <span class="fu"><a href="../reference/aarr.html">aarr</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">value_num</span><span class="op">)</span>, .by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">iso3</span>, <span class="va">location_name</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">progress</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>aarr_pct <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fl">100</span> <span class="op">*</span> <span class="va">aarr</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -406,8 +406,8 @@ de polygones. Les cartes nécessitent le package sf et l’espacement
 nécessite le package facultatif ggrepel. Exécutez cet exemple lorsque
 vous avez accès aux services de l’OMS.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">mcv2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/gho_data.html" hreflang="en">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, spatial_type <span class="op">=</span> <span class="st">"country"</span>, area <span class="op">=</span> <span class="va">wpro_cty</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/dsir_map.html" hreflang="en">dsir_map</a></span><span class="op">(</span><span class="va">mcv2</span>, year <span class="op">=</span> <span class="fl">2024</span>, type <span class="op">=</span> <span class="st">"point"</span>, download <span class="op">=</span> <span class="st">"allow"</span>, repel <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">mcv2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, spatial_type <span class="op">=</span> <span class="st">"country"</span>, area <span class="op">=</span> <span class="va">wpro_cty</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/dsir_map.html">dsir_map</a></span><span class="op">(</span><span class="va">mcv2</span>, year <span class="op">=</span> <span class="fl">2024</span>, type <span class="op">=</span> <span class="st">"point"</span>, download <span class="op">=</span> <span class="st">"allow"</span>, repel <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p>Les points utilisent les coordonnées des centres de la couche ADM0 de
 l’OMS. Leurs étiquettes indiquent le code du pays ou du territoire et la
 valeur de couverture lorsqu’elle est disponible. La carte affiche la
@@ -419,15 +419,15 @@ récente du SIG de l’OMS reste à vérifier.</p>
 </h2>
 <p>Ajoutez <code>auto_refresh = TRUE</code> et
 <code>download = "allow"</code> pour que DSIR vérifie la couche ADM0 de
-l’OMS lorsque vous appelez <code><a href="../../reference/dsir_map.html" hreflang="en">dsir_map()</a></code>. Si le cache est
+l’OMS lorsque vous appelez <code><a href="../reference/dsir_map.html">dsir_map()</a></code>. Si le cache est
 complet et à jour, le délai entre deux contrôles est de sept jours par
 défaut. Vous pouvez le modifier avec <code>update_interval</code>, en
 jours.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">mcv2.map</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/dsir_map.html" hreflang="en">dsir_map</a></span><span class="op">(</span><span class="va">mcv2</span>, year <span class="op">=</span> <span class="fl">2024</span>, type <span class="op">=</span> <span class="st">"point"</span>,</span>
+<code class="sourceCode R"><span><span class="va">mcv2.map</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_map.html">dsir_map</a></span><span class="op">(</span><span class="va">mcv2</span>, year <span class="op">=</span> <span class="fl">2024</span>, type <span class="op">=</span> <span class="st">"point"</span>,</span>
 <span>                    auto_refresh <span class="op">=</span> <span class="cn">TRUE</span>, download <span class="op">=</span> <span class="st">"allow"</span><span class="op">)</span></span>
 <span><span class="va">mcv2.map</span></span>
-<span><span class="fu"><a href="../../reference/dsir_metadata.html" hreflang="en">dsir_metadata</a></span><span class="op">(</span><span class="va">mcv2.map</span><span class="op">)</span><span class="op">$</span><span class="va">boundaries</span><span class="op">$</span><span class="va">sources</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">mcv2.map</span><span class="op">)</span><span class="op">$</span><span class="va">boundaries</span><span class="op">$</span><span class="va">sources</span></span></code></pre></div>
 <p>Si la couche a changé, DSIR télécharge les fichiers manquants ou
 obsolètes pour les pays de la carte et les valide avant de les
 enregistrer. Si la mise à jour échoue, DSIR affiche un avertissement et

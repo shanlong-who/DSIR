@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -40,8 +40,8 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li>
-<li class="nav-item"><a class="nav-link" href="../../articles/technical-overview.html" hreflang="en">技术概览（英文）</a></li>
-<li class="nav-item"><a class="nav-link" href="../../reference/index.html" hreflang="en">函数参考（英文）</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/technical-overview.html">技术概览</a></li>
+<li class="nav-item"><a class="nav-link" href="../reference/index.html">函数参考</a></li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown--" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">教程</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown--">
@@ -52,7 +52,7 @@
     <li><a class="dropdown-item" href="../articles/index.html">全部教程</a></li>
   </ul>
 </li>
-<li class="nav-item"><a class="nav-link" href="../../news/index.html" hreflang="en">更新记录（英文）</a></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">更新记录</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item dropdown">
@@ -82,7 +82,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>WHO xMart 与全球卫生估计</h1>
             
       
-      <small class="dont-index">来源： <a href="https://github.com/shanlong-who/DSIR/blob/v0.18.0/vignettes/ghe-xmart.Rmd" class="external-link"><code>vignettes/ghe-xmart.Rmd</code></a></small>
+      <small class="dont-index">来源： <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/ghe-xmart.Rmd" class="external-link"><code>vignettes/ghe-xmart.Rmd</code></a></small>
       <div class="d-none name"><code>ghe-xmart.Rmd</code></div>
     </div>
 
@@ -99,14 +99,14 @@ xMart。下载失败后不会切换服务。构建教程时，下列联网示例
 <h2 id="查询-gho-代码并保留命名维度">查询 GHO 代码并保留命名维度<a class="anchor" aria-label="anchor" href="#%E6%9F%A5%E8%AF%A2-gho-%E4%BB%A3%E7%A0%81%E5%B9%B6%E4%BF%9D%E7%95%99%E5%91%BD%E5%90%8D%E7%BB%B4%E5%BA%A6"></a>
 </h2>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../../reference/gho_indicators.html" hreflang="en">gho_indicators</a></span><span class="op">(</span><span class="st">'mortality'</span>, backend <span class="op">=</span> <span class="st">'xmart'</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/gho_dimensions.html" hreflang="en">gho_dimensions</a></span><span class="op">(</span><span class="st">'NCDMORT3070'</span>, <span class="st">'DIM_SEX'</span>, backend <span class="op">=</span> <span class="st">'xmart'</span><span class="op">)</span></span>
-<span><span class="va">ncd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/gho_data.html" hreflang="en">gho_data</a></span><span class="op">(</span><span class="st">'NCDMORT3070'</span>, area <span class="op">=</span> <span class="st">'PHL'</span>, year_from <span class="op">=</span> <span class="fl">2020</span>,</span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/gho_indicators.html">gho_indicators</a></span><span class="op">(</span><span class="st">'mortality'</span>, backend <span class="op">=</span> <span class="st">'xmart'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/gho_dimensions.html">gho_dimensions</a></span><span class="op">(</span><span class="st">'NCDMORT3070'</span>, <span class="st">'DIM_SEX'</span>, backend <span class="op">=</span> <span class="st">'xmart'</span><span class="op">)</span></span>
+<span><span class="va">ncd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">'NCDMORT3070'</span>, area <span class="op">=</span> <span class="st">'PHL'</span>, year_from <span class="op">=</span> <span class="fl">2020</span>,</span>
 <span>                year_to <span class="op">=</span> <span class="fl">2021</span>, dimensions <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>DIM_SEX <span class="op">=</span> <span class="st">'TOTAL'</span><span class="op">)</span>,</span>
 <span>                backend <span class="op">=</span> <span class="st">'xmart'</span>, clean <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/gho_clean.html" hreflang="en">gho_clean</a></span><span class="op">(</span><span class="va">ncd</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/gho_clean.html">gho_clean</a></span><span class="op">(</span><span class="va">ncd</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p>公共目录提供已发布的数据路径和指标标识。宽表保存命名维度和数值度量组；长表保存明确的维度类型与成员配对。DSIR
-将两种结构映射为已有的原始字段。<code><a href="../../reference/gho_clean.html" hreflang="en">gho_clean()</a></code> 默认保留 15
+将两种结构映射为已有的原始字段。<code><a href="../reference/gho_clean.html">gho_clean()</a></code> 默认保留 15
 列；可选的命名字段保留类别含义，可选元数据保留单位及行级
 <code>provider</code> 字段。</p>
 <p>GHO 原始观测包含 <code>Provider</code> 列和
@@ -133,16 +133,16 @@ M49／原生地区代码。这些筛选会阻止回退，不会被丢弃。维�
 和 <code>TimeDimType</code>
 自动回退。使用服务特有的约定时，请显式固定后端。缺少时间戳不会触发切换。每次调用都会重新检查选择条件。</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">financial</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/gho_data.html" hreflang="en">gho_data</a></span><span class="op">(</span><span class="st">'FINANCIALHARDSHIP_PROPORTIONOFPOP'</span>, area <span class="op">=</span> <span class="st">'PHL'</span>,</span>
+<code class="sourceCode R"><span><span class="va">financial</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">'FINANCIALHARDSHIP_PROPORTIONOFPOP'</span>, area <span class="op">=</span> <span class="st">'PHL'</span>,</span>
 <span>                       backend <span class="op">=</span> <span class="st">'legacy'</span>, clean <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/gho_clean.html" hreflang="en">gho_clean</a></span><span class="op">(</span><span class="va">financial</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/gho_clean.html">gho_clean</a></span><span class="op">(</span><span class="va">financial</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Optional session default; explicit arguments still take precedence.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>DSIR.who_backend <span class="op">=</span> <span class="st">'xmart'</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/gho_indicators.html" hreflang="en">gho_indicators</a></span><span class="op">(</span><span class="st">'mortality'</span>, backend <span class="op">=</span> <span class="st">'legacy'</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/gho_indicators.html">gho_indicators</a></span><span class="op">(</span><span class="st">'mortality'</span>, backend <span class="op">=</span> <span class="st">'legacy'</span><span class="op">)</span></span></code></pre></div>
 <p>查询成功但没有匹配观测时，会显示提示信息；此时
-<code><a href="../../reference/gho_has_data.html" hreflang="en">gho_has_data()</a></code> 返回
-<code>FALSE</code>，<code><a href="../../reference/gho_count.html" hreflang="en">gho_count()</a></code> 返回
+<code><a href="../reference/gho_has_data.html">gho_has_data()</a></code> 返回
+<code>FALSE</code>，<code><a href="../reference/gho_count.html">gho_count()</a></code> 返回
 <code>0L</code>。请求或解析失败时会警告，返回空表或
 <code>NA</code>。xMart 目录中的未知代码会触发警告。旧版服务返回 HTTP 404
 时，会先小规模查询目录，再判断指标是否不存在；目录查询失败不能证明指标不存在。请求和解析失败均不会触发自动回退。</p>
@@ -151,17 +151,17 @@ M49／原生地区代码。这些筛选会阻止回退，不会被丢弃。维�
 <h2 id="查询-ghe-可选值">查询 GHE 可选值<a class="anchor" aria-label="anchor" href="#%E6%9F%A5%E8%AF%A2-ghe-%E5%8F%AF%E9%80%89%E5%80%BC"></a>
 </h2>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../../reference/ghe_dimensions.html" hreflang="en">ghe_dimensions</a></span><span class="op">(</span><span class="st">'year'</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/ghe_dimensions.html" hreflang="en">ghe_dimensions</a></span><span class="op">(</span><span class="st">'area'</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/ghe_dimensions.html" hreflang="en">ghe_dimensions</a></span><span class="op">(</span><span class="st">'sex'</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/ghe_dimensions.html" hreflang="en">ghe_dimensions</a></span><span class="op">(</span><span class="st">'age'</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/ghe_dimensions.html" hreflang="en">ghe_dimensions</a></span><span class="op">(</span><span class="st">'measure'</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/ghe_causes.html" hreflang="en">ghe_causes</a></span><span class="op">(</span><span class="st">'diabetes'</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/ghe_causes.html" hreflang="en">ghe_causes</a></span><span class="op">(</span><span class="st">'stroke'</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/ghe_dimensions.html">ghe_dimensions</a></span><span class="op">(</span><span class="st">'year'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/ghe_dimensions.html">ghe_dimensions</a></span><span class="op">(</span><span class="st">'area'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/ghe_dimensions.html">ghe_dimensions</a></span><span class="op">(</span><span class="st">'sex'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/ghe_dimensions.html">ghe_dimensions</a></span><span class="op">(</span><span class="st">'age'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/ghe_dimensions.html">ghe_dimensions</a></span><span class="op">(</span><span class="st">'measure'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/ghe_causes.html">ghe_causes</a></span><span class="op">(</span><span class="st">'diabetes'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/ghe_causes.html">ghe_causes</a></span><span class="op">(</span><span class="st">'stroke'</span><span class="op">)</span></span></code></pre></div>
 <p>官方年份和性别参考表较小。地理列表使用最新年份、全死因、全年龄、男女合计的观测；年龄和死因列表使用按
 ISO3 排序的第一个可用 WHO
 会员国的一小部分数据，避免对整个数据库进行高成本分组。这些列表用于探索，实际选择的覆盖范围应通过
-<code><a href="../../reference/ghe_coverage.html" hreflang="en">ghe_coverage()</a></code>
+<code><a href="../reference/ghe_coverage.html">ghe_coverage()</a></code>
 核实。部分观测中的年龄代码没有对应的官方标签，其标签保持缺失。</p>
 <p>死因的
 <code>level</code>、<code>cause_group</code>、<code>rankable</code> 和
@@ -172,13 +172,13 @@ ISO3 排序的第一个可用 WHO
 <h2 id="下载指定度量">下载指定度量<a class="anchor" aria-label="anchor" href="#%E4%B8%8B%E8%BD%BD%E6%8C%87%E5%AE%9A%E5%BA%A6%E9%87%8F"></a>
 </h2>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">phl_deaths</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/ghe_data.html" hreflang="en">ghe_data</a></span><span class="op">(</span><span class="st">'PHL'</span>, year <span class="op">=</span> <span class="fl">2023</span>, age <span class="op">=</span> <span class="st">'TOTAL'</span>, sex <span class="op">=</span> <span class="st">'TOTAL'</span>,</span>
+<code class="sourceCode R"><span><span class="va">phl_deaths</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ghe_data.html">ghe_data</a></span><span class="op">(</span><span class="st">'PHL'</span>, year <span class="op">=</span> <span class="fl">2023</span>, age <span class="op">=</span> <span class="st">'TOTAL'</span>, sex <span class="op">=</span> <span class="st">'TOTAL'</span>,</span>
 <span>                       cause <span class="op">=</span> <span class="fl">0</span>, measure <span class="op">=</span> <span class="st">'deaths'</span><span class="op">)</span></span>
-<span><span class="va">phl_rates</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/ghe_data.html" hreflang="en">ghe_data</a></span><span class="op">(</span><span class="st">'PHL'</span>, year <span class="op">=</span> <span class="fl">2023</span>, age <span class="op">=</span> <span class="st">'Y40T44'</span>,</span>
+<span><span class="va">phl_rates</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ghe_data.html">ghe_data</a></span><span class="op">(</span><span class="st">'PHL'</span>, year <span class="op">=</span> <span class="fl">2023</span>, age <span class="op">=</span> <span class="st">'Y40T44'</span>,</span>
 <span>                      sex <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">'FEMALE'</span>, <span class="st">'MALE'</span><span class="op">)</span>, cause <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>                      measure <span class="op">=</span> <span class="st">'death_rate'</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/ghe_coverage.html" hreflang="en">ghe_coverage</a></span><span class="op">(</span><span class="st">'PHL'</span>, age <span class="op">=</span> <span class="st">'TOTAL'</span>, sex <span class="op">=</span> <span class="st">'TOTAL'</span>, cause <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/ghe_clean.html" hreflang="en">ghe_clean</a></span><span class="op">(</span><span class="va">phl_rates</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/ghe_coverage.html">ghe_coverage</a></span><span class="op">(</span><span class="st">'PHL'</span>, age <span class="op">=</span> <span class="st">'TOTAL'</span>, sex <span class="op">=</span> <span class="st">'TOTAL'</span>, cause <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/ghe_clean.html">ghe_clean</a></span><span class="op">(</span><span class="va">phl_rates</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p>计数的单位是死亡人数或年数；率以每 10
 万人为单位；占比为百分比。计数保留已发布的不确定性区间。API
 未提供率和占比的区间，DSIR 不会通过计算补齐缺失界限。</p>
@@ -195,13 +195,13 @@ POST 发送。</p>
 <h2 id="可复现下载与估计修订">可复现下载与估计修订<a class="anchor" aria-label="anchor" href="#%E5%8F%AF%E5%A4%8D%E7%8E%B0%E4%B8%8B%E8%BD%BD%E4%B8%8E%E4%BC%B0%E8%AE%A1%E4%BF%AE%E8%AE%A2"></a>
 </h2>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">phl</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/snapshot.html" hreflang="en">snapshot</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="../../reference/ghe_data.html" hreflang="en">ghe_data</a></span><span class="op">(</span><span class="st">'PHL'</span>, year <span class="op">=</span> <span class="fl">2023</span>, age <span class="op">=</span> <span class="st">'TOTAL'</span>, sex <span class="op">=</span> <span class="st">'TOTAL'</span>, cause <span class="op">=</span> <span class="fl">0</span>,</span>
+<code class="sourceCode R"><span><span class="va">phl</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/snapshot.html">snapshot</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="../reference/ghe_data.html">ghe_data</a></span><span class="op">(</span><span class="st">'PHL'</span>, year <span class="op">=</span> <span class="fl">2023</span>, age <span class="op">=</span> <span class="st">'TOTAL'</span>, sex <span class="op">=</span> <span class="st">'TOTAL'</span>, cause <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>            measure <span class="op">=</span> <span class="st">'deaths'</span><span class="op">)</span>,</span>
 <span>  <span class="st">'data/phl_ghe_2023.rds'</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">phl</span>, <span class="st">'who_provenance'</span><span class="op">)</span></span></code></pre></div>
-<p>参考数据缓存在内存中保存，十分钟后失效。<code><a href="../../reference/snapshot.html" hreflang="en">snapshot()</a></code>
+<p>参考数据缓存在内存中保存，十分钟后失效。<code><a href="../reference/snapshot.html">snapshot()</a></code>
 仅写入你指定的路径。GHE 新版本可能修订历史年份：WHO 于 2026 年发布的
 2023 年估计值，与旧版 2021 年发布数据不能直接视为可比。DSIR 使用
 <code>DEX_CMS/GHE_FULL</code>，而非旧版 <code>GHE_FULL_FOCUS</code> 或
@@ -240,7 +240,7 @@ POST 发送。</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">18</span> 85+              85   1.89      <span style="text-decoration: underline;">18</span>896.</span></span>
 <span><span class="va">count</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">who_std_pop</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">population</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">10000</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">who_std_pop</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/age_standardize.html" hreflang="en">age_standardize</a></span><span class="op">(</span><span class="va">count</span>, <span class="va">population</span>, <span class="va">who_std_pop</span><span class="op">$</span><span class="va">weight</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/age_standardize.html">age_standardize</a></span><span class="op">(</span><span class="va">count</span>, <span class="va">population</span>, <span class="va">who_std_pop</span><span class="op">$</span><span class="va">weight</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 79.68206</span></span></code></pre></div>
 <p>原来的标准人口对象已被替换。使用权重前，应将观测年龄归并到已发布的年龄组；本包没有提供
 <code>0-4</code> 或 <code>85+</code> 内部更细的划分。来源：<a href="https://cdn.who.int/media/docs/default-source/gho-documents/global-health-estimates/ghe2023_who_standard_population.pdf" class="external-link">WHO/HSA/DDA/GHE/2026.4，第
@@ -254,10 +254,10 @@ POST 发送。</p>
 官方结核病估计数据</a>
 核对国家、年份、估计值和不确定性区间的上下界。你选中的历史年份也会逐条比对。</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">tb</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/gho_data.html" hreflang="en">gho_data</a></span><span class="op">(</span><span class="st">"MDG_0000000020"</span>, spatial_type <span class="op">=</span> <span class="st">"country"</span>,</span>
+<code class="sourceCode R"><span><span class="va">tb</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MDG_0000000020"</span>, spatial_type <span class="op">=</span> <span class="st">"country"</span>,</span>
 <span>               area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"CHN"</span>, <span class="st">"MNG"</span>, <span class="st">"PHL"</span><span class="op">)</span>, year_from <span class="op">=</span> <span class="fl">2023</span>,</span>
 <span>               year_to <span class="op">=</span> <span class="fl">2025</span>, backend <span class="op">=</span> <span class="st">"legacy"</span>, check_freshness <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="va">check</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/dsir_metadata.html" hreflang="en">dsir_metadata</a></span><span class="op">(</span><span class="va">tb</span><span class="op">)</span><span class="op">$</span><span class="va">freshness</span></span>
+<span><span class="va">check</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">tb</span><span class="op">)</span><span class="op">$</span><span class="va">freshness</span></span>
 <span><span class="va">check</span><span class="op">$</span><span class="va">status</span></span>
 <span><span class="va">check</span><span class="op">$</span><span class="va">missing</span></span>
 <span><span class="va">check</span><span class="op">$</span><span class="va">changed</span></span></code></pre></div>
