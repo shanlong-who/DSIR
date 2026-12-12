@@ -17,7 +17,7 @@ dsir_map(
   crs = NULL,
   type = c("polygon", "point"),
   repel = FALSE,
-  auto_refresh = FALSE,
+  auto_refresh = NULL,
   update_interval = 7,
   label_digits = NULL
 )
@@ -75,12 +75,14 @@ Labels are anchored at the reported centre in point maps and at a point
 on the displayed polygon surface in polygon maps. Crowded maps may omit
 some labels.}
 
-\item{auto_refresh}{Logical, default \code{FALSE}. With \code{download = "allow"},
-check the WHO ADM0 layer for data edits when drawing a map. Requires
-downloaded WHO data and cannot be combined with \code{refresh = TRUE}.}
+\item{auto_refresh}{Check the WHO ADM0 layer for data edits when drawing
+a map. The default \code{NULL} enables checks with \code{download = "allow"} unless
+geometry is supplied or \code{refresh = TRUE}. Set \code{FALSE} to reuse valid
+files without checking for edits. Explicit \code{TRUE} requires permission,
+WHO data and \code{refresh = FALSE}.}
 
 \item{update_interval}{Positive number of days between checks of a complete,
-up-to-date cache, default 7. Applies only when \code{auto_refresh = TRUE}.}
+up-to-date cache, default 7. Applies only when automatic checks are enabled.}
 
 \item{label_digits}{Optional number of decimal places (0 to 15) in
 numeric labels. \code{NULL} keeps the default display. Formatting affects
@@ -154,12 +156,14 @@ The downloader verifies one stable feature identifier per country and
 checks the returned country, coordinate system and geometry before caching.
 Each cache records its endpoint, query, retrieval time, item modification
 time, source terms and download checksum. Item modification time is not an
-official boundary reference date. By default, a cache hit preserves the
-retrieval time and makes no network calls. Cached countries may have
+official boundary reference date. A cache hit preserves the retrieval
+time. Use \code{download = "never"} for offline use. Cached countries may have
 different retrieval dates; inspect the boundary records when a common
 snapshot is required.
 
-With \code{auto_refresh = TRUE}, DSIR checks when you call \code{dsir_map()} and saves
+Use \code{\link[=dsir_map_cache]{dsir_map_cache()}} to inspect local files, \code{\link[=dsir_map_status]{dsir_map_status()}} to
+test the live service and \code{\link[=dsir_map_update]{dsir_map_update()}} to refresh without plotting.
+When enabled, DSIR checks when you call \code{dsir_map()} and saves
 the last successful check in \code{cache_dir}. It compares the layer's data edit timestamp
 with the timestamp recorded for each requested country. The WHO layer
 provides this signal for the whole layer. On the first automatic refresh,

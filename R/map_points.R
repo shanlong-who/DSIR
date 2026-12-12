@@ -78,7 +78,7 @@
 .dsi_map_who_centres <- function(codes, download, cache_dir, refresh, update_interval) {
   cache_dir <- .dsi_map_cache_dir(cache_dir)
   source <- .dsi_map_source()
-  files <- file.path(cache_dir, paste0("who-adm0-centres-", source$item_id, "-v1"), paste0(codes, ".rds"))
+  files <- .dsi_map_files(cache_dir, source, "point", codes)
   records <- lapply(seq_along(codes), function(i) {
     if (refresh) NULL else .dsi_map_read_centre(files[[i]], codes[[i]], source)
   })

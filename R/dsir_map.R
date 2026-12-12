@@ -47,11 +47,13 @@
 #'   Labels are anchored at the reported centre in point maps and at a point
 #'   on the displayed polygon surface in polygon maps. Crowded maps may omit
 #'   some labels.
-#' @param auto_refresh Logical, default `FALSE`. With `download = "allow"`,
-#'   check the WHO ADM0 layer for data edits when drawing a map. Requires
-#'   downloaded WHO data and cannot be combined with `refresh = TRUE`.
+#' @param auto_refresh Check the WHO ADM0 layer for data edits when drawing
+#'   a map. The default `NULL` enables checks with `download = "allow"` unless
+#'   geometry is supplied or `refresh = TRUE`. Set `FALSE` to reuse valid
+#'   files without checking for edits. Explicit `TRUE` requires permission,
+#'   WHO data and `refresh = FALSE`.
 #' @param update_interval Positive number of days between checks of a complete,
-#'   up-to-date cache, default 7. Applies only when `auto_refresh = TRUE`.
+#'   up-to-date cache, default 7. Applies only when automatic checks are enabled.
 #'
 #' @return A ggplot using [theme_dsi()] and a continuous viridis scale.
 #'   Missing estimates are shown in grey. Its data is an `sf` table containing
@@ -113,12 +115,14 @@
 #' checks the returned country, coordinate system and geometry before caching.
 #' Each cache records its endpoint, query, retrieval time, item modification
 #' time, source terms and download checksum. Item modification time is not an
-#' official boundary reference date. By default, a cache hit preserves the
-#' retrieval time and makes no network calls. Cached countries may have
+#' official boundary reference date. A cache hit preserves the retrieval
+#' time. Use `download = "never"` for offline use. Cached countries may have
 #' different retrieval dates; inspect the boundary records when a common
 #' snapshot is required.
 #'
-#' With `auto_refresh = TRUE`, DSIR checks when you call `dsir_map()` and saves
+#' Use [dsir_map_cache()] to inspect local files, [dsir_map_status()] to
+#' test the live service and [dsir_map_update()] to refresh without plotting.
+#' When enabled, DSIR checks when you call `dsir_map()` and saves
 #' the last successful check in `cache_dir`. It compares the layer's data edit timestamp
 #' with the timestamp recorded for each requested country. The WHO layer
 #' provides this signal for the whole layer. On the first automatic refresh,
@@ -158,7 +162,7 @@ dsir_map <- function(data, value = "value_num", country = "iso3", year = NULL,
                      boundaries = NULL, boundary_key = NULL,
                      download = c("ask", "allow", "never"), cache_dir = NULL,
                      refresh = FALSE, crs = NULL, type = c("polygon", "point"),
-                     repel = FALSE, auto_refresh = FALSE, update_interval = 7, label_digits = NULL) {
+                     repel = FALSE, auto_refresh = NULL, update_interval = 7, label_digits = NULL) {
   if (!requireNamespace("sf", quietly = TRUE)) {
     cli::cli_abort("Mapping requires the optional {.pkg sf} package; install it with {.code install.packages('sf')}.")
   }
@@ -167,6 +171,9 @@ dsir_map <- function(data, value = "value_num", country = "iso3", year = NULL,
   .dsi_check_flag(refresh, "refresh")
   .dsi_check_label_digits(label_digits)
   .dsi_check_flag(repel, "repel")
+  if (is.null(auto_refresh)) {
+    auto_refresh <- download == "allow" && !refresh && is.null(boundaries) && !inherits(data, "sf")
+  }
   .dsi_check_flag(auto_refresh, "auto_refresh")
   if (auto_refresh) {
     if (refresh) cli::cli_abort("Choose either {.arg auto_refresh} or {.arg refresh}.")

@@ -180,7 +180,7 @@ test_that("WHO centre maps preserve reported points and locate Western Pacific o
     urls <<- c(urls, utils::URLdecode(req$url))
     responses[[length(urls)]]
   }, {
-    expect_message(p <- dsir_map(values, type = "point", year = 2024, download = "allow", cache_dir = cache),
+    expect_message(p <- dsir_map(values, type = "point", year = 2024, download = "allow", auto_refresh = FALSE, cache_dir = cache),
       "2026-11-27.*Latest WHO GIS release status unverified")
   })
   expect_length(urls, 2L)
@@ -219,7 +219,7 @@ test_that("point value labels follow WHO centres in a projection and in the loca
   cache <- tempfile("centre-cache-")
   responses <- list(map_test_item(), map_test_centres())
   map_test_with_responses(responses, {
-    projected <- suppressMessages(dsir_map(values, type = "point", download = "allow",
+    projected <- suppressMessages(dsir_map(values, type = "point", download = "allow", auto_refresh = FALSE,
       cache_dir = cache, crs = 3857, repel = TRUE))
   })
   label.layer <- ggplot2::layer_data(projected, 2L)
@@ -259,12 +259,12 @@ test_that("centre maps require complete responses and preserve caches on failed 
   expect_error(dsir_map(values, type = "point", boundaries = borders), "without geometry")
   expect_error(dsir_map(values, type = "point", download = "never", cache_dir = cache), "not permitted")
   map_test_with_responses(list(map_test_item(), map_test_centres(c("CHN", "PHL"), c(103, 123), c(36, 12))),
-    expect_error(dsir_map(values, type = "point", download = "allow", cache_dir = cache), "missing.*KIR"))
+    expect_error(dsir_map(values, type = "point", download = "allow", auto_refresh = FALSE, cache_dir = cache), "missing.*KIR"))
   expect_length(list.files(cache, recursive = TRUE), 0L)
   map_test_with_responses(list(map_test_item(), map_test_centres()),
-    old <- suppressMessages(dsir_map(values, type = "point", download = "allow", cache_dir = cache)))
+    old <- suppressMessages(dsir_map(values, type = "point", download = "allow", auto_refresh = FALSE, cache_dir = cache)))
   map_test_with_responses(list(map_test_item(), map_test_centres(longitude = c(103, 201, -50))),
-    expect_error(dsir_map(values, type = "point", download = "allow", cache_dir = cache, refresh = TRUE),
+    expect_error(dsir_map(values, type = "point", download = "allow", auto_refresh = FALSE, cache_dir = cache, refresh = TRUE),
       "invalid.*PHL"))
   new <- suppressMessages(dsir_map(values, type = "point", download = "never", cache_dir = cache))
   expect_identical(sf::st_geometry(new$data), sf::st_geometry(old$data))
@@ -357,7 +357,7 @@ test_that("no requests occur without explicit permission in noninteractive sessi
   expect_false(dir.exists(cache))
   expect_error(dsir_map(data, cache_dir = NA), "directory path")
   data$iso3 <- "LAO' OR 1=1"
-  expect_error(dsir_map(data, download = "allow", cache_dir = cache), "ISO3")
+  expect_error(dsir_map(data, download = "allow", auto_refresh = FALSE, cache_dir = cache), "ISO3")
 })
 
 test_that("per-country downloads are validated then reused offline with original dates", {
@@ -369,7 +369,7 @@ test_that("per-country downloads are validated then reused offline with original
   map_test_with_responses(function(req) {
     requested <<- c(requested, utils::URLdecode(req$url))
     responses[[length(requested)]]
-  }, p <- dsir_map(data, download = "allow", cache_dir = cache))
+  }, p <- dsir_map(data, download = "allow", auto_refresh = FALSE, cache_dir = cache))
   expect_length(requested, 3L)
   expect_match(requested[[2]], "returnIdsOnly=true", fixed = TRUE)
   expect_match(requested[[3]], "ISO_3_CODE = 'LAO'", fixed = TRUE)
@@ -402,7 +402,7 @@ test_that("invalid downloads and cache warnings retain source diagnostics withou
   cache <- tempfile("map-cache-")
   bad <- '{"type":"Polygon","coordinates":[[[0,0],[1,1],[0,1],[1,0],[0,0]]]}'
   map_test_with_responses(list(map_test_item(), map_test_ids(), map_test_response(map_test_feature(geometry = bad))), {
-    error <- tryCatch(dsir_map(data.frame(iso3 = "LAO", value_num = 1), download = "allow", cache_dir = cache),
+    error <- tryCatch(dsir_map(data.frame(iso3 = "LAO", value_num = 1), download = "allow", auto_refresh = FALSE, cache_dir = cache),
       dsir_map_boundary_error = identity)
     expect_s3_class(error, "dsir_map_boundary_error")
     expect_identical(error$diagnostics$source$stage, "download")
@@ -411,7 +411,7 @@ test_that("invalid downloads and cache warnings retain source diagnostics withou
   })
   expect_length(list.files(cache, recursive = TRUE), 0)
   map_test_with_responses(list(map_test_item(), map_test_ids(), map_test_response(map_test_feature())),
-    dsir_map(data.frame(iso3 = "LAO", value_num = 1), download = "allow", cache_dir = cache))
+    dsir_map(data.frame(iso3 = "LAO", value_num = 1), download = "allow", auto_refresh = FALSE, cache_dir = cache))
   file <- list.files(cache, recursive = TRUE, full.names = TRUE)
   record <- readRDS(file)
   sf::st_geometry(record$data) <- sf::st_as_sfc("POLYGON((0 0,1 1,0 1,1 0,0 0))", crs = 4326)
@@ -451,7 +451,7 @@ test_that("the Philippine empty-geometry regression cannot create a successful c
   response <- map_test_response(paste(readLines(file), collapse = "\n"))
   ids <- map_test_response('{"objectIdFieldName":"OBJECTID","objectIds":[158]}')
   map_test_with_responses(list(map_test_item(), ids, response), {
-    error <- tryCatch(dsir_map(data.frame(iso3 = "PHL", value_num = 10), download = "allow", cache_dir = cache),
+    error <- tryCatch(dsir_map(data.frame(iso3 = "PHL", value_num = 10), download = "allow", auto_refresh = FALSE, cache_dir = cache),
       dsir_map_boundary_error = identity)
     expect_s3_class(error, "dsir_map_boundary_error")
     expect_match(conditionMessage(error), "[Ee]mpty.*PHL")
@@ -482,7 +482,7 @@ test_that("mixed empty and nonempty rows cannot bypass boundary identity checks"
     features <- paste0(sub("]}$", "", valid), ",",
       sub('^\\{"type":"FeatureCollection","features":\\[', "", empty))
     map_test_with_responses(list(map_test_item(), map_test_ids(), map_test_response(features)), {
-      error <- tryCatch(dsir_map(values, download = "allow", cache_dir = cache),
+      error <- tryCatch(dsir_map(values, download = "allow", auto_refresh = FALSE, cache_dir = cache),
         dsir_map_boundary_error = identity)
       expect_identical(error$diagnostics$issue, "feature_mismatch")
     })
@@ -501,7 +501,7 @@ test_that("WHO multipart island boundaries retain every coordinate across refres
   reference <- sf::st_read(bytes, quiet = TRUE)
   download <- function(refresh) {
     map_test_with_responses(list(map_test_item(), map_test_ids(), map_test_response(bytes)),
-      dsir_map(values, download = "allow", cache_dir = cache, refresh = refresh))
+      dsir_map(values, download = "allow", auto_refresh = FALSE, cache_dir = cache, refresh = refresh))
   }
   first <- download(FALSE)
   refreshed <- download(TRUE)
@@ -529,7 +529,7 @@ test_that("WHO geometry download failures identify transport, service and parse 
   values <- data.frame(iso3 = "LAO", value_num = 10)
   geometry_error <- function(response) {
     map_test_with_responses(list(map_test_item(), map_test_ids(), response),
-      tryCatch(dsir_map(values, download = "allow", cache_dir = cache),
+      tryCatch(dsir_map(values, download = "allow", auto_refresh = FALSE, cache_dir = cache),
         dsir_map_boundary_error = identity))
   }
   http <- geometry_error(map_test_response("Unavailable", 503L))
@@ -557,7 +557,7 @@ test_that("WHO geometry download failures identify transport, service and parse 
     if (count == 1L) return(map_test_item())
     if (count == 2L) return(map_test_ids())
     stop("Connection reset {network}")
-  }, tryCatch(dsir_map(values, download = "allow", cache_dir = cache),
+  }, tryCatch(dsir_map(values, download = "allow", auto_refresh = FALSE, cache_dir = cache),
     dsir_map_boundary_error = identity))
   expect_identical(transport$diagnostics$issue, "transport_error")
   expect_match(conditionMessage(transport), "Connection reset {network}", fixed = TRUE)
@@ -590,11 +590,11 @@ test_that("failed refreshes keep valid caches and corrupted caches cannot be use
   cache <- tempfile("map-cache-")
   data <- data.frame(iso3 = "LAO", value_num = 10)
   map_test_with_responses(list(map_test_item(), map_test_ids(), map_test_response(map_test_feature())),
-    dsir_map(data, download = "allow", cache_dir = cache))
+    dsir_map(data, download = "allow", auto_refresh = FALSE, cache_dir = cache))
   file <- list.files(cache, full.names = TRUE, recursive = TRUE)
   original <- tools::md5sum(file)
   map_test_with_responses(list(map_test_item(), map_test_ids(), map_test_response(map_test_feature(geometry = "null"))), {
-    expect_error(dsir_map(data, download = "allow", cache_dir = cache, refresh = TRUE), "[Ee]mpty.*LAO")
+    expect_error(dsir_map(data, download = "allow", auto_refresh = FALSE, cache_dir = cache, refresh = TRUE), "[Ee]mpty.*LAO")
   })
   expect_identical(tools::md5sum(file), original)
   expect_true(dsir_metadata(dsir_map(data, download = "never", cache_dir = cache))$boundaries$sources$cache_hit)
@@ -607,13 +607,13 @@ test_that("ArcGIS failures and changed IDs cannot certify a complete download", 
   cache <- tempfile("map-cache-")
   data <- data.frame(iso3 = "LAO", value_num = 10)
   map_test_with_responses(list(map_test_response('{"error":{"code":403,"message":"denied {request}"}}')), {
-    expect_warning(expect_error(dsir_map(data, download = "allow", cache_dir = cache), "metadata"), "denied \\{request\\}")
+    expect_warning(expect_error(dsir_map(data, download = "allow", auto_refresh = FALSE, cache_dir = cache), "metadata"), "denied \\{request\\}")
   })
   map_test_with_responses(list(map_test_item(), map_test_response('{"objectIdFieldName":"OBJECTID","objectIds":[1,2]}')), {
-    expect_error(dsir_map(data, download = "allow", cache_dir = cache), "exactly one")
+    expect_error(dsir_map(data, download = "allow", auto_refresh = FALSE, cache_dir = cache), "exactly one")
   })
   map_test_with_responses(list(map_test_item(), map_test_ids(), map_test_response(map_test_feature(id = 2))), {
-    expect_error(dsir_map(data, download = "allow", cache_dir = cache), "identifiers changed")
+    expect_error(dsir_map(data, download = "allow", auto_refresh = FALSE, cache_dir = cache), "identifiers changed")
   })
   expect_length(list.files(cache, recursive = TRUE), 0L)
 })
@@ -623,10 +623,10 @@ test_that("successful refresh replaces a cache only after checking the new geome
   cache <- tempfile("map-cache-")
   data <- data.frame(iso3 = "LAO", value_num = 10)
   map_test_with_responses(list(map_test_item(), map_test_ids(), map_test_response(map_test_feature())),
-    first <- dsir_map(data, download = "allow", cache_dir = cache))
+    first <- dsir_map(data, download = "allow", auto_refresh = FALSE, cache_dir = cache))
   revised <- '{"type":"Polygon","coordinates":[[[0,0],[2,0],[2,1],[0,1],[0,0]]]}'
   map_test_with_responses(list(map_test_item(), map_test_ids(), map_test_response(map_test_feature(geometry = revised))),
-    second <- dsir_map(data, download = "allow", cache_dir = cache, refresh = TRUE))
+    second <- dsir_map(data, download = "allow", auto_refresh = FALSE, cache_dir = cache, refresh = TRUE))
   expect_false(identical(dsir_metadata(first)$boundaries$sources$download_md5,
     dsir_metadata(second)$boundaries$sources$download_md5))
   expect_false(dsir_metadata(second)$boundaries$sources$cache_hit)
@@ -636,7 +636,7 @@ test_that("successful refresh replaces a cache only after checking the new geome
   expect_true(dsir_metadata(cached)$boundaries$sources$cache_hit)
 })
 
-test_that("automatic updates are opt-in and require explicit download permission", {
+test_that("automatic updates require explicit download permission", {
   skip_if_not_installed("sf")
   testthat::local_mocked_bindings(.dsi_request = function(...) stop("Unexpected network"),
     .package = "DSIR")
@@ -775,4 +775,146 @@ test_that("an unavailable edit timestamp warns with a full cache and errors with
   expect_match(warnings[1L], "503")
   expect_match(warnings[2L], "using the previous validated cache")
   expect_identical(sf::st_geometry(fallback$data), sf::st_geometry(old$data))
+})
+
+test_that("allow checks the layer by default only when due for WHO downloads", {
+  skip_if_not_installed("sf")
+  map_test_streaming()
+  cache <- tempfile("allow-default-")
+  data <- data.frame(iso3 = "PHL", value_num = 1)
+  now <- "2026-01-01T00:00:00Z"
+  local_mocked_bindings(.dsi_timestamp = function() now, .package = "DSIR")
+  draw <- function(...) dsir_map(data, cache_dir = cache, download = "allow", ...)
+  layer <- map_test_layer()
+  country <- map_test_response(map_test_feature("PHL"))
+  fresh <- list(layer, map_test_item(), map_test_ids(), country, layer)
+  broken <- map_test_response(map_test_feature("PHL", "null"))
+  map_test_with_responses(list(layer, map_test_item(), map_test_ids(), broken),
+    failure <- tryCatch(draw(), dsir_map_boundary_error = identity))
+  expect_s3_class(failure, "dsir_map_update_error")
+  expect_identical(failure$diagnostics$issue, "empty_geometry")
+  expect_equal(nrow(dsir_map_cache(cache_dir = cache)), 0L)
+  map_test_with_responses(fresh, first <- draw())
+  expect_false(dsir_metadata(first)$boundaries$sources$cache_hit)
+  now <- "2026-01-07T23:59:59Z"
+  map_test_with_responses(list(), expect_silent(draw()))
+  now <- "2026-01-08T00:00:00Z"
+  map_test_with_responses(list(), {
+    expect_silent(draw(auto_refresh = FALSE))
+    expect_silent(draw(boundaries = map_test_boundaries("PHL")))
+    expect_silent(dsir_map(data, cache_dir = cache))
+    expect_silent(dsir_map(data, cache_dir = cache, download = "never"))
+  })
+  requests <- 0L
+  map_test_with_responses(function(req) {
+    requests <<- requests + 1L
+    layer
+  }, cached <- draw())
+  expect_equal(requests, 1L)
+  expect_true(dsir_metadata(cached)$boundaries$sources$cache_hit)
+  map_test_with_responses(fresh[2:4], forced <- draw(refresh = TRUE))
+  expect_false(dsir_metadata(forced)$boundaries$sources$cache_hit)
+  map_test_with_responses(fresh, migrated <- draw())
+  expect_false(dsir_metadata(migrated)$boundaries$sources$cache_hit)
+  now <- "2026-01-15T00:00:00Z"
+  fresh[[1]] <- fresh[[5]] <- map_test_layer("1710000000000")
+  map_test_with_responses(fresh, revised <- draw())
+  expect_false(dsir_metadata(revised)$boundaries$sources$cache_hit)
+})
+
+test_that("offline inventory checks corrupt records without writing", {
+  cache <- tempfile("offline-map-cache-")
+  local_mocked_bindings(.dsi_request = function(...) stop("Unexpected request"), .package = "DSIR")
+  expect_equal(nrow(dsir_map_cache(cache_dir = cache)), 0L)
+  x <- dsir_map_cache(c(" phl ", "PHL"), cache_dir = cache)
+  expect_identical(x$status, c("missing", "missing"))
+  expect_identical(x$type, c("polygon", "point"))
+  expect_false(dir.exists(cache))
+  dir.create(dirname(x$path[2]), recursive = TRUE)
+  saveRDS(list(bad = TRUE), x$path[2])
+  bad <- dsir_map_cache(cache_dir = cache)
+  expect_identical(bad$status, "invalid")
+  expect_false(bad$valid)
+  expect_equal(bad$size_bytes, file.size(x$path[2]))
+  expect_identical(readRDS(x$path[2]), list(bad = TRUE))
+  for (bad.code in list("", NA_character_, "../", "PHL.rds", 123, character())) {
+    expect_error(dsir_map_cache(bad.code), "iso3")
+    expect_error(dsir_map_status(bad.code), "iso3")
+    expect_error(dsir_map_update(bad.code), "iso3")
+  }
+})
+
+test_that("status checks live data and updates isolate bad country responses", {
+  skip_if_not_installed("sf")
+  map_test_streaming()
+  cache <- tempfile("manual-map-cache-")
+  layer <- map_test_layer()
+  phl <- map_test_response(map_test_feature("PHL"))
+  empty <- map_test_response(map_test_feature("PHL", "null"))
+  lao <- map_test_response(map_test_feature("LAO"))
+  map_test_with_responses(list(map_test_item(), map_test_ids(), empty, map_test_ids(), lao),
+    online <- dsir_map_status(c("phl", "PHL", "LAO")))
+  expect_identical(online$status, c("failed", "available"))
+  expect_identical(online$issue[1], "empty_geometry")
+  map_test_with_responses(list(layer, map_test_item(), map_test_ids(), phl, layer),
+    first <- dsir_map_update("PHL", cache_dir = cache))
+  expect_identical(first$status, "updated")
+  original <- dsir_map_cache(cache_dir = cache)
+  expect_identical(original$status, "valid")
+  expect_identical(original$layer_data_edited_at, "2024-01-01T00:00:00Z")
+  hash <- tools::md5sum(original$path)
+  map_test_with_responses(list(layer, map_test_item(), map_test_ids(), empty, map_test_ids(), lao, layer),
+    result <- dsir_map_update(c("PHL", "LAO"), cache_dir = cache))
+  expect_identical(result$status, c("failed", "updated"))
+  expect_identical(result$issue[1], "empty_geometry")
+  expect_identical(tools::md5sum(original$path), hash)
+  expect_true(all(dsir_map_cache(cache_dir = cache)$valid))
+  map_test_with_responses(list(layer, map_test_item(), map_test_ids(), phl, map_test_layer("1706745600000")),
+    moved <- dsir_map_update("PHL", cache_dir = cache))
+  expect_identical(moved$issue, "unconfirmed_revision")
+  map_test_with_responses(list(map_test_layer("null")), {
+    result <- dsir_map_update("PHL", cache_dir = cache)
+    expect_identical(result$issue, "metadata_error")
+  })
+  expect_identical(tools::md5sum(original$path), hash)
+})
+
+test_that("manual point updates share the map checkpoint and keep polygons separate", {
+  cache <- tempfile("manual-point-")
+  layer <- map_test_layer()
+  centre <- map_test_centres("PHL", 122, 12)
+  writes <- 0L
+  writer <- .dsi_map_write_cache
+  local_mocked_bindings(.dsi_map_write_cache = function(...) {
+    writes <<- writes + 1L
+    writer(...)
+  }, .package = "DSIR")
+  map_test_with_responses(list(map_test_item(), centre), status <- dsir_map_status("PHL", "point"))
+  expect_equal(writes, 0L)
+  expect_identical(status$status, "available")
+  map_test_with_responses(list(layer, map_test_item(), centre, layer),
+    saved <- dsir_map_update("PHL", "point", cache))
+  expect_identical(saved$status, "updated")
+  expect_identical(dsir_map_cache("PHL", cache_dir = cache)$status, c("missing", "valid"))
+  other <- map_test_centres("LAO", 102, 17)
+  map_test_with_responses(list(layer, map_test_item(), centre, other),
+    invalid <- dsir_map_update(c("PHL", "LAO"), "point", cache))
+  expect_true(all(invalid$issue == "duplicate_id"))
+  expect_equal(nrow(dsir_map_cache(cache_dir = cache)), 1L)
+  skip_if_not_installed("sf")
+  data <- data.frame(iso3 = "PHL", value_num = 42)
+  map_test_with_responses(list(), {
+    expect_no_warning(p <- suppressMessages(dsir_map(data, type = "point", download = "allow",
+                                                     cache_dir = cache, crs = 3857)))
+  })
+  expect_true(dsir_metadata(p)$boundaries$sources$cache_hit)
+})
+
+test_that("write failures cannot be reported as updates", {
+  local_mocked_bindings(.dsi_map_write_cache = function(...) FALSE, .package = "DSIR")
+  layer <- map_test_layer()
+  map_test_with_responses(list(layer, map_test_item(), map_test_centres("PHL", 122, 12), layer),
+    out <- dsir_map_update("PHL", "point", tempfile()))
+  expect_equal(out$status, "failed")
+  expect_equal(out$issue, "write_failed")
 })

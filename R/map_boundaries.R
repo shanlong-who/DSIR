@@ -205,23 +205,25 @@
 
 .dsi_map_write_cache <- function(record, file,
                                 notice = "Map boundaries were downloaded but could not be cached.") {
-  tryCatch({
+  ok <- tryCatch({
     dir.create(dirname(file), recursive = TRUE, showWarnings = FALSE)
     temporary <- tempfile("dsir-cache-", tmpdir = dirname(file), fileext = ".rds")
     on.exit(unlink(temporary), add = TRUE)
     saveRDS(record, temporary)
     if (!file.rename(temporary, file)) stop("Could not replace the cache file; the previous cache was retained.")
+    TRUE
   }, error = function(e) {
     msg <- conditionMessage(e)
     cli::cli_warn(c("{notice}", "x" = "{msg}"))
+    FALSE
   })
-  invisible(NULL)
+  invisible(ok)
 }
 
 .dsi_map_who_boundaries <- function(codes, download, cache_dir, refresh, update_interval) {
   cache_dir <- .dsi_map_cache_dir(cache_dir)
   source <- .dsi_map_source()
-  files <- file.path(cache_dir, paste0("who-adm0-", source$item_id, "-v1"), paste0(codes, ".rds"))
+  files <- .dsi_map_files(cache_dir, source, "polygon", codes)
   records <- lapply(seq_along(codes), function(i) {
     if (refresh) NULL else .dsi_map_read_cache(files[[i]], codes[[i]], source)
   })

@@ -1,3 +1,7 @@
+.dsi_map_check_time <- function() {
+  as.numeric(as.POSIXct(.dsi_timestamp(), format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"))
+}
+
 .dsi_map_valid_revision <- function(x) {
   is.numeric(x) && length(x) == 1L && is.finite(x) && x > 0 && x == trunc(x)
 }
@@ -30,14 +34,11 @@
 
 .dsi_map_auto_update <- function(records, files, codes, source, cache_dir, interval,
                                  fetch, validate = invisible) {
-  checkpoint <- file.path(cache_dir, paste0("who-adm0-", source$item_id, "-layer-check-v1.rds"))
+  checkpoint <- .dsi_map_checkpoint(cache_dir, source)
   read.check <- if (file.exists(checkpoint)) {
     tryCatch(suppressWarnings(readRDS(checkpoint)), error = function(e) NULL)
   }
-  time <- function() {
-    as.numeric(as.POSIXct(.dsi_timestamp(), format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"))
-  }
-  now <- time()
+  now <- .dsi_map_check_time()
   revisions <- .dsi_map_record_revisions(records)
   if (is.list(read.check) && .dsi_map_valid_revision(read.check$revision) &&
       .dsi_map_valid_revision(read.check$checked_at) &&
@@ -68,7 +69,9 @@
     if (any(missing)) {
       cli::cli_abort(c("WHO ADM0 automatic update failed and the cache is incomplete.",
         "x" = "No valid cached records for {.val {codes[missing]}}."), parent = e,
-        class = "dsir_map_update_error")
+        class = c("dsir_map_update_error",
+          if (inherits(e, "dsir_map_boundary_error")) "dsir_map_boundary_error"),
+        diagnostics = e$diagnostics)
     }
     detail <- conditionMessage(e)
     cli::cli_warn(c("WHO ADM0 automatic update failed; using the previous validated cache.",
@@ -77,7 +80,7 @@
   })
   if (is.null(update)) return(records)
   for (i in update$indices) .dsi_map_write_cache(update$records[[i]], files[[i]])
-  .dsi_map_write_cache(list(revision = update$revision, checked_at = time()), checkpoint,
+  .dsi_map_write_cache(list(revision = update$revision, checked_at = .dsi_map_check_time()), checkpoint,
     notice = "Could not save the time of the WHO ADM0 update check.")
   update$records
 }
