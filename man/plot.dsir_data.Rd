@@ -17,7 +17,11 @@
   repel = FALSE,
   label_last = FALSE,
   country_order = NULL,
-  label_digits = NULL
+  label_digits = NULL,
+  title = NULL,
+  subtitle = NULL,
+  ylab = NULL,
+  caption = NULL
 )
 }
 \arguments{
@@ -70,6 +74,15 @@ Default \code{NULL} keeps the default order for all countries.}
 \item{label_digits}{Optional number of decimal places (0 to 15) in
 numeric labels. \code{NULL} keeps the default display. Formatting affects
 only label text and does not enable labels.}
+
+\item{title}{Chart title. Label overrides use \code{NULL} for automatic text or
+\code{""} to suppress a label.}
+
+\item{subtitle}{Subtitle, by default the selected country or year and strata.}
+
+\item{ylab}{Numeric axis label, including in horizontal comparisons.}
+
+\item{caption}{Source caption. Original details remain in \code{\link[=dsir_metadata]{dsir_metadata()}}.}
 }
 \value{
 A standard ggplot object using \code{\link[=theme_dsi]{theme_dsi()}} or \code{\link[=theme_dsi_facet]{theme_dsi_facet()}}.

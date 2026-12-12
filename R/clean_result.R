@@ -9,6 +9,11 @@
   }
 }
 
+# Preserve precision for numeric columns and read factor labels, never their indices.
+.dsi_factor_labels <- function(x) {
+  if (is.factor(x)) as.character(x) else x
+}
+
 .dsi_is_clean_table <- function(x) {
   inherits(x, "dsir_data") || !is.null(attr(x, "dsir_metadata", exact = TRUE)$cleaning) ||
     all(names(.dsi_clean_schema()) %in% names(x))

@@ -6,6 +6,11 @@
 #' @param x A `dsir_data` object, normally returned by [gho_clean()],
 #'   [sdg_clean()] or [ghe_clean()].
 #' @param y Unused; must be `NULL`.
+#' @param title Chart title. Label overrides use `NULL` for automatic text or
+#'   `""` to suppress a label.
+#' @param subtitle Subtitle, by default the selected country or year and strata.
+#' @param ylab Numeric axis label, including in horizontal comparisons.
+#' @param caption Source caption. Original details remain in [dsir_metadata()].
 #' @param ... Reserved; must be empty. Customize the returned ggplot with `+`.
 #' @param type Default `"auto"` chooses a common-year comparison or an annual
 #'   trend after selection. A trend needs repeated years within a series.
@@ -83,7 +88,13 @@
 plot.dsir_data <- function(x, y = NULL, ..., type = c("auto", "trend", "compare"),
                            country = NULL, year = NULL, group = NULL,
                            facet = NULL, interval = FALSE, repel = FALSE,
-                           label_last = FALSE, country_order = NULL, label_digits = NULL) {
+                           label_last = FALSE, country_order = NULL, label_digits = NULL,
+                           title = NULL, subtitle = NULL, ylab = NULL, caption = NULL) {
+  labels.requested <- list(title = title, subtitle = subtitle, ylab = ylab, caption = caption)
+  for (field in names(labels.requested)) {
+    label <- labels.requested[[field]]
+    if (!is.null(label) && !rlang::is_string(label)) cli::cli_abort("{.arg {field}} must be a string or NULL.")
+  }
   rlang::check_dots_empty()
   if (!is.null(y)) cli::cli_abort("{.arg y} is not used; customize the returned ggplot instead.")
   type <- match.arg(type)
@@ -252,10 +263,19 @@ plot.dsir_data <- function(x, y = NULL, ..., type = c("auto", "trend", "compare"
   }
   if (!is.null(facet)) p <- p + ggplot2::facet_wrap(ggplot2::vars(.data$.dsir_panel))
   theme <- if (is.null(facet)) theme_dsi() else theme_dsi_facet()
-  subtitle <- c(if (type == "compare") paste("Year:", unique(data$year)), context$strata)
+  details <- c(if (type == "trend" && length(countries) == 1L) unname(labels),
+               if (type == "compare") paste("Year:", unique(data$year)), context$strata)
+  wrap <- function(text, width) paste(strwrap(text, width = width), collapse = "\n")
+  unit <- context$unit
+  if (nchar(unit) > 30L && grepl("^percentage of ", unit, ignore.case = TRUE)) unit <- "Percent (%)"
+  if (nchar(unit) > 30L && grepl("\\(per [0-9 ]+ population\\)$", unit)) {
+    unit <- sub("^.*\\((per [0-9 ]+ population)\\)$", "\\1", unit)
+  }
   p <- p + theme + ggplot2::scale_colour_viridis_d(end = 0.8) +
-    ggplot2::labs(title = context$title, subtitle = paste(subtitle, collapse = " | "),
-                  colour = group, caption = context$caption)
+    ggplot2::labs(title = title %||% wrap(context$title, 40L),
+                  subtitle = subtitle %||% wrap(paste(details, collapse = " | "), 60L),
+                  y = ylab %||% wrap(unit, if (type == "trend") 28L else 44L),
+                  colour = group, caption = caption %||% wrap(context$caption, 78L))
   if (is.null(group)) p <- p + ggplot2::guides(colour = "none")
   if (length(mapping$inferred)) cli::cli_inform("Automatic mapping: {mapping$inferred}.")
   p

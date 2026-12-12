@@ -59,7 +59,14 @@ dsir_check_coverage <- function(data, area, year) {
     isTRUE(metadata$result$rows == nrow(data)) && identical(metadata$kind, "observations") &&
     identical(metadata$processing$row_scope, "input")
   in_scope <- .dsi_coverage_scope(grid, query, source)
-  cell <- vctrs::vec_match(data[c("iso3", "year")], grid)
+  keys <- data[c("iso3", "year")]
+  # Older cleaned GHO tables carry territories only in the location field.
+  if (identical(source, "gho")) {
+    missing <- is.na(keys$iso3) & data$location %in% grid$iso3 &
+      !data$location %in% c("AFR", "AMR", "EUR", "EMR", "WPR")
+    keys$iso3[missing] <- data$location[missing]
+  }
+  cell <- vctrs::vec_match(keys, grid)
   groups <- split(which(!is.na(cell)), cell[!is.na(cell)])
   rows <- unname(groups[as.character(seq_len(nrow(grid)))])
   n <- lengths(rows)
@@ -129,6 +136,8 @@ dsir_check_coverage <- function(data, area, year) {
     area <- !is.na(codes) & (is.null(requested) | codes %in% requested)
   } else {
     requested <- toupper(as.character(query$area))
+    m49 <- grepl("^[0-9]{1,3}$", requested)
+    requested[m49] <- m49_to_iso3(sprintf("%03d", as.integer(requested[m49])))
     area <- !length(requested) | grid$iso3 %in% requested
     if (source == "gho") {
       country <- tolower(query$spatial_type %||% if (length(requested)) "country" else "")

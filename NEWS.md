@@ -2,6 +2,13 @@
 
 For full source, see <https://github.com/shanlong-who/DSIR>.
 
+# DSIR 0.18.1 (2026-12-12)
+
+* Read factor labels for GHO and SDG years, bounds and numeric fields.
+* Match M49 requests and GHO area records in country-year coverage checks.
+* Wrap long chart labels, identify single-country trends and accept custom
+  `title`, `subtitle`, `ylab` and `caption` in `plot()`.
+
 # DSIR 0.18.0 (2026-12-11)
 
 * Search both GHO directories with `gho_indicators(backend = "both")`.

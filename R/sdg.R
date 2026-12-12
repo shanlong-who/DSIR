@@ -465,14 +465,14 @@ sdg_clean <- function(df, keep_dimensions = FALSE, keep_metadata = FALSE,
   }
   pick_num <- function(src) {
     if (src %in% names(df)) {
-      suppressWarnings(as.numeric(df[[src]]))
+      suppressWarnings(as.numeric(.dsi_factor_labels(df[[src]])))
     } else {
       .fill_na(n, "num")
     }
   }
   pick_int <- function(src) {
     if (src %in% names(df)) {
-      suppressWarnings(as.integer(df[[src]]))
+      suppressWarnings(as.integer(.dsi_factor_labels(df[[src]])))
     } else {
       .fill_na(n, "int")
     }
