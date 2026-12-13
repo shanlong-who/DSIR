@@ -1,62 +1,107 @@
 # DSIR <a href="https://shanlong-who.github.io/DSIR/"><img src="man/figures/logo.png" align="right" height="120" alt="DSIR website" /></a>
 
-> Data Science Infrastructure for Global Health
-
 <!-- badges: start -->
-[![CRAN status](https://www.r-pkg.org/badges/version/DSIR)](https://CRAN.R-project.org/package=DSIR)
+[![CRAN status](https://img.shields.io/cran/v/DSIR?color=087F83&label=CRAN)](https://CRAN.R-project.org/package=DSIR)
 [![Lifecycle: maturing](https://img.shields.io/badge/lifecycle-maturing-blue.svg)](https://lifecycle.r-lib.org/articles/stages.html#maturing)
-[![CRAN downloads](https://cranlogs.r-pkg.org/badges/grand-total/DSIR)](https://cran.r-project.org/package=DSIR)
+[![Total CRAN downloads](https://cranlogs.r-pkg.org/badges/grand-total/DSIR)](https://cran.r-project.org/package=DSIR)
 [![R-CMD-check](https://github.com/shanlong-who/DSIR/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main)](https://github.com/shanlong-who/DSIR/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
-An R package for global-health data work. Bundles country metadata
-and lightweight clients for the [WHO Global Health Observatory][gho],
-[WHO Global Health Estimates][ghe] and [UN Sustainable Development Goals][sdg]
-APIs, plus reusable
-WHO-style themes for `ggplot2` and `flextable` so that charts and
-tables produced from this data look consistent across reports.
+Find WHO and UN indicators in R, check which countries and years have comparable data, and turn the results into charts and tables.
 
-[gho]: https://www.who.int/data/gho
-[ghe]: https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates
-[sdg]: https://unstats.un.org/sdgs
+**Start here** · [English](https://shanlong-who.github.io/DSIR/articles/function-guide.html) · [简体中文](https://shanlong-who.github.io/DSIR/zh/articles/function-guide.html) · [Français](https://shanlong-who.github.io/DSIR/fr/articles/function-guide.html) · [Reference](https://shanlong-who.github.io/DSIR/reference/index.html) · [Changelog](https://shanlong-who.github.io/DSIR/news/index.html)
 
-Documentation: <https://shanlong-who.github.io/DSIR/>
+![Second-dose measles vaccine coverage in Lao PDR, the Philippines and Viet Nam from 2022 through 2024. In 2024 the respective values were 66%, 71% and 95%.](man/figures/readme-mcv2.png)
 
-## Installation
+## Choose one installation
 
-Choose one installation. For the examples below use [GitHub 0.22.0](https://github.com/shanlong-who/DSIR).
+For the chart above and the advanced examples, use [v0.22.0](https://github.com/shanlong-who/DSIR/releases/tag/v0.22.0). To follow development, omit the tag.
 
 ```r
 install.packages("remotes")
-remotes::install_github("shanlong-who/DSIR", upgrade = "never")
+remotes::install_github("shanlong-who/DSIR@v0.22.0", upgrade = "never")
 ```
 
-The [CRAN release](https://CRAN.R-project.org/package=DSIR) does not yet include the new workflow.
+For the [CRAN version](https://cran.r-project.org/package=DSIR), use this command instead. The offline lookup below also works with CRAN 0.15.0.
 
 ```r
 install.packages("DSIR")
 ```
 
-## From a code to a chart
+### First result without internet access
+
+Start a fresh R session after installation. Look up the Philippines, Lao PDR and Viet Nam.
+
+    library(DSIR)
+    iso3_to_region(c("PHL", "LAO", "VNM"))
+    # [1] "WPR" "WPR" "WPR"
+
+Use `wpro_cty` for the **28 Western Pacific Member States**. Use `subset(who_areas, who_region == "WPR")` for the **38 countries and areas**. Choose the roster before checking coverage.
+
+### Reproduce the chart with WHO data
+
+In v0.22.0, request second-dose measles vaccine coverage (MCV2) from the WHO Global Health Observatory (GHO). The example checks the requested country-years before it draws the trend.
 
 ```r
 library(DSIR)
-gho_indicators("measles", backend = "both")
 countries <- c("PHL", "LAO", "VNM")
-gho_info("MCV2", area = countries)
 x <- gho_data("MCV2", area = countries, backend = "xmart",
-              year_from = 2022, year_to = 2024, keep_dimensions = TRUE)
-summary(x)
-dsir_profile(x, area = countries)
-dsir_check_coverage(x, countries, 2022:2024)
-plot(x, type = "trend", label_last = TRUE, title = "MCV2", ylab = "%")
+              year_from = 2022, year_to = 2024,
+              keep_dimensions = TRUE, keep_metadata = TRUE)
+coverage <- dsir_check_coverage(x, countries, 2022:2024)
+print(coverage[, c("iso3", "year", "status")])
+if (nrow(coverage) != length(countries) * 3L || any(coverage$status != "observed")) {
+  stop("Review missing or unexpected country-years before plotting.")
+}
+p <- plot(x, type = "trend", label_last = TRUE,
+          title = "Second dose of measles vaccine (MCV2)", ylab = "Coverage (%)")
+p
 ```
 
-Check sources, units and breakdowns before comparing values. A directory match
-does not guarantee data for a particular country or year. For a workbook with
-an `indicator_code` column, install **readxl** and select the workbook below.
+On 13 December 2026 the query returned nine observed country-years. Live data can change. If the check stops, review the request warnings, dimensions and coverage table. A failed request or a missing observation should never become a zero. Check `dsir_metadata(x)$sources` before citing a result.
+
+## Choose a task
+
+| I want to… | Start with |
+| --- | --- |
+| Search indicators and confirm availability | `gho_indicators()`, `gho_info()` and `gho_has_data()` in the [GHO and GHE guide](https://shanlong-who.github.io/DSIR/articles/ghe-xmart.html) |
+| Get WHO Global Health Estimates (GHE) | `ghe_causes()` and `ghe_data()` for a cause, age, sex and measure |
+| Find a UN SDG series | `sdg_indicators()`, `sdg_dimensions()` and `sdg_coverage()` in the [function guide](https://shanlong-who.github.io/DSIR/articles/function-guide.html) |
+| Compare countries | `dsir_profile()` and `dsir_check_coverage()` in the [country trend matrix](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.html) |
+| Study mortality | `life_table()`, `age_standardize()` and `who_std_pop` |
+| Make charts, maps and tables | `theme_dsi()`, `dsir_map()` and `dsi_flextable_defaults()` in the [reference](https://shanlong-who.github.io/DSIR/reference/index.html) |
+| Track source revisions | `data_snapshot()` and `compare_snapshots()` in the [snapshot guide](https://shanlong-who.github.io/DSIR/articles/data-snapshots.html) |
+
+A catalog match establishes that a series is listed. Check whether observations exist for the requested years and population. Keep WHO estimates separate from registered counts and check definitions before combining sources.
+
+<details>
+<summary>Example · Read a life table</summary>
+
+![Illustrative survival curve for a hypothetical cohort of 100,000 births, calculated from age-specific mortality rates.](man/figures/readme-life.png)
+
+These hypothetical rates come from `?life_table`. Each point shows survivors at the start of an age interval. The final interval is open-ended.
+
+    library(DSIR)
+    age <- c(0, 1, seq(5, 85, by = 5))
+    mx <- c(0.0200, 0.0010, 0.0004, 0.0003, 0.0005, 0.0007, 0.0009,
+            0.0012, 0.0016, 0.0022, 0.0032, 0.0048, 0.0075, 0.0120,
+            0.0190, 0.0310, 0.0520, 0.0860, 0.1500)
+    lt <- life_table(age, mx)
+    lt[, c("age", "lx")]
+
+</details>
+
+## Worked examples for v0.22.0
+
+Run the blocks within each example in order. The data objects and maps are experimental. Online examples depend on the source service and may take time.
+
+<details>
+<summary>Batch downloads, metadata and raw GHO cleaning</summary>
+
+**Batch download.** Select an Excel workbook with an `indicator_code` column. Check the status before retrying.
 
 ```r
+library(DSIR)
 library(readxl)
 inventory <- read_excel(file.choose())
 wpr <- subset(who_areas, who_region == "WPR")$iso3
@@ -66,70 +111,39 @@ batch <- gho_download(batch)  # Retry failed requests only
 names(batch$items)
 ```
 
-Use `batch$data` for complete downloads, including text responses in `value`.
-Inspect `batch$items[[1]]` and `batch$metadata[[1]]` for individual results.
-Distinguish failed requests, empty selections and rows with only status labels.
-Keep a record of the release and retrieval date for reporting.
-
-New to R? Start with the function guide and make your first chart.
-[English](https://shanlong-who.github.io/DSIR/articles/function-guide.html)
-· [简体中文](https://shanlong-who.github.io/DSIR/zh/articles/function-guide.html)
-· [Français](https://shanlong-who.github.io/DSIR/fr/articles/function-guide.html)
-
-## Experimental data objects and offline catalogs
-
-From 0.15.0, `gho_data()` and `sdg_data()` return a cleaned `dsir_data` tibble
-with 15 core columns by default. Set `clean = FALSE` for raw provider fields,
-including raw data for a source snapshot. GHO prefers xMart by default.
-Request `keep_dimensions = TRUE` for per-row breakdowns and `keep_metadata = TRUE`
-for observation attributes. Apply these options at download time.
-A repeated call to the same cleaner preserves an already cleaned result.
-GHE acquisition and discovery functions keep their previous interfaces.
+**SDG metadata.** Inspect the result of the request directly. Save it with `saveRDS()` to retain the object class and metadata.
 
 ```r
+library(DSIR)
 x <- sdg_data("3.2.1", area = "PHL", keep_dimensions = TRUE)
 print(x)
 summary(x)
 ```
 
-Printing distinguishes current dimension codes from codes observed at cleaning
-when their columns were omitted. The summary shows the full code lists.
-
-Downloads and discovery results carry acquisition metadata by default:
-
 ```r
 # Inspect an already retrieved table; these calls do not access the network.
-dsir_metadata(data.raw)$sources
-dsir_metadata(data.raw)$query
-dsir_metadata(data.raw)$result
+dsir_metadata(x)$sources
+dsir_metadata(x)$query
+dsir_metadata(x)$result
 ```
 
-This covers GHO, GHE and SDG downloads, their indicator/cause/dimension
-directories, and SDG goals, targets and areas. Source records keep the actual
-backend, endpoint, UTC retrieval time, cache use, original record count and
-reported versions. Cached and bundled records retain their original dates.
-The result status distinguishes valid emptiness from failure or incomplete
-retrieval. SDG list failures still return `NULL` with a warning.
-
-All three cleaners retain acquisition records and add a `cleaning` record,
-independently of optional metadata columns. Metadata lives in object attributes,
-not extra table columns. Counts in `sources` precede local filtering and GHE measure pivoting;
-`result` describes the original function return and `current` describes the
-supplied table. Acquisition metadata is historical and does not certify later
-edits to a plain tibble. Use `saveRDS()` to preserve it when saving data.
+**GHO cleaning.** Start with a fresh raw GHO response. Keep the dimensions and provenance. Inspect the original units before transforming values.
 
 ```r
 library(DSIR)
 library(dplyr)
 
 # Use raw observations retrieved with clean = FALSE.
+data.raw <- gho_data("MCV2", area = c("PHL", "LAO", "VNM"),
+                     backend = "xmart", year_from = 2022, year_to = 2024,
+                     clean = FALSE)
 data.clean <- gho_clean(data.raw, keep_dimensions = TRUE, keep_metadata = TRUE)
 summary(data.clean)
 dsir_metadata(data.clean)$provenance
 dsir_metadata(data.clean)$sources
 dsir_metadata(data.clean)$cleaning
 
-data.flagged <- data.clean %>% mutate(flag.high = value_num > 20)
+data.flagged <- data.clean %>% mutate(flag.high = value_num > 90)
 data.changed <- data.clean %>% mutate(value_num = value_num / 100)
 dsir_metadata(data.changed)$processing
 
@@ -138,60 +152,17 @@ data.table <- gho_clean(data.raw, output = "tibble")
 data.s3 <- as_dsir_data(data.table)
 ```
 
-Both mutations retain `dsir_data` while its core structure is valid. Added
-columns are marked derived. Changing an input value flags its interpretation,
-including units and bounds, as needing review; no unit conversion is inferred.
-The metadata records field changes, not executable formulas. Summaries describe
-current coverage and missingness without pooling different measures. Joins,
-binding, persistent grouping and removal of required columns return ordinary
-tables. Use `.by` for transient grouping. `as_tibble()` explicitly removes the
-class and object metadata; `saveRDS()` preserves both. This interface is experimental.
-
-Cleaning time is distinct from retrieval time. The cleaning record describes
-the input and which dimensions/units were retained, including constant context
-omitted from table columns. Current coverage comes from the current rows.
-
-After selecting a single indicator, series, unit and comparable population
-stratum, use the experimental plot method:
+Use a time series for one country or compare the same year across countries. For stratified series, retain the relevant dimensions and check the age and sex groups first.
 
 ```r
 plot(data.clean, country = "PHL")
-plot(data.clean, year = 2023, interval = TRUE)
 plot(data.clean, year = 2023, repel = TRUE)
-
-# Keep the relevant named dimensions when cleaning.
-plot(data.clean, type = "trend", country = c("PHL", "LAO"),
-     group = "dim1", facet = "iso3")
 ```
 
-With one common year, `plot()` compares estimates. With repeated years within
-a series, it draws trends. When countries and sex both vary over time, choose
-`facet = "iso3"` to compare sexes within countries, or `group = "iso3"` to
-compare countries within each sex. The remaining mapping is filled and reported.
-With multiple remaining choices, select or filter the dimensions explicitly.
-Set `repel = TRUE` to add value labels that move away from nearby labels and
-points. This option requires the suggested ggrepel package. For trends,
-`label_last = TRUE` limits labels to the last finite point of each series.
-
-Each call returns a standard ggplot using a DSIR theme. Comparisons require
-one common year. Mixed units, unresolved strata and duplicate positions cause
-an error; no automatic aggregation or unit conversion occurs. If cleaning
-omitted varying dimensions or units, reclean the original data with the
-retention flags. Reported bounds are optional, without an assumed confidence
-level. Trends break at missing estimates and gaps greater than one year.
-Changed plot-relevant fields need review; use explicit ggplot mappings for
-derived analyses outside this initial contract.
-
-Use `dsir_check_coverage()` to screen each requested country and year before a
-comparison. It keeps true zeros, missing values, verified absences, request
-failures and rows needing review distinct. Pass the original cleaned result
-with detailed dimensions and metadata. See the
-[country trend matrix tutorial](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.html)
-for a reproducible workflow.
-
-Three offline datasets support discovery without API calls:
+**Offline catalogs.** Inspect bundled directories and their scope.
 
 ```r
+library(DSIR)
 table(gho_catalog$backend)
 sdg_catalog[sdg_catalog$goal == "3", c("code", "description")]
 ghe_catalog[ghe_catalog$kind == "measure", c("code", "label", "unit")]
@@ -200,26 +171,16 @@ dsir_metadata(sdg_catalog)$catalog_version
 dsir_metadata(ghe_catalog)$scope
 ```
 
-GHO keeps a separate row for each backend's code and language. SDG retains
-linked series in its `series` list-column, including provider release labels.
-GHE keeps causes and measures as separate row kinds, with its cause reference
-country and year in metadata. Catalog versions, DSIR build versions, retrieval
-times and provider releases are separate fields. Historical fallback retains
-its original retrieval time and is marked `bundled_snapshot`. Catalog membership
-does not guarantee that observations can currently be downloaded. Rebuild using
-`data-raw/catalogs.R`; failed or partial refreshes must not replace valid data.
+</details>
 
-## Experimental maps
+<details>
+<summary>Maps · Check polygons, point coordinates and coverage</summary>
 
-`dsir_map()` accepts a `dsir_data` object, an ordinary data frame or an `sf`
-table and returns a standard ggplot. Install the optional `sf` package first.
-Select one indicator, unit and population stratum, with one observation per
-area and a common year. Known semantic fields are checked; no aggregation or
-latest-year selection occurs.
+![MCV2 point map for 2024. The inset flags a reported centre outside the Western Pacific view for review.](man/figures/readme-map2.png)
 
-This complete example maps the 2021 probability of premature mortality from
-four major NCDs in Lao PDR and Viet Nam, for both sexes. It fixes the GHO
-backend to xMart and retains the reported age group and units.
+The point example below uses WHO centre coordinates. The inset flags **KIR** because the supplied coordinates fall outside the regional view. Treat this as a source-quality check. Verify the location before using the map in a report.
+
+**Polygons.** Install `sf`. Select one observation per area for the same year. The first request allows a download and the second uses the cache. Detailed boundaries can be large. By default an allowed download checks for updates after seven days.
 
 ```r
 library(DSIR)
@@ -267,6 +228,8 @@ map.cached <- dsir_map(data.map, year = map.year,
   download = "never", cache_dir = cache.dir)
 ```
 
+**Template for your own files.** Supply `analysis` and `borders` with matching keys before running this block.
+
 ```r
 # Ordinary tables can use any character/factor area key and supplied sf polygons.
 # analysis has columns area_code, rate and unit; borders has area_code and geometry.
@@ -274,112 +237,35 @@ map <- dsir_map(analysis, value = "rate", country = "area_code",
                 boundaries = borders, boundary_key = "area_code")
 ```
 
-Use `type = "point"` to map the published centre coordinates from the same
-WHO ADM0 layer. Each requested area retains its point. Western Pacific
-coordinates outside the regional display are flagged and shown in a world
-locator when using the default projection and a populated regional view.
-The message and caption report the UTC coordinate snapshot date and note
-that the latest WHO GIS release status is unverified.
+Use `repair = TRUE` only for supplied geometry you have permission to modify. WHO boundary data must remain unmodified. DSIR never repairs downloaded or cached WHO boundaries. Empty Philippine geometry was encountered during development. Verify polygon availability before mapping. Missing estimates appear in grey. Missing or invalid boundaries cause an error.
+
+**Point map.** This requests centres for the Member State selection. Check the outlier records. Map metadata describes the inputs at creation and does not track later ggplot edits.
 
 ```r
+library(DSIR)
+library(ggplot2)
 mcv2 <- gho_data("MCV2", "country", wpro_cty, year_from = 2024,
                 year_to = 2024, backend = "xmart")
 map <- dsir_map(mcv2, year = 2024, type = "point", download = "allow")
+map <- map + labs(title = "MCV2 coverage in the Western Pacific") +
+  guides(fill = guide_colourbar(title = "Coverage (%)"),
+         colour = guide_colourbar(title = "Coverage (%)")) +
+  theme(plot.title.position = "plot", plot.caption.position = "plot")
 map
 dsir_metadata(map)$boundaries$outliers
 ```
 
-Without supplied geometry, the function requests only the needed countries
-from the public WHO ADM0 Feature Service, without a WHO account. Its default
-`download = "ask"` asks before an interactive download; scripts and Quarto
-must explicitly allow downloads. Detailed polygons can be large. No boundary
-files are bundled with DSIR. Use `cache_dir` for a project-specific cache and
-`refresh = TRUE` for an explicit refresh. Failed or invalid downloads do not
-replace an existing valid country cache.
-
-From 0.21.0, `download = "allow"` also checks WHO ADM0 for edits when you
-draw a map. With a complete, current cache the next check is due after
-seven days. The edit timestamp covers the whole layer. Old records without
-a timestamp may need one download. Set `auto_refresh = FALSE` to reuse
-valid files without checking for edits, or `download = "never"` for offline use.
-Explicit refreshes and user-supplied geometry keep their previous behaviour.
-
-Use `dsir_map_cache()` for an offline inventory. Use `dsir_map_status("PHL")`
-for a live polygon check without saving. Use `dsir_map_update("PHL")` to
-download and save a validated replacement. Each online call requests the
-actual data, so choose one when working with large polygons. Check the
-returned `status`, `issue` and `message` per country. Add `type = "point"`
-to check or update the separate centre coordinates.
-
-Check a WHO region before plotting. This downloads detailed boundaries
-and uses sf. The Western Pacific roster includes all 38 countries and areas.
+**Spatial audit.** Check all 38 countries and areas separately. An unverified location still needs review.
 
 ```r
 audit <- dsir_map_status(region = "WPR", type = "both")
 audit[!is.na(audit$issue), ]
 ```
 
-The centre check handles the date line. Review `outside_extent` results
-and inspect the polygon row if a centre is `unverified`. A centre within
-the extent can be between islands. For coordinates alone without polygons
-use `dsir_map_status("FJI", type = "point", spatial = FALSE)`.
-Plotting and cache updates do not run the spatial audit.
+</details>
 
-For supplied sf polygons you may modify, set `repair = TRUE` in `dsir_map()`
-to try repairing invalid geometry. The default is `FALSE`. Inspect originals
-and validation results in `dsir_metadata(map)$boundaries$repair`.
-WHO source terms require use without modification. DSIR never repairs
-downloaded or cached WHO boundaries. The service returned empty
-Philippine geometry during development: mapping the Philippines therefore
-requires corrected official data or complete user-supplied boundaries. A
-matching ISO3 code alone does not establish geographic comparability.
-Missing estimates are grey; missing or invalid boundaries cause an error.
-Map metadata describes creation and retains input and boundary records,
-including original retrieval times; it does not track later ggplot edits.
-
-## Added in 0.13.0
-
-- **xMart-first GHO queries:** the default `backend = "auto"` tries legacy only
-  for codes missing from the xMart directory or indicators verified to have no
-  observations at all. Filtered empty results and request failures do not switch
-  providers. Fallback warns and records the actual provider and reason.
-- **Explicit provider controls:** pin `backend = "xmart"` or `"legacy"` for
-  reproducible analysis. Automatic selection never combines data releases or
-  translates provider-specific dimension filters. Legacy discovery has a dated
-  bundled catalog available when its online requests fail.
-
-## Added in 0.12.0 (GitHub)
-
-- **Source update timestamps:** use `gho_last_updated()` for one GHO indicator
-  with the existing legacy/xMart backend rules, and `sdg_last_updated()` for
-  the whole UN SDG database. Results preserve the original time string and
-  distinguish successful, unavailable and failed timestamp queries.
-
-## What's new in 0.11.0
-
-- **Global Health Estimates:** retrieve deaths, rates and disease-burden
-  measures by country, year, sex, age and cause; explore codes and coverage.
-- **GHO backend choice:** select `backend = "legacy"` or `"xmart"` for each
-  request. In 0.11.0, legacy was the compatibility default; 0.13.0 adds the
-  automatic selection described below.
-- **More data context:** optionally retain named xMart dimensions, units and
-  provider information. The default cleaned output still has 15 columns.
-- **WHO 2026 Standard Population:** `who_std_pop` now has 18 age groups from
-  `0-4` to `85+`. Align input age groups before rerunning age standardization.
-- **Reliable package builds:** live API examples are displayed without
-  execution during default vignette builds.
-
-See the [release notes](https://shanlong-who.github.io/DSIR/news/index.html)
-and [WHO xMart and GHE guide](https://shanlong-who.github.io/DSIR/articles/ghe-xmart.html)
-for examples and migration details.
-
-## Features
-
-### Country metadata
-
-**`who_countries`** — a tibble of all 194 WHO Member States with
-ISO3, ISO2, UN M49 codes, official and short names, WHO region,
-and a `is_pic` flag for Pacific Island Countries.
+<details>
+<summary>Country codes, Member States and area lookups</summary>
 
 ```r
 library(DSIR)
@@ -388,13 +274,10 @@ library(dplyr)
 who_countries
 
 # Filter Member States in the Western Pacific Region
-who_countries |>
-  filter(who_region == "WPR") |>
+who_countries %>%
+  filter(who_region == "WPR") %>%
   select(iso3, name_short, is_pic)
 ```
-
-**Regional ISO3 vectors** — convenience character vectors for
-each WHO region, derived from `who_countries`:
 
 ```r
 wpro_cty   # 28 Western Pacific Member States (since May 2025)
@@ -406,19 +289,10 @@ emro_cty   # 21 Eastern Mediterranean Region Member States
 pic_cty    # 14 Pacific Island Country Member States (subset of WPR)
 ```
 
-**`iso3_to_region()`** looks up WHO regions for ISO3 codes in any letter case.
-Vectorized; returns `NA` for codes not matching a Member State.
-
 ```r
 iso3_to_region("phl")                          # "WPR"
 iso3_to_region(c("PHL", "FRA", "ZAF", "XYZ"))  # "WPR" "EUR" "AFR" NA
 ```
-
-**`iso3_to_m49()` / `m49_to_iso3()`** — convert between ISO3 codes
-and UN M49 numeric codes in either direction. Useful for moving
-between GHO (ISO3) and SDG (M49) workflows. Case-insensitive on the
-ISO3 side; both accept zero-padded or bare M49 input on the M49 side;
-non-Member areas return `NA`.
 
 ```r
 iso3_to_m49("PHL")                             # "608"
@@ -430,25 +304,21 @@ m49_to_iso3(c("076", "76"))                    # "BRA" "BRA"
 m49_to_iso3("900")                             # NA  (world aggregate)
 ```
 
-In practice you rarely need to call these directly: `sdg_data()` and
-`sdg_coverage()` accept ISO3 codes for their `area` argument and
-convert using `who_areas`. The cleaner uses the same lookup for its
-`iso3` column, including recognized non-Member areas.
+</details>
 
-### Visualization
+<details>
+<summary>Plot themes, scales and table defaults</summary>
 
-**`theme_dsi()` and `theme_dsi_facet()`** — publication-ready `ggplot2`
-themes. Use `theme_dsi()` for single-panel charts and `theme_dsi_facet()`
-for faceted plots; the facet variant adds panel borders, light strip
-backgrounds, and panel spacing tuned for multi-panel layouts.
+For tables, install the optional `flextable` package (0.9.0 or later). The defaults apply to subsequent flextables in the current R session.
 
 ```r
+library(DSIR)
 library(ggplot2)
 library(dplyr)
 
 # Single panel — theme_dsi()
-who_countries |>
-  count(who_region) |>
+who_countries %>%
+  count(who_region) %>%
   ggplot(aes(reorder(who_region, n), n)) +
   geom_col(fill = "#0093D5") +
   coord_flip() +
@@ -457,8 +327,8 @@ who_countries |>
   labs(title = "WHO Member States by region", x = NULL, y = NULL)
 
 # Faceted — theme_dsi_facet()
-who_countries |>
-  count(who_region, is_pic) |>
+who_countries %>%
+  count(who_region, is_pic) %>%
   ggplot(aes(reorder(who_region, n), n, fill = is_pic)) +
   geom_col() +
   coord_flip() +
@@ -473,16 +343,6 @@ who_countries |>
        x = NULL, y = NULL)
 ```
 
-**`scale_y_dsi_col()` and `scale_x_dsi_col()`** — drop-in replacements for
-`scale_y_continuous()` and `scale_x_continuous()` that remove the default
-lower expansion, so columns in bar charts sit flush with the axis instead
-of floating above it. Pick the one that matches where you mapped the
-value: `scale_y_dsi_col()` when `value` is the `y` aesthetic (including
-horizontal bars made with `coord_flip()` — the aesthetic is still `y`),
-and `scale_x_dsi_col()` when `value` is the `x` aesthetic (e.g.
-`geom_col(aes(value, category))`). Both accept any argument that
-`scale_*_continuous()` accepts.
-
 ```r
 # Vertical bars
 ggplot(mtcars, aes(factor(cyl))) +
@@ -492,19 +352,9 @@ ggplot(mtcars, aes(factor(cyl))) +
   labs(title = "Cars by cylinder count", x = "Cylinders", y = NULL)
 ```
 
-**`dsi_flextable_defaults()`** — one-line setup for `flextable`
-formatting (booktabs style, bold headers, paddings).
-`flextable` (>= 0.9.0) is optional; install it with
-`install.packages("flextable")` before using this helper.
-
 ```r
 dsi_flextable_defaults()
 ```
-
-**`ggpie()`** — quick pie charts with automatic percentage labels.
-DSIR keeps this helper available for existing scripts and maintains it for
-compatibility and bug fixes. New projects can use `ggforma::ggpie()` from
-[ggforma](https://github.com/shanlong-who/ggforma).
 
 ```r
 df <- data.frame(
@@ -514,15 +364,17 @@ df <- data.frame(
 DSIR::ggpie(df, "region", "countries", .offset = 1.2)
 ```
 
-### Utilities
+</details>
 
-**`data_snapshot()` / `compare_snapshots()`** — save complete
-GHO, GHE or SDG observations and query context to a local RDS file, then compare two
-extracts offline. Matching uses the full geographical, temporal and dimension
-key. Incompatible backends, query scopes or unit/measure definitions stop the
-comparison; value changes and metadata-only changes are reported separately.
+<details>
+<summary>Compare snapshots and calculate trends</summary>
+
+Keep the backend, filters and definitions fixed. Run the second retrieval later to detect revisions. For an average annual rate of reduction, use one positive value per year.
 
 ```r
+library(DSIR)
+library(dplyr)
+dir.create("snapshots", showWarnings = FALSE)
 # Repeat exactly the same query later, using the same backend.
 old_data <- gho_data("WHS4_100", area = "PHL", backend = "xmart", clean = FALSE)
 data_snapshot(old_data, file = "snapshots/gho_old.rds")
@@ -535,32 +387,11 @@ result$summary
 result$modified
 ```
 
-Existing files are protected by default. For locally filtered or imported
-data, declare the complete `scope`; raw GHO data are preferred to the default
-15-column cleaned output. For GHE use `ghe_data()` directly, and for SDG use
-`sdg_data(..., clean = FALSE)`. A provider timestamp, retrieval time, UTC snapshot
-creation time and latest observation year are different concepts. Differences
-between extracts do not establish when or why WHO revised data. See the
-[offline snapshot tutorial](vignettes/data-snapshots.Rmd) for a reproducible
-simulation and the full comparison contract. The existing `snapshot()`
-expression cache remains available.
-
-**`geomean()`** — geometric mean, with optional weights. Useful for
-aggregating ratio-based health indicators where the composite is
-multiplicative — e.g. UHC service-coverage tracers.
-
 ```r
-geomean(c(0.6, 0.8, 0.95))                      # ~0.772
+library(DSIR)
+geomean(c(0.6, 0.8, 0.95))                      # ~0.770
 geomean(c(0.6, 0.8, 0.95), w = c(2, 1, 1))      # weighted version
 ```
-
-**`aarr()`** — average annual rate of reduction, the standard
-WHO / UNICEF metric for tracking progress in declining indicators
-(maternal / child mortality, premature NCD mortality, stunting).
-Fits an OLS line to `log(value)` against `year` (the UNICEF-standard
-method; an endpoint-only method is also available). Positive values
-mean the indicator is declining; multiply by 100 to compare with
-published tables.
 
 ```r
 years  <- 2000:2015
@@ -572,24 +403,20 @@ aarr(years, values, method = "endpoint")        # first/last years only
 100 * aarr(2019:2023, c(100, 94, 93, 87, 85), ci = TRUE)
 
 # Slots into a grouped summarise() on cleaned indicator data
-gho_data("NCDMORT3070", area = wpro_cty, dim1 = "SEX_BTSX") |>
+gho_data("NCDMORT3070", area = wpro_cty, dim1 = "SEX_BTSX") %>%
   dplyr::summarise(aarr = aarr(year, value_num), .by = iso3)
 ```
 
-Use one value per year for a regression interval. With two distinct years
-the point estimate is available and both limits are missing. With three or
-more, the limits describe the fitted trend under the usual linear-model
-assumptions. Annual estimate uncertainty and serial correlation are outside
-this calculation. Use `conf_level` to change the default 95% level.
+</details>
 
-### WHO GHO API
+<details>
+<summary>GHO · Availability, update dates and dimensions</summary>
 
-**Check availability before downloading.** The public GHO directory contains many
-indicators but any one of them may not cover the countries or years
-you need. Three lightweight helpers ask the server what is available
-without transferring observations:
+An empty filtered query differs from a failed request. Pin the backend for reproducibility. Automatic selection tries xMart first. A filtered empty response or a failed request does not trigger a switch to legacy.
 
 ```r
+library(DSIR)
+library(dplyr)
 # Yes / no for a given indicator + filter (TRUE / FALSE / NA on failure)
 gho_has_data("WHOSIS_000001", area = "FRA")
 
@@ -599,13 +426,6 @@ gho_count("WHOSIS_000001", area = wpro_cty)
 # Per-country year coverage and observation counts
 gho_coverage("WHOSIS_000001", area = c("FRA", "DEU", "JPN"))
 ```
-
-**Check an indicator's timestamp (experimental).** `gho_last_updated()` requests
-the latest non-missing observation timestamp across all locations, years
-and dimensions. It follows the same backend selection rules as `gho_data()`:
-an explicit `backend` overrides `DSIR.who_backend`, with `"auto"` as the
-default when neither is set. Missing timestamps or failed requests do not
-trigger fallback; automatic selection checks observation availability first.
 
 ```r
 gho_last_updated("WHS4_100")
@@ -617,48 +437,6 @@ codes <- c("WHS4_100", "NCDMORT3070")
 updates <- lapply(codes, gho_last_updated, backend = "legacy")
 do.call(rbind, updates)
 ```
-
-The `updated` character column preserves the source timestamp, including
-any offset or unspecified time zone. `timestamp_field` identifies `Date`
-(legacy) or `Sys_CommitDateUtc` (xMart); neither is a formal publication
-date or the latest observation year. Each result has one row, with
-`status = "ok"`, `"not_available"` (no timestamp supplied), or `"failed"`
-(lookup, request or response validation failed). `checked_at` is the UTC
-query start time. Whole-catalog queries can take considerable time because
-each indicator needs a date request and transient failures are retried.
-
-`diagnostics = TRUE` appends `reason`, `stage`, `http_status`,
-`timestamp_kind`, `provider_route` and `provider_indicator`; the default
-eight columns stay unchanged. `directory_not_listed` means a successfully
-read directory does not list the code, rather than proving it invalid.
-`http_error` and `request_failed` identify HTTP and connection failures;
-`timestamp_field_missing` and `timestamp_missing` identify a missing field
-and a response with no non-missing timestamp. Diagnostics make no extra
-requests and do not suppress warnings or switch backends.
-
-xMart's `Sys_CommitDateUtc` records a system commit that can reflect data
-processing. DSIR has not established that legacy `Date` records an official
-modification or publication date. Shared timestamps do not prove that several
-indicators' values changed together. `checked_at` is the UTC check start,
-not a source modification or observation retrieval time. Use
-`data_snapshot()` and `compare_snapshots()` to detect actual differences
-between retrieved observations.
-
-**Fetch and clean.** The typical workflow is **search → fetch → clean**:
-
-`gho_indicators()` searches xMart when `backend = "auto"`. Keyword searches
-cannot establish that an individual indicator is absent, so they do not switch
-catalogs. Set `backend = "both"` to search both directories by exact code or
-by name. Shared codes retain the names from both providers, xMart first.
-Use the selected row's backend to download observations.
-Select `backend = "legacy"` for legacy-only codes. If a legacy GHO
-request fails, it searches the bundled legacy catalog and warns with its
-collection date. `attr(result, "catalog_snapshot")` records the snapshot's
-source and UTC collection time. The snapshot may omit new codes or contain
-outdated names; it does not confirm that observations are available. Successful
-empty searches do not trigger fallback. xMart never uses the legacy snapshot.
-Search matches names literally: use `"UHC service coverage"`, not the abbreviation
-`"UHC SCI"`, to find names containing those words.
 
 ```r
 # Look up an existing code in both directories
@@ -692,55 +470,26 @@ raw <- gho_data("NCDMORT3070", spatial_type = "country", area = wpro_cty, clean 
 gho_clean(raw)
 ```
 
-By default, `gho_clean()` produces the **unified DSIR cleaned-indicator schema** —
-the same 15-column shape produced by `sdg_clean()`, so GHO and SDG
-output can be combined directly with `bind_indicators()` (see below).
-Output columns: `source`, `id`, `indicator`, `location`, `iso3`,
-`location_name`, `year`, `value`, `value_num`, `low`, `high`, `series`,
-`dim1`–`dim3`. Source columns missing from the raw response (e.g.
-`Low` / `High` for indicators without confidence intervals) are filled
-with typed `NA`.
-
-To show what each GHO dimension means, set `keep_dimensions = TRUE`.
-The additional `dim1_type`, `dim2_type`, and `dim3_type` columns come
-directly from each observation. Their meaning can vary between rows:
-for financial hardship, `dim1_type` can be `WEALTHQUINTILE`,
-`FINANCIALHARDSHIPCOMPONENT`, or `DEMOGRAPHIC`, among others.
-
 ```r
 raw <- gho_data("FINANCIALHARDSHIP_PROPORTIONOFPOP", area = "PHL",
                 backend = "legacy", clean = FALSE)
 gho_detailed <- gho_clean(raw, keep_dimensions = TRUE, keep_metadata = TRUE)
-gho_detailed |>
+gho_detailed %>%
   dplyr::select(provider, iso3, year, value_num, dim1_type, dim1, dim2_type, dim2)
 ```
 
-As verified on 2026-10-06, this financial-hardship code is absent from the
-public xMart directory. The example fixes the legacy provider explicitly.
-The UN SDG workflow below remains separate.
+</details>
 
-`keep_metadata = TRUE` also preserves the retrieval `provider`, observation identifier,
-source code and type, spatial/time types, parent location, update
-timestamp, time interval, and comments. Comments are stored in the
-`footnotes` list-column. No dimension type or unit is inferred from
-an indicator name or code prefix. Both options default to `FALSE`.
+<details>
+<summary>SDG · Series, population groups and coverage</summary>
 
-### UN SDG API
-
-Same pattern as GHO: **search → fetch → clean**.
-
-`sdg_last_updated()` queries the update timestamp of the **whole database**:
+A database timestamp describes the database as a whole. Check series-specific years, units and dimensions separately. The same indicator can contain several series.
 
 ```r
+library(DSIR)
+library(dplyr)
 sdg_last_updated()
 ```
-
-It returns the same columns and status values as `gho_last_updated()`, with
-`scope = "database"` and missing `indicator` and `backend` fields. The UN
-endpoint accepts no indicator or series filter, so this date does not mean
-that every indicator changed then. Series release codes and metadata-document
-update dates are not data update timestamps. Source time zones are preserved;
-an unspecified time zone is not assumed to be UTC.
 
 ```r
 # Browse goals, targets, indicators, and geographic areas
@@ -769,27 +518,6 @@ raw <- sdg_data("3.2.1", area = "PHL", clean = FALSE)
 sdg_clean(raw)
 ```
 
-By default, `sdg_clean()` produces the same **unified 15-column schema** as
-`gho_clean()`: `source`, `id`, `indicator`, `location`, `iso3`,
-`location_name`, `year`, `value`, `value_num`, `low`, `high`, `series`,
-`dim1`–`dim3`. SDG-side fields populate `id` (the indicator code, e.g.
-`"3.4.1"`), `indicator` (the human-readable series description),
-`location` (UN M49 numeric code), `iso3` (via `who_areas`, with `NA`
-for aggregates and unmatched codes), `location_name`,
-and `series`. The GHO-only `dim1`–`dim3` columns are `NA` for SDG
-rows. `value` is kept as character to preserve non-numeric entries
-(`"<0.1"`, aggregate notes); `value_num` is the numeric coercion
-(`NA` where coercion fails).
-
-**Preserving SDG dimensions.** `sdg_data(clean = FALSE)` retains named breakdowns
-inside `raw$dimensions`. They do not map to GHO's three dimension
-positions. Use `keep_dimensions = TRUE` to append all observed SDG
-dimensions as character columns such as `dim_age`, `dim_sex`, and
-`dim_quantile`. Missing values remain `NA`. The default 15-column
-output omits these breakdowns, so select the required strata first
-when using the compact format. Use `keep_metadata = TRUE` to also
-retain units, nature, and other attributes as `attr_*` columns.
-
 ```r
 raw <- sdg_data("3.8.2", area = "PHL", clean = FALSE)
 unique(raw$dimensions) # Inspect actual dimension names and codes
@@ -810,81 +538,26 @@ national <- sdg_data(
 )
 ```
 
-**Discovering dimension codes and labels.** This reads official
-series metadata without downloading the observation table:
-
 ```r
 codebook <- sdg_dimensions("3.8.2", include_attributes = TRUE)
-codebook |>
+codebook %>%
   dplyr::select(series, kind, dimension, code, label, sdmx)
 ```
 
-The codebook keeps series separate and distinguishes dimensions from
-attributes such as units. Use `code`, not the alternative `sdmx` code,
-in `dimensions` filters. A listed category does not guarantee that it
-occurs in every country's observations.
-
-**Keeping source context.** With `keep_metadata = TRUE`, the SDG
-cleaner appends attributes (e.g. `attr_units`, `attr_nature`),
-`data_source`, time detail/coverage, base period, value type, and the
-geographic information URL. All footnotes and linked indicator,
-goal, and target codes are preserved in list-columns. This makes no
-additional network requests. For example:
-
 ```r
-financial_hardship |>
+financial_hardship %>%
   dplyr::select(dplyr::any_of(c(
     "iso3", "year", "value_num", "attr_units", "attr_nature", "data_source"
   )))
 head(financial_hardship$footnotes, 1L) # Every note for the first observation
 ```
 
-Use `saveRDS()` (or `snapshot()`) to preserve these list-columns when
-saving results. CSV requires an explicit choice of how to represent
-multiple notes or links in one cell.
-
-**Complete downloads.** `sdg_data()` checks declared page numbers,
-page counts, and total row counts before applying local filters.
-Inconsistent counts, an unexpected empty page, or a later request
-failure produce a warning and no rows; partial observations are not
-returned. Counts not supplied by the API cannot be checked.
-`sdg_coverage()` retains these warnings and accepts the same `series`
-and `dimensions` filters. Without filters, its counts include all
-population strata within each location and series.
-
-For SDG 3.8.2, the UN catalogue checked on 2026-09-30 publishes the
-2025-definition series `SH_OOP_XPD_EARNNET40`. GHO's
-`FINANCIALHARDSHIP_PROPORTIONOFPOP` also contains total, large, and
-impoverishing expenditure components in `Dim1`; these components
-are not separate series in that UN catalogue. Do not treat every GHO
-row as the SDG national total or infer missing UN component rows.
-See the [WHO definition and components](https://www.who.int/data/gho/indicator-metadata-registry/imr-details/376)
-and the [UN series catalogue](https://unstats.un.org/sdgs/UNSDGAPIV5/v1/sdg/Indicator/3.8.2/Series/List).
-
-### Combining GHO and SDG output
-
-Because both cleaners produce the same schema, you can stack their
-output with `bind_indicators()` and use the `source` column to keep
-track of where each row came from:
-
 ```r
+library(DSIR)
 gho <- gho_data("NCDMORT3070", area = wpro_cty)
 sdg <- sdg_data("3.4.1",        area = wpro_cty)
 bind_indicators(gho, sdg)
 ```
-
-Additional columns, including the named dimensions retained by
-`keep_dimensions = TRUE`, are preserved by `bind_indicators()`.
-Inputs without a given column receive typed missing values. Binding
-does not harmonise dimension codes or indicator definitions across
-the two sources.
-
-**Exploring series.** A single SDG indicator often contains
-several series — for example different vaccines, sex strata,
-or causes of death — each with its own country / year coverage.
-`sdg_coverage()` summarises the year range and observation count
-per `(location, series)` so you can see what is available before
-deciding which series to analyse.
 
 ```r
 # 3.b.1 (vaccine coverage) is published as four separate series
@@ -893,55 +566,15 @@ print(cov)
 dsir_metadata(cov)$result
 ```
 
-All three coverage helpers count distinct observed years in `n_years` and
-matching source records in `n_obs`, including records with a missing estimate.
-A completed query with zero matches prints `No matching observations`.
-Failed or incomplete queries return an empty typed table with
-`dsir_metadata(cov)$result$complete` set to `FALSE`.
-Only a completed query can establish absence within its selection.
+</details>
 
-`ghe_data()` keeps its 16-column long table by default. Use `clean = TRUE`
-for the 15-column DSIR schema. Add `keep_dimensions = TRUE` for the
-23-column table with units, population and cause hierarchy. This option
-requires cleaning. To format displayed estimates, set `label_digits = 1`
-with `label_last = TRUE` or `repel = TRUE` in a DSIR plot, or with
-`repel = TRUE` in a DSIR map.
+<details>
+<summary>WHO · xMart, legacy, GHE and age standardization</summary>
 
-GHO-style `has_data()` / `count()` helpers are intentionally not
-provided for SDG because SDG data is generally complete enough
-that pre-flight checks add little value.
-
-### WHO backend selection (0.13.0)
-
-GHO defaults to `backend = "auto"`, preferring the public xMart API at
-`https://xmart-api-public.who.int`. Before filtering, automatic indicator queries
-read its directory and make a bounded availability request (at most one row)
-for the entire indicator. The same selection rules apply to data, counts,
-availability, coverage, dimension discovery and update timestamps:
-
-| xMart result | Automatic behavior |
-| --- | --- |
-| Exact code absent from a successfully read, non-empty directory | Try legacy, with a warning |
-| Verified zero observations for the entire indicator | Try legacy, with a warning |
-| Indicator has observations, but requested filters match none | Keep the valid empty xMart result |
-| HTTP, transport, parsing, schema or route failure | Report failure; do not switch |
-| Only some countries or years are available | Return xMart coverage; do not fill gaps from legacy |
-
-Fallback preserves known WHO ISO3/region codes and year filters. Named
-dimensions, positional `dim1`-`dim3` filters and M49/native geography codes block
-fallback because equivalent filters have not been established. Dimension
-discovery can fall back only for `SpatialDim`, `SpatialDimType`, `TimeDim` and
-`TimeDimType`. Blocked fallback warns and returns empty/NA without dropping
-filters. Use an explicit backend with its native conventions in these cases.
-
-Each automatic result records the actual backend, `requested_backend = "auto"`
-and any `fallback_reason` in `attr(result, "who_provenance")`; this also applies
-to scalar counts and availability results. Raw observations retain `Provider`.
-No result combines providers. Decisions are checked afresh on subsequent calls.
-Pin a backend for repeated analysis, since provider coverage and published
-estimates may change. The 15-column default of `gho_clean()` is unchanged.
+Use an explicit source for comparisons. Confirm the measure and age bands before interpreting mortality estimates.
 
 ```r
+library(DSIR)
 gho_indicators('mortality', backend = 'xmart')
 gho_dimensions('NCDMORT3070', 'DIM_SEX', backend = 'xmart')
 ncd <- gho_data('NCDMORT3070', area = 'PHL', year_from = 2020,
@@ -950,62 +583,12 @@ ncd <- gho_data('NCDMORT3070', area = 'PHL', year_from = 2020,
 gho_clean(ncd, keep_dimensions = TRUE, keep_metadata = TRUE)
 ```
 
-Named dimensions carry their meaning directly (`dim_sex`, `dim_age`, etc.).
-For wide xMart tables, `Dim1`-`Dim3` follow the source table dimension
-schema, ordered by sex, age, then other names. This may differ from old positional
-breakdowns. The legacy sex codes and `AGEGROUP_` age namespace remain supported
-in positional filters. Named filters retain exact native source codes.
-Prefer named filters when updating analyses.
-
-Migration checks on 2026-10-06 matched 18 observations per indicator across
-France, Japan and the Philippines in 2020-2021. `NCDMORT3070` values and
-bounds agreed exactly. `WHOSIS_000001` and `MDG_0000000001` values and bounds
-differed after matching dimension codes; rounding alone did not explain all
-differences. DSIR preserves each provider's published estimates. Record the
-provider and retrieval date when comparing historical analyses.
-Raw observations have a `Provider` column and a `who_provenance` attribute.
-`gho_clean(keep_metadata = TRUE)` retains row-level origin as `provider`,
-which survives `bind_indicators()`. Unknown imported origins remain `NA`.
-Missing indicator labels are resolved with the recorded backend, even when
-the session option has changed since retrieval.
-
-Failures warn and return empty results without switching providers. Reference
-lookups use a ten-minute memory cache. No keys, startup requests or disk cache
-are required. Selection follows: explicit `backend` argument, then the
-`DSIR.who_backend` option, then `"auto"`. An argument never changes the
-session option. To choose a session default once, use
-`options(DSIR.who_backend = "xmart")`. Other advanced settings are
-`DSIR.who_base_url` (xMart HTTPS origin), `DSIR.who_page_size` and
-`DSIR.who_max_rows`. Use `snapshot()` to save a reproducible pull explicitly.
-
-An absent xMart directory code produces a warning. For legacy HTTP 404
-responses, DSIR checks the exact code in its directory before reporting
-absence. Successful observation queries with no matching rows give an
-informational message: `gho_has_data()` returns `FALSE`, `gho_count()` returns
-`0L`, and data/coverage queries return empty tables. Failed requests or malformed
-responses warn; availability and count queries return `NA`, never `FALSE` or zero.
-
-If xMart redirects a query to an HTML error page, DSIR retries within its
-three-attempt limit and warns if the service still does not return JSON.
-An empty result accompanied by this warning is a failed request, not evidence
-that no matching indicators or observations exist. Retry later. To use the
-separate legacy GHO service explicitly for a comparison or temporary workaround:
-
 ```r
 mortality_indicators <- gho_indicators('mortality', backend = 'legacy')
 ```
 
-The legacy catalog and estimates can differ from xMart. Backend selection
-applies to GHO functions; GHE continues to use its xMart source.
-
-### Global Health Estimates
-
-Explore exact codes, then select a country, year, sex, age, cause and measure.
-GHE is a separate module backed by `DEX_CMS/GHE_FULL`. It returns long data
-with one row per measure. A download needs at least one filter and is limited
-to one million source rows by default.
-
 ```r
+library(DSIR)
 ghe_dimensions('sex')
 ghe_dimensions('age')
 ghe_dimensions('measure')
@@ -1027,36 +610,25 @@ ghe_coverage(area = 'PHL', sex = 'TOTAL', age = 'TOTAL', cause = 0)
 ghe_clean(phl_rates, keep_dimensions = TRUE)
 ```
 
-Counts are persons or years; rates are per 100,000; shares are percentages.
-Count uncertainty bounds are retained. Bounds for rates and shares are absent
-in the provider and remain missing. All-age rates are crude rates. Do not sum
-overlapping ages or cause-hierarchy totals. `cause_group` is a published group,
-not an invented parent code. Discovery lists describe the latest release;
-verify a selection with `ghe_coverage()`. New releases can revise earlier years.
-
-### WHO 2026 standard population
-
-Beginning with DSIR 0.11.0, `who_std_pop` uses the WHO 2026 Standard Population.
-Its 18 groups end at `85+`. WHO's rounded Table 1 percentages sum to 100.02;
-DSIR normalizes them to 100 and derives a numeric standard million summing to
-1,000,000. No finer split of `0-4` or `85+` is fabricated.
+Match age groups to the standard population before calculating a rate. Keep the published 0–4 and 85+ groups intact. Record the weights and package version when comparing analyses.
 
 ```r
+library(DSIR)
 who_std_pop
 count <- seq_len(nrow(who_std_pop))
 population <- rep(10000, nrow(who_std_pop))
 age_standardize(count, population, who_std_pop$weight)
 ```
 
-See the [WHO technical report](https://cdn.who.int/media/docs/default-source/gho-documents/global-health-estimates/ghe2023_who_standard_population.pdf),
-Table 1, page 6 (September 2026). The former 21-row object is replaced;
-align observed age groups explicitly before computing a standardized rate.
+See the [WHO technical report](https://cdn.who.int/media/docs/default-source/gho-documents/global-health-estimates/ghe2023_who_standard_population.pdf), Table 1, page 6.
 
-## Package maintenance
+</details>
 
-The [repository maintenance guide](https://github.com/shanlong-who/DSIR/blob/main/.github/maintenance/repository-hygiene.md)
-maps the source modules, documentation sources, data rebuild scripts and
-website publication process.
+## Citation and support
+
+Use `citation("DSIR")` for the package. Cite the original data provider, retrieval date, filters and units separately. [Report an issue](https://github.com/shanlong-who/DSIR/issues) with a reproducible example and `sessionInfo()`.
+
+[Earlier detailed examples](https://github.com/shanlong-who/DSIR/blob/9b585c90f495ff33f8a92b66cce1706dfee8790d/README.md) · [Repository maintenance guide](https://github.com/shanlong-who/DSIR/blob/main/.github/maintenance/repository-hygiene.md)
 
 ## License
 
