@@ -11,7 +11,7 @@ Find WHO and UN indicators in R, check which countries and years have comparable
 
 **Start here** · [English](https://shanlong-who.github.io/DSIR/articles/function-guide.html) · [简体中文](https://shanlong-who.github.io/DSIR/zh/articles/function-guide.html) · [Français](https://shanlong-who.github.io/DSIR/fr/articles/function-guide.html) · [Reference](https://shanlong-who.github.io/DSIR/reference/index.html) · [Changelog](https://shanlong-who.github.io/DSIR/news/index.html)
 
-![Second-dose measles vaccine coverage in Lao PDR, the Philippines and Viet Nam from 2022 through 2024. In 2024 the respective values were 66%, 71% and 95%.](man/figures/readme-mcv2.png)
+![Second-dose measles vaccine coverage in Lao PDR, the Philippines and Viet Nam from 2022 through 2024. In 2024 the respective values were 66%, 71% and 95%.](https://raw.githubusercontent.com/shanlong-who/DSIR/f9356320c2ceeee989dfd75bad42ebf1786dea34/man/figures/readme-mcv2.png)
 
 ## Choose one installation
 
@@ -77,7 +77,7 @@ A catalog match establishes that a series is listed. Check whether observations 
 <details>
 <summary>Example · Read a life table</summary>
 
-![Illustrative survival curve for a hypothetical cohort of 100,000 births, calculated from age-specific mortality rates.](man/figures/readme-life.png)
+![Illustrative survival curve for a hypothetical cohort of 100,000 births, calculated from age-specific mortality rates.](https://raw.githubusercontent.com/shanlong-who/DSIR/f9356320c2ceeee989dfd75bad42ebf1786dea34/man/figures/readme-life.png)
 
 These hypothetical rates come from `?life_table`. Each point shows survivors at the start of an age interval. The final interval is open-ended.
 
@@ -176,7 +176,7 @@ dsir_metadata(ghe_catalog)$scope
 <details>
 <summary>Maps · Check polygons, point coordinates and coverage</summary>
 
-![MCV2 point map for 2024. The inset flags a reported centre outside the Western Pacific view for review.](man/figures/readme-map2.png)
+![MCV2 point map for 2024. The inset flags a reported centre outside the Western Pacific view for review.](https://raw.githubusercontent.com/shanlong-who/DSIR/f9356320c2ceeee989dfd75bad42ebf1786dea34/man/figures/readme-map2.png)
 
 The point example below uses WHO centre coordinates. The inset flags **KIR** because the supplied coordinates fall outside the regional view. Treat this as a source-quality check. Verify the location before using the map in a report.
 
