@@ -85,215 +85,259 @@
       <img src="../logo.png" class="logo" alt=""><h1>Technical Overview</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v0.22.0/vignettes/articles/technical-overview.Rmd" class="external-link"><code>vignettes/articles/technical-overview.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/articles/technical-overview.Rmd" class="external-link"><code>vignettes/articles/technical-overview.Rmd</code></a></small>
       <div class="d-none name"><code>technical-overview.Rmd</code></div>
     </div>
 
     
     
 <p><strong>DSIR</strong></p>
-<blockquote>
-<p>Data Science Infrastructure for Global Health</p>
-</blockquote>
 <!-- badges: start -->
-<p><a href="https://CRAN.R-project.org/package=DSIR" class="external-link"><img src="https://www.r-pkg.org/badges/version/DSIR" alt="CRAN status"></a>
-<a href="https://lifecycle.r-lib.org/articles/stages.html#maturing" class="external-link"><img src="https://img.shields.io/badge/lifecycle-maturing-blue.svg" alt="Lifecycle: maturing"></a> <a href="https://cran.r-project.org/package=DSIR" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/grand-total/DSIR" alt="CRAN downloads"></a> <a href="https://github.com/shanlong-who/DSIR/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/shanlong-who/DSIR/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main" alt="R-CMD-check"></a> <!-- badges: end --></p>
-<p>An R package for global-health data work. Bundles country metadata
-and lightweight clients for the <a href="https://www.who.int/data/gho" class="external-link">WHO Global Health Observatory</a>,
-<a href="https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates" class="external-link">WHO
-Global Health Estimates</a> and <a href="https://unstats.un.org/sdgs" class="external-link">UN
-Sustainable Development Goals</a> APIs, plus reusable WHO-style themes
-for <code>ggplot2</code> and <code>flextable</code> so that charts and
-tables produced from this data look consistent across reports.</p>
-<p>Documentation: <a href="https://shanlong-who.github.io/DSIR/" class="uri">https://shanlong-who.github.io/DSIR/</a></p>
-<div class="section level2">
-<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
-</h2>
-<p>Choose one installation. For the examples below use <a href="https://github.com/shanlong-who/DSIR" class="external-link">GitHub 0.22.0</a>.</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"shanlong-who/DSIR"</span>, upgrade <span class="op">=</span> <span class="st">"never"</span><span class="op">)</span></span></code></pre></div>
-<p>The <a href="https://CRAN.R-project.org/package=DSIR" class="external-link">CRAN
-release</a> does not yet include the new workflow.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span></code></pre></div>
+<p><a href="https://CRAN.R-project.org/package=DSIR" class="external-link"><img src="https://img.shields.io/cran/v/DSIR?color=087F83&amp;label=CRAN" alt="CRAN status"></a> <a href="https://lifecycle.r-lib.org/articles/stages.html#maturing" class="external-link"><img src="https://img.shields.io/badge/lifecycle-maturing-blue.svg" alt="Lifecycle: maturing"></a> <a href="https://cran.r-project.org/package=DSIR" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/grand-total/DSIR" alt="Total CRAN downloads"></a> <a href="https://github.com/shanlong-who/DSIR/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/shanlong-who/DSIR/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main" alt="R-CMD-check"></a> <!-- badges: end --></p>
+<p>Find WHO and UN indicators in R, check which countries and years have
+comparable data, and turn the results into charts and tables.</p>
+<p><strong>Start here</strong> · <a href="https://shanlong-who.github.io/DSIR/articles/function-guide.html">English</a>
+· <a href="https://shanlong-who.github.io/DSIR/zh/articles/function-guide.html">简体中文</a>
+· <a href="https://shanlong-who.github.io/DSIR/fr/articles/function-guide.html">Français</a>
+· <a href="https://shanlong-who.github.io/DSIR/reference/index.html">Reference</a>
+· <a href="https://shanlong-who.github.io/DSIR/news/index.html">Changelog</a></p>
+<div class="float">
+<img src="https://raw.githubusercontent.com/shanlong-who/DSIR/f9356320c2ceeee989dfd75bad42ebf1786dea34/man/figures/readme-mcv2.png" alt="Second-dose measles vaccine coverage in Lao PDR, the Philippines and Viet Nam from 2022 through 2024. In 2024 the respective values were 66%, 71% and 95%."><div class="figcaption">Second-dose measles vaccine coverage in Lao PDR,
+the Philippines and Viet Nam from 2022 through 2024. In 2024 the
+respective values were 66%, 71% and 95%.</div>
 </div>
 <div class="section level2">
-<h2 id="from-a-code-to-a-chart">From a code to a chart<a class="anchor" aria-label="anchor" href="#from-a-code-to-a-chart"></a>
+<h2 id="choose-one-installation">Choose one installation<a class="anchor" aria-label="anchor" href="#choose-one-installation"></a>
 </h2>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/gho_indicators.html">gho_indicators</a></span><span class="op">(</span><span class="st">"measles"</span>, backend <span class="op">=</span> <span class="st">"both"</span><span class="op">)</span></span>
-<span><span class="va">countries</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span>, <span class="st">"VNM"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/gho_info.html">gho_info</a></span><span class="op">(</span><span class="st">"MCV2"</span>, area <span class="op">=</span> <span class="va">countries</span><span class="op">)</span></span>
-<span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, area <span class="op">=</span> <span class="va">countries</span>, backend <span class="op">=</span> <span class="st">"xmart"</span>,</span>
-<span>              year_from <span class="op">=</span> <span class="fl">2022</span>, year_to <span class="op">=</span> <span class="fl">2024</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/dsir_profile.html">dsir_profile</a></span><span class="op">(</span><span class="va">x</span>, area <span class="op">=</span> <span class="va">countries</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/dsir_check_coverage.html">dsir_check_coverage</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">countries</span>, <span class="fl">2022</span><span class="op">:</span><span class="fl">2024</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, type <span class="op">=</span> <span class="st">"trend"</span>, label_last <span class="op">=</span> <span class="cn">TRUE</span>, title <span class="op">=</span> <span class="st">"MCV2"</span>, ylab <span class="op">=</span> <span class="st">"%"</span><span class="op">)</span></span></code></pre></div>
-<p>Check sources, units and breakdowns before comparing values. A
-directory match does not guarantee data for a particular country or
-year. For a workbook with an <code>indicator_code</code> column, install
-<strong>readxl</strong> and select the workbook below.</p>
+<p>For the chart above and the advanced examples, use <a href="https://github.com/shanlong-who/DSIR/releases/tag/v0.22.0" class="external-link">v0.22.0</a>.
+To follow development, omit the tag.</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"shanlong-who/DSIR@v0.22.0"</span>, upgrade <span class="op">=</span> <span class="st">"never"</span><span class="op">)</span></span></code></pre></div>
+<p>For the <a href="https://cran.r-project.org/package=DSIR" class="external-link">CRAN
+version</a>, use this command instead. The offline lookup below also
+works with CRAN 0.15.0.</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span></code></pre></div>
+<div class="section level3">
+<h3 id="first-result-without-internet-access">First result without internet access<a class="anchor" aria-label="anchor" href="#first-result-without-internet-access"></a>
+</h3>
+<p>Start a fresh R session after installation. Look up the Philippines,
+Lao PDR and Viet Nam.</p>
+<pre><code><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/iso3_to_region.html">iso3_to_region</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span>, <span class="st">"VNM"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co"># [1] "WPR" "WPR" "WPR"</span></span></code></pre>
+<p>Use <code>wpro_cty</code> for the <strong>28 Western Pacific Member
+States</strong>. Use <code>subset(who_areas, who_region == "WPR")</code>
+for the <strong>38 countries and areas</strong>. Choose the roster
+before checking coverage.</p>
+</div>
+<div class="section level3">
+<h3 id="reproduce-the-chart-with-who-data">Reproduce the chart with WHO data<a class="anchor" aria-label="anchor" href="#reproduce-the-chart-with-who-data"></a>
+</h3>
+<p>In v0.22.0, request second-dose measles vaccine coverage (MCV2) from
+the WHO Global Health Observatory (GHO). The example checks the
+requested country-years before it draws the trend.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://readxl.tidyverse.org" class="external-link">readxl</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="va">countries</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span>, <span class="st">"VNM"</span><span class="op">)</span></span>
+<span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, area <span class="op">=</span> <span class="va">countries</span>, backend <span class="op">=</span> <span class="st">"xmart"</span>,</span>
+<span>              year_from <span class="op">=</span> <span class="fl">2022</span>, year_to <span class="op">=</span> <span class="fl">2024</span>,</span>
+<span>              keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">coverage</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_check_coverage.html">dsir_check_coverage</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">countries</span>, <span class="fl">2022</span><span class="op">:</span><span class="fl">2024</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">coverage</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"iso3"</span>, <span class="st">"year"</span>, <span class="st">"status"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">coverage</span><span class="op">)</span> <span class="op">!=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">countries</span><span class="op">)</span> <span class="op">*</span> <span class="fl">3L</span> <span class="op">||</span> <span class="fu"><a href="https://rdrr.io/r/base/any.html" class="external-link">any</a></span><span class="op">(</span><span class="va">coverage</span><span class="op">$</span><span class="va">status</span> <span class="op">!=</span> <span class="st">"observed"</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="kw"><a href="https://rdrr.io/r/base/stop.html" class="external-link">stop</a></span><span class="op">(</span><span class="st">"Review missing or unexpected country-years before plotting."</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, type <span class="op">=</span> <span class="st">"trend"</span>, label_last <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>          title <span class="op">=</span> <span class="st">"Second dose of measles vaccine (MCV2)"</span>, ylab <span class="op">=</span> <span class="st">"Coverage (%)"</span><span class="op">)</span></span>
+<span><span class="va">p</span></span></code></pre></div>
+<p>On 13 December 2026 the query returned nine observed country-years.
+Live data can change. If the check stops, review the request warnings,
+dimensions and coverage table. A failed request or a missing observation
+should never become a zero. Check <code>dsir_metadata(x)$sources</code>
+before citing a result.</p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="choose-a-task">Choose a task<a class="anchor" aria-label="anchor" href="#choose-a-task"></a>
+</h2>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th>I want to…</th>
+<th>Start with</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Search indicators and confirm availability</td>
+<td>
+<code><a href="../reference/gho_indicators.html">gho_indicators()</a></code>, <code><a href="../reference/gho_info.html">gho_info()</a></code> and
+<code><a href="../reference/gho_has_data.html">gho_has_data()</a></code> in the <a href="https://shanlong-who.github.io/DSIR/articles/ghe-xmart.html">GHO
+and GHE guide</a>
+</td>
+</tr>
+<tr class="even">
+<td>Get WHO Global Health Estimates (GHE)</td>
+<td>
+<code><a href="../reference/ghe_causes.html">ghe_causes()</a></code> and <code><a href="../reference/ghe_data.html">ghe_data()</a></code> for a cause,
+age, sex and measure</td>
+</tr>
+<tr class="odd">
+<td>Find a UN SDG series</td>
+<td>
+<code><a href="../reference/sdg_indicators.html">sdg_indicators()</a></code>, <code><a href="../reference/sdg_dimensions.html">sdg_dimensions()</a></code> and
+<code><a href="../reference/sdg_coverage.html">sdg_coverage()</a></code> in the <a href="https://shanlong-who.github.io/DSIR/articles/function-guide.html">function
+guide</a>
+</td>
+</tr>
+<tr class="even">
+<td>Compare countries</td>
+<td>
+<code><a href="../reference/dsir_profile.html">dsir_profile()</a></code> and <code><a href="../reference/dsir_check_coverage.html">dsir_check_coverage()</a></code>
+in the <a href="https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.html">country
+trend matrix</a>
+</td>
+</tr>
+<tr class="odd">
+<td>Study mortality</td>
+<td>
+<code><a href="../reference/life_table.html">life_table()</a></code>, <code><a href="../reference/age_standardize.html">age_standardize()</a></code> and
+<code>who_std_pop</code>
+</td>
+</tr>
+<tr class="even">
+<td>Make charts, maps and tables</td>
+<td>
+<code><a href="../reference/theme_dsi.html">theme_dsi()</a></code>, <code><a href="../reference/dsir_map.html">dsir_map()</a></code> and
+<code><a href="../reference/dsi_flextable_defaults.html">dsi_flextable_defaults()</a></code> in the <a href="https://shanlong-who.github.io/DSIR/reference/index.html">reference</a>
+</td>
+</tr>
+<tr class="odd">
+<td>Track source revisions</td>
+<td>
+<code><a href="../reference/data_snapshot.html">data_snapshot()</a></code> and <code><a href="../reference/compare_snapshots.html">compare_snapshots()</a></code> in
+the <a href="https://shanlong-who.github.io/DSIR/articles/data-snapshots.html">snapshot
+guide</a>
+</td>
+</tr>
+</tbody>
+</table>
+<p>A catalog match establishes that a series is listed. Check whether
+observations exist for the requested years and population. Keep WHO
+estimates separate from registered counts and check definitions before
+combining sources.</p>
+<details><summary>
+Example · Read a life table
+</summary><div class="float">
+<img src="https://raw.githubusercontent.com/shanlong-who/DSIR/f9356320c2ceeee989dfd75bad42ebf1786dea34/man/figures/readme-life.png" alt="Illustrative survival curve for a hypothetical cohort of 100,000 births, calculated from age-specific mortality rates."><div class="figcaption">Illustrative survival curve for a hypothetical
+cohort of 100,000 births, calculated from age-specific mortality
+rates.</div>
+</div>
+<p>These hypothetical rates come from <code><a href="../reference/life_table.html">?life_table</a></code>. Each
+point shows survivors at the start of an age interval. The final
+interval is open-ended.</p>
+<pre><code><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="va">age</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">85</span>, by <span class="op">=</span> <span class="fl">5</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">mx</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.0200</span>, <span class="fl">0.0010</span>, <span class="fl">0.0004</span>, <span class="fl">0.0003</span>, <span class="fl">0.0005</span>, <span class="fl">0.0007</span>, <span class="fl">0.0009</span>,</span>
+<span>        <span class="fl">0.0012</span>, <span class="fl">0.0016</span>, <span class="fl">0.0022</span>, <span class="fl">0.0032</span>, <span class="fl">0.0048</span>, <span class="fl">0.0075</span>, <span class="fl">0.0120</span>,</span>
+<span>        <span class="fl">0.0190</span>, <span class="fl">0.0310</span>, <span class="fl">0.0520</span>, <span class="fl">0.0860</span>, <span class="fl">0.1500</span><span class="op">)</span></span>
+<span><span class="va">lt</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/life_table.html">life_table</a></span><span class="op">(</span><span class="va">age</span>, <span class="va">mx</span><span class="op">)</span></span>
+<span><span class="va">lt</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"age"</span>, <span class="st">"lx"</span><span class="op">)</span><span class="op">]</span></span></code></pre>
+</details>
+</div>
+<div class="section level2">
+<h2 id="worked-examples-for-v0-22-0">Worked examples for v0.22.0<a class="anchor" aria-label="anchor" href="#worked-examples-for-v0-22-0"></a>
+</h2>
+<p>Run the blocks within each example in order. The data objects and
+maps are experimental. Online examples depend on the source service and
+may take time.</p>
+<details><summary>
+Batch downloads, metadata and raw GHO cleaning
+</summary><p><strong>Batch download.</strong> Select an Excel workbook with an
+<code>indicator_code</code> column. Check the status before
+retrying.</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://readxl.tidyverse.org" class="external-link">readxl</a></span><span class="op">)</span></span>
 <span><span class="va">inventory</span> <span class="op">&lt;-</span> <span class="fu">read_excel</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.choose.html" class="external-link">file.choose</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">wpr</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">who_areas</span>, <span class="va">who_region</span> <span class="op">==</span> <span class="st">"WPR"</span><span class="op">)</span><span class="op">$</span><span class="va">iso3</span></span>
 <span><span class="va">batch</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_download.html">gho_download</a></span><span class="op">(</span><span class="va">inventory</span>, area <span class="op">=</span> <span class="va">wpr</span>, backend <span class="op">=</span> <span class="st">"legacy"</span><span class="op">)</span></span>
 <span><span class="va">batch</span><span class="op">$</span><span class="va">status</span></span>
 <span><span class="va">batch</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_download.html">gho_download</a></span><span class="op">(</span><span class="va">batch</span><span class="op">)</span>  <span class="co"># Retry failed requests only</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">batch</span><span class="op">$</span><span class="va">items</span><span class="op">)</span></span></code></pre></div>
-<p>Use <code>batch$data</code> for complete downloads, including text
-responses in <code>value</code>. Inspect <code>batch$items[[1]]</code>
-and <code>batch$metadata[[1]]</code> for individual results. Distinguish
-failed requests, empty selections and rows with only status labels. Keep
-a record of the release and retrieval date for reporting.</p>
-<p>New to R? Start with the function guide and make your first chart. <a href="https://shanlong-who.github.io/DSIR/articles/function-guide.html">English</a>
-· <a href="https://shanlong-who.github.io/DSIR/zh/articles/function-guide.html">简体中文</a>
-· <a href="https://shanlong-who.github.io/DSIR/fr/articles/function-guide.html">Français</a></p>
-</div>
-<div class="section level2">
-<h2 id="experimental-data-objects-and-offline-catalogs">Experimental data objects and offline catalogs<a class="anchor" aria-label="anchor" href="#experimental-data-objects-and-offline-catalogs"></a>
-</h2>
-<p>From 0.15.0, <code><a href="../reference/gho_data.html">gho_data()</a></code> and <code><a href="../reference/sdg_data.html">sdg_data()</a></code>
-return a cleaned <code>dsir_data</code> tibble with 15 core columns by
-default. Set <code>clean = FALSE</code> for raw provider fields,
-including raw data for a source snapshot. GHO prefers xMart by default.
-Request <code>keep_dimensions = TRUE</code> for per-row breakdowns and
-<code>keep_metadata = TRUE</code> for observation attributes. Apply
-these options at download time. A repeated call to the same cleaner
-preserves an already cleaned result. GHE acquisition and discovery
-functions keep their previous interfaces.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_data.html">sdg_data</a></span><span class="op">(</span><span class="st">"3.2.1"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<p><strong>SDG metadata.</strong> Inspect the result of the request
+directly. Save it with <code><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">saveRDS()</a></code> to retain the object class
+and metadata.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_data.html">sdg_data</a></span><span class="op">(</span><span class="st">"3.2.1"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
-<p>Printing distinguishes current dimension codes from codes observed at
-cleaning when their columns were omitted. The summary shows the full
-code lists.</p>
-<p>Downloads and discovery results carry acquisition metadata by
-default:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Inspect an already retrieved table; these calls do not access the network.</span></span>
-<span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">data.raw</span><span class="op">)</span><span class="op">$</span><span class="va">sources</span></span>
-<span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">data.raw</span><span class="op">)</span><span class="op">$</span><span class="va">query</span></span>
-<span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">data.raw</span><span class="op">)</span><span class="op">$</span><span class="va">result</span></span></code></pre></div>
-<p>This covers GHO, GHE and SDG downloads, their
-indicator/cause/dimension directories, and SDG goals, targets and areas.
-Source records keep the actual backend, endpoint, UTC retrieval time,
-cache use, original record count and reported versions. Cached and
-bundled records retain their original dates. The result status
-distinguishes valid emptiness from failure or incomplete retrieval. SDG
-list failures still return <code>NULL</code> with a warning.</p>
-<p>All three cleaners retain acquisition records and add a
-<code>cleaning</code> record, independently of optional metadata
-columns. Metadata lives in object attributes, not extra table columns.
-Counts in <code>sources</code> precede local filtering and GHE measure
-pivoting; <code>result</code> describes the original function return and
-<code>current</code> describes the supplied table. Acquisition metadata
-is historical and does not certify later edits to a plain tibble. Use
-<code><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">saveRDS()</a></code> to preserve it when saving data.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">$</span><span class="va">sources</span></span>
+<span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">$</span><span class="va">query</span></span>
+<span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">$</span><span class="va">result</span></span></code></pre></div>
+<p><strong>GHO cleaning.</strong> Start with a fresh raw GHO response.
+Keep the dimensions and provenance. Inspect the original units before
+transforming values.</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Use raw observations retrieved with clean = FALSE.</span></span>
+<span><span class="va">data.raw</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span>, <span class="st">"VNM"</span><span class="op">)</span>,</span>
+<span>                     backend <span class="op">=</span> <span class="st">"xmart"</span>, year_from <span class="op">=</span> <span class="fl">2022</span>, year_to <span class="op">=</span> <span class="fl">2024</span>,</span>
+<span>                     clean <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="va">data.clean</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_clean.html">gho_clean</a></span><span class="op">(</span><span class="va">data.raw</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">data.clean</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">data.clean</span><span class="op">)</span><span class="op">$</span><span class="va">provenance</span></span>
 <span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">data.clean</span><span class="op">)</span><span class="op">$</span><span class="va">sources</span></span>
 <span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">data.clean</span><span class="op">)</span><span class="op">$</span><span class="va">cleaning</span></span>
 <span></span>
-<span><span class="va">data.flagged</span> <span class="op">&lt;-</span> <span class="va">data.clean</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>flag.high <span class="op">=</span> <span class="va">value_num</span> <span class="op">&gt;</span> <span class="fl">20</span><span class="op">)</span></span>
+<span><span class="va">data.flagged</span> <span class="op">&lt;-</span> <span class="va">data.clean</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>flag.high <span class="op">=</span> <span class="va">value_num</span> <span class="op">&gt;</span> <span class="fl">90</span><span class="op">)</span></span>
 <span><span class="va">data.changed</span> <span class="op">&lt;-</span> <span class="va">data.clean</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>value_num <span class="op">=</span> <span class="va">value_num</span> <span class="op">/</span> <span class="fl">100</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">data.changed</span><span class="op">)</span><span class="op">$</span><span class="va">processing</span></span>
 <span></span>
 <span><span class="co"># Ordinary tibble output retains acquisition and cleaning attributes.</span></span>
 <span><span class="va">data.table</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_clean.html">gho_clean</a></span><span class="op">(</span><span class="va">data.raw</span>, output <span class="op">=</span> <span class="st">"tibble"</span><span class="op">)</span></span>
 <span><span class="va">data.s3</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/as_dsir_data.html">as_dsir_data</a></span><span class="op">(</span><span class="va">data.table</span><span class="op">)</span></span></code></pre></div>
-<p>Both mutations retain <code>dsir_data</code> while its core structure
-is valid. Added columns are marked derived. Changing an input value
-flags its interpretation, including units and bounds, as needing review;
-no unit conversion is inferred. The metadata records field changes, not
-executable formulas. Summaries describe current coverage and missingness
-without pooling different measures. Joins, binding, persistent grouping
-and removal of required columns return ordinary tables. Use
-<code>.by</code> for transient grouping. <code><a href="https://tibble.tidyverse.org/reference/as_tibble.html" class="external-link">as_tibble()</a></code>
-explicitly removes the class and object metadata; <code><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">saveRDS()</a></code>
-preserves both. This interface is experimental.</p>
-<p>Cleaning time is distinct from retrieval time. The cleaning record
-describes the input and which dimensions/units were retained, including
-constant context omitted from table columns. Current coverage comes from
-the current rows.</p>
-<p>After selecting a single indicator, series, unit and comparable
-population stratum, use the experimental plot method:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<p>Use a time series for one country or compare the same year across
+countries. For stratified series, retain the relevant dimensions and
+check the age and sex groups first.</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">data.clean</span>, country <span class="op">=</span> <span class="st">"PHL"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">data.clean</span>, year <span class="op">=</span> <span class="fl">2023</span>, interval <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">data.clean</span>, year <span class="op">=</span> <span class="fl">2023</span>, repel <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Keep the relevant named dimensions when cleaning.</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">data.clean</span>, type <span class="op">=</span> <span class="st">"trend"</span>, country <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span><span class="op">)</span>,</span>
-<span>     group <span class="op">=</span> <span class="st">"dim1"</span>, facet <span class="op">=</span> <span class="st">"iso3"</span><span class="op">)</span></span></code></pre></div>
-<p>With one common year, <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> compares estimates. With
-repeated years within a series, it draws trends. When countries and sex
-both vary over time, choose <code>facet = "iso3"</code> to compare sexes
-within countries, or <code>group = "iso3"</code> to compare countries
-within each sex. The remaining mapping is filled and reported. With
-multiple remaining choices, select or filter the dimensions explicitly.
-Set <code>repel = TRUE</code> to add value labels that move away from
-nearby labels and points. This option requires the suggested ggrepel
-package. For trends, <code>label_last = TRUE</code> limits labels to the
-last finite point of each series.</p>
-<p>Each call returns a standard ggplot using a DSIR theme. Comparisons
-require one common year. Mixed units, unresolved strata and duplicate
-positions cause an error; no automatic aggregation or unit conversion
-occurs. If cleaning omitted varying dimensions or units, reclean the
-original data with the retention flags. Reported bounds are optional,
-without an assumed confidence level. Trends break at missing estimates
-and gaps greater than one year. Changed plot-relevant fields need
-review; use explicit ggplot mappings for derived analyses outside this
-initial contract.</p>
-<p>Use <code><a href="../reference/dsir_check_coverage.html">dsir_check_coverage()</a></code> to screen each requested
-country and year before a comparison. It keeps true zeros, missing
-values, verified absences, request failures and rows needing review
-distinct. Pass the original cleaned result with detailed dimensions and
-metadata. See the <a href="https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.html">country
-trend matrix tutorial</a> for a reproducible workflow.</p>
-<p>Three offline datasets support discovery without API calls:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">gho_catalog</span><span class="op">$</span><span class="va">backend</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">data.clean</span>, year <span class="op">=</span> <span class="fl">2023</span>, repel <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<p><strong>Offline catalogs.</strong> Inspect bundled directories and
+their scope.</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">gho_catalog</span><span class="op">$</span><span class="va">backend</span><span class="op">)</span></span>
 <span><span class="va">sdg_catalog</span><span class="op">[</span><span class="va">sdg_catalog</span><span class="op">$</span><span class="va">goal</span> <span class="op">==</span> <span class="st">"3"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"code"</span>, <span class="st">"description"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="va">ghe_catalog</span><span class="op">[</span><span class="va">ghe_catalog</span><span class="op">$</span><span class="va">kind</span> <span class="op">==</span> <span class="st">"measure"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"code"</span>, <span class="st">"label"</span>, <span class="st">"unit"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">gho_catalog</span><span class="op">)</span><span class="op">$</span><span class="va">sources</span></span>
 <span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">sdg_catalog</span><span class="op">)</span><span class="op">$</span><span class="va">catalog_version</span></span>
 <span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">ghe_catalog</span><span class="op">)</span><span class="op">$</span><span class="va">scope</span></span></code></pre></div>
-<p>GHO keeps a separate row for each backend’s code and language. SDG
-retains linked series in its <code>series</code> list-column, including
-provider release labels. GHE keeps causes and measures as separate row
-kinds, with its cause reference country and year in metadata. Catalog
-versions, DSIR build versions, retrieval times and provider releases are
-separate fields. Historical fallback retains its original retrieval time
-and is marked <code>bundled_snapshot</code>. Catalog membership does not
-guarantee that observations can currently be downloaded. Rebuild using
-<code>data-raw/catalogs.R</code>; failed or partial refreshes must not
-replace valid data.</p>
+</details><details><summary>
+Maps · Check polygons, point coordinates and coverage
+</summary><div class="float">
+<img src="https://raw.githubusercontent.com/shanlong-who/DSIR/f9356320c2ceeee989dfd75bad42ebf1786dea34/man/figures/readme-map2.png" alt="MCV2 point map for 2024. The inset flags a reported centre outside the Western Pacific view for review."><div class="figcaption">MCV2 point map for 2024. The inset flags a
+reported centre outside the Western Pacific view for review.</div>
 </div>
-<div class="section level2">
-<h2 id="experimental-maps">Experimental maps<a class="anchor" aria-label="anchor" href="#experimental-maps"></a>
-</h2>
-<p><code><a href="../reference/dsir_map.html">dsir_map()</a></code> accepts a <code>dsir_data</code> object, an
-ordinary data frame or an <code>sf</code> table and returns a standard
-ggplot. Install the optional <code>sf</code> package first. Select one
-indicator, unit and population stratum, with one observation per area
-and a common year. Known semantic fields are checked; no aggregation or
-latest-year selection occurs.</p>
-<p>This complete example maps the 2021 probability of premature
-mortality from four major NCDs in Lao PDR and Viet Nam, for both sexes.
-It fixes the GHO backend to xMart and retains the reported age group and
-units.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<p>The point example below uses WHO centre coordinates. The inset flags
+<strong>KIR</strong> because the supplied coordinates fall outside the
+regional view. Treat this as a source-quality check. Verify the location
+before using the map in a report.</p>
+<p><strong>Polygons.</strong> Install <code>sf</code>. Select one
+observation per area for the same year. The first request allows a
+download and the second uses the cache. Detailed boundaries can be
+large. By default an allowed download checks for updates after seven
+days.</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
@@ -337,158 +381,53 @@ units.</p>
 <span><span class="co"># Later calls reuse the cache without contacting WHO.</span></span>
 <span><span class="va">map.cached</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_map.html">dsir_map</a></span><span class="op">(</span><span class="va">data.map</span>, year <span class="op">=</span> <span class="va">map.year</span>,</span>
 <span>  download <span class="op">=</span> <span class="st">"never"</span>, cache_dir <span class="op">=</span> <span class="va">cache.dir</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<p><strong>Template for your own files.</strong> Supply
+<code>analysis</code> and <code>borders</code> with matching keys before
+running this block.</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Ordinary tables can use any character/factor area key and supplied sf polygons.</span></span>
 <span><span class="co"># analysis has columns area_code, rate and unit; borders has area_code and geometry.</span></span>
 <span><span class="va">map</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_map.html">dsir_map</a></span><span class="op">(</span><span class="va">analysis</span>, value <span class="op">=</span> <span class="st">"rate"</span>, country <span class="op">=</span> <span class="st">"area_code"</span>,</span>
 <span>                boundaries <span class="op">=</span> <span class="va">borders</span>, boundary_key <span class="op">=</span> <span class="st">"area_code"</span><span class="op">)</span></span></code></pre></div>
-<p>Use <code>type = "point"</code> to map the published centre
-coordinates from the same WHO ADM0 layer. Each requested area retains
-its point. Western Pacific coordinates outside the regional display are
-flagged and shown in a world locator when using the default projection
-and a populated regional view. The message and caption report the UTC
-coordinate snapshot date and note that the latest WHO GIS release status
-is unverified.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">mcv2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, <span class="st">"country"</span>, <span class="va">wpro_cty</span>, year_from <span class="op">=</span> <span class="fl">2024</span>,</span>
+<p>Use <code>repair = TRUE</code> only for supplied geometry you have
+permission to modify. WHO boundary data must remain unmodified. DSIR
+never repairs downloaded or cached WHO boundaries. Empty Philippine
+geometry was encountered during development. Verify polygon availability
+before mapping. Missing estimates appear in grey. Missing or invalid
+boundaries cause an error.</p>
+<p><strong>Point map.</strong> This requests centres for the Member
+State selection. Check the outlier records. Map metadata describes the
+inputs at creation and does not track later ggplot edits.</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
+<span><span class="va">mcv2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, <span class="st">"country"</span>, <span class="va">wpro_cty</span>, year_from <span class="op">=</span> <span class="fl">2024</span>,</span>
 <span>                year_to <span class="op">=</span> <span class="fl">2024</span>, backend <span class="op">=</span> <span class="st">"xmart"</span><span class="op">)</span></span>
 <span><span class="va">map</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_map.html">dsir_map</a></span><span class="op">(</span><span class="va">mcv2</span>, year <span class="op">=</span> <span class="fl">2024</span>, type <span class="op">=</span> <span class="st">"point"</span>, download <span class="op">=</span> <span class="st">"allow"</span><span class="op">)</span></span>
+<span><span class="va">map</span> <span class="op">&lt;-</span> <span class="va">map</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"MCV2 coverage in the Western Pacific"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/guides.html" class="external-link">guides</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/guide_colourbar.html" class="external-link">guide_colourbar</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Coverage (%)"</span><span class="op">)</span>,</span>
+<span>         colour <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/guide_colourbar.html" class="external-link">guide_colourbar</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Coverage (%)"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>plot.title.position <span class="op">=</span> <span class="st">"plot"</span>, plot.caption.position <span class="op">=</span> <span class="st">"plot"</span><span class="op">)</span></span>
 <span><span class="va">map</span></span>
 <span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">map</span><span class="op">)</span><span class="op">$</span><span class="va">boundaries</span><span class="op">$</span><span class="va">outliers</span></span></code></pre></div>
-<p>Without supplied geometry, the function requests only the needed
-countries from the public WHO ADM0 Feature Service, without a WHO
-account. Its default <code>download = "ask"</code> asks before an
-interactive download; scripts and Quarto must explicitly allow
-downloads. Detailed polygons can be large. No boundary files are bundled
-with DSIR. Use <code>cache_dir</code> for a project-specific cache and
-<code>refresh = TRUE</code> for an explicit refresh. Failed or invalid
-downloads do not replace an existing valid country cache.</p>
-<p>From 0.21.0, <code>download = "allow"</code> also checks WHO ADM0 for
-edits when you draw a map. With a complete, current cache the next check
-is due after seven days. The edit timestamp covers the whole layer. Old
-records without a timestamp may need one download. Set
-<code>auto_refresh = FALSE</code> to reuse valid files without checking
-for edits, or <code>download = "never"</code> for offline use. Explicit
-refreshes and user-supplied geometry keep their previous behaviour.</p>
-<p>Use <code><a href="../reference/dsir_map_cache.html">dsir_map_cache()</a></code> for an offline inventory. Use
-<code>dsir_map_status("PHL")</code> for a live polygon check without
-saving. Use <code>dsir_map_update("PHL")</code> to download and save a
-validated replacement. Each online call requests the actual data, so
-choose one when working with large polygons. Check the returned
-<code>status</code>, <code>issue</code> and <code>message</code> per
-country. Add <code>type = "point"</code> to check or update the separate
-centre coordinates.</p>
-<p>Check a WHO region before plotting. This downloads detailed
-boundaries and uses sf. The Western Pacific roster includes all 38
-countries and areas.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<p><strong>Spatial audit.</strong> Check all 38 countries and areas
+separately. An unverified location still needs review.</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">audit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_map_status.html">dsir_map_status</a></span><span class="op">(</span>region <span class="op">=</span> <span class="st">"WPR"</span>, type <span class="op">=</span> <span class="st">"both"</span><span class="op">)</span></span>
 <span><span class="va">audit</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">audit</span><span class="op">$</span><span class="va">issue</span><span class="op">)</span>, <span class="op">]</span></span></code></pre></div>
-<p>The centre check handles the date line. Review
-<code>outside_extent</code> results and inspect the polygon row if a
-centre is <code>unverified</code>. A centre within the extent can be
-between islands. For coordinates alone without polygons use
-<code>dsir_map_status("FJI", type = "point", spatial = FALSE)</code>.
-Plotting and cache updates do not run the spatial audit.</p>
-<p>For supplied sf polygons you may modify, set
-<code>repair = TRUE</code> in <code><a href="../reference/dsir_map.html">dsir_map()</a></code> to try repairing
-invalid geometry. The default is <code>FALSE</code>. Inspect originals
-and validation results in
-<code>dsir_metadata(map)$boundaries$repair</code>. WHO source terms
-require use without modification. DSIR never repairs downloaded or
-cached WHO boundaries. The service returned empty Philippine geometry
-during development: mapping the Philippines therefore requires corrected
-official data or complete user-supplied boundaries. A matching ISO3 code
-alone does not establish geographic comparability. Missing estimates are
-grey; missing or invalid boundaries cause an error. Map metadata
-describes creation and retains input and boundary records, including
-original retrieval times; it does not track later ggplot edits.</p>
-</div>
-<div class="section level2">
-<h2 id="added-in-0-13-0">Added in 0.13.0<a class="anchor" aria-label="anchor" href="#added-in-0-13-0"></a>
-</h2>
-<ul>
-<li>
-<strong>xMart-first GHO queries:</strong> the default
-<code>backend = "auto"</code> tries legacy only for codes missing from
-the xMart directory or indicators verified to have no observations at
-all. Filtered empty results and request failures do not switch
-providers. Fallback warns and records the actual provider and
-reason.</li>
-<li>
-<strong>Explicit provider controls:</strong> pin
-<code>backend = "xmart"</code> or <code>"legacy"</code> for reproducible
-analysis. Automatic selection never combines data releases or translates
-provider-specific dimension filters. Legacy discovery has a dated
-bundled catalog available when its online requests fail.</li>
-</ul>
-</div>
-<div class="section level2">
-<h2 id="added-in-0-12-0-github">Added in 0.12.0 (GitHub)<a class="anchor" aria-label="anchor" href="#added-in-0-12-0-github"></a>
-</h2>
-<ul>
-<li>
-<strong>Source update timestamps:</strong> use
-<code><a href="../reference/gho_last_updated.html">gho_last_updated()</a></code> for one GHO indicator with the existing
-legacy/xMart backend rules, and <code><a href="../reference/sdg_last_updated.html">sdg_last_updated()</a></code> for the
-whole UN SDG database. Results preserve the original time string and
-distinguish successful, unavailable and failed timestamp queries.</li>
-</ul>
-</div>
-<div class="section level2">
-<h2 id="whats-new-in-0-11-0">What’s new in 0.11.0<a class="anchor" aria-label="anchor" href="#whats-new-in-0-11-0"></a>
-</h2>
-<ul>
-<li>
-<strong>Global Health Estimates:</strong> retrieve deaths, rates and
-disease-burden measures by country, year, sex, age and cause; explore
-codes and coverage.</li>
-<li>
-<strong>GHO backend choice:</strong> select
-<code>backend = "legacy"</code> or <code>"xmart"</code> for each
-request. In 0.11.0, legacy was the compatibility default; 0.13.0 adds
-the automatic selection described below.</li>
-<li>
-<strong>More data context:</strong> optionally retain named xMart
-dimensions, units and provider information. The default cleaned output
-still has 15 columns.</li>
-<li>
-<strong>WHO 2026 Standard Population:</strong>
-<code>who_std_pop</code> now has 18 age groups from <code>0-4</code> to
-<code>85+</code>. Align input age groups before rerunning age
-standardization.</li>
-<li>
-<strong>Reliable package builds:</strong> live API examples are
-displayed without execution during default vignette builds.</li>
-</ul>
-<p>See the <a href="https://shanlong-who.github.io/DSIR/news/index.html">release
-notes</a> and <a href="https://shanlong-who.github.io/DSIR/articles/ghe-xmart.html">WHO
-xMart and GHE guide</a> for examples and migration details.</p>
-</div>
-<div class="section level2">
-<h2 id="features">Features<a class="anchor" aria-label="anchor" href="#features"></a>
-</h2>
-<div class="section level3">
-<h3 id="country-metadata">Country metadata<a class="anchor" aria-label="anchor" href="#country-metadata"></a>
-</h3>
-<p><strong><code>who_countries</code></strong> — a tibble of all 194 WHO
-Member States with ISO3, ISO2, UN M49 codes, official and short names,
-WHO region, and a <code>is_pic</code> flag for Pacific Island
-Countries.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+</details><details><summary>
+Country codes, Member States and area lookups
+</summary><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">who_countries</span></span>
 <span></span>
 <span><span class="co"># Filter Member States in the Western Pacific Region</span></span>
-<span><span class="va">who_countries</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">who_region</span> <span class="op">==</span> <span class="st">"WPR"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span><span class="va">who_countries</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">who_region</span> <span class="op">==</span> <span class="st">"WPR"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">iso3</span>, <span class="va">name_short</span>, <span class="va">is_pic</span><span class="op">)</span></span></code></pre></div>
-<p><strong>Regional ISO3 vectors</strong> — convenience character
-vectors for each WHO region, derived from
-<code>who_countries</code>:</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">wpro_cty</span>   <span class="co"># 28 Western Pacific Member States (since May 2025)</span></span>
 <span><span class="va">afro_cty</span>   <span class="co"># 47 African Region Member States</span></span>
 <span><span class="va">amro_cty</span>   <span class="co"># 35 Region of the Americas Member States</span></span>
@@ -496,19 +435,10 @@ vectors for each WHO region, derived from
 <span><span class="va">euro_cty</span>   <span class="co"># 53 European Region Member States</span></span>
 <span><span class="va">emro_cty</span>   <span class="co"># 21 Eastern Mediterranean Region Member States</span></span>
 <span><span class="va">pic_cty</span>    <span class="co"># 14 Pacific Island Country Member States (subset of WPR)</span></span></code></pre></div>
-<p><strong><code><a href="../reference/iso3_to_region.html">iso3_to_region()</a></code></strong> looks up WHO regions
-for ISO3 codes in any letter case. Vectorized; returns <code>NA</code>
-for codes not matching a Member State.</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/iso3_to_region.html">iso3_to_region</a></span><span class="op">(</span><span class="st">"phl"</span><span class="op">)</span>                          <span class="co"># "WPR"</span></span>
 <span><span class="fu"><a href="../reference/iso3_to_region.html">iso3_to_region</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"FRA"</span>, <span class="st">"ZAF"</span>, <span class="st">"XYZ"</span><span class="op">)</span><span class="op">)</span>  <span class="co"># "WPR" "EUR" "AFR" NA</span></span></code></pre></div>
-<p><strong><code><a href="../reference/iso3_to_m49.html">iso3_to_m49()</a></code> /
-<code><a href="../reference/m49_to_iso3.html">m49_to_iso3()</a></code></strong> — convert between ISO3 codes and UN
-M49 numeric codes in either direction. Useful for moving between GHO
-(ISO3) and SDG (M49) workflows. Case-insensitive on the ISO3 side; both
-accept zero-padded or bare M49 input on the M49 side; non-Member areas
-return <code>NA</code>.</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/iso3_to_m49.html">iso3_to_m49</a></span><span class="op">(</span><span class="st">"PHL"</span><span class="op">)</span>                             <span class="co"># "608"</span></span>
 <span><span class="fu"><a href="../reference/iso3_to_m49.html">iso3_to_m49</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"FRA"</span>, <span class="st">"JPN"</span><span class="op">)</span><span class="op">)</span>            <span class="co"># "608" "250" "392"</span></span>
 <span><span class="fu"><a href="../reference/iso3_to_m49.html">iso3_to_m49</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PRI"</span>, <span class="st">"PHL"</span><span class="op">)</span><span class="op">)</span>                   <span class="co"># NA "608"</span></span>
@@ -516,28 +446,19 @@ return <code>NA</code>.</p>
 <span><span class="fu"><a href="../reference/m49_to_iso3.html">m49_to_iso3</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"608"</span>, <span class="st">"250"</span>, <span class="st">"392"</span><span class="op">)</span><span class="op">)</span>            <span class="co"># "PHL" "FRA" "JPN"</span></span>
 <span><span class="fu"><a href="../reference/m49_to_iso3.html">m49_to_iso3</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"076"</span>, <span class="st">"76"</span><span class="op">)</span><span class="op">)</span>                    <span class="co"># "BRA" "BRA"</span></span>
 <span><span class="fu"><a href="../reference/m49_to_iso3.html">m49_to_iso3</a></span><span class="op">(</span><span class="st">"900"</span><span class="op">)</span>                             <span class="co"># NA  (world aggregate)</span></span></code></pre></div>
-<p>In practice you rarely need to call these directly:
-<code><a href="../reference/sdg_data.html">sdg_data()</a></code> and <code><a href="../reference/sdg_coverage.html">sdg_coverage()</a></code> accept ISO3
-codes for their <code>area</code> argument and convert using
-<code>who_areas</code>. The cleaner uses the same lookup for its
-<code>iso3</code> column, including recognized non-Member areas.</p>
-</div>
-<div class="section level3">
-<h3 id="visualization">Visualization<a class="anchor" aria-label="anchor" href="#visualization"></a>
-</h3>
-<p><strong><code><a href="../reference/theme_dsi.html">theme_dsi()</a></code> and
-<code><a href="../reference/theme_dsi_facet.html">theme_dsi_facet()</a></code></strong> — publication-ready
-<code>ggplot2</code> themes. Use <code><a href="../reference/theme_dsi.html">theme_dsi()</a></code> for
-single-panel charts and <code><a href="../reference/theme_dsi_facet.html">theme_dsi_facet()</a></code> for faceted
-plots; the facet variant adds panel borders, light strip backgrounds,
-and panel spacing tuned for multi-panel layouts.</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
+</details><details><summary>
+Plot themes, scales and table defaults
+</summary><p>For tables, install the optional <code>flextable</code> package
+(0.9.0 or later). The defaults apply to subsequent flextables in the
+current R session.</p>
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Single panel — theme_dsi()</span></span>
-<span><span class="va">who_countries</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">who_region</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span><span class="va">who_countries</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">who_region</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/reorder.factor.html" class="external-link">reorder</a></span><span class="op">(</span><span class="va">who_region</span>, <span class="va">n</span><span class="op">)</span>, <span class="va">n</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html" class="external-link">geom_col</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="st">"#0093D5"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
@@ -546,8 +467,8 @@ and panel spacing tuned for multi-panel layouts.</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"WHO Member States by region"</span>, x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Faceted — theme_dsi_facet()</span></span>
-<span><span class="va">who_countries</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">who_region</span>, <span class="va">is_pic</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span><span class="va">who_countries</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">who_region</span>, <span class="va">is_pic</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/reorder.factor.html" class="external-link">reorder</a></span><span class="op">(</span><span class="va">who_region</span>, <span class="va">n</span><span class="op">)</span>, <span class="va">n</span>, fill <span class="op">=</span> <span class="va">is_pic</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html" class="external-link">geom_col</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
@@ -560,55 +481,31 @@ and panel spacing tuned for multi-panel layouts.</p>
 <span>  <span class="fu"><a href="../reference/theme_dsi_facet.html">theme_dsi_facet</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"WHO Member States by region and PIC status"</span>,</span>
 <span>       x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
-<p><strong><code><a href="../reference/scale_dsi_col.html">scale_y_dsi_col()</a></code> and
-<code><a href="../reference/scale_dsi_col.html">scale_x_dsi_col()</a></code></strong> — drop-in replacements for
-<code><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_y_continuous()</a></code> and <code><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_x_continuous()</a></code>
-that remove the default lower expansion, so columns in bar charts sit
-flush with the axis instead of floating above it. Pick the one that
-matches where you mapped the value: <code><a href="../reference/scale_dsi_col.html">scale_y_dsi_col()</a></code> when
-<code>value</code> is the <code>y</code> aesthetic (including horizontal
-bars made with <code><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip()</a></code> — the aesthetic is still
-<code>y</code>), and <code><a href="../reference/scale_dsi_col.html">scale_x_dsi_col()</a></code> when
-<code>value</code> is the <code>x</code> aesthetic (e.g.
-<code>geom_col(aes(value, category))</code>). Both accept any argument
-that <code>scale_*_continuous()</code> accepts.</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Vertical bars</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">cyl</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html" class="external-link">geom_bar</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="st">"#0093D5"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/scale_dsi_col.html">scale_y_dsi_col</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/theme_dsi.html">theme_dsi</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Cars by cylinder count"</span>, x <span class="op">=</span> <span class="st">"Cylinders"</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
-<p><strong><code><a href="../reference/dsi_flextable_defaults.html">dsi_flextable_defaults()</a></code></strong> — one-line
-setup for <code>flextable</code> formatting (booktabs style, bold
-headers, paddings). <code>flextable</code> (&gt;= 0.9.0) is optional;
-install it with <code>install.packages("flextable")</code> before using
-this helper.</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/dsi_flextable_defaults.html">dsi_flextable_defaults</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><strong><code><a href="../reference/ggpie.html">ggpie()</a></code></strong> — quick pie charts with
-automatic percentage labels. DSIR keeps this helper available for
-existing scripts and maintains it for compatibility and bug fixes. New
-projects can use <code>ggforma::ggpie()</code> from <a href="https://github.com/shanlong-who/ggforma" class="external-link">ggforma</a>.</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  region <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"AFR"</span>, <span class="st">"AMR"</span>, <span class="st">"EUR"</span>, <span class="st">"WPR"</span>, <span class="st">"SEAR"</span>, <span class="st">"EMR"</span><span class="op">)</span>,</span>
 <span>  countries <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">47</span>, <span class="fl">35</span>, <span class="fl">53</span>, <span class="fl">28</span>, <span class="fl">10</span>, <span class="fl">21</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu">DSIR</span><span class="fu">::</span><span class="fu"><a href="../reference/ggpie.html">ggpie</a></span><span class="op">(</span><span class="va">df</span>, <span class="st">"region"</span>, <span class="st">"countries"</span>, .offset <span class="op">=</span> <span class="fl">1.2</span><span class="op">)</span></span></code></pre></div>
-</div>
-<div class="section level3">
-<h3 id="utilities">Utilities<a class="anchor" aria-label="anchor" href="#utilities"></a>
-</h3>
-<p><strong><code><a href="../reference/data_snapshot.html">data_snapshot()</a></code> /
-<code><a href="../reference/compare_snapshots.html">compare_snapshots()</a></code></strong> — save complete GHO, GHE or
-SDG observations and query context to a local RDS file, then compare two
-extracts offline. Matching uses the full geographical, temporal and
-dimension key. Incompatible backends, query scopes or unit/measure
-definitions stop the comparison; value changes and metadata-only changes
-are reported separately.</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Repeat exactly the same query later, using the same backend.</span></span>
+</details><details><summary>
+Compare snapshots and calculate trends
+</summary><p>Keep the backend, filters and definitions fixed. Run the second
+retrieval later to detect revisions. For an average annual rate of
+reduction, use one positive value per year.</p>
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/files2.html" class="external-link">dir.create</a></span><span class="op">(</span><span class="st">"snapshots"</span>, showWarnings <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="co"># Repeat exactly the same query later, using the same backend.</span></span>
 <span><span class="va">old_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"WHS4_100"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, backend <span class="op">=</span> <span class="st">"xmart"</span>, clean <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/data_snapshot.html">data_snapshot</a></span><span class="op">(</span><span class="va">old_data</span>, file <span class="op">=</span> <span class="st">"snapshots/gho_old.rds"</span><span class="op">)</span></span>
 <span></span>
@@ -618,31 +515,11 @@ are reported separately.</p>
 <span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/compare_snapshots.html">compare_snapshots</a></span><span class="op">(</span><span class="st">"snapshots/gho_old.rds"</span>, <span class="st">"snapshots/gho_new.rds"</span><span class="op">)</span></span>
 <span><span class="va">result</span><span class="op">$</span><span class="va">summary</span></span>
 <span><span class="va">result</span><span class="op">$</span><span class="va">modified</span></span></code></pre></div>
-<p>Existing files are protected by default. For locally filtered or
-imported data, declare the complete <code>scope</code>; raw GHO data are
-preferred to the default 15-column cleaned output. For GHE use
-<code><a href="../reference/ghe_data.html">ghe_data()</a></code> directly, and for SDG use
-<code>sdg_data(..., clean = FALSE)</code>. A provider timestamp,
-retrieval time, UTC snapshot creation time and latest observation year
-are different concepts. Differences between extracts do not establish
-when or why WHO revised data. See the <a href="data-snapshots.html">offline snapshot tutorial</a> for a
-reproducible simulation and the full comparison contract. The existing
-<code><a href="../reference/snapshot.html">snapshot()</a></code> expression cache remains available.</p>
-<p><strong><code><a href="../reference/geomean.html">geomean()</a></code></strong> — geometric mean, with
-optional weights. Useful for aggregating ratio-based health indicators
-where the composite is multiplicative — e.g. UHC service-coverage
-tracers.</p>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/geomean.html">geomean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.6</span>, <span class="fl">0.8</span>, <span class="fl">0.95</span><span class="op">)</span><span class="op">)</span>                      <span class="co"># ~0.772</span></span>
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/geomean.html">geomean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.6</span>, <span class="fl">0.8</span>, <span class="fl">0.95</span><span class="op">)</span><span class="op">)</span>                      <span class="co"># ~0.770</span></span>
 <span><span class="fu"><a href="../reference/geomean.html">geomean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.6</span>, <span class="fl">0.8</span>, <span class="fl">0.95</span><span class="op">)</span>, w <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span>      <span class="co"># weighted version</span></span></code></pre></div>
-<p><strong><code><a href="../reference/aarr.html">aarr()</a></code></strong> — average annual rate of
-reduction, the standard WHO / UNICEF metric for tracking progress in
-declining indicators (maternal / child mortality, premature NCD
-mortality, stunting). Fits an OLS line to <code>log(value)</code>
-against <code>year</code> (the UNICEF-standard method; an endpoint-only
-method is also available). Positive values mean the indicator is
-declining; multiply by 100 to compare with published tables.</p>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">years</span>  <span class="op">&lt;-</span> <span class="fl">2000</span><span class="op">:</span><span class="fl">2015</span></span>
 <span><span class="va">values</span> <span class="op">&lt;-</span> <span class="fl">100</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="fl">0.024</span><span class="op">)</span> <span class="op">^</span> <span class="op">(</span><span class="va">years</span> <span class="op">-</span> <span class="fl">2000</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/aarr.html">aarr</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">values</span><span class="op">)</span>                             <span class="co"># 0.024 = 2.4%/yr decline</span></span>
@@ -652,24 +529,18 @@ declining; multiply by 100 to compare with published tables.</p>
 <span><span class="fl">100</span> <span class="op">*</span> <span class="fu"><a href="../reference/aarr.html">aarr</a></span><span class="op">(</span><span class="fl">2019</span><span class="op">:</span><span class="fl">2023</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">94</span>, <span class="fl">93</span>, <span class="fl">87</span>, <span class="fl">85</span><span class="op">)</span>, ci <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Slots into a grouped summarise() on cleaned indicator data</span></span>
-<span><span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"NCDMORT3070"</span>, area <span class="op">=</span> <span class="va">wpro_cty</span>, dim1 <span class="op">=</span> <span class="st">"SEX_BTSX"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span><span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"NCDMORT3070"</span>, area <span class="op">=</span> <span class="va">wpro_cty</span>, dim1 <span class="op">=</span> <span class="st">"SEX_BTSX"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>aarr <span class="op">=</span> <span class="fu"><a href="../reference/aarr.html">aarr</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">value_num</span><span class="op">)</span>, .by <span class="op">=</span> <span class="va">iso3</span><span class="op">)</span></span></code></pre></div>
-<p>Use one value per year for a regression interval. With two distinct
-years the point estimate is available and both limits are missing. With
-three or more, the limits describe the fitted trend under the usual
-linear-model assumptions. Annual estimate uncertainty and serial
-correlation are outside this calculation. Use <code>conf_level</code> to
-change the default 95% level.</p>
-</div>
-<div class="section level3">
-<h3 id="who-gho-api">WHO GHO API<a class="anchor" aria-label="anchor" href="#who-gho-api"></a>
-</h3>
-<p><strong>Check availability before downloading.</strong> The public
-GHO directory contains many indicators but any one of them may not cover
-the countries or years you need. Three lightweight helpers ask the
-server what is available without transferring observations:</p>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Yes / no for a given indicator + filter (TRUE / FALSE / NA on failure)</span></span>
+</details><details><summary>
+GHO · Availability, update dates and dimensions
+</summary><p>An empty filtered query differs from a failed request. Pin the
+backend for reproducibility. Automatic selection tries xMart first. A
+filtered empty response or a failed request does not trigger a switch to
+legacy.</p>
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
+<span><span class="co"># Yes / no for a given indicator + filter (TRUE / FALSE / NA on failure)</span></span>
 <span><span class="fu"><a href="../reference/gho_has_data.html">gho_has_data</a></span><span class="op">(</span><span class="st">"WHOSIS_000001"</span>, area <span class="op">=</span> <span class="st">"FRA"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Row count the same filter would return — useful for sizing a download</span></span>
@@ -677,15 +548,7 @@ server what is available without transferring observations:</p>
 <span></span>
 <span><span class="co"># Per-country year coverage and observation counts</span></span>
 <span><span class="fu"><a href="../reference/gho_coverage.html">gho_coverage</a></span><span class="op">(</span><span class="st">"WHOSIS_000001"</span>, area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"FRA"</span>, <span class="st">"DEU"</span>, <span class="st">"JPN"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><strong>Check an indicator’s timestamp (experimental).</strong>
-<code><a href="../reference/gho_last_updated.html">gho_last_updated()</a></code> requests the latest non-missing
-observation timestamp across all locations, years and dimensions. It
-follows the same backend selection rules as <code><a href="../reference/gho_data.html">gho_data()</a></code>: an
-explicit <code>backend</code> overrides <code>DSIR.who_backend</code>,
-with <code>"auto"</code> as the default when neither is set. Missing
-timestamps or failed requests do not trigger fallback; automatic
-selection checks observation availability first.</p>
-<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gho_last_updated.html">gho_last_updated</a></span><span class="op">(</span><span class="st">"WHS4_100"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/gho_last_updated.html">gho_last_updated</a></span><span class="op">(</span><span class="st">"WHS4_100"</span>, backend <span class="op">=</span> <span class="st">"xmart"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/gho_last_updated.html">gho_last_updated</a></span><span class="op">(</span><span class="st">"WHS4_100"</span>, backend <span class="op">=</span> <span class="st">"xmart"</span>, diagnostics <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
@@ -694,53 +557,7 @@ selection checks observation availability first.</p>
 <span><span class="va">codes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"WHS4_100"</span>, <span class="st">"NCDMORT3070"</span><span class="op">)</span></span>
 <span><span class="va">updates</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">codes</span>, <span class="va">gho_last_updated</span>, backend <span class="op">=</span> <span class="st">"legacy"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="va">updates</span><span class="op">)</span></span></code></pre></div>
-<p>The <code>updated</code> character column preserves the source
-timestamp, including any offset or unspecified time zone.
-<code>timestamp_field</code> identifies <code>Date</code> (legacy) or
-<code>Sys_CommitDateUtc</code> (xMart); neither is a formal publication
-date or the latest observation year. Each result has one row, with
-<code>status = "ok"</code>, <code>"not_available"</code> (no timestamp
-supplied), or <code>"failed"</code> (lookup, request or response
-validation failed). <code>checked_at</code> is the UTC query start time.
-Whole-catalog queries can take considerable time because each indicator
-needs a date request and transient failures are retried.</p>
-<p><code>diagnostics = TRUE</code> appends <code>reason</code>,
-<code>stage</code>, <code>http_status</code>,
-<code>timestamp_kind</code>, <code>provider_route</code> and
-<code>provider_indicator</code>; the default eight columns stay
-unchanged. <code>directory_not_listed</code> means a successfully read
-directory does not list the code, rather than proving it invalid.
-<code>http_error</code> and <code>request_failed</code> identify HTTP
-and connection failures; <code>timestamp_field_missing</code> and
-<code>timestamp_missing</code> identify a missing field and a response
-with no non-missing timestamp. Diagnostics make no extra requests and do
-not suppress warnings or switch backends.</p>
-<p>xMart’s <code>Sys_CommitDateUtc</code> records a system commit that
-can reflect data processing. DSIR has not established that legacy
-<code>Date</code> records an official modification or publication date.
-Shared timestamps do not prove that several indicators’ values changed
-together. <code>checked_at</code> is the UTC check start, not a source
-modification or observation retrieval time. Use
-<code><a href="../reference/data_snapshot.html">data_snapshot()</a></code> and <code><a href="../reference/compare_snapshots.html">compare_snapshots()</a></code> to
-detect actual differences between retrieved observations.</p>
-<p><strong>Fetch and clean.</strong> The typical workflow is
-<strong>search → fetch → clean</strong>:</p>
-<p><code><a href="../reference/gho_indicators.html">gho_indicators()</a></code> searches xMart when
-<code>backend = "auto"</code>. Keyword searches cannot establish that an
-individual indicator is absent, so they do not switch catalogs. Set
-<code>backend = "both"</code> to search both directories by exact code
-or by name. Shared codes retain the names from both providers, xMart
-first. Use the selected row’s backend to download observations. Select
-<code>backend = "legacy"</code> for legacy-only codes. If a legacy GHO
-request fails, it searches the bundled legacy catalog and warns with its
-collection date. <code>attr(result, "catalog_snapshot")</code> records
-the snapshot’s source and UTC collection time. The snapshot may omit new
-codes or contain outdated names; it does not confirm that observations
-are available. Successful empty searches do not trigger fallback. xMart
-never uses the legacy snapshot. Search matches names literally: use
-<code>"UHC service coverage"</code>, not the abbreviation
-<code>"UHC SCI"</code>, to find names containing those words.</p>
-<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Look up an existing code in both directories</span></span>
 <span><span class="fu"><a href="../reference/gho_indicators.html">gho_indicators</a></span><span class="op">(</span><span class="st">"SDGSUICIDE"</span>, backend <span class="op">=</span> <span class="st">"both"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/gho_indicators.html">gho_indicators</a></span><span class="op">(</span><span class="st">"MH_6"</span>, backend <span class="op">=</span> <span class="st">"both"</span><span class="op">)</span></span>
@@ -770,59 +587,22 @@ never uses the legacy snapshot. Search matches names literally: use
 <span><span class="co"># Tidy the raw GHO response</span></span>
 <span><span class="va">raw</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"NCDMORT3070"</span>, spatial_type <span class="op">=</span> <span class="st">"country"</span>, area <span class="op">=</span> <span class="va">wpro_cty</span>, clean <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/gho_clean.html">gho_clean</a></span><span class="op">(</span><span class="va">raw</span><span class="op">)</span></span></code></pre></div>
-<p>By default, <code><a href="../reference/gho_clean.html">gho_clean()</a></code> produces the <strong>unified
-DSIR cleaned-indicator schema</strong> — the same 15-column shape
-produced by <code><a href="../reference/sdg_clean.html">sdg_clean()</a></code>, so GHO and SDG output can be
-combined directly with <code><a href="../reference/bind_indicators.html">bind_indicators()</a></code> (see below).
-Output columns: <code>source</code>, <code>id</code>,
-<code>indicator</code>, <code>location</code>, <code>iso3</code>,
-<code>location_name</code>, <code>year</code>, <code>value</code>,
-<code>value_num</code>, <code>low</code>, <code>high</code>,
-<code>series</code>, <code>dim1</code>–<code>dim3</code>. Source columns
-missing from the raw response (e.g. <code>Low</code> / <code>High</code>
-for indicators without confidence intervals) are filled with typed
-<code>NA</code>.</p>
-<p>To show what each GHO dimension means, set
-<code>keep_dimensions = TRUE</code>. The additional
-<code>dim1_type</code>, <code>dim2_type</code>, and
-<code>dim3_type</code> columns come directly from each observation.
-Their meaning can vary between rows: for financial hardship,
-<code>dim1_type</code> can be <code>WEALTHQUINTILE</code>,
-<code>FINANCIALHARDSHIPCOMPONENT</code>, or <code>DEMOGRAPHIC</code>,
-among others.</p>
-<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">raw</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"FINANCIALHARDSHIP_PROPORTIONOFPOP"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>,</span>
 <span>                backend <span class="op">=</span> <span class="st">"legacy"</span>, clean <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="va">gho_detailed</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_clean.html">gho_clean</a></span><span class="op">(</span><span class="va">raw</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="va">gho_detailed</span> <span class="op">|&gt;</span></span>
+<span><span class="va">gho_detailed</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">provider</span>, <span class="va">iso3</span>, <span class="va">year</span>, <span class="va">value_num</span>, <span class="va">dim1_type</span>, <span class="va">dim1</span>, <span class="va">dim2_type</span>, <span class="va">dim2</span><span class="op">)</span></span></code></pre></div>
-<p>As verified on 2026-10-06, this financial-hardship code is absent
-from the public xMart directory. The example fixes the legacy provider
-explicitly. The UN SDG workflow below remains separate.</p>
-<p><code>keep_metadata = TRUE</code> also preserves the retrieval
-<code>provider</code>, observation identifier, source code and type,
-spatial/time types, parent location, update timestamp, time interval,
-and comments. Comments are stored in the <code>footnotes</code>
-list-column. No dimension type or unit is inferred from an indicator
-name or code prefix. Both options default to <code>FALSE</code>.</p>
-</div>
-<div class="section level3">
-<h3 id="un-sdg-api">UN SDG API<a class="anchor" aria-label="anchor" href="#un-sdg-api"></a>
-</h3>
-<p>Same pattern as GHO: <strong>search → fetch → clean</strong>.</p>
-<p><code><a href="../reference/sdg_last_updated.html">sdg_last_updated()</a></code> queries the update timestamp of the
-<strong>whole database</strong>:</p>
-<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/sdg_last_updated.html">sdg_last_updated</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p>It returns the same columns and status values as
-<code><a href="../reference/gho_last_updated.html">gho_last_updated()</a></code>, with <code>scope = "database"</code>
-and missing <code>indicator</code> and <code>backend</code> fields. The
-UN endpoint accepts no indicator or series filter, so this date does not
-mean that every indicator changed then. Series release codes and
-metadata-document update dates are not data update timestamps. Source
-time zones are preserved; an unspecified time zone is not assumed to be
-UTC.</p>
-<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
+</details><details><summary>
+SDG · Series, population groups and coverage
+</summary><p>A database timestamp describes the database as a whole. Check
+series-specific years, units and dimensions separately. The same
+indicator can contain several series.</p>
+<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/sdg_last_updated.html">sdg_last_updated</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Browse goals, targets, indicators, and geographic areas</span></span>
 <span><span class="fu"><a href="../reference/sdg_goals.html">sdg_goals</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/sdg_targets.html">sdg_targets</a></span><span class="op">(</span><span class="op">)</span></span>
@@ -847,35 +627,7 @@ UTC.</p>
 <span><span class="co"># Tidy the SDG response</span></span>
 <span><span class="va">raw</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_data.html">sdg_data</a></span><span class="op">(</span><span class="st">"3.2.1"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, clean <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/sdg_clean.html">sdg_clean</a></span><span class="op">(</span><span class="va">raw</span><span class="op">)</span></span></code></pre></div>
-<p>By default, <code><a href="../reference/sdg_clean.html">sdg_clean()</a></code> produces the same
-<strong>unified 15-column schema</strong> as <code><a href="../reference/gho_clean.html">gho_clean()</a></code>:
-<code>source</code>, <code>id</code>, <code>indicator</code>,
-<code>location</code>, <code>iso3</code>, <code>location_name</code>,
-<code>year</code>, <code>value</code>, <code>value_num</code>,
-<code>low</code>, <code>high</code>, <code>series</code>,
-<code>dim1</code>–<code>dim3</code>. SDG-side fields populate
-<code>id</code> (the indicator code, e.g. <code>"3.4.1"</code>),
-<code>indicator</code> (the human-readable series description),
-<code>location</code> (UN M49 numeric code), <code>iso3</code> (via
-<code>who_areas</code>, with <code>NA</code> for aggregates and
-unmatched codes), <code>location_name</code>, and <code>series</code>.
-The GHO-only <code>dim1</code>–<code>dim3</code> columns are
-<code>NA</code> for SDG rows. <code>value</code> is kept as character to
-preserve non-numeric entries (<code>"&lt;0.1"</code>, aggregate notes);
-<code>value_num</code> is the numeric coercion (<code>NA</code> where
-coercion fails).</p>
-<p><strong>Preserving SDG dimensions.</strong>
-<code>sdg_data(clean = FALSE)</code> retains named breakdowns inside
-<code>raw$dimensions</code>. They do not map to GHO’s three dimension
-positions. Use <code>keep_dimensions = TRUE</code> to append all
-observed SDG dimensions as character columns such as
-<code>dim_age</code>, <code>dim_sex</code>, and
-<code>dim_quantile</code>. Missing values remain <code>NA</code>. The
-default 15-column output omits these breakdowns, so select the required
-strata first when using the compact format. Use
-<code>keep_metadata = TRUE</code> to also retain units, nature, and
-other attributes as <code>attr_*</code> columns.</p>
-<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">raw</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_data.html">sdg_data</a></span><span class="op">(</span><span class="st">"3.8.2"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, clean <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">raw</span><span class="op">$</span><span class="va">dimensions</span><span class="op">)</span> <span class="co"># Inspect actual dimension names and codes</span></span>
 <span><span class="va">financial_hardship</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_clean.html">sdg_clean</a></span><span class="op">(</span></span>
@@ -893,225 +645,43 @@ other attributes as <code>attr_*</code> columns.</p>
 <span>  <span class="op">)</span>,</span>
 <span>  keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p><strong>Discovering dimension codes and labels.</strong> This reads
-official series metadata without downloading the observation table:</p>
-<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">codebook</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_dimensions.html">sdg_dimensions</a></span><span class="op">(</span><span class="st">"3.8.2"</span>, include_attributes <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="va">codebook</span> <span class="op">|&gt;</span></span>
+<span><span class="va">codebook</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">series</span>, <span class="va">kind</span>, <span class="va">dimension</span>, <span class="va">code</span>, <span class="va">label</span>, <span class="va">sdmx</span><span class="op">)</span></span></code></pre></div>
-<p>The codebook keeps series separate and distinguishes dimensions from
-attributes such as units. Use <code>code</code>, not the alternative
-<code>sdmx</code> code, in <code>dimensions</code> filters. A listed
-category does not guarantee that it occurs in every country’s
-observations.</p>
-<p><strong>Keeping source context.</strong> With
-<code>keep_metadata = TRUE</code>, the SDG cleaner appends attributes
-(e.g. <code>attr_units</code>, <code>attr_nature</code>),
-<code>data_source</code>, time detail/coverage, base period, value type,
-and the geographic information URL. All footnotes and linked indicator,
-goal, and target codes are preserved in list-columns. This makes no
-additional network requests. For example:</p>
-<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">financial_hardship</span> <span class="op">|&gt;</span></span>
+<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">financial_hardship</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/all_of.html" class="external-link">any_of</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>    <span class="st">"iso3"</span>, <span class="st">"year"</span>, <span class="st">"value_num"</span>, <span class="st">"attr_units"</span>, <span class="st">"attr_nature"</span>, <span class="st">"data_source"</span></span>
 <span>  <span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">financial_hardship</span><span class="op">$</span><span class="va">footnotes</span>, <span class="fl">1L</span><span class="op">)</span> <span class="co"># Every note for the first observation</span></span></code></pre></div>
-<p>Use <code><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">saveRDS()</a></code> (or <code><a href="../reference/snapshot.html">snapshot()</a></code>) to preserve
-these list-columns when saving results. CSV requires an explicit choice
-of how to represent multiple notes or links in one cell.</p>
-<p><strong>Complete downloads.</strong> <code><a href="../reference/sdg_data.html">sdg_data()</a></code> checks
-declared page numbers, page counts, and total row counts before applying
-local filters. Inconsistent counts, an unexpected empty page, or a later
-request failure produce a warning and no rows; partial observations are
-not returned. Counts not supplied by the API cannot be checked.
-<code><a href="../reference/sdg_coverage.html">sdg_coverage()</a></code> retains these warnings and accepts the same
-<code>series</code> and <code>dimensions</code> filters. Without
-filters, its counts include all population strata within each location
-and series.</p>
-<p>For SDG 3.8.2, the UN catalogue checked on 2026-09-30 publishes the
-2025-definition series <code>SH_OOP_XPD_EARNNET40</code>. GHO’s
-<code>FINANCIALHARDSHIP_PROPORTIONOFPOP</code> also contains total,
-large, and impoverishing expenditure components in <code>Dim1</code>;
-these components are not separate series in that UN catalogue. Do not
-treat every GHO row as the SDG national total or infer missing UN
-component rows. See the <a href="https://www.who.int/data/gho/indicator-metadata-registry/imr-details/376" class="external-link">WHO
-definition and components</a> and the <a href="https://unstats.un.org/sdgs/UNSDGAPIV5/v1/sdg/Indicator/3.8.2/Series/List" class="external-link">UN
-series catalogue</a>.</p>
-</div>
-<div class="section level3">
-<h3 id="combining-gho-and-sdg-output">Combining GHO and SDG output<a class="anchor" aria-label="anchor" href="#combining-gho-and-sdg-output"></a>
-</h3>
-<p>Because both cleaners produce the same schema, you can stack their
-output with <code><a href="../reference/bind_indicators.html">bind_indicators()</a></code> and use the
-<code>source</code> column to keep track of where each row came
-from:</p>
-<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">gho</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"NCDMORT3070"</span>, area <span class="op">=</span> <span class="va">wpro_cty</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="va">gho</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"NCDMORT3070"</span>, area <span class="op">=</span> <span class="va">wpro_cty</span><span class="op">)</span></span>
 <span><span class="va">sdg</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_data.html">sdg_data</a></span><span class="op">(</span><span class="st">"3.4.1"</span>,        area <span class="op">=</span> <span class="va">wpro_cty</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/bind_indicators.html">bind_indicators</a></span><span class="op">(</span><span class="va">gho</span>, <span class="va">sdg</span><span class="op">)</span></span></code></pre></div>
-<p>Additional columns, including the named dimensions retained by
-<code>keep_dimensions = TRUE</code>, are preserved by
-<code><a href="../reference/bind_indicators.html">bind_indicators()</a></code>. Inputs without a given column receive
-typed missing values. Binding does not harmonise dimension codes or
-indicator definitions across the two sources.</p>
-<p><strong>Exploring series.</strong> A single SDG indicator often
-contains several series — for example different vaccines, sex strata, or
-causes of death — each with its own country / year coverage.
-<code><a href="../reference/sdg_coverage.html">sdg_coverage()</a></code> summarises the year range and observation
-count per <code>(location, series)</code> so you can see what is
-available before deciding which series to analyse.</p>
-<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># 3.b.1 (vaccine coverage) is published as four separate series</span></span>
 <span><span class="va">cov</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_coverage.html">sdg_coverage</a></span><span class="op">(</span><span class="st">"3.b.1"</span>, area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"156"</span>, <span class="st">"608"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">cov</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">cov</span><span class="op">)</span><span class="op">$</span><span class="va">result</span></span></code></pre></div>
-<p>All three coverage helpers count distinct observed years in
-<code>n_years</code> and matching source records in <code>n_obs</code>,
-including records with a missing estimate. A completed query with zero
-matches prints <code>No matching observations</code>. Failed or
-incomplete queries return an empty typed table with
-<code>dsir_metadata(cov)$result$complete</code> set to
-<code>FALSE</code>. Only a completed query can establish absence within
-its selection.</p>
-<p><code><a href="../reference/ghe_data.html">ghe_data()</a></code> keeps its 16-column long table by default.
-Use <code>clean = TRUE</code> for the 15-column DSIR schema. Add
-<code>keep_dimensions = TRUE</code> for the 23-column table with units,
-population and cause hierarchy. This option requires cleaning. To format
-displayed estimates, set <code>label_digits = 1</code> with
-<code>label_last = TRUE</code> or <code>repel = TRUE</code> in a DSIR
-plot, or with <code>repel = TRUE</code> in a DSIR map.</p>
-<p>GHO-style <code>has_data()</code> / <code><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count()</a></code> helpers are
-intentionally not provided for SDG because SDG data is generally
-complete enough that pre-flight checks add little value.</p>
-</div>
-<div class="section level3">
-<h3 id="who-backend-selection-0-13-0">WHO backend selection (0.13.0)<a class="anchor" aria-label="anchor" href="#who-backend-selection-0-13-0"></a>
-</h3>
-<p>GHO defaults to <code>backend = "auto"</code>, preferring the public
-xMart API at <code>https://xmart-api-public.who.int</code>. Before
-filtering, automatic indicator queries read its directory and make a
-bounded availability request (at most one row) for the entire indicator.
-The same selection rules apply to data, counts, availability, coverage,
-dimension discovery and update timestamps:</p>
-<table class="table">
-<colgroup>
-<col width="50%">
-<col width="50%">
-</colgroup>
-<thead><tr class="header">
-<th>xMart result</th>
-<th>Automatic behavior</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td>Exact code absent from a successfully read, non-empty directory</td>
-<td>Try legacy, with a warning</td>
-</tr>
-<tr class="even">
-<td>Verified zero observations for the entire indicator</td>
-<td>Try legacy, with a warning</td>
-</tr>
-<tr class="odd">
-<td>Indicator has observations, but requested filters match none</td>
-<td>Keep the valid empty xMart result</td>
-</tr>
-<tr class="even">
-<td>HTTP, transport, parsing, schema or route failure</td>
-<td>Report failure; do not switch</td>
-</tr>
-<tr class="odd">
-<td>Only some countries or years are available</td>
-<td>Return xMart coverage; do not fill gaps from legacy</td>
-</tr>
-</tbody>
-</table>
-<p>Fallback preserves known WHO ISO3/region codes and year filters.
-Named dimensions, positional <code>dim1</code>-<code>dim3</code> filters
-and M49/native geography codes block fallback because equivalent filters
-have not been established. Dimension discovery can fall back only for
-<code>SpatialDim</code>, <code>SpatialDimType</code>,
-<code>TimeDim</code> and <code>TimeDimType</code>. Blocked fallback
-warns and returns empty/NA without dropping filters. Use an explicit
-backend with its native conventions in these cases.</p>
-<p>Each automatic result records the actual backend,
-<code>requested_backend = "auto"</code> and any
-<code>fallback_reason</code> in
-<code>attr(result, "who_provenance")</code>; this also applies to scalar
-counts and availability results. Raw observations retain
-<code>Provider</code>. No result combines providers. Decisions are
-checked afresh on subsequent calls. Pin a backend for repeated analysis,
-since provider coverage and published estimates may change. The
-15-column default of <code><a href="../reference/gho_clean.html">gho_clean()</a></code> is unchanged.</p>
-<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/gho_indicators.html">gho_indicators</a></span><span class="op">(</span><span class="st">'mortality'</span>, backend <span class="op">=</span> <span class="st">'xmart'</span><span class="op">)</span></span>
+</details><details><summary>
+WHO · xMart, legacy, GHE and age standardization
+</summary><p>Use an explicit source for comparisons. Confirm the measure and age
+bands before interpreting mortality estimates.</p>
+<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/gho_indicators.html">gho_indicators</a></span><span class="op">(</span><span class="st">'mortality'</span>, backend <span class="op">=</span> <span class="st">'xmart'</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/gho_dimensions.html">gho_dimensions</a></span><span class="op">(</span><span class="st">'NCDMORT3070'</span>, <span class="st">'DIM_SEX'</span>, backend <span class="op">=</span> <span class="st">'xmart'</span><span class="op">)</span></span>
 <span><span class="va">ncd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">'NCDMORT3070'</span>, area <span class="op">=</span> <span class="st">'PHL'</span>, year_from <span class="op">=</span> <span class="fl">2020</span>,</span>
 <span>                year_to <span class="op">=</span> <span class="fl">2021</span>, dimensions <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>DIM_SEX <span class="op">=</span> <span class="st">'TOTAL'</span><span class="op">)</span>,</span>
 <span>                backend <span class="op">=</span> <span class="st">'xmart'</span>, clean <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/gho_clean.html">gho_clean</a></span><span class="op">(</span><span class="va">ncd</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p>Named dimensions carry their meaning directly (<code>dim_sex</code>,
-<code>dim_age</code>, etc.). For wide xMart tables,
-<code>Dim1</code>-<code>Dim3</code> follow the source table dimension
-schema, ordered by sex, age, then other names. This may differ from old
-positional breakdowns. The legacy sex codes and <code>AGEGROUP_</code>
-age namespace remain supported in positional filters. Named filters
-retain exact native source codes. Prefer named filters when updating
-analyses.</p>
-<p>Migration checks on 2026-10-06 matched 18 observations per indicator
-across France, Japan and the Philippines in 2020-2021.
-<code>NCDMORT3070</code> values and bounds agreed exactly.
-<code>WHOSIS_000001</code> and <code>MDG_0000000001</code> values and
-bounds differed after matching dimension codes; rounding alone did not
-explain all differences. DSIR preserves each provider’s published
-estimates. Record the provider and retrieval date when comparing
-historical analyses. Raw observations have a <code>Provider</code>
-column and a <code>who_provenance</code> attribute.
-<code>gho_clean(keep_metadata = TRUE)</code> retains row-level origin as
-<code>provider</code>, which survives <code><a href="../reference/bind_indicators.html">bind_indicators()</a></code>.
-Unknown imported origins remain <code>NA</code>. Missing indicator
-labels are resolved with the recorded backend, even when the session
-option has changed since retrieval.</p>
-<p>Failures warn and return empty results without switching providers.
-Reference lookups use a ten-minute memory cache. No keys, startup
-requests or disk cache are required. Selection follows: explicit
-<code>backend</code> argument, then the <code>DSIR.who_backend</code>
-option, then <code>"auto"</code>. An argument never changes the session
-option. To choose a session default once, use
-<code>options(DSIR.who_backend = "xmart")</code>. Other advanced
-settings are <code>DSIR.who_base_url</code> (xMart HTTPS origin),
-<code>DSIR.who_page_size</code> and <code>DSIR.who_max_rows</code>. Use
-<code><a href="../reference/snapshot.html">snapshot()</a></code> to save a reproducible pull explicitly.</p>
-<p>An absent xMart directory code produces a warning. For legacy HTTP
-404 responses, DSIR checks the exact code in its directory before
-reporting absence. Successful observation queries with no matching rows
-give an informational message: <code><a href="../reference/gho_has_data.html">gho_has_data()</a></code> returns
-<code>FALSE</code>, <code><a href="../reference/gho_count.html">gho_count()</a></code> returns <code>0L</code>,
-and data/coverage queries return empty tables. Failed requests or
-malformed responses warn; availability and count queries return
-<code>NA</code>, never <code>FALSE</code> or zero.</p>
-<p>If xMart redirects a query to an HTML error page, DSIR retries within
-its three-attempt limit and warns if the service still does not return
-JSON. An empty result accompanied by this warning is a failed request,
-not evidence that no matching indicators or observations exist. Retry
-later. To use the separate legacy GHO service explicitly for a
-comparison or temporary workaround:</p>
-<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mortality_indicators</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_indicators.html">gho_indicators</a></span><span class="op">(</span><span class="st">'mortality'</span>, backend <span class="op">=</span> <span class="st">'legacy'</span><span class="op">)</span></span></code></pre></div>
-<p>The legacy catalog and estimates can differ from xMart. Backend
-selection applies to GHO functions; GHE continues to use its xMart
-source.</p>
-</div>
-<div class="section level3">
-<h3 id="global-health-estimates">Global Health Estimates<a class="anchor" aria-label="anchor" href="#global-health-estimates"></a>
-</h3>
-<p>Explore exact codes, then select a country, year, sex, age, cause and
-measure. GHE is a separate module backed by
-<code>DEX_CMS/GHE_FULL</code>. It returns long data with one row per
-measure. A download needs at least one filter and is limited to one
-million source rows by default.</p>
-<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/ghe_dimensions.html">ghe_dimensions</a></span><span class="op">(</span><span class="st">'sex'</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/ghe_dimensions.html">ghe_dimensions</a></span><span class="op">(</span><span class="st">'sex'</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/ghe_dimensions.html">ghe_dimensions</a></span><span class="op">(</span><span class="st">'age'</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/ghe_dimensions.html">ghe_dimensions</a></span><span class="op">(</span><span class="st">'measure'</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/ghe_causes.html">ghe_causes</a></span><span class="op">(</span><span class="st">'diabetes'</span><span class="op">)</span></span>
@@ -1130,40 +700,28 @@ million source rows by default.</p>
 <span>                      cause <span class="op">=</span> <span class="fl">0</span>, measure <span class="op">=</span> <span class="st">'death_rate'</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/ghe_coverage.html">ghe_coverage</a></span><span class="op">(</span>area <span class="op">=</span> <span class="st">'PHL'</span>, sex <span class="op">=</span> <span class="st">'TOTAL'</span>, age <span class="op">=</span> <span class="st">'TOTAL'</span>, cause <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/ghe_clean.html">ghe_clean</a></span><span class="op">(</span><span class="va">phl_rates</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p>Counts are persons or years; rates are per 100,000; shares are
-percentages. Count uncertainty bounds are retained. Bounds for rates and
-shares are absent in the provider and remain missing. All-age rates are
-crude rates. Do not sum overlapping ages or cause-hierarchy totals.
-<code>cause_group</code> is a published group, not an invented parent
-code. Discovery lists describe the latest release; verify a selection
-with <code><a href="../reference/ghe_coverage.html">ghe_coverage()</a></code>. New releases can revise earlier
-years.</p>
-</div>
-<div class="section level3">
-<h3 id="who-2026-standard-population">WHO 2026 standard population<a class="anchor" aria-label="anchor" href="#who-2026-standard-population"></a>
-</h3>
-<p>Beginning with DSIR 0.11.0, <code>who_std_pop</code> uses the WHO
-2026 Standard Population. Its 18 groups end at <code>85+</code>. WHO’s
-rounded Table 1 percentages sum to 100.02; DSIR normalizes them to 100
-and derives a numeric standard million summing to 1,000,000. No finer
-split of <code>0-4</code> or <code>85+</code> is fabricated.</p>
-<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">who_std_pop</span></span>
+<p>Match age groups to the standard population before calculating a
+rate. Keep the published 0–4 and 85+ groups intact. Record the weights
+and package version when comparing analyses.</p>
+<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="va">who_std_pop</span></span>
 <span><span class="va">count</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">who_std_pop</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">population</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">10000</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">who_std_pop</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/age_standardize.html">age_standardize</a></span><span class="op">(</span><span class="va">count</span>, <span class="va">population</span>, <span class="va">who_std_pop</span><span class="op">$</span><span class="va">weight</span><span class="op">)</span></span></code></pre></div>
 <p>See the <a href="https://cdn.who.int/media/docs/default-source/gho-documents/global-health-estimates/ghe2023_who_standard_population.pdf" class="external-link">WHO
-technical report</a>, Table 1, page 6 (September 2026). The former
-21-row object is replaced; align observed age groups explicitly before
-computing a standardized rate.</p>
-</div>
+technical report</a>, Table 1, page 6.</p>
+</details>
 </div>
 <div class="section level2">
-<h2 id="package-maintenance">Package maintenance<a class="anchor" aria-label="anchor" href="#package-maintenance"></a>
+<h2 id="citation-and-support">Citation and support<a class="anchor" aria-label="anchor" href="#citation-and-support"></a>
 </h2>
-<p>The <a href="https://github.com/shanlong-who/DSIR/blob/main/.github/maintenance/repository-hygiene.md" class="external-link">repository
-maintenance guide</a> maps the source modules, documentation sources,
-data rebuild scripts and website publication process.</p>
+<p>Use <code>citation("DSIR")</code> for the package. Cite the original
+data provider, retrieval date, filters and units separately. <a href="https://github.com/shanlong-who/DSIR/issues" class="external-link">Report an issue</a>
+with a reproducible example and <code><a href="https://rdrr.io/r/utils/sessionInfo.html" class="external-link">sessionInfo()</a></code>.</p>
+<p><a href="https://github.com/shanlong-who/DSIR/blob/9b585c90f495ff33f8a92b66cce1706dfee8790d/README.md" class="external-link">Earlier
+detailed examples</a> · <a href="https://github.com/shanlong-who/DSIR/blob/main/.github/maintenance/repository-hygiene.md" class="external-link">Repository
+maintenance guide</a></p>
 </div>
 <div class="section level2">
 <h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>
