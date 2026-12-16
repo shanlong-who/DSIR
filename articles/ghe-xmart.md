@@ -220,3 +220,27 @@ some country-years are missing or extra, or the values differ.
 `unverified` means DSIR could not finish the check or the request is
 outside the supported scope. The check reports what it found and returns
 the data from the selected backend.
+
+For childhood vaccination, compare annual national percentages with the
+WHO/UNICEF estimates of national immunization coverage (WUENIC). DSIR
+matches GHO `MCV2` to `IM_MCV2` at the nationally recommended age and
+GHO `WHS4_100` to `IM_DTP3` at age 12 to 23 months. Use the [WHO/UNICEF
+method notes](https://www.who.int/publications/m/item/WUENIC_notes) to
+interpret the estimates. These series differ from administrative counts.
+
+``` r
+
+vaccines <- gho_download(
+  c("MCV2", "WHS4_100"), area = c("PHL", "LAO", "VNM"),
+  year_from = 2022, year_to = 2024, backend = "xmart",
+  check_freshness = TRUE
+)
+vaccines$status
+vaccines$metadata[["MCV2"]]$freshness
+```
+
+This experimental check applies to unstratified annual country series. A
+missing estimate is never a zero. Review the reference edition, the date
+of the check and any differences before reporting. When working offline,
+see [cache and checkpoint
+guidance](https://shanlong-who.github.io/DSIR/articles/data-snapshots.html#offline-gho).

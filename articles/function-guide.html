@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,6 +49,7 @@
     <li><a class="dropdown-item" href="../articles/DSIR.html">Getting started with DSIR</a></li>
     <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart and Global Health Estimates</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Visualizing indicators</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, resume and cite GHO data</a></li>
     <li><a class="dropdown-item" href="../articles/index.html">All tutorials</a></li>
   </ul>
 </li>
@@ -198,15 +199,16 @@ range.</li>
 that function. If R cannot find a DSIR function, run
 <code><a href="https://github.com/shanlong-who/DSIR" class="external-link">library(DSIR)</a></code> and check
 <code>packageVersion("DSIR")</code>. The examples below use version
-0.22.0. For a full reporting workflow, see the <a href="country-trend-matrix.html">country trend matrix tutorial</a>.</p>
+1.0.0. For a full reporting workflow, see the <a href="country-trend-matrix.html">country trend matrix tutorial</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="find-and-download-who-gho-data">Find and download WHO GHO data<a class="anchor" aria-label="anchor" href="#find-and-download-who-gho-data"></a>
 </h2>
 <p><strong>GHO</strong> stands for the WHO Global Health Observatory.
 Look up the indicator code first, then select countries, years and any
-population breakdown you need. The data functions in this section use
-the internet.</p>
+population breakdown you need. A first download needs internet access.
+For a repeat query, see <a href="data-snapshots.html#offline-gho">offline access and batch
+recovery</a>.</p>
 <table class="table">
 <colgroup>
 <col width="50%">
@@ -235,8 +237,10 @@ inspect usable years.</td>
 <tr class="odd">
 <td><code><a href="../reference/gho_download.html">gho_download()</a></code></td>
 <td>Supply codes or a table with <code>indicator_code</code>. Check
-<code>batch$status</code> before using <code>batch$data</code>. Use
-<code>gho_download(batch)</code> to retry failures.</td>
+<code>batch$status</code> before using <code>batch$data</code>. Retry
+failures with <code>gho_download(batch)</code>. For a restart, set a
+<code>checkpoint</code> directory before downloading and repeat the
+request with <code>resume = TRUE</code>.</td>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/gho_dimensions.html">gho_dimensions()</a></code></td>
@@ -245,10 +249,11 @@ inspect usable years.</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../reference/gho_data.html">gho_data()</a></code></td>
-<td>Downloads observations. Supply the indicator, <code>area</code> and
-year range. Set <code>clean = FALSE</code> for provider columns. To
-compare the GHO tuberculosis incidence series with the official WHO
-release, use <code>check_freshness = TRUE</code>. See the <a href="ghe-xmart.html">TB example</a>.</td>
+<td>Supply the indicator, <code>area</code> and years. Set
+<code>clean = FALSE</code> for provider columns. Pin the backend and use
+<code>cache = "prefer"</code> to save and reuse observations or
+<code>"only"</code> to read offline. Check TB incidence, MCV2 or DTP3
+with <code>check_freshness = TRUE</code>. See <a href="ghe-xmart.html">official releases</a>.</td>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/gho_clean.html">gho_clean()</a></code></td>
@@ -436,39 +441,46 @@ Try <code>dsir_metadata(mcv2)$sources</code> after downloading the
 example.</td>
 </tr>
 <tr class="even">
+<td><code><a href="../reference/dsir_citation.html">dsir_citation()</a></code></td>
+<td>Cite a recorded download, snapshot or batch offline. Use
+<code>dsir_citation(batch, format = "table")</code> for a source table.
+Check missing fields and cite the software separately with
+<code>citation("DSIR")</code>.</td>
+</tr>
+<tr class="odd">
 <td><code><a href="../reference/dsir_check_coverage.html">dsir_check_coverage()</a></code></td>
 <td>Checks each requested country and year. Try
 <code>dsir_check_coverage(mcv2, "PHL", 2022:2024)</code>. It
 distinguishes a usable value, a missing value, no matching row, a failed
 request and a cell that needs review.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code><a href="../reference/dsir_profile.html">dsir_profile()</a></code></td>
 <td>Inspect usable responses and repeated country-years for one
 indicator. Use <code>who_areas</code> for areas beyond Member States. A
 shared year alone does not establish comparability.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code></td>
 <td>Previews the cleaned table and its context. Try
 <code>print(clean)</code> or type the table name on its own.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code></td>
 <td>Describes coverage, population breakdowns and missing values. Try
 <code>summary(clean)</code>.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code><a href="../reference/iso3_to_m49.html">iso3_to_m49()</a></code></td>
 <td>Converts a three-letter country code into a UN M49 code. Try
 <code>iso3_to_m49("PHL")</code>.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code><a href="../reference/m49_to_iso3.html">m49_to_iso3()</a></code></td>
 <td>Converts a UN M49 code into a country code. Try
 <code>m49_to_iso3("608")</code>.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code><a href="../reference/iso3_to_region.html">iso3_to_region()</a></code></td>
 <td>Looks up the WHO region with a case-insensitive ISO3 code. Try
 <code>iso3_to_region("phl", long = TRUE)</code> for the full name.</td>
@@ -635,9 +647,10 @@ It continues to maintain both <code><a href="../reference/theme_dsi.html">theme_
 <tbody>
 <tr class="odd">
 <td><code><a href="../reference/snapshot.html">snapshot()</a></code></td>
-<td>Caches the result of an expression in a local RDS file. Try
-<code>snapshot(1:3, "practice.rds")</code>. Use
-<code>refresh = TRUE</code> to run the expression again.</td>
+<td>Caches an expression in a local RDS file. Use
+<code>refresh = TRUE</code> to run it again. Pass the full GHO batch to
+protect a previous file if any indicator fails. <code>batch$data</code>
+alone loses that information.</td>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/data_snapshot.html">data_snapshot()</a></code></td>

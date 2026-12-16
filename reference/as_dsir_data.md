@@ -1,9 +1,10 @@
-# Explicitly Create an Experimental DSIR Data Object
+# Explicitly Create a DSIR Data Object
 
 Adds a `dsir_data` tibble subclass to an already cleaned indicator
 table. Cleaners return this subclass by default; `output = "tibble"`
 opts out. GHO and SDG observation downloads also return this class by
-default. This experimental interface and its metadata schema may change.
+default. The core columns, class and retrieval fields are stable.
+Additional diagnostics can evolve as providers change their services.
 
 ## Usage
 
@@ -70,7 +71,7 @@ or [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) return
 ordinary tables without object-level provenance. Per-row source and
 dimension columns remain. Use `.by` for transient dplyr grouping.
 Summary operations create new ordinary tables. Direct manipulation of
-attributes is outside this experimental contract.
+attributes is outside this contract.
 
 [`data_snapshot()`](https://shanlong-who.github.io/DSIR/reference/data_snapshot.md)
 accepts an unchanged GHO object with the required detailed fields and

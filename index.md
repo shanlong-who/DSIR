@@ -17,7 +17,7 @@ downloads](https://cranlogs.r-pkg.org/badges/grand-total/DSIR)](https://cran.r-p
 [![R CMD check
 status](https://github.com/shanlong-who/DSIR/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main)](https://github.com/shanlong-who/DSIR/actions/workflows/R-CMD-check.yaml)
 [![Lifecycle:
-maturing](https://img.shields.io/badge/lifecycle-maturing-blue.svg)](https://lifecycle.r-lib.org/articles/stages.html#maturing)
+stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 
 [Explore Features](#core-capabilities) [Get Started](#getting-started)
 
@@ -171,15 +171,16 @@ by WHO.
 
 Package updates
 
-## New in DSIR 0.22.0
+## New in DSIR 1.0.0
 
-Check boundaries and centre coordinates for a whole WHO region.
+Save GHO observations locally, work offline and resume interrupted
+batches.
 
-Flag misplaced centres across the date line. Repair your own polygons
-only when you choose.
+Check a supported release and cite the original source, even when you
+read a cached copy.
 
-[Check a region
-→](https://shanlong-who.github.io/DSIR/articles/visualizing-indicators.md)
+[Try the offline workflow
+→](https://shanlong-who.github.io/DSIR/articles/data-snapshots.html#offline-gho)
 
 The person behind the project
 
@@ -199,7 +200,7 @@ Start with the package
 
 Choose one version. Use GitHub for the examples on this page.
 
-**GitHub · 0.22.0**
+**GitHub · 1.0.0**
 
 ``` r
 

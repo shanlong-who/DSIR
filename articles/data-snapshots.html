@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,6 +49,7 @@
     <li><a class="dropdown-item" href="../articles/DSIR.html">Getting started with DSIR</a></li>
     <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart and Global Health Estimates</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Visualizing indicators</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, resume and cite GHO data</a></li>
     <li><a class="dropdown-item" href="../articles/index.html">All tutorials</a></li>
   </ul>
 </li>
@@ -313,6 +314,160 @@ No hash is based on serialized bytes: reordering rows does not create a
 change. No credentials or environment settings are collected. Check your
 own free-text data for sensitive information before saving or sharing a
 file.</p>
+</div>
+<div class="section level2">
+<h2 id="offline-gho">Reuse GHO observations offline<a class="anchor" aria-label="anchor" href="#offline-gho"></a>
+</h2>
+<p>Suppose you are preparing a vaccination report before a trip.
+Download the observations while online and record the provider. This
+example requests the second dose of measles vaccine in three countries
+for three years. The code below is for an interactive session and does
+not run during a package build.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="va">countries</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span>, <span class="st">"VNM"</span><span class="op">)</span></span>
+<span><span class="va">online</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span></span>
+<span>  <span class="st">"MCV2"</span>, area <span class="op">=</span> <span class="va">countries</span>, year_from <span class="op">=</span> <span class="fl">2022</span>, year_to <span class="op">=</span> <span class="fl">2024</span>,</span>
+<span>  backend <span class="op">=</span> <span class="st">"xmart"</span>, cache <span class="op">=</span> <span class="st">"refresh"</span>, check_freshness <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">online</span><span class="op">)</span><span class="op">$</span><span class="va">result</span></span>
+<span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">online</span><span class="op">)</span><span class="op">$</span><span class="va">freshness</span></span></code></pre></div>
+<p>A complete download can still lack a country-year. Before leaving,
+try the same request in a fresh session. This time retain extra fields
+to check the nine expected country-years. The cache holds observations
+before cleaning.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="va">countries</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span>, <span class="st">"VNM"</span><span class="op">)</span></span>
+<span><span class="va">saved</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span></span>
+<span>  <span class="st">"MCV2"</span>, area <span class="op">=</span> <span class="va">countries</span>, year_from <span class="op">=</span> <span class="fl">2022</span>, year_to <span class="op">=</span> <span class="fl">2024</span>,</span>
+<span>  backend <span class="op">=</span> <span class="st">"xmart"</span>, cache <span class="op">=</span> <span class="st">"only"</span>,</span>
+<span>  keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">record</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">saved</span><span class="op">)</span></span>
+<span><span class="va">record</span><span class="op">$</span><span class="va">delivery</span></span>
+<span><span class="va">record</span><span class="op">$</span><span class="va">refresh</span></span>
+<span><span class="va">record</span><span class="op">$</span><span class="va">sources</span></span>
+<span><span class="va">coverage</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_check_coverage.html">dsir_check_coverage</a></span><span class="op">(</span><span class="va">saved</span>, <span class="va">countries</span>, <span class="fl">2022</span><span class="op">:</span><span class="fl">2024</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">coverage</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"iso3"</span>, <span class="st">"year"</span>, <span class="st">"status"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">coverage</span><span class="op">)</span> <span class="op">!=</span> <span class="fl">9L</span> <span class="op">||</span> <span class="fu"><a href="https://rdrr.io/r/base/any.html" class="external-link">any</a></span><span class="op">(</span><span class="va">coverage</span><span class="op">$</span><span class="va">status</span> <span class="op">!=</span> <span class="st">"observed"</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="kw"><a href="https://rdrr.io/r/base/stop.html" class="external-link">stop</a></span><span class="op">(</span><span class="st">"Review coverage and retrieval diagnostics before reporting."</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th><code>cache</code></th>
+<th>When to use it</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>"off"</code></td>
+<td>Default online request. No GHO observations are written to
+disk.</td>
+</tr>
+<tr class="even">
+<td><code>"refresh"</code></td>
+<td>Try to update the local entry now.</td>
+</tr>
+<tr class="odd">
+<td><code>"prefer"</code></td>
+<td>Reuse the entry for <code>max_age</code> days (default 7), then try
+to refresh it.</td>
+</tr>
+<tr class="even">
+<td><code>"only"</code></td>
+<td>Work offline. Pin <code>backend</code> to <code>"xmart"</code> or
+<code>"legacy"</code>. An unusable entry produces a failed result with a
+warning.</td>
+</tr>
+</tbody>
+</table>
+<p>By default, DSIR uses
+<code>file.path(tools::R_user_dir("DSIR", "cache"), "gho", "v1")</code>.
+Set <code>cache_dir</code> to use another trusted local directory. Keep
+it separate from checkpoints, report snapshots and shared project files.
+The default directory allows 256 MiB per provider, including the
+previous copy of each entry. If a write would exceed this limit, DSIR
+returns the download with a warning and leaves existing entries intact.
+Choose another local directory for larger collections.</p>
+<p>Keep the same indicator, provider, areas, years, population
+breakdowns and cache directory. Reordering the same area codes is fine.
+A smaller selection needs its own download. Automatic provider selection
+can require an online check even with a populated cache. A historical
+reference comparison retains its date. Reading the cache offline cannot
+establish the current release. Requesting a new check with
+<code>cache = "only"</code> returns <code>unverified</code>. Any earlier
+check appears under <code>freshness$previous</code>.</p>
+<div class="section level3">
+<h3 id="decide-whether-an-older-copy-is-acceptable">Decide whether an older copy is acceptable<a class="anchor" aria-label="anchor" href="#decide-whether-an-older-copy-is-acceptable"></a>
+</h3>
+<p>By default, a failed update reports a failure. Set
+<code>on_failure = "cache"</code> to allow the same provider’s matching
+copy after a temporary outage or for an expired offline read. The
+default <code>max_stale = 30</code> counts days from the
+<strong>original download</strong>. For example, after a time-out on day
+10, a 7-day normal limit and a 30-day recovery limit allow the previous
+copy. On day 31 the same settings reject it. A read never resets the
+clock.</p>
+<p>Check <code>delivery$mode</code> and <code>refresh$status</code>
+separately. A <code>fallback</code> delivery can contain a complete
+extract even though the refresh failed. A valid empty response stays
+empty. DSIR rejects inconsistent record counts or indicator identities.
+It will not patch missing years from another provider.</p>
+</div>
+<div class="section level3">
+<h3 id="resume-a-batch-after-a-restart">Resume a batch after a restart<a class="anchor" aria-label="anchor" href="#resume-a-batch-after-a-restart"></a>
+</h3>
+<p>Choose a new local folder per job. A checkpoint stores the progress
+of that job independently of the ordinary observation cache. Save this
+script. For a first run leave <code>restart</code> at
+<code>FALSE</code>. If interrupted, change it to <code>TRUE</code> and
+rerun the same script in a new session.</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="va">restart</span> <span class="op">&lt;-</span> <span class="cn">FALSE</span></span>
+<span><span class="va">job</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu">tools</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/tools/userdir.html" class="external-link">R_user_dir</a></span><span class="op">(</span><span class="st">"DSIR"</span>, <span class="st">"data"</span><span class="op">)</span>, <span class="st">"vaccination-report"</span><span class="op">)</span></span>
+<span><span class="va">batch</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_download.html">gho_download</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"MCV2"</span>, <span class="st">"WHS4_100"</span><span class="op">)</span>, area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span>, <span class="st">"VNM"</span><span class="op">)</span>,</span>
+<span>  year_from <span class="op">=</span> <span class="fl">2022</span>, year_to <span class="op">=</span> <span class="fl">2024</span>, backend <span class="op">=</span> <span class="st">"xmart"</span>,</span>
+<span>  checkpoint <span class="op">=</span> <span class="va">job</span>, resume <span class="op">=</span> <span class="va">restart</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">batch</span><span class="op">$</span><span class="va">status</span></span></code></pre></div>
+<p>Keep the codes in their original order and preserve the filters and
+cache policy. Completed indicators can be reused. An interrupted
+indicator starts again at page one to avoid mixing revisions. Inspect
+progress, refresh outcomes and retrieval dates before combining results.
+For an in-memory retry, use <code>gho_download(batch)</code>. This does
+not update the checkpoint. If saving stops midway, check
+<code>batch$checkpoint$durable</code> and
+<code>batch$checkpoint$saved_codes</code> before resuming from disk.</p>
+<p>When using <code><a href="../reference/snapshot.html">snapshot()</a></code> to refresh a saved batch, pass the
+whole batch. A failed, incomplete or fallback-dependent batch leaves the
+previous file intact and returns the current diagnostics. A confirmed
+empty DSIR response can replace earlier records. The combined
+<code>batch$data</code> table alone cannot reveal which requests failed.
+Preserve each reviewed report extract separately with
+<code><a href="../reference/data_snapshot.html">data_snapshot()</a></code>.</p>
+</div>
+<div class="section level3">
+<h3 id="cite-the-observations-and-software">Cite the observations and software<a class="anchor" aria-label="anchor" href="#cite-the-observations-and-software"></a>
+</h3>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/dsir_citation.html">dsir_citation</a></span><span class="op">(</span><span class="va">saved</span><span class="op">)</span></span>
+<span><span class="va">sources</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_citation.html">dsir_citation</a></span><span class="op">(</span><span class="va">batch</span>, format <span class="op">=</span> <span class="st">"table"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">sources</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/citation.html" class="external-link">citation</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span></code></pre></div>
+<p>Citations use the recorded acquisition date, even after offline
+replay. Failed requests in a batch have no observations to cite and are
+omitted with a warning. In the source table, review <code>status</code>
+and <code>missing_fields</code>. Check missing fields and distinguish
+the original download from a later subset. A release used for comparison
+is a separate reference. Cite the software separately from the
+observations.</p>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

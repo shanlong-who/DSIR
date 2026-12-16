@@ -31,7 +31,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -50,6 +50,7 @@
     <li><a class="dropdown-item" href="../articles/DSIR.html">DSIR 入门</a></li>
     <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart 与全球卫生估计</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">卫生指标可视化</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">缓存、续传及引用 GHO 数据</a></li>
     <li><a class="dropdown-item" href="../articles/index.html">全部教程</a></li>
   </ul>
 </li>
@@ -80,6 +81,13 @@
       <small>来源： <a href="https://github.com/shanlong-who/DSIR/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.0" id="dsir-100-2026-12-16">DSIR 1.0.0 (2026-12-16)<a class="anchor" aria-label="anchor" href="#dsir-100-2026-12-16"></a>
+</h2>
+<ul>
+<li>稳定支持 <code>dsir_data</code>、15 个核心字段和基本取数记录。GHO 加强了指标、地区和分页检查。批次刷新失败、未完成或回退到缓存时，<code><a href="../reference/snapshot.html">snapshot()</a></code> 保留旧文件。磁盘缓存默认关闭。用 <code>cache = "prefer"</code> 优先读缓存，<code>"refresh"</code> 更新，固定来源后用 <code>"only"</code> 离线读取。临时故障时需明确设置 <code>on_failure = "cache"</code> 才能回用旧数据。用 <code>checkpoint</code> 和 <code>resume = TRUE</code> 继续批量下载。用 <code>check_freshness = TRUE</code> 核对结核病发病率和 WHO/UNICEF 的 MCV2、DTP3 估计。用 <code><a href="../reference/dsir_citation.html">dsir_citation()</a></code> 离线生成数据引用。地图、时间戳、版本核验及方法专属元数据仍属试验性功能。</li>
+</ul>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.22.0" id="dsir-0220-2026-12-12">DSIR 0.22.0 (2026-12-12)<a class="anchor" aria-label="anchor" href="#dsir-0220-2026-12-12"></a>
 </h2>

@@ -52,15 +52,22 @@ The decision logic is:
     than `max_age` days, the snapshot is read and returned. `expr` is
     **not** evaluated.
 
-2.  Otherwise `expr` is evaluated. A usable result (anything other than
-    `NULL`, a 0-row data frame, or an empty list) is written to `file`
-    (directories are created as needed) and returned.
+2.  Otherwise `expr` is evaluated. A usable result is saved and
+    returned. A confirmed, complete empty DSIR response supersedes any
+    earlier rows.
 
-3.  An *empty* result — the signature of an unreachable API, since
-    DSIR's network functions fail soft — is never written, so a failed
-    refresh cannot destroy a good snapshot. If an older snapshot exists
-    it is returned instead, with a warning; otherwise the empty result
-    is returned as-is.
+3.  For ordinary R objects, `NULL`, a zero-row data frame or an empty
+    list triggers a warning. The previous snapshot is returned when
+    available, otherwise the empty result is returned. No file is
+    written.
+
+A failed, incomplete or fallback-dependent DSIR refresh returns the
+attempted result with a warning and leaves the file unchanged. Inspect
+[`dsir_metadata()`](https://shanlong-who.github.io/DSIR/reference/dsir_metadata.md)
+or the batch status before using it. Pass the entire
+[`gho_download()`](https://shanlong-who.github.io/DSIR/reference/gho_download.md)
+batch so that pending and failed items can be detected. The combined
+table alone has no record of omitted indicators.
 
 `snapshot()` deliberately does **not** invent file names, manage a cache
 directory, or hash arguments: you choose the path, so a project can use

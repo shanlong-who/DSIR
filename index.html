@@ -39,7 +39,7 @@ reusable charts and tables for public health reporting.
 
     <a class="navbar-brand me-2" href="index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -58,6 +58,7 @@ reusable charts and tables for public health reporting.
     <li><a class="dropdown-item" href="articles/DSIR.html">Getting started with DSIR</a></li>
     <li><a class="dropdown-item" href="articles/ghe-xmart.html">WHO xMart and Global Health Estimates</a></li>
     <li><a class="dropdown-item" href="articles/visualizing-indicators.html">Visualizing indicators</a></li>
+    <li><a class="dropdown-item" href="articles/data-snapshots.html">Cache, resume and cite GHO data</a></li>
     <li><a class="dropdown-item" href="articles/index.html">All tutorials</a></li>
   </ul>
 </li>
@@ -104,7 +105,7 @@ From Global Health Data to Clear Insights
 DSIR is an open-source R package that simplifies access to global health data, supports consistent data processing, and provides reusable tools for analysis and visualization.
 </p>
 <div class="dsi-status-badges" role="group" aria-label="Package status">
-<p><a href="https://CRAN.R-project.org/package=DSIR" class="external-link"><img src="https://www.r-pkg.org/badges/version/DSIR" alt="CRAN version" height="20"></a> <a href="https://cran.r-project.org/package=DSIR" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/grand-total/DSIR" alt="Total CRAN downloads" height="20"></a> <a href="https://github.com/shanlong-who/DSIR/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/shanlong-who/DSIR/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main" alt="R CMD check status" height="20"></a> <a href="https://lifecycle.r-lib.org/articles/stages.html#maturing" class="external-link"><img src="https://img.shields.io/badge/lifecycle-maturing-blue.svg" alt="Lifecycle: maturing" height="20"></a></p>
+<p><a href="https://CRAN.R-project.org/package=DSIR" class="external-link"><img src="https://www.r-pkg.org/badges/version/DSIR" alt="CRAN version" height="20"></a> <a href="https://cran.r-project.org/package=DSIR" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/grand-total/DSIR" alt="Total CRAN downloads" height="20"></a> <a href="https://github.com/shanlong-who/DSIR/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/shanlong-who/DSIR/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main" alt="R CMD check status" height="20"></a> <a href="https://lifecycle.r-lib.org/articles/stages.html#stable" class="external-link"><img src="https://img.shields.io/badge/lifecycle-stable-brightgreen.svg" alt="Lifecycle: stable" height="20"></a></p>
 </div>
 <div class="dsi-actions">
 <p><a class="dsi-button dsi-button-primary" href="#core-capabilities">Explore Features</a> <a class="dsi-button dsi-button-secondary" href="#getting-started">Get Started</a></p>
@@ -298,15 +299,15 @@ These are potential uses of the package, not claims of official adoption by WHO.
 Package updates
 </p>
 <h2 id="development-roadmap">
-New in DSIR 0.22.0
+New in DSIR 1.0.0
 </h2>
 <p>
-Check boundaries and centre coordinates for a whole WHO region.
+Save GHO observations locally, work offline and resume interrupted batches.
 </p>
 <p class="dsi-small">
-Flag misplaced centres across the date line. Repair your own polygons only when you choose.
+Check a supported release and cite the original source, even when you read a cached copy.
 </p>
-<a href="articles/visualizing-indicators.html">Check a region <span aria-hidden="true">→</span></a>
+<a href="articles/data-snapshots.html#offline-gho">Try the offline workflow <span aria-hidden="true">→</span></a>
 </section><section class="dsi-developer" aria-labelledby="developer"><p class="dsi-eyebrow">
 The person behind the project
 </p>
@@ -333,7 +334,7 @@ Getting started
 Choose one version. Use GitHub for the examples on this page.
 </p>
 <div class="dsi-install" aria-label="R installation commands">
-<p><strong>GitHub · 0.22.0</strong></p>
+<p><strong>GitHub · 1.0.0</strong></p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"shanlong-who/DSIR"</span>, upgrade <span class="op">=</span> <span class="st">"never"</span><span class="op">)</span></span>

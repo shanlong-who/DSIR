@@ -31,7 +31,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -50,6 +50,7 @@
     <li><a class="dropdown-item" href="../articles/DSIR.html">Premiers pas avec DSIR</a></li>
     <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart et estimations sanitaires mondiales</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Visualiser les indicateurs</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, reprise et citation des données GHO</a></li>
     <li><a class="dropdown-item" href="../articles/index.html">Tous les tutoriels</a></li>
   </ul>
 </li>
@@ -80,6 +81,13 @@
       <small>Source : <a href="https://github.com/shanlong-who/DSIR/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.0" id="dsir-100-2026-12-16">DSIR 1.0.0 (2026-12-16)<a class="anchor" aria-label="anchor" href="#dsir-100-2026-12-16"></a>
+</h2>
+<ul>
+<li>La classe <code>dsir_data</code>, les 15 colonnes principales et les métadonnées de base sont stables. DSIR vérifie les indicateurs, les zones et la pagination du GHO. En cas d’échec, de lot incomplet ou de recours à une copie de secours, <code><a href="../reference/snapshot.html">snapshot()</a></code> conserve le fichier précédent. Le cache disque est désactivé par défaut. Utilisez <code>cache = "prefer"</code> pour le consulter en priorité, <code>"refresh"</code> pour le renouveler ou <code>"only"</code> avec une source fixe pour travailler hors ligne. En cas de panne temporaire, autorisez le recours au cache avec <code>on_failure = "cache"</code>. Reprenez un lot avec <code>checkpoint</code> et <code>resume = TRUE</code>. Vérifiez l’incidence de la tuberculose et les estimations OMS/UNICEF du MCV2 et du DTP3 avec <code>check_freshness = TRUE</code>. Citez les données hors ligne avec <code><a href="../reference/dsir_citation.html">dsir_citation()</a></code>. Les cartes, les horodatages, les contrôles de publication et les métadonnées propres aux méthodes restent expérimentaux.</li>
+</ul>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.22.0" id="dsir-0220-2026-12-12">DSIR 0.22.0 (2026-12-12)<a class="anchor" aria-label="anchor" href="#dsir-0220-2026-12-12"></a>
 </h2>

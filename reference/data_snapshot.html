@@ -37,7 +37,7 @@ aggregates or otherwise changes observations.">
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -56,6 +56,7 @@ aggregates or otherwise changes observations.">
     <li><a class="dropdown-item" href="../articles/DSIR.html">Getting started with DSIR</a></li>
     <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart and Global Health Estimates</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Visualizing indicators</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, resume and cite GHO data</a></li>
     <li><a class="dropdown-item" href="../articles/index.html">All tutorials</a></li>
   </ul>
 </li>
@@ -210,7 +211,11 @@ exposed as <code>dim_*</code> and <code>attr_*</code> columns for comparison. Th
 display value and derived numeric value (<code>value_num</code>) are compared separately.
 The original SDG table in the snapshot keeps its nested columns intact.
 If a source returns an empty table without its observation schema, the
-query alone cannot establish keys and the snapshot is rejected.</p>
+query alone cannot establish keys and the snapshot is rejected.
+The observation code must agree with the recorded query, including when
+a local scope is supplied. Comparison checks this agreement again on read.
+A cached extract retains any recorded delivery and freshness information.
+After a failed refresh, use a new file to archive a fallback extract.</p>
 <p>Four different times must remain separate:</p>
 <ul>
 <li><p>Source modification time: a provider-reported field, if supplied.

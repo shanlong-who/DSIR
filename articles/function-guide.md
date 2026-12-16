@@ -127,7 +127,7 @@ Use
 in the Console to see the full help for that function. If R cannot find
 a DSIR function, run
 [`library(DSIR)`](https://github.com/shanlong-who/DSIR) and check
-`packageVersion("DSIR")`. The examples below use version 0.22.0. For a
+`packageVersion("DSIR")`. The examples below use version 1.0.0. For a
 full reporting workflow, see the [country trend matrix
 tutorial](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.md).
 
@@ -135,15 +135,17 @@ tutorial](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.md).
 
 **GHO** stands for the WHO Global Health Observatory. Look up the
 indicator code first, then select countries, years and any population
-breakdown you need. The data functions in this section use the internet.
+breakdown you need. A first download needs internet access. For a repeat
+query, see [offline access and batch
+recovery](https://shanlong-who.github.io/DSIR/articles/data-snapshots.html#offline-gho).
 
 | Function | What it does and how to use it |
 |----|----|
 | [`gho_indicators()`](https://shanlong-who.github.io/DSIR/reference/gho_indicators.md) | Finds indicators by keyword. Try `gho_indicators(search = "measles")` and use the returned indicator code. Use `gho_indicators("SDGSUICIDE", backend = "both")` to search both directories. Shared codes appear once per provider, xMart first. Use the selected row’s backend to download data. |
 | [`gho_info()`](https://shanlong-who.github.io/DSIR/reference/gho_info.md) | Compare both providers for one exact code. Add an area to check coverage. Use `details = TRUE` to download observations and inspect usable years. |
-| [`gho_download()`](https://shanlong-who.github.io/DSIR/reference/gho_download.md) | Supply codes or a table with `indicator_code`. Check `batch$status` before using `batch$data`. Use `gho_download(batch)` to retry failures. |
+| [`gho_download()`](https://shanlong-who.github.io/DSIR/reference/gho_download.md) | Supply codes or a table with `indicator_code`. Check `batch$status` before using `batch$data`. Retry failures with `gho_download(batch)`. For a restart, set a `checkpoint` directory before downloading and repeat the request with `resume = TRUE`. |
 | [`gho_dimensions()`](https://shanlong-who.github.io/DSIR/reference/gho_dimensions.md) | Lists available values for a dimension of an indicator. Try `gho_dimensions("MCV2", dimension = "SpatialDimType")`. |
-| [`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md) | Downloads observations. Supply the indicator, `area` and year range. Set `clean = FALSE` for provider columns. To compare the GHO tuberculosis incidence series with the official WHO release, use `check_freshness = TRUE`. See the [TB example](https://shanlong-who.github.io/DSIR/articles/ghe-xmart.md). |
+| [`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md) | Supply the indicator, `area` and years. Set `clean = FALSE` for provider columns. Pin the backend and use `cache = "prefer"` to save and reuse observations or `"only"` to read offline. Check TB incidence, MCV2 or DTP3 with `check_freshness = TRUE`. See [official releases](https://shanlong-who.github.io/DSIR/articles/ghe-xmart.md). |
 | [`gho_clean()`](https://shanlong-who.github.io/DSIR/reference/gho_clean.md) | Standardizes a GHO table you already have. Use `gho_clean(raw, keep_dimensions = TRUE, keep_metadata = TRUE)` to retain extra detail. |
 | [`gho_has_data()`](https://shanlong-who.github.io/DSIR/reference/gho_has_data.md) | Checks whether a selection has records. Try `gho_has_data("MCV2", area = "PHL", year_from = 2024)`. An unsuccessful request returns `NA`. |
 | [`gho_count()`](https://shanlong-who.github.io/DSIR/reference/gho_count.md) | Counts matching records. Try `gho_count("MCV2", area = "PHL")`. Counts can include multiple strata per year. |
@@ -188,6 +190,7 @@ observations to download.
 | [`as_dsir_data()`](https://shanlong-who.github.io/DSIR/reference/as_dsir_data.md) | Converts a table that already has the cleaned DSIR columns into an object that supports the methods below. Use `as_dsir_data(table)` after checking its column names and types. |
 | [`bind_indicators()`](https://shanlong-who.github.io/DSIR/reference/bind_indicators.md) | Stacks cleaned tables row by row. Use `bind_indicators(a, b)`. Check each indicator and unit before comparing values. |
 | [`dsir_metadata()`](https://shanlong-who.github.io/DSIR/reference/dsir_metadata.md) | Shows recorded source, query and cleaning details when available. Try `dsir_metadata(mcv2)$sources` after downloading the example. |
+| [`dsir_citation()`](https://shanlong-who.github.io/DSIR/reference/dsir_citation.md) | Cite a recorded download, snapshot or batch offline. Use `dsir_citation(batch, format = "table")` for a source table. Check missing fields and cite the software separately with `citation("DSIR")`. |
 | [`dsir_check_coverage()`](https://shanlong-who.github.io/DSIR/reference/dsir_check_coverage.md) | Checks each requested country and year. Try `dsir_check_coverage(mcv2, "PHL", 2022:2024)`. It distinguishes a usable value, a missing value, no matching row, a failed request and a cell that needs review. |
 | [`dsir_profile()`](https://shanlong-who.github.io/DSIR/reference/dsir_profile.md) | Inspect usable responses and repeated country-years for one indicator. Use `who_areas` for areas beyond Member States. A shared year alone does not establish comparability. |
 | [`print()`](https://rdrr.io/r/base/print.html) | Previews the cleaned table and its context. Try `print(clean)` or type the table name on its own. |
@@ -238,6 +241,6 @@ and
 
 | Function | What it does and how to use it |
 |----|----|
-| [`snapshot()`](https://shanlong-who.github.io/DSIR/reference/snapshot.md) | Caches the result of an expression in a local RDS file. Try `snapshot(1:3, "practice.rds")`. Use `refresh = TRUE` to run the expression again. |
+| [`snapshot()`](https://shanlong-who.github.io/DSIR/reference/snapshot.md) | Caches an expression in a local RDS file. Use `refresh = TRUE` to run it again. Pass the full GHO batch to protect a previous file if any indicator fails. `batch$data` alone loses that information. |
 | [`data_snapshot()`](https://shanlong-who.github.io/DSIR/reference/data_snapshot.md) | Saves an extract and its query context for audit. Use `data_snapshot(raw, file = "old.rds")` with raw GHO or SDG observations, or the output from [`ghe_data()`](https://shanlong-who.github.io/DSIR/reference/ghe_data.md). |
 | [`compare_snapshots()`](https://shanlong-who.github.io/DSIR/reference/compare_snapshots.md) | Compares saved extracts with the same source and query selection. Use `compare_snapshots("old.rds", "new.rds")` to find added, removed and revised records. |

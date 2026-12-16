@@ -15,8 +15,8 @@
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="Mettre un résultat en cache — snapshot">
-<meta name="description" content="Met le résultat d’une expression en cache dans un fichier RDS. Essayez snapshot(1:3, &quot;practice.rds&quot;). Utilisez refresh = TRUE pour relancer l’expression.">
-<meta property="og:description" content="Met le résultat d’une expression en cache dans un fichier RDS. Essayez snapshot(1:3, &quot;practice.rds&quot;). Utilisez refresh = TRUE pour relancer l’expression.">
+<meta name="description" content="Enregistre une expression dans un fichier RDS local. Utilisez refresh = TRUE pour la réévaluer. Passez le lot GHO entier pour préserver le fichier en cas d’échec. batch$data seul perd les informations sur le lot.">
+<meta property="og:description" content="Enregistre une expression dans un fichier RDS local. Utilisez refresh = TRUE pour la réévaluer. Passez le lot GHO entier pour préserver le fichier en cas d’échec. batch$data seul perd les informations sur le lot.">
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/fr/logo.png">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/fr/reference/snapshot.html">
@@ -33,7 +33,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -52,6 +52,7 @@
     <li><a class="dropdown-item" href="../articles/DSIR.html">Premiers pas avec DSIR</a></li>
     <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart et estimations sanitaires mondiales</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Visualiser les indicateurs</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, reprise et citation des données GHO</a></li>
     <li><a class="dropdown-item" href="../articles/index.html">Tous les tutoriels</a></li>
   </ul>
 </li>
@@ -84,7 +85,7 @@
     </div>
 
     <div class="ref-description section level2">
-    <p>Met le résultat d’une expression en cache dans un fichier RDS. Essayez <code>snapshot(1:3, "practice.rds")</code>. Utilisez <code>refresh = TRUE</code> pour relancer l’expression.</p>
+    <p>Enregistre une expression dans un fichier RDS local. Utilisez <code>refresh = TRUE</code> pour la réévaluer. Passez le lot GHO entier pour préserver le fichier en cas d’échec. <code>batch$data</code> seul perd les informations sur le lot.</p>
     </div>
 
     <div class="section level2">
@@ -120,7 +121,7 @@
     <div class="section level2">
     <h2 id="valeur-de-retour">Valeur de retour<a class="anchor" aria-label="anchor" href="#valeur-de-retour"></a>
 </h2>
-    <p>Objet lu dans le cache ou recalculé.</p>
+    <p>Objet mis en cache ou recalculé. Une réponse vide confirmée remplace les observations précédentes. Si un lot échoue, reste incomplet ou utilise une copie de secours, le fichier précédent est conservé. Consultez les états renvoyés.</p>
     </div>
     <div class="section level2">
     <h2 id="voir-galement">Voir également<a class="anchor" aria-label="anchor" href="#voir-galement"></a>

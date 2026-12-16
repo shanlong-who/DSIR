@@ -31,7 +31,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -50,6 +50,7 @@
     <li><a class="dropdown-item" href="../articles/DSIR.html">DSIR 入门</a></li>
     <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart 与全球卫生估计</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">卫生指标可视化</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">缓存、续传及引用 GHO 数据</a></li>
     <li><a class="dropdown-item" href="../articles/index.html">全部教程</a></li>
   </ul>
 </li>
@@ -80,7 +81,7 @@
     </div>
 
     <div class="section level2">
-      <h2 id="-">数据对象与离线目录（试验性）<a class="anchor" aria-label="anchor" href="#-"></a>
+      <h2 id="-">数据对象与离线目录<a class="anchor" aria-label="anchor" href="#-"></a>
 </h2>
 
       <div class="section-desc"><p>核对来源、分组和覆盖情况，制作图表。</p></div>
@@ -283,7 +284,7 @@
           <code><a href="gho_download.html">gho_download()</a></code>
 
         </dt>
-        <dd>批量下载并重试</dd>
+        <dd>批量下载、重试和续传</dd>
 
         <dt>
 
@@ -297,7 +298,7 @@
           <code><a href="gho_data.html">gho_data()</a></code>
 
         </dt>
-        <dd>下载 GHO 观测</dd>
+        <dd>下载或离线读取 GHO 观测</dd>
 
         <dt>
 
@@ -564,10 +565,10 @@
       </dl>
 </div>
 <div class="section level2">
-      <h2 id="--8">计算与快照<a class="anchor" aria-label="anchor" href="#--8"></a>
+      <h2 id="--8">实用工具<a class="anchor" aria-label="anchor" href="#--8"></a>
 </h2>
 
-      <div class="section-desc"><p>计算年均下降率、保存数据并比较修订。</p></div>
+      <div class="section-desc"><p>计算变化，保存提取的数据并引用报告中的数据来源。</p></div>
 
       <dl></dl>
 </div>
@@ -611,6 +612,13 @@
 
         </dt>
         <dd>比较两次取数</dd>
+
+        <dt>
+
+          <code><a href="dsir_citation.html">dsir_citation()</a></code>
+
+        </dt>
+        <dd>引用下载的数据</dd>
       </dl>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="目录"><h2>该页面</h2>

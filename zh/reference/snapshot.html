@@ -15,8 +15,8 @@
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="缓存计算结果 — snapshot">
-<meta name="description" content="把一段代码的结果缓存到本地 RDS 文件。例如 snapshot(1:3, &quot;practice.rds&quot;)。需要重新运行这段代码时设 refresh = TRUE。">
-<meta property="og:description" content="把一段代码的结果缓存到本地 RDS 文件。例如 snapshot(1:3, &quot;practice.rds&quot;)。需要重新运行这段代码时设 refresh = TRUE。">
+<meta name="description" content="将表达式的结果保存到本地 RDS 文件。设 refresh = TRUE 重新执行。传入完整批次，某项失败时会保留旧文件。单独传入 batch$data 会丢失批次信息。">
+<meta property="og:description" content="将表达式的结果保存到本地 RDS 文件。设 refresh = TRUE 重新执行。传入完整批次，某项失败时会保留旧文件。单独传入 batch$data 会丢失批次信息。">
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/zh/logo.png">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/zh/reference/snapshot.html">
@@ -33,7 +33,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -52,6 +52,7 @@
     <li><a class="dropdown-item" href="../articles/DSIR.html">DSIR 入门</a></li>
     <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart 与全球卫生估计</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">卫生指标可视化</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">缓存、续传及引用 GHO 数据</a></li>
     <li><a class="dropdown-item" href="../articles/index.html">全部教程</a></li>
   </ul>
 </li>
@@ -84,7 +85,7 @@
     </div>
 
     <div class="ref-description section level2">
-    <p>把一段代码的结果缓存到本地 RDS 文件。例如 <code>snapshot(1:3, "practice.rds")</code>。需要重新运行这段代码时设 <code>refresh = TRUE</code>。</p>
+    <p>将表达式的结果保存到本地 RDS 文件。设 <code>refresh = TRUE</code> 重新执行。传入完整批次，某项失败时会保留旧文件。单独传入 <code>batch$data</code> 会丢失批次信息。</p>
     </div>
 
     <div class="section level2">
@@ -120,7 +121,7 @@
     <div class="section level2">
     <h2 id="--1">值<a class="anchor" aria-label="anchor" href="#--1"></a>
 </h2>
-    <p>返回现有缓存或重新计算的对象。</p>
+    <p>返回缓存或重新计算的结果。已确认的空响应会替换以前的观测。批量更新失败、未完成或需回退时，保留旧文件，查看本次返回的状态。</p>
     </div>
     <div class="section level2">
     <h2 id="--2">相关话题<a class="anchor" aria-label="anchor" href="#--2"></a>

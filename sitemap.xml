@@ -67,6 +67,9 @@
     <loc>https://shanlong-who.github.io/DSIR/reference/dsir_check_coverage.html</loc>
   </url>
   <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/dsir_citation.html</loc>
+  </url>
+  <url>
     <loc>https://shanlong-who.github.io/DSIR/reference/dsir_map.html</loc>
   </url>
   <url>
@@ -283,6 +286,9 @@
     <loc>https://shanlong-who.github.io/DSIR/zh/reference/dsir_metadata.html</loc>
   </url>
   <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/dsir_citation.html</loc>
+  </url>
+  <url>
     <loc>https://shanlong-who.github.io/DSIR/zh/reference/dsir_profile.html</loc>
   </url>
   <url>
@@ -497,6 +503,9 @@
   </url>
   <url>
     <loc>https://shanlong-who.github.io/DSIR/fr/reference/dsir_metadata.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/dsir_citation.html</loc>
   </url>
   <url>
     <loc>https://shanlong-who.github.io/DSIR/fr/reference/dsir_profile.html</loc>

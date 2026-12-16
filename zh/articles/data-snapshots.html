@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -49,6 +49,7 @@
     <li><a class="dropdown-item" href="../articles/DSIR.html">DSIR 入门</a></li>
     <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart 与全球卫生估计</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">卫生指标可视化</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">缓存、续传及引用 GHO 数据</a></li>
     <li><a class="dropdown-item" href="../articles/index.html">全部教程</a></li>
   </ul>
 </li>
@@ -207,6 +208,136 @@
 <span>  clean <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/data_snapshot.html">data_snapshot</a></span><span class="op">(</span><span class="va">sdg</span>, file <span class="op">=</span> <span class="st">"snapshots/sdg-old.rds"</span><span class="op">)</span></span></code></pre></div>
 <p>取数时间记录何时下载，快照创建时间记录何时保存，观测年份说明数据对应哪一年。数据源给出的更新时间是另一回事。两份快照能告诉你哪些记录有差异，精确修订日期和原因还需要向来源核查。</p>
+</div>
+<div class="section level2">
+<h2 id="offline-gho">离线读取 GHO 观测<a class="anchor" aria-label="anchor" href="#offline-gho"></a>
+</h2>
+<p>假设你要在出差期间准备免疫接种报告。先联网下载菲律宾、老挝和越南三国
+2022 至 2024
+年的麻疹疫苗第二剂接种覆盖率，并记下所用数据源。以下代码供你手动运行，构建
+R 包时不会执行。</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="va">countries</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span>, <span class="st">"VNM"</span><span class="op">)</span></span>
+<span><span class="va">online</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span></span>
+<span>  <span class="st">"MCV2"</span>, area <span class="op">=</span> <span class="va">countries</span>, year_from <span class="op">=</span> <span class="fl">2022</span>, year_to <span class="op">=</span> <span class="fl">2024</span>,</span>
+<span>  backend <span class="op">=</span> <span class="st">"xmart"</span>, cache <span class="op">=</span> <span class="st">"refresh"</span>, check_freshness <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">online</span><span class="op">)</span><span class="op">$</span><span class="va">result</span></span>
+<span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">online</span><span class="op">)</span><span class="op">$</span><span class="va">freshness</span></span></code></pre></div>
+<p>下载完成后，某个国家的某一年仍可能没有数据。出发前可以新开一个 R
+会话，按原条件离线读取，核对预期的九个国家和年份组合。缓存保存清洗前的观测，所以这次可以多保留维度和元数据。</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="va">countries</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span>, <span class="st">"VNM"</span><span class="op">)</span></span>
+<span><span class="va">saved</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span></span>
+<span>  <span class="st">"MCV2"</span>, area <span class="op">=</span> <span class="va">countries</span>, year_from <span class="op">=</span> <span class="fl">2022</span>, year_to <span class="op">=</span> <span class="fl">2024</span>,</span>
+<span>  backend <span class="op">=</span> <span class="st">"xmart"</span>, cache <span class="op">=</span> <span class="st">"only"</span>,</span>
+<span>  keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">record</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">saved</span><span class="op">)</span></span>
+<span><span class="va">record</span><span class="op">$</span><span class="va">delivery</span></span>
+<span><span class="va">record</span><span class="op">$</span><span class="va">refresh</span></span>
+<span><span class="va">record</span><span class="op">$</span><span class="va">sources</span></span>
+<span><span class="va">coverage</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_check_coverage.html">dsir_check_coverage</a></span><span class="op">(</span><span class="va">saved</span>, <span class="va">countries</span>, <span class="fl">2022</span><span class="op">:</span><span class="fl">2024</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">coverage</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"iso3"</span>, <span class="st">"year"</span>, <span class="st">"status"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">coverage</span><span class="op">)</span> <span class="op">!=</span> <span class="fl">9L</span> <span class="op">||</span> <span class="fu"><a href="https://rdrr.io/r/base/any.html" class="external-link">any</a></span><span class="op">(</span><span class="va">coverage</span><span class="op">$</span><span class="va">status</span> <span class="op">!=</span> <span class="st">"observed"</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="kw"><a href="https://rdrr.io/r/base/stop.html" class="external-link">stop</a></span><span class="op">(</span><span class="st">"Review coverage and retrieval diagnostics before reporting."</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th><code>cache</code></th>
+<th>适用场景</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>"off"</code></td>
+<td>默认联网查询，不将 GHO 观测写入磁盘。</td>
+</tr>
+<tr class="even">
+<td><code>"refresh"</code></td>
+<td>立即尝试更新本地数据。</td>
+</tr>
+<tr class="odd">
+<td><code>"prefer"</code></td>
+<td>在 <code>max_age</code>
+天内优先使用已有数据，超过期限后尝试更新。默认 7 天。</td>
+</tr>
+<tr class="even">
+<td><code>"only"</code></td>
+<td>完全离线。请指定 <code>backend = "xmart"</code> 或
+<code>"legacy"</code>。没有可用的缓存时会警告并返回失败状态。</td>
+</tr>
+</tbody>
+</table>
+<p>默认缓存位置为
+<code>file.path(tools::R_user_dir("DSIR", "cache"), "gho", "v1")</code>。可用
+<code>cache_dir</code>
+指定其他可信的本地目录。请与续传目录、报告快照和共享项目分开。
+默认目录中，每个数据源的缓存上限为 256
+MiB，包括各条记录的上一份副本。写入会超出上限时，DSIR
+仍返回本次下载结果并发出警告，已有记录保持不变。数据量较大时，可另选本地目录。</p>
+<p>请保持指标、数据源、地区、年份、人群分组和缓存目录一致。国家代码的顺序可以调整。缩小查询范围需另行下载。即使已有缓存，自动选择数据源仍可能需要联网。离线读取只能查看以前的核验记录，无法确定官方是否发布了新版本。如果在
+<code>cache = "only"</code> 下要求重新核验，会返回
+<code>unverified</code>，以前的记录可在 <code>freshness$previous</code>
+查看。</p>
+<div class="section level3">
+<h3 id="何时可以用旧数据">何时可以用旧数据<a class="anchor" aria-label="anchor" href="#%E4%BD%95%E6%97%B6%E5%8F%AF%E4%BB%A5%E7%94%A8%E6%97%A7%E6%95%B0%E6%8D%AE"></a>
+</h3>
+<p>默认情况下，更新失败会返回失败状态。若允许在临时故障后或离线时读取过期数据，请设置
+<code>on_failure = "cache"</code>。只能使用同一数据源、同一查询条件的缓存。<code>max_stale = 30</code>
+从<strong>原始下载时间</strong>起算。例如正常有效期 7 天，最长允许使用
+30 天，第 10 天请求超时可读旧数据，第 31
+天则不能。读取不会延长有效期。</p>
+<p>请分别查看 <code>delivery$mode</code> 和
+<code>refresh$status</code>。出现 <code>fallback</code>
+时，即使返回的数据完整，这次更新仍可能失败。正常返回的空结果会保持为空。记录总数矛盾或指标代码不符时，DSIR
+会拒绝该响应。缺失年份也不会从另一来源补入。</p>
+</div>
+<div class="section level3">
+<h3 id="重启后继续批量下载">重启后继续批量下载<a class="anchor" aria-label="anchor" href="#%E9%87%8D%E5%90%AF%E5%90%8E%E7%BB%A7%E7%BB%AD%E6%89%B9%E9%87%8F%E4%B8%8B%E8%BD%BD"></a>
+</h3>
+<p>每次新任务选一个空的本地目录。进度记录与普通缓存分开保存。请保存下面的脚本。首次运行保留
+<code>restart &lt;- FALSE</code>。若任务中断，在新会话里将它改为
+<code>TRUE</code> 后重新运行。</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="va">restart</span> <span class="op">&lt;-</span> <span class="cn">FALSE</span></span>
+<span><span class="va">job</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu">tools</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/tools/userdir.html" class="external-link">R_user_dir</a></span><span class="op">(</span><span class="st">"DSIR"</span>, <span class="st">"data"</span><span class="op">)</span>, <span class="st">"vaccination-report"</span><span class="op">)</span></span>
+<span><span class="va">batch</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_download.html">gho_download</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"MCV2"</span>, <span class="st">"WHS4_100"</span><span class="op">)</span>, area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span>, <span class="st">"VNM"</span><span class="op">)</span>,</span>
+<span>  year_from <span class="op">=</span> <span class="fl">2022</span>, year_to <span class="op">=</span> <span class="fl">2024</span>, backend <span class="op">=</span> <span class="st">"xmart"</span>,</span>
+<span>  checkpoint <span class="op">=</span> <span class="va">job</span>, resume <span class="op">=</span> <span class="va">restart</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">batch</span><span class="op">$</span><span class="va">status</span></span></code></pre></div>
+<p>保持指标清单、排列顺序、筛选条件和缓存策略一致。已完成的指标可以复用。中断的指标从第一页重新下载，以免混用不同版本。合并数据前请检查各指标的进度、更新结果和取数日期。如果批次对象仍在内存中，可用
+<code>gho_download(batch)</code>
+重试。这种重试不会更新磁盘进度。若中途保存失败，请先检查
+<code>batch$checkpoint$durable</code> 和
+<code>batch$checkpoint$saved_codes</code>，再从磁盘恢复任务。</p>
+<p>用 <code><a href="../reference/snapshot.html">snapshot()</a></code>
+更新已保存的批次时，请传入整个批次。若某项失败、任务未完成或使用了备用缓存，旧文件会保留，当前返回值可供排查。已确认的空结果可以替换旧数据。单看合并表
+<code>batch$data</code>
+无法判断哪些请求失败。正式报告采用的数据应按指标用
+<code><a href="../reference/data_snapshot.html">data_snapshot()</a></code> 另行保存。</p>
+</div>
+<div class="section level3">
+<h3 id="引用数据和软件">引用数据和软件<a class="anchor" aria-label="anchor" href="#%E5%BC%95%E7%94%A8%E6%95%B0%E6%8D%AE%E5%92%8C%E8%BD%AF%E4%BB%B6"></a>
+</h3>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/dsir_citation.html">dsir_citation</a></span><span class="op">(</span><span class="va">saved</span><span class="op">)</span></span>
+<span><span class="va">sources</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_citation.html">dsir_citation</a></span><span class="op">(</span><span class="va">batch</span>, format <span class="op">=</span> <span class="st">"table"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">sources</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/citation.html" class="external-link">citation</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span></code></pre></div>
+<p>离线引用保留原始下载时间。失败项会被跳过并发出警告。请核对
+<code>status</code> 和
+<code>missing_fields</code>，并区分原始查询范围和后来筛选的记录。用于核验的官方文件需要单独注明。引用
+DSIR 软件时另用 <code>citation("DSIR")</code>。</p>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="目录"><h2>该页面</h2>
     </nav></aside>

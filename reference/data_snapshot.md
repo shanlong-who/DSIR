@@ -120,7 +120,11 @@ display value and derived numeric value (`value_num`) are compared
 separately. The original SDG table in the snapshot keeps its nested
 columns intact. If a source returns an empty table without its
 observation schema, the query alone cannot establish keys and the
-snapshot is rejected.
+snapshot is rejected. The observation code must agree with the recorded
+query, including when a local scope is supplied. Comparison checks this
+agreement again on read. A cached extract retains any recorded delivery
+and freshness information. After a failed refresh, use a new file to
+archive a fallback extract.
 
 Four different times must remain separate:
 

@@ -39,7 +39,7 @@ the rest of the batch.">
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -58,6 +58,7 @@ the rest of the batch.">
     <li><a class="dropdown-item" href="../articles/DSIR.html">Getting started with DSIR</a></li>
     <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart and Global Health Estimates</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Visualizing indicators</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, resume and cite GHO data</a></li>
     <li><a class="dropdown-item" href="../articles/index.html">All tutorials</a></li>
   </ul>
 </li>
@@ -110,7 +111,15 @@ the rest of the batch.</p>
 <span>  dim3 <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  dimensions <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  backend <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  progress <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span></span>
+<span>  progress <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  cache <span class="op">=</span> <span class="st">"off"</span>,</span>
+<span>  cache_dir <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  max_age <span class="op">=</span> <span class="fl">7</span>,</span>
+<span>  on_failure <span class="op">=</span> <span class="st">"fail"</span>,</span>
+<span>  max_stale <span class="op">=</span> <span class="fl">30</span>,</span>
+<span>  check_freshness <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  checkpoint <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  resume <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -189,6 +198,56 @@ changing it. Use the same backend for discovery and retrieval.</p></dd>
 </dt>
 <dd><p>Show one progress message per request.</p></dd>
 
+
+<dt id="arg-cache">cache<a class="anchor" aria-label="anchor" href="#arg-cache"></a>
+</dt>
+<dd><p>Observation cache mode. <code>"off"</code> (default) bypasses disk.
+<code>"prefer"</code> uses a current exact match or downloads it. <code>"refresh"</code>
+always attempts a download. <code>"only"</code> requires an explicit or configured
+fixed backend and makes no network requests, including for labels.</p></dd>
+
+
+<dt id="arg-cache-dir">cache_dir<a class="anchor" aria-label="anchor" href="#arg-cache-dir"></a>
+</dt>
+<dd><p>Local directory for trusted DSIR records. Defaults to
+<code>file.path(tools::R_user_dir("DSIR", "cache"), "gho", "v1")</code>.</p></dd>
+
+
+<dt id="arg-max-age">max_age<a class="anchor" aria-label="anchor" href="#arg-max-age"></a>
+</dt>
+<dd><p>Maximum normal cache age in days since acquisition (default 7).</p></dd>
+
+
+<dt id="arg-on-failure">on_failure<a class="anchor" aria-label="anchor" href="#arg-on-failure"></a>
+</dt>
+<dd><p><code>"fail"</code> (default) keeps the documented failed result.
+<code>"cache"</code> permits same-provider recovery on transient failures and
+explicitly permits expired offline reads. Requires caching.</p></dd>
+
+
+<dt id="arg-max-stale">max_stale<a class="anchor" aria-label="anchor" href="#arg-max-stale"></a>
+</dt>
+<dd><p>Absolute maximum age in days for recovery (default 30).
+This includes <code>max_age</code>. Reading an entry does not extend its life.</p></dd>
+
+
+<dt id="arg-check-freshness">check_freshness<a class="anchor" aria-label="anchor" href="#arg-check-freshness"></a>
+</dt>
+<dd><p>Logical, default <code>FALSE</code>. Compare the selected
+observations against an official WHO release where supported.</p></dd>
+
+
+<dt id="arg-checkpoint">checkpoint<a class="anchor" aria-label="anchor" href="#arg-checkpoint"></a>
+</dt>
+<dd><p>Optional directory dedicated to this job. Use a new or
+empty local directory. Save one self-contained record per indicator.</p></dd>
+
+
+<dt id="arg-resume">resume<a class="anchor" aria-label="anchor" href="#arg-resume"></a>
+</dt>
+<dd><p>Reopen a checkpoint using the original ordered inventory,
+filters, backend and cache settings. Only use trusted local checkpoints.</p></dd>
+
 </dl>
 </div>
     <div class="section level2">
@@ -203,7 +262,26 @@ settings. Outcomes are <code>success</code>, <code>empty</code>, <code>status_on
 usable responses) or <code>failed</code> (including incomplete requests). Only
 complete results enter the combined table. Numeric zero and text such as
 Yes and No are valid. Review other provider-specific response codes.
-Retry using the previous batch alone, optionally changing progress.</p>
+Inspect <code>progress</code>, <code>delivery</code>, <code>refresh</code>, <code>freshness</code>, <code>retrieved_at</code>
+and <code>release</code> in the status table. <code>expired</code> flags data older than the
+age limit at delivery. A cached item can accompany a failed
+refresh. <code>retrieval_range</code> covers the first and last known UTC times.
+The optional <code>checkpoint</code> reports <code>durable</code> and <code>saved_codes</code>. After a
+write failure <code>saved_codes</code> gives the last confirmed manifest position.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a>
+</h2>
+    <p>Save the manifest before the first request. Each committed item includes
+its data and metadata, independent of the observation cache. On restart,
+verified items (including empty and status-only responses) are kept.
+Restart interrupted indicators from page one. Missing, damaged and failed
+items, including failed online refreshes, are retried. Compare acquisition
+times and releases before combining estimates across a long-running job.</p>
+<p>A directory error before starting stops the job. If saving fails during a
+batch, scheduling stops and completed results remain available in memory.
+Use the same call with <code>resume = TRUE</code> to continue from disk. Passing a
+previous batch alone retries in memory without updating the checkpoint.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a>
@@ -219,7 +297,13 @@ Retry using the previous batch alone, optionally changing progress.</p>
 <span><span class="va">batch</span><span class="op">$</span><span class="va">status</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">batch</span><span class="op">$</span><span class="va">items</span><span class="op">[[</span><span class="st">"MH_6"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="va">batch</span> <span class="op">&lt;-</span> <span class="fu">gho_download</span><span class="op">(</span><span class="va">batch</span><span class="op">)</span></span>
-<span><span class="co"># }</span></span></code></pre></div>
+<span><span class="co"># }</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span>
+<span><span class="va">job</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu">tools</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/tools/userdir.html" class="external-link">R_user_dir</a></span><span class="op">(</span><span class="st">"DSIR"</span>, <span class="st">"data"</span><span class="op">)</span>, <span class="st">"coverage-run"</span><span class="op">)</span></span>
+<span><span class="va">codes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"MCV2"</span>, <span class="st">"NCDMORT3070"</span><span class="op">)</span></span>
+<span><span class="fu">gho_download</span><span class="op">(</span><span class="va">codes</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, backend <span class="op">=</span> <span class="st">"xmart"</span>, checkpoint <span class="op">=</span> <span class="va">job</span><span class="op">)</span></span>
+<span><span class="fu">gho_download</span><span class="op">(</span><span class="va">codes</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, backend <span class="op">=</span> <span class="st">"xmart"</span>, checkpoint <span class="op">=</span> <span class="va">job</span>, resume <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="op">}</span> <span class="co"># }</span></span></code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

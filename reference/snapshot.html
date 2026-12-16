@@ -41,7 +41,7 @@ offline once the data have been fetched.">
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -60,6 +60,7 @@ offline once the data have been fetched.">
     <li><a class="dropdown-item" href="../articles/DSIR.html">Getting started with DSIR</a></li>
     <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart and Global Health Estimates</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Visualizing indicators</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, resume and cite GHO data</a></li>
     <li><a class="dropdown-item" href="../articles/index.html">All tutorials</a></li>
   </ul>
 </li>
@@ -152,15 +153,17 @@ the two was used.</p>
 <li><p>If <code>file</code> exists, <code>refresh = FALSE</code>, and the snapshot is younger
 than <code>max_age</code> days, the snapshot is read and returned. <code>expr</code> is
 <strong>not</strong> evaluated.</p></li>
-<li><p>Otherwise <code>expr</code> is evaluated. A usable result (anything other
-than <code>NULL</code>, a 0-row data frame, or an empty list) is written to
-<code>file</code> (directories are created as needed) and returned.</p></li>
-<li><p>An <em>empty</em> result — the signature of an unreachable API, since
-DSIR's network functions fail soft — is never written, so a
-failed refresh cannot destroy a good snapshot. If an older
-snapshot exists it is returned instead, with a warning; otherwise
-the empty result is returned as-is.</p></li>
+<li><p>Otherwise <code>expr</code> is evaluated. A usable result is saved and returned.
+A confirmed, complete empty DSIR response supersedes any earlier rows.</p></li>
+<li><p>For ordinary R objects, <code>NULL</code>, a zero-row data frame or an empty list
+triggers a warning. The previous snapshot is returned when available,
+otherwise the empty result is returned. No file is written.</p></li>
 </ol>
+<p>A failed, incomplete or fallback-dependent DSIR refresh returns the
+attempted result with a warning and leaves the file unchanged. Inspect
+<code><a href="dsir_metadata.html">dsir_metadata()</a></code> or the batch status before using it. Pass the entire
+<code><a href="gho_download.html">gho_download()</a></code> batch so that pending and failed items can be detected.
+The combined table alone has no record of omitted indicators.</p>
 <p><code>snapshot()</code> deliberately does <strong>not</strong> invent file names, manage a
 cache directory, or hash arguments: you choose the path, so a project
 can use a fixed name (<code>data/indicators.rds</code>) or a dated one, and the

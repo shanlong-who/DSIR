@@ -31,7 +31,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -50,6 +50,7 @@
     <li><a class="dropdown-item" href="../articles/DSIR.html">Getting started with DSIR</a></li>
     <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart and Global Health Estimates</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Visualizing indicators</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, resume and cite GHO data</a></li>
     <li><a class="dropdown-item" href="../articles/index.html">All tutorials</a></li>
   </ul>
 </li>
@@ -80,6 +81,18 @@
       <small>Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.0" id="dsir-100-2026-12-16">DSIR 1.0.0 (2026-12-16)<a class="anchor" aria-label="anchor" href="#dsir-100-2026-12-16"></a>
+</h2>
+<ul>
+<li>The <code>dsir_data</code> class, 15 core columns and core retrieval metadata are stable. Existing GHO calls remain online by default. Maps, timestamps, release checks and method-specific metadata remain experimental.</li>
+<li>GHO downloads now check observation identity, geography and pagination before returning results. Contradictory counts or keys trigger a warning. <code><a href="../reference/snapshot.html">snapshot()</a></code> preserves the previous file when a GHO batch refresh fails, is incomplete or uses a backup. Pass the whole batch to retain diagnostics.</li>
+<li>Use <code>cache = "prefer"</code> in <code><a href="../reference/gho_data.html">gho_data()</a></code> or <code><a href="../reference/gho_download.html">gho_download()</a></code> to reuse a local observation cache, <code>"refresh"</code> for an update or <code>"only"</code> with a fixed backend for offline use. Opt in to bounded recovery after temporary outages with <code>on_failure = "cache"</code>. Inspect delivery and refresh separately in <code><a href="../reference/dsir_metadata.html">dsir_metadata()</a></code>.</li>
+<li>Give <code><a href="../reference/gho_download.html">gho_download()</a></code> a local <code>checkpoint</code> directory. Repeat the same request with <code>resume = TRUE</code> after a restart to reuse completed indicators.</li>
+<li>Compare selected GHO estimates with official releases using <code>check_freshness = TRUE</code>. The check now includes WHO/UNICEF national immunization estimates for MCV2 and DTP3 alongside WHO TB incidence. DSIR retains the values from the selected provider.</li>
+<li>Use <code><a href="../reference/dsir_citation.html">dsir_citation()</a></code> offline to cite the original download or create a table of sources for a report. Use <code>citation("DSIR")</code> for the software.</li>
+</ul>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.22.0" id="dsir-0220-2026-12-12">DSIR 0.22.0 (2026-12-12)<a class="anchor" aria-label="anchor" href="#dsir-0220-2026-12-12"></a>
 </h2>

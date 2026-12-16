@@ -33,7 +33,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,7 @@
     <li><a class="dropdown-item" href="../articles/DSIR.html">Getting started with DSIR</a></li>
     <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart and Global Health Estimates</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Visualizing indicators</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, resume and cite GHO data</a></li>
     <li><a class="dropdown-item" href="../articles/index.html">All tutorials</a></li>
   </ul>
 </li>
@@ -93,7 +94,7 @@
     
 <p><strong>DSIR</strong></p>
 <!-- badges: start -->
-<p><a href="https://CRAN.R-project.org/package=DSIR" class="external-link"><img src="https://img.shields.io/cran/v/DSIR?color=087F83&amp;label=CRAN" alt="CRAN status"></a> <a href="https://lifecycle.r-lib.org/articles/stages.html#maturing" class="external-link"><img src="https://img.shields.io/badge/lifecycle-maturing-blue.svg" alt="Lifecycle: maturing"></a> <a href="https://cran.r-project.org/package=DSIR" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/grand-total/DSIR" alt="Total CRAN downloads"></a> <a href="https://github.com/shanlong-who/DSIR/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/shanlong-who/DSIR/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main" alt="R-CMD-check"></a> <!-- badges: end --></p>
+<p><a href="https://CRAN.R-project.org/package=DSIR" class="external-link"><img src="https://img.shields.io/cran/v/DSIR?color=087F83&amp;label=CRAN" alt="CRAN status"></a> <a href="https://lifecycle.r-lib.org/articles/stages.html#stable" class="external-link"><img src="https://img.shields.io/badge/lifecycle-stable-brightgreen.svg" alt="Lifecycle: stable"></a> <a href="https://cran.r-project.org/package=DSIR" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/grand-total/DSIR" alt="Total CRAN downloads"></a> <a href="https://github.com/shanlong-who/DSIR/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/shanlong-who/DSIR/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main" alt="R-CMD-check"></a> <!-- badges: end --></p>
 <p>Find WHO and UN indicators in R, check which countries and years have
 comparable data, and turn the results into charts and tables.</p>
 <p><strong>Start here</strong> · <a href="https://shanlong-who.github.io/DSIR/articles/function-guide.html">English</a>
@@ -109,14 +110,15 @@ respective values were 66%, 71% and 95%.</div>
 <div class="section level2">
 <h2 id="choose-one-installation">Choose one installation<a class="anchor" aria-label="anchor" href="#choose-one-installation"></a>
 </h2>
-<p>For the chart above and the advanced examples, use <a href="https://github.com/shanlong-who/DSIR/releases/tag/v0.22.0" class="external-link">v0.22.0</a>.
-To follow development, omit the tag.</p>
+<p>The examples use DSIR 1.0.0. Install the GitHub version for the
+latest features.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"shanlong-who/DSIR@v0.22.0"</span>, upgrade <span class="op">=</span> <span class="st">"never"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"shanlong-who/DSIR"</span>, upgrade <span class="op">=</span> <span class="st">"never"</span><span class="op">)</span></span></code></pre></div>
 <p>For the <a href="https://cran.r-project.org/package=DSIR" class="external-link">CRAN
-version</a>, use this command instead. The offline lookup below also
-works with CRAN 0.15.0.</p>
+version</a>, use the command below. Check
+<code>packageVersion("DSIR")</code> before running the 1.0.0
+examples.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span></code></pre></div>
 <div class="section level3">
@@ -135,9 +137,9 @@ before checking coverage.</p>
 <div class="section level3">
 <h3 id="reproduce-the-chart-with-who-data">Reproduce the chart with WHO data<a class="anchor" aria-label="anchor" href="#reproduce-the-chart-with-who-data"></a>
 </h3>
-<p>In v0.22.0, request second-dose measles vaccine coverage (MCV2) from
-the WHO Global Health Observatory (GHO). The example checks the
-requested country-years before it draws the trend.</p>
+<p>Request second-dose measles vaccine coverage (MCV2) from the WHO
+Global Health Observatory (GHO). The example checks the requested
+country-years before it draws the trend.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
 <span><span class="va">countries</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span>, <span class="st">"VNM"</span><span class="op">)</span></span>
@@ -224,6 +226,18 @@ the <a href="https://shanlong-who.github.io/DSIR/articles/data-snapshots.html">s
 guide</a>
 </td>
 </tr>
+<tr class="even">
+<td>Work offline or resume a batch</td>
+<td><a href="https://shanlong-who.github.io/DSIR/articles/data-snapshots.html#offline-gho">GHO
+cache and checkpoints</a></td>
+</tr>
+<tr class="odd">
+<td>Cite the data behind a report</td>
+<td>
+<code>dsir_citation(x)</code> or
+<code>dsir_citation(batch, format = "table")</code>
+</td>
+</tr>
 </tbody>
 </table>
 <p>A catalog match establishes that a series is listed. Check whether
@@ -250,11 +264,20 @@ interval is open-ended.</p>
 </details>
 </div>
 <div class="section level2">
-<h2 id="worked-examples-for-v0-22-0">Worked examples for v0.22.0<a class="anchor" aria-label="anchor" href="#worked-examples-for-v0-22-0"></a>
+<h2 id="worked-examples-for-1-0-0">Worked examples for 1.0.0<a class="anchor" aria-label="anchor" href="#worked-examples-for-1-0-0"></a>
 </h2>
-<p>Run the blocks within each example in order. The data objects and
-maps are experimental. Online examples depend on the source service and
-may take time.</p>
+<p>Run the blocks within each example in order. The
+<code>dsir_data</code> class, 15 core columns and core retrieval
+metadata are stable. Maps, provider timestamps, official release checks
+and method-specific metadata remain experimental. Online examples depend
+on the source service and may take time.</p>
+<p><strong>Upgrading from 0.15.0.</strong> Existing queries need no new
+arguments. Check retrieval status before using empty tables. Invalid
+indicator identities and conflicting page counts now cause the download
+to fail. For maps, <code>download = "allow"</code> can check for updated
+boundaries. Use <code>download = "never"</code> with a complete local
+map cache for offline work. Keep the GHO observation cache separate from
+the map cache.</p>
 <details><summary>
 Batch downloads, metadata and raw GHO cleaning
 </summary><p><strong>Batch download.</strong> Select an Excel workbook with an
@@ -714,10 +737,52 @@ technical report</a>, Table 1, page 6.</p>
 </details>
 </div>
 <div class="section level2">
+<h2 id="work-offline-and-cite-the-original-download">Work offline and cite the original download<a class="anchor" aria-label="anchor" href="#work-offline-and-cite-the-original-download"></a>
+</h2>
+<p>GHO disk caching is off by default. Pin the provider and save the
+exact query before going offline. A refresh checks the indicator,
+locations and response completeness. Use the coverage table to check for
+missing country-years separately.</p>
+<div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="va">countries</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span>, <span class="st">"VNM"</span><span class="op">)</span></span>
+<span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, area <span class="op">=</span> <span class="va">countries</span>, year_from <span class="op">=</span> <span class="fl">2022</span>, year_to <span class="op">=</span> <span class="fl">2024</span>,</span>
+<span>              backend <span class="op">=</span> <span class="st">"xmart"</span>, cache <span class="op">=</span> <span class="st">"refresh"</span>, check_freshness <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">$</span><span class="va">freshness</span></span>
+<span></span>
+<span><span class="co"># Later, repeat the same query without contacting WHO.</span></span>
+<span><span class="va">saved</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, area <span class="op">=</span> <span class="va">countries</span>, year_from <span class="op">=</span> <span class="fl">2022</span>, year_to <span class="op">=</span> <span class="fl">2024</span>,</span>
+<span>                  backend <span class="op">=</span> <span class="st">"xmart"</span>, cache <span class="op">=</span> <span class="st">"only"</span>,</span>
+<span>                  keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">saved</span><span class="op">)</span><span class="op">$</span><span class="va">delivery</span></span>
+<span><span class="fu"><a href="../reference/dsir_check_coverage.html">dsir_check_coverage</a></span><span class="op">(</span><span class="va">saved</span>, <span class="va">countries</span>, <span class="fl">2022</span><span class="op">:</span><span class="fl">2024</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/dsir_citation.html">dsir_citation</a></span><span class="op">(</span><span class="va">saved</span><span class="op">)</span></span></code></pre></div>
+<p>A cache hit retains the original retrieval date. Use
+<code>cache = "prefer"</code> to reuse a record for seven days before
+trying to refresh it. With <code>on_failure = "cache"</code>, a
+temporary outage can return a matching record up to
+<code>max_stale</code> days old (30 by default). Inspect
+<code>dsir_metadata(x)$refresh</code> before using it in a report. A
+valid empty response stays empty. A provider error never authorizes a
+switch to a different source.</p>
+<p>For longer jobs, choose a new local directory and keep it until you
+finish the report. After an interruption, repeat the call with the same
+settings and <code>resume = TRUE</code>.</p>
+<div class="sourceCode" id="cb43"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="va">job</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu">tools</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/tools/userdir.html" class="external-link">R_user_dir</a></span><span class="op">(</span><span class="st">"DSIR"</span>, <span class="st">"data"</span><span class="op">)</span>, <span class="st">"vaccination-2024"</span><span class="op">)</span></span>
+<span><span class="va">batch</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_download.html">gho_download</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"MCV2"</span>, <span class="st">"WHS4_100"</span><span class="op">)</span>, area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span>, <span class="st">"VNM"</span><span class="op">)</span>,</span>
+<span>                      year_from <span class="op">=</span> <span class="fl">2022</span>, year_to <span class="op">=</span> <span class="fl">2024</span>, backend <span class="op">=</span> <span class="st">"xmart"</span>,</span>
+<span>                      checkpoint <span class="op">=</span> <span class="va">job</span><span class="op">)</span></span>
+<span><span class="va">batch</span><span class="op">$</span><span class="va">status</span></span>
+<span><span class="fu"><a href="../reference/dsir_citation.html">dsir_citation</a></span><span class="op">(</span><span class="va">batch</span>, format <span class="op">=</span> <span class="st">"table"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
 <h2 id="citation-and-support">Citation and support<a class="anchor" aria-label="anchor" href="#citation-and-support"></a>
 </h2>
-<p>Use <code>citation("DSIR")</code> for the package. Cite the original
-data provider, retrieval date, filters and units separately. <a href="https://github.com/shanlong-who/DSIR/issues" class="external-link">Report an issue</a>
+<p>Use <code>citation("DSIR")</code> for the package and
+<code>dsir_citation(x)</code> for the data. Review the source, units,
+filters and any missing citation fields. <a href="https://github.com/shanlong-who/DSIR/issues" class="external-link">Report an issue</a>
 with a reproducible example and <code><a href="https://rdrr.io/r/utils/sessionInfo.html" class="external-link">sessionInfo()</a></code>.</p>
 <p><a href="https://github.com/shanlong-who/DSIR/blob/9b585c90f495ff33f8a92b66cce1706dfee8790d/README.md" class="external-link">Earlier
 detailed examples</a> · <a href="https://github.com/shanlong-who/DSIR/blob/main/.github/maintenance/repository-hygiene.md" class="external-link">Repository

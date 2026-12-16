@@ -37,7 +37,7 @@ region and year range.">
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -56,6 +56,7 @@ region and year range.">
     <li><a class="dropdown-item" href="../articles/DSIR.html">Getting started with DSIR</a></li>
     <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart and Global Health Estimates</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Visualizing indicators</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, resume and cite GHO data</a></li>
     <li><a class="dropdown-item" href="../articles/index.html">All tutorials</a></li>
   </ul>
 </li>
@@ -110,7 +111,12 @@ region and year range.</p>
 <span>  clean <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  keep_dimensions <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  keep_metadata <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  check_freshness <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  check_freshness <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  cache <span class="op">=</span> <span class="st">"off"</span>,</span>
+<span>  cache_dir <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  max_age <span class="op">=</span> <span class="fl">7</span>,</span>
+<span>  on_failure <span class="op">=</span> <span class="st">"fail"</span>,</span>
+<span>  max_stale <span class="op">=</span> <span class="fl">30</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -224,6 +230,38 @@ network requests beyond the usual indicator-name lookup.</p></dd>
 <dd><p>Logical, default <code>FALSE</code>. Compare the selected
 observations against an official WHO release where supported.</p></dd>
 
+
+<dt id="arg-cache">cache<a class="anchor" aria-label="anchor" href="#arg-cache"></a>
+</dt>
+<dd><p>Observation cache mode. <code>"off"</code> (default) bypasses disk.
+<code>"prefer"</code> uses a current exact match or downloads it. <code>"refresh"</code>
+always attempts a download. <code>"only"</code> requires an explicit or configured
+fixed backend and makes no network requests, including for labels.</p></dd>
+
+
+<dt id="arg-cache-dir">cache_dir<a class="anchor" aria-label="anchor" href="#arg-cache-dir"></a>
+</dt>
+<dd><p>Local directory for trusted DSIR records. Defaults to
+<code>file.path(tools::R_user_dir("DSIR", "cache"), "gho", "v1")</code>.</p></dd>
+
+
+<dt id="arg-max-age">max_age<a class="anchor" aria-label="anchor" href="#arg-max-age"></a>
+</dt>
+<dd><p>Maximum normal cache age in days since acquisition (default 7).</p></dd>
+
+
+<dt id="arg-on-failure">on_failure<a class="anchor" aria-label="anchor" href="#arg-on-failure"></a>
+</dt>
+<dd><p><code>"fail"</code> (default) keeps the documented failed result.
+<code>"cache"</code> permits same-provider recovery on transient failures and
+explicitly permits expired offline reads. Requires caching.</p></dd>
+
+
+<dt id="arg-max-stale">max_stale<a class="anchor" aria-label="anchor" href="#arg-max-stale"></a>
+</dt>
+<dd><p>Absolute maximum age in days for recovery (default 30).
+This includes <code>max_age</code>. Reading an entry does not extend its life.</p></dd>
+
 </dl>
 </div>
     <div class="section level2">
@@ -275,15 +313,31 @@ Reference lookups are cached only in memory; no credentials
 or startup requests are required.</p>
     </div>
     <div class="section level2">
+    <h2 id="observation-cache">Observation cache<a class="anchor" aria-label="anchor" href="#observation-cache"></a>
+</h2>
+
+
+<p>Cache identities include origin, actual backend, code, geography, period
+and dimensions. Raw DSIR observations are validated before local storage.
+Cleaning options do not change the identity. With <code>"auto"</code>, online
+selection still precedes lookup. Pin a provider for reliable offline access.
+A valid empty response replaces earlier observations. Invalid selections,
+identity or schema failures never trigger automatic recovery. Inspect
+<code>dsir_metadata(x)$delivery</code> and <code>dsir_metadata(x)$refresh</code> before use.
+Only read trusted local files. Use <code><a href="data_snapshot.html">data_snapshot()</a></code> for a permanent copy.</p>
+    </div>
+    <div class="section level2">
     <h2 id="checking-freshness">Checking freshness<a class="anchor" aria-label="anchor" href="#checking-freshness"></a>
 </h2>
 
 
-<p>The optional check supports annual, unstratified country observations of
+<p>The experimental check supports annual, unstratified country observations of
+MCV2 (<code>"MCV2"</code>) and DTP3 (<code>"WHS4_100"</code>) against WHO/UNICEF estimates
+of national immunization coverage (WUENIC) from UNICEF SDMX, and
 TB incidence per 100,000 population (<code>"MDG_0000000020"</code>). Specify
 <code>spatial_type = "country"</code> or supply ISO3 area codes. DSIR finds the country
 estimates CSV linked from the <a href="https://www.who.int/teams/global-tuberculosis-programme/data" class="external-link">WHO tuberculosis data page</a>
-and compares country and year coverage, estimates and both bounds for the
+and compares country and year coverage, estimates and both TB bounds for the
 requested scope, including all selected historical years. If a year bound
 is omitted, the check uses the available years on that side. An explicit
 year range must be covered by the reference for each selected country.
@@ -294,7 +348,10 @@ timestamps. A mismatch or an unverifiable check warns and returns the
 original GHO result. Inspect <code>dsir_metadata(x)$freshness</code> for the status
 (<code>"verified"</code>, <code>"mismatch"</code>, or <code>"unverified"</code>), the reference and any
 missing, extra, or changed country-year rows. Unsupported indicators or
-filters and an unavailable official reference are reported as unverified.</p>
+filters and an unavailable official reference are reported as unverified.
+Offline reads preserve a previous check separately without claiming a
+current match. A cache hit may contact the official reference when
+<code>check_freshness = TRUE</code> unless <code>cache = "only"</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="retrieval-metadata">Retrieval metadata<a class="anchor" aria-label="anchor" href="#retrieval-metadata"></a>

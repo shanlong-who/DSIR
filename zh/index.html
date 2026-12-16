@@ -33,7 +33,7 @@
 
     <a class="navbar-brand me-2" href="index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -52,6 +52,7 @@
     <li><a class="dropdown-item" href="articles/DSIR.html">DSIR 入门</a></li>
     <li><a class="dropdown-item" href="articles/ghe-xmart.html">WHO xMart 与全球卫生估计</a></li>
     <li><a class="dropdown-item" href="articles/visualizing-indicators.html">卫生指标可视化</a></li>
+    <li><a class="dropdown-item" href="articles/data-snapshots.html">缓存、续传及引用 GHO 数据</a></li>
     <li><a class="dropdown-item" href="articles/index.html">全部教程</a></li>
   </ul>
 </li>
@@ -98,7 +99,7 @@ DSIR
 DSIR 是一个开源 R 包，帮助你获取全球卫生数据、规范数据处理流程，并复用分析和可视化工具。
 </p>
 <div class="dsi-status-badges" role="group" aria-label="R 包状态">
-<p><a href="https://CRAN.R-project.org/package=DSIR" class="external-link"><img src="https://www.r-pkg.org/badges/version/DSIR" alt="CRAN 版本" height="20"></a> <a href="https://cran.r-project.org/package=DSIR" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/grand-total/DSIR" alt="CRAN 累计下载量" height="20"></a> <a href="https://github.com/shanlong-who/DSIR/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/shanlong-who/DSIR/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main" alt="R CMD check 检查状态" height="20"></a> <a href="https://lifecycle.r-lib.org/articles/stages.html#maturing" class="external-link"><img src="https://img.shields.io/badge/lifecycle-maturing-blue.svg" alt="生命周期：逐步成熟" height="20"></a></p>
+<p><a href="https://CRAN.R-project.org/package=DSIR" class="external-link"><img src="https://www.r-pkg.org/badges/version/DSIR" alt="CRAN 版本" height="20"></a> <a href="https://cran.r-project.org/package=DSIR" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/grand-total/DSIR" alt="CRAN 累计下载量" height="20"></a> <a href="https://github.com/shanlong-who/DSIR/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/shanlong-who/DSIR/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main" alt="R CMD check 检查状态" height="20"></a> <a href="https://lifecycle.r-lib.org/articles/stages.html#stable" class="external-link"><img src="https://img.shields.io/badge/lifecycle-stable-brightgreen.svg" alt="生命周期：稳定" height="20"></a></p>
 </div>
 <div class="dsi-actions">
 <p><a class="dsi-button dsi-button-primary" href="#core-capabilities">了解主要功能</a> <a class="dsi-button dsi-button-secondary" href="#getting-started">开始使用</a></p>
@@ -292,15 +293,15 @@ DSIR 将常用的全球卫生数据源与分析工具整合到一套连贯的 R 
 版本更新
 </p>
 <h2 id="development-roadmap">
-DSIR 0.22.0 新功能
+DSIR 1.0.0 新功能
 </h2>
 <p>
-一次核查整个 WHO 区域的边界和中心坐标。
+将 GHO 数据保存在本地，离线分析，批量下载中断后可继续。
 </p>
 <p class="dsi-small">
-检查跨日期变更线的中心点偏移。自备边界的修复由你选择，默认关闭。
+对照支持的官方版本核查数据。即使从缓存读取，也能引用原始来源。
 </p>
-<a href="articles/visualizing-indicators.html">检查整个区域 <span aria-hidden="true">→</span></a>
+<a href="articles/data-snapshots.html#offline-gho">试用离线流程 <span aria-hidden="true">→</span></a>
 </section><section class="dsi-developer" aria-labelledby="developer"><p class="dsi-eyebrow">
 项目维护者
 </p>
@@ -327,7 +328,7 @@ DSIR 是由个人维护的开源项目，并非 WHO 官方软件产品，也未�
 选择一个版本即可。本页示例请用 GitHub 版。
 </p>
 <div class="dsi-install" aria-label="R 安装命令">
-<p><strong>GitHub · 0.22.0</strong></p>
+<p><strong>GitHub · 1.0.0</strong></p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"shanlong-who/DSIR"</span>, upgrade <span class="op">=</span> <span class="st">"never"</span><span class="op">)</span></span>

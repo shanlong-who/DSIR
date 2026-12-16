@@ -21,7 +21,15 @@ gho_download(
   dim3 = NULL,
   dimensions = NULL,
   backend = NULL,
-  progress = interactive()
+  progress = interactive(),
+  cache = "off",
+  cache_dir = NULL,
+  max_age = 7,
+  on_failure = "fail",
+  max_stale = 30,
+  check_freshness = FALSE,
+  checkpoint = NULL,
+  resume = FALSE
 )
 ```
 
@@ -86,6 +94,48 @@ gho_download(
 
   Show one progress message per request.
 
+- cache:
+
+  Observation cache mode. `"off"` (default) bypasses disk. `"prefer"`
+  uses a current exact match or downloads it. `"refresh"` always
+  attempts a download. `"only"` requires an explicit or configured fixed
+  backend and makes no network requests, including for labels.
+
+- cache_dir:
+
+  Local directory for trusted DSIR records. Defaults to
+  `file.path(tools::R_user_dir("DSIR", "cache"), "gho", "v1")`.
+
+- max_age:
+
+  Maximum normal cache age in days since acquisition (default 7).
+
+- on_failure:
+
+  `"fail"` (default) keeps the documented failed result. `"cache"`
+  permits same-provider recovery on transient failures and explicitly
+  permits expired offline reads. Requires caching.
+
+- max_stale:
+
+  Absolute maximum age in days for recovery (default 30). This includes
+  `max_age`. Reading an entry does not extend its life.
+
+- check_freshness:
+
+  Logical, default `FALSE`. Compare the selected observations against an
+  official WHO release where supported.
+
+- checkpoint:
+
+  Optional directory dedicated to this job. Use a new or empty local
+  directory. Save one self-contained record per indicator.
+
+- resume:
+
+  Reopen a checkpoint using the original ordered inventory, filters,
+  backend and cache settings. Only use trusted local checkpoints.
+
 ## Value
 
 A `gho_batch` list. `data` is a combined table, `status` has one row per
@@ -98,8 +148,29 @@ records the settings. Outcomes are `success`, `empty`, `status_only`
 (rows without usable responses) or `failed` (including incomplete
 requests). Only complete results enter the combined table. Numeric zero
 and text such as Yes and No are valid. Review other provider-specific
-response codes. Retry using the previous batch alone, optionally
-changing progress.
+response codes. Inspect `progress`, `delivery`, `refresh`, `freshness`,
+`retrieved_at` and `release` in the status table. `expired` flags data
+older than the age limit at delivery. A cached item can accompany a
+failed refresh. `retrieval_range` covers the first and last known UTC
+times. The optional `checkpoint` reports `durable` and `saved_codes`.
+After a write failure `saved_codes` gives the last confirmed manifest
+position.
+
+## Details
+
+Save the manifest before the first request. Each committed item includes
+its data and metadata, independent of the observation cache. On restart,
+verified items (including empty and status-only responses) are kept.
+Restart interrupted indicators from page one. Missing, damaged and
+failed items, including failed online refreshes, are retried. Compare
+acquisition times and releases before combining estimates across a
+long-running job.
+
+A directory error before starting stops the job. If saving fails during
+a batch, scheduling stops and completed results remain available in
+memory. Use the same call with `resume = TRUE` to continue from disk.
+Passing a previous batch alone retries in memory without updating the
+checkpoint.
 
 ## See also
 
@@ -115,4 +186,10 @@ batch$status
 summary(batch$items[["MH_6"]])
 batch <- gho_download(batch)
 # }
+if (FALSE) { # \dontrun{
+job <- file.path(tools::R_user_dir("DSIR", "data"), "coverage-run")
+codes <- c("MCV2", "NCDMORT3070")
+gho_download(codes, area = "PHL", backend = "xmart", checkpoint = job)
+gho_download(codes, area = "PHL", backend = "xmart", checkpoint = job, resume = TRUE)
+} # }
 ```

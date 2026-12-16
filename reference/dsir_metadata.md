@@ -88,6 +88,15 @@ dimensions. Cleaning time never substitutes for retrieval time. These
 records describe the cleaning input; current coverage and subsequent
 field status remain separate.
 
+## GHO observation cache
+
+For an opted-in query, `delivery` describes the mode, age in days, disk
+size, persistence and cache key. `refresh` records any live attempt,
+independently of the original acquisition in `sources`. A successful
+cached result can accompany a failed refresh. `freshness` describes an
+optional comparison with a specific release. An offline replay never
+establishes a new official verification.
+
 ## Map metadata
 
 [`dsir_map()`](https://shanlong-who.github.io/DSIR/reference/dsir_map.md)

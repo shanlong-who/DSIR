@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>下载 GHO 观测 — gho_data • DSIR</title>
+<title>下载或离线读取 GHO 观测 — gho_data • DSIR</title>
 <!-- favicons --><link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -14,9 +14,9 @@
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<meta property="og:title" content="下载 GHO 观测 — gho_data">
-<meta name="description" content="下载指标数据。主要填指标代码、area 和年份范围。需要原始字段时设 clean = FALSE。下载结核病发病率时，可用 check_freshness = TRUE 与 WHO 官方发布核对。见结核病例子。">
-<meta property="og:description" content="下载指标数据。主要填指标代码、area 和年份范围。需要原始字段时设 clean = FALSE。下载结核病发病率时，可用 check_freshness = TRUE 与 WHO 官方发布核对。见结核病例子。">
+<meta property="og:title" content="下载或离线读取 GHO 观测 — gho_data">
+<meta name="description" content="填入指标代码、area 和年份。用 clean = FALSE 保留原始字段。固定来源后用 cache = &quot;prefer&quot; 保存和复用数据，&quot;only&quot; 离线读取。用 check_freshness = TRUE 将结核病发病率、MCV2 或 DTP3 与官方发布核对。">
+<meta property="og:description" content="填入指标代码、area 和年份。用 clean = FALSE 保留原始字段。固定来源后用 cache = &quot;prefer&quot; 保存和复用数据，&quot;only&quot; 离线读取。用 check_freshness = TRUE 将结核病发病率、MCV2 或 DTP3 与官方发布核对。">
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/zh/logo.png">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/zh/reference/gho_data.html">
@@ -33,7 +33,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -52,6 +52,7 @@
     <li><a class="dropdown-item" href="../articles/DSIR.html">DSIR 入门</a></li>
     <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart 与全球卫生估计</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">卫生指标可视化</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">缓存、续传及引用 GHO 数据</a></li>
     <li><a class="dropdown-item" href="../articles/index.html">全部教程</a></li>
   </ul>
 </li>
@@ -78,13 +79,13 @@
 </nav><div class="container template-reference-topic">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>下载 GHO 观测</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>下载或离线读取 GHO 观测</h1>
 
       <div class="d-none name"><code>gho_data.Rd</code></div>
     </div>
 
     <div class="ref-description section level2">
-    <p>下载指标数据。主要填指标代码、<code>area</code> 和年份范围。需要原始字段时设 <code>clean = FALSE</code>。下载结核病发病率时，可用 <code>check_freshness = TRUE</code> 与 WHO 官方发布核对。见结核病例子。</p>
+    <p>填入指标代码、<code>area</code> 和年份。用 <code>clean = FALSE</code> 保留原始字段。固定来源后用 <code>cache = "prefer"</code> 保存和复用数据，<code>"only"</code> 离线读取。用 <code>check_freshness = TRUE</code> 将结核病发病率、MCV2 或 DTP3 与官方发布核对。</p>
     </div>
 
     <div class="section level2">
@@ -104,7 +105,12 @@
 <span>  clean <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  keep_dimensions <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  keep_metadata <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  check_freshness <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  check_freshness <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  cache <span class="op">=</span> <span class="st">"off"</span>,</span>
+<span>  cache_dir <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  max_age <span class="op">=</span> <span class="fl">7</span>,</span>
+<span>  on_failure <span class="op">=</span> <span class="st">"fail"</span>,</span>
+<span>  max_stale <span class="op">=</span> <span class="fl">30</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -160,14 +166,34 @@
 
 <dt id="arg-check-freshness">check_freshness<a class="anchor" aria-label="anchor" href="#arg-check-freshness"></a>
 </dt>
-<dd><p>是否核对受支持指标的官方发布。</p></dd>
+<dd><p>是否将支持的年度国家估计值与官方发布核对。离线时不会发起新的核验。</p></dd>
+
+<dt id="arg-cache">cache<a class="anchor" aria-label="anchor" href="#arg-cache"></a>
+</dt>
+<dd><p>GHO 观测磁盘缓存默认 off。prefer 优先使用有效缓存，refresh 要求更新，only 固定来源后全程离线。</p></dd>
+
+<dt id="arg-cache-dir">cache_dir<a class="anchor" aria-label="anchor" href="#arg-cache-dir"></a>
+</dt>
+<dd><p>GHO 缓存目录。默认使用 DSIR 的用户缓存目录。</p></dd>
+
+<dt id="arg-max-age">max_age<a class="anchor" aria-label="anchor" href="#arg-max-age"></a>
+</dt>
+<dd><p>正常复用的天数上限，默认从原始下载起算 7 天。</p></dd>
+
+<dt id="arg-on-failure">on_failure<a class="anchor" aria-label="anchor" href="#arg-on-failure"></a>
+</dt>
+<dd><p>默认 fail。选 cache 可在临时故障或明确离线读取过期记录时，使用同一来源、相同查询且未超过 max_stale 的缓存。</p></dd>
+
+<dt id="arg-max-stale">max_stale<a class="anchor" aria-label="anchor" href="#arg-max-stale"></a>
+</dt>
+<dd><p>允许回退的最长天数，默认从原始下载起算 30 天。</p></dd>
 
 </dl>
 </div>
     <div class="section level2">
     <h2 id="--1">值<a class="anchor" aria-label="anchor" href="#--1"></a>
 </h2>
-    <p>默认返回清洗表。自动选择优先 xMart。同码在不同数据源的含义可能不同，用 dsir_metadata() 查看实际来源。</p>
+    <p>默认返回清洗表，自动选择优先 xMart。只有明确允许时才在临时故障后使用同一来源的缓存。查看 dsir_metadata() 中的 delivery 和 refresh。完整的空响应不会恢复以前的非空记录。</p>
     </div>
     <div class="section level2">
     <h2 id="--2">相关话题<a class="anchor" aria-label="anchor" href="#--2"></a>

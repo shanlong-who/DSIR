@@ -1,6 +1,6 @@
 # Package index
 
-## Experimental data objects and discovery catalogs
+## Data objects and discovery catalogs
 
 Cleaned observations, dimension summaries, automatic plots with optional
 value labels and offline discovery catalogs.
@@ -8,7 +8,7 @@ value labels and offline discovery catalogs.
 - [`as_dsir_data()`](https://shanlong-who.github.io/DSIR/reference/as_dsir_data.md)
   [`print(`*`<dsir_data>`*`)`](https://shanlong-who.github.io/DSIR/reference/as_dsir_data.md)
   [`summary(`*`<dsir_data>`*`)`](https://shanlong-who.github.io/DSIR/reference/as_dsir_data.md)
-  : Explicitly Create an Experimental DSIR Data Object
+  : Explicitly Create a DSIR Data Object
 - [`dsir_metadata()`](https://shanlong-who.github.io/DSIR/reference/dsir_metadata.md)
   : Inspect DSIR Data, Catalog and Retrieval Metadata
 - [`dsir_profile()`](https://shanlong-who.github.io/DSIR/reference/dsir_profile.md)
@@ -159,7 +159,7 @@ ggplot2 and flextable styling helpers for WHO-style outputs.
 
 ## Utilities
 
-Small mathematical and data helpers.
+Calculate changes, preserve extracts and cite the data used in a report.
 
 - [`geomean()`](https://shanlong-who.github.io/DSIR/reference/geomean.md)
   : Geometric Mean
@@ -171,3 +171,5 @@ Small mathematical and data helpers.
   : Save Global Health Observations as an Auditable Data Snapshot
 - [`compare_snapshots()`](https://shanlong-who.github.io/DSIR/reference/compare_snapshots.md)
   : Compare Two Local Global Health Data Snapshots
+- [`dsir_citation()`](https://shanlong-who.github.io/DSIR/reference/dsir_citation.md)
+  : Cite the Data Behind a DSIR Analysis

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>批量下载并重试 — gho_download • DSIR</title>
+<title>批量下载、重试和续传 — gho_download • DSIR</title>
 <!-- favicons --><link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -14,9 +14,9 @@
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<meta property="og:title" content="批量下载并重试 — gho_download">
-<meta name="description" content="传入代码或含 indicator_code 的表。先看 batch$status，再用 batch$data。用 gho_download(batch) 重试失败项。">
-<meta property="og:description" content="传入代码或含 indicator_code 的表。先看 batch$status，再用 batch$data。用 gho_download(batch) 重试失败项。">
+<meta property="og:title" content="批量下载、重试和续传 — gho_download">
+<meta name="description" content="传入代码或含 indicator_code 的表。先看 batch$status，再用 batch$data。用 gho_download(batch) 重试失败项。需跨会话续传时，下载前设好 checkpoint 目录，重启后按原条件加 resume = TRUE 继续。">
+<meta property="og:description" content="传入代码或含 indicator_code 的表。先看 batch$status，再用 batch$data。用 gho_download(batch) 重试失败项。需跨会话续传时，下载前设好 checkpoint 目录，重启后按原条件加 resume = TRUE 继续。">
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/zh/logo.png">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/zh/reference/gho_download.html">
@@ -33,7 +33,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -52,6 +52,7 @@
     <li><a class="dropdown-item" href="../articles/DSIR.html">DSIR 入门</a></li>
     <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart 与全球卫生估计</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">卫生指标可视化</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">缓存、续传及引用 GHO 数据</a></li>
     <li><a class="dropdown-item" href="../articles/index.html">全部教程</a></li>
   </ul>
 </li>
@@ -78,13 +79,13 @@
 </nav><div class="container template-reference-topic">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>批量下载并重试</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>批量下载、重试和续传</h1>
 
       <div class="d-none name"><code>gho_download.Rd</code></div>
     </div>
 
     <div class="ref-description section level2">
-    <p>传入代码或含 <code>indicator_code</code> 的表。先看 <code>batch$status</code>，再用 <code>batch$data</code>。用 <code>gho_download(batch)</code> 重试失败项。</p>
+    <p>传入代码或含 <code>indicator_code</code> 的表。先看 <code>batch$status</code>，再用 <code>batch$data</code>。用 <code>gho_download(batch)</code> 重试失败项。需跨会话续传时，下载前设好 <code>checkpoint</code> 目录，重启后按原条件加 <code>resume = TRUE</code> 继续。</p>
     </div>
 
     <div class="section level2">
@@ -101,7 +102,15 @@
 <span>  dim3 <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  dimensions <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  backend <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  progress <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span></span>
+<span>  progress <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  cache <span class="op">=</span> <span class="st">"off"</span>,</span>
+<span>  cache_dir <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  max_age <span class="op">=</span> <span class="fl">7</span>,</span>
+<span>  on_failure <span class="op">=</span> <span class="st">"fail"</span>,</span>
+<span>  max_stale <span class="op">=</span> <span class="fl">30</span>,</span>
+<span>  check_freshness <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  checkpoint <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  resume <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -147,12 +156,44 @@
 </dt>
 <dd><p>是否逐项显示进度。</p></dd>
 
+<dt id="arg-cache">cache<a class="anchor" aria-label="anchor" href="#arg-cache"></a>
+</dt>
+<dd><p>GHO 观测磁盘缓存默认 off。prefer 优先使用有效缓存，refresh 要求更新，only 固定来源后全程离线。</p></dd>
+
+<dt id="arg-cache-dir">cache_dir<a class="anchor" aria-label="anchor" href="#arg-cache-dir"></a>
+</dt>
+<dd><p>各指标共用的 GHO 缓存目录，与续传目录分开。</p></dd>
+
+<dt id="arg-max-age">max_age<a class="anchor" aria-label="anchor" href="#arg-max-age"></a>
+</dt>
+<dd><p>每个指标从原始下载起算的缓存有效天数，默认 7 天。</p></dd>
+
+<dt id="arg-on-failure">on_failure<a class="anchor" aria-label="anchor" href="#arg-on-failure"></a>
+</dt>
+<dd><p>默认 fail。选 cache 可在临时故障或明确离线读取过期记录时，使用同一来源、相同查询且未超过 max_stale 的缓存。</p></dd>
+
+<dt id="arg-max-stale">max_stale<a class="anchor" aria-label="anchor" href="#arg-max-stale"></a>
+</dt>
+<dd><p>允许回退的最长天数，默认从原始下载起算 30 天。</p></dd>
+
+<dt id="arg-check-freshness">check_freshness<a class="anchor" aria-label="anchor" href="#arg-check-freshness"></a>
+</dt>
+<dd><p>是否将支持的年度国家估计值与官方发布核对。离线时不会发起新的核验。</p></dd>
+
+<dt id="arg-checkpoint">checkpoint<a class="anchor" aria-label="anchor" href="#arg-checkpoint"></a>
+</dt>
+<dd><p>用于保存单次任务进度的本地目录。默认不保存。</p></dd>
+
+<dt id="arg-resume">resume<a class="anchor" aria-label="anchor" href="#arg-resume"></a>
+</dt>
+<dd><p>设为 TRUE 时按原清单和条件恢复任务。中断的指标从第一页重新下载。</p></dd>
+
 </dl>
 </div>
     <div class="section level2">
     <h2 id="--1">值<a class="anchor" aria-label="anchor" href="#--1"></a>
 </h2>
-    <p>gho_batch 列表包含 status、data、items、metadata 和 selection。data 只含完整请求。success、empty、status_only 和 failed 分别表示有有效值、无行、无有效回答和失败。零、Yes 和 No 都有效。</p>
+    <p>gho_batch 列表包含 status、data、items、metadata 和 selection。data 只含完整请求。success、empty、status_only 和 failed 分别表示有有效值、无行、无有效回答和失败。零、Yes 和 No 都有效。检查各项的 progress、delivery、refresh 和 freshness。</p>
     </div>
     <div class="section level2">
     <h2 id="--2">相关话题<a class="anchor" aria-label="anchor" href="#--2"></a>
@@ -168,7 +209,13 @@
 <span><span class="va">batch</span><span class="op">$</span><span class="va">status</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">batch</span><span class="op">$</span><span class="va">items</span><span class="op">[[</span><span class="st">"MH_6"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="va">batch</span> <span class="op">&lt;-</span> <span class="fu">gho_download</span><span class="op">(</span><span class="va">batch</span><span class="op">)</span></span>
-<span><span class="co"># }</span></span></code></pre></div>
+<span><span class="co"># }</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span>
+<span><span class="va">job</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu">tools</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/tools/userdir.html" class="external-link">R_user_dir</a></span><span class="op">(</span><span class="st">"DSIR"</span>, <span class="st">"data"</span><span class="op">)</span>, <span class="st">"coverage-run"</span><span class="op">)</span></span>
+<span><span class="va">codes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"MCV2"</span>, <span class="st">"NCDMORT3070"</span><span class="op">)</span></span>
+<span><span class="fu">gho_download</span><span class="op">(</span><span class="va">codes</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, backend <span class="op">=</span> <span class="st">"xmart"</span>, checkpoint <span class="op">=</span> <span class="va">job</span><span class="op">)</span></span>
+<span><span class="fu">gho_download</span><span class="op">(</span><span class="va">codes</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, backend <span class="op">=</span> <span class="st">"xmart"</span>, checkpoint <span class="op">=</span> <span class="va">job</span>, resume <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="op">}</span> <span class="co"># }</span></span></code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="目录"><h2>该页面</h2>
     </nav></aside>

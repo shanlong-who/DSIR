@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Télécharger par lot et relancer les échecs — gho_download • DSIR</title>
+<title>Télécharger et reprendre un lot — gho_download • DSIR</title>
 <!-- favicons --><link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -14,9 +14,9 @@
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<meta property="og:title" content="Télécharger par lot et relancer les échecs — gho_download">
-<meta name="description" content="Passez des codes ou une table avec indicator_code. Vérifiez batch$status avant d’utiliser batch$data. Relancez les échecs avec gho_download(batch).">
-<meta property="og:description" content="Passez des codes ou une table avec indicator_code. Vérifiez batch$status avant d’utiliser batch$data. Relancez les échecs avec gho_download(batch).">
+<meta property="og:title" content="Télécharger et reprendre un lot — gho_download">
+<meta name="description" content="Passez des codes ou une table avec indicator_code. Vérifiez batch$status avant d’utiliser batch$data. Relancez les échecs avec gho_download(batch). Pour reprendre après un redémarrage, choisissez un dossier checkpoint au départ puis répétez la requête avec resume = TRUE.">
+<meta property="og:description" content="Passez des codes ou une table avec indicator_code. Vérifiez batch$status avant d’utiliser batch$data. Relancez les échecs avec gho_download(batch). Pour reprendre après un redémarrage, choisissez un dossier checkpoint au départ puis répétez la requête avec resume = TRUE.">
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/fr/logo.png">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/fr/reference/gho_download.html">
@@ -33,7 +33,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -52,6 +52,7 @@
     <li><a class="dropdown-item" href="../articles/DSIR.html">Premiers pas avec DSIR</a></li>
     <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart et estimations sanitaires mondiales</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Visualiser les indicateurs</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, reprise et citation des données GHO</a></li>
     <li><a class="dropdown-item" href="../articles/index.html">Tous les tutoriels</a></li>
   </ul>
 </li>
@@ -78,13 +79,13 @@
 </nav><div class="container template-reference-topic">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>Télécharger par lot et relancer les échecs</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Télécharger et reprendre un lot</h1>
 
       <div class="d-none name"><code>gho_download.Rd</code></div>
     </div>
 
     <div class="ref-description section level2">
-    <p>Passez des codes ou une table avec <code>indicator_code</code>. Vérifiez <code>batch$status</code> avant d’utiliser <code>batch$data</code>. Relancez les échecs avec <code>gho_download(batch)</code>.</p>
+    <p>Passez des codes ou une table avec <code>indicator_code</code>. Vérifiez <code>batch$status</code> avant d’utiliser <code>batch$data</code>. Relancez les échecs avec <code>gho_download(batch)</code>. Pour reprendre après un redémarrage, choisissez un dossier <code>checkpoint</code> au départ puis répétez la requête avec <code>resume = TRUE</code>.</p>
     </div>
 
     <div class="section level2">
@@ -101,7 +102,15 @@
 <span>  dim3 <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  dimensions <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  backend <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  progress <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span></span>
+<span>  progress <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  cache <span class="op">=</span> <span class="st">"off"</span>,</span>
+<span>  cache_dir <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  max_age <span class="op">=</span> <span class="fl">7</span>,</span>
+<span>  on_failure <span class="op">=</span> <span class="st">"fail"</span>,</span>
+<span>  max_stale <span class="op">=</span> <span class="fl">30</span>,</span>
+<span>  check_freshness <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  checkpoint <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  resume <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -147,12 +156,44 @@
 </dt>
 <dd><p>Afficher la progression par indicateur.</p></dd>
 
+<dt id="arg-cache">cache<a class="anchor" aria-label="anchor" href="#arg-cache"></a>
+</dt>
+<dd><p>Cache disque GHO désactivé par défaut (off). Utilisez prefer pour consulter le cache en priorité, refresh pour actualiser ou only avec une source fixe pour rester hors ligne.</p></dd>
+
+<dt id="arg-cache-dir">cache_dir<a class="anchor" aria-label="anchor" href="#arg-cache-dir"></a>
+</dt>
+<dd><p>Dossier du cache GHO commun aux indicateurs, distinct du dossier de reprise.</p></dd>
+
+<dt id="arg-max-age">max_age<a class="anchor" aria-label="anchor" href="#arg-max-age"></a>
+</dt>
+<dd><p>Durée de validité par indicateur, sept jours après le téléchargement initial par défaut.</p></dd>
+
+<dt id="arg-on-failure">on_failure<a class="anchor" aria-label="anchor" href="#arg-on-failure"></a>
+</dt>
+<dd><p>Par défaut fail. Avec cache, une panne temporaire ou une lecture hors ligne autorise une copie plus ancienne de la même requête et de la même source dans la limite de max_stale.</p></dd>
+
+<dt id="arg-max-stale">max_stale<a class="anchor" aria-label="anchor" href="#arg-max-stale"></a>
+</dt>
+<dd><p>Âge maximal de la copie de secours, 30 jours après le téléchargement initial par défaut.</p></dd>
+
+<dt id="arg-check-freshness">check_freshness<a class="anchor" aria-label="anchor" href="#arg-check-freshness"></a>
+</dt>
+<dd><p>Comparer les estimations nationales annuelles prises en charge à la publication officielle. Aucun nouveau contrôle en ligne en mode hors ligne.</p></dd>
+
+<dt id="arg-checkpoint">checkpoint<a class="anchor" aria-label="anchor" href="#arg-checkpoint"></a>
+</dt>
+<dd><p>Dossier local réservé à un lot. Aucune sauvegarde de progression par défaut.</p></dd>
+
+<dt id="arg-resume">resume<a class="anchor" aria-label="anchor" href="#arg-resume"></a>
+</dt>
+<dd><p>Avec TRUE, reprenez le même lot avec la liste et les paramètres d’origine. Un indicateur interrompu est repris à la première page.</p></dd>
+
 </dl>
 </div>
     <div class="section level2">
     <h2 id="valeur-de-retour">Valeur de retour<a class="anchor" aria-label="anchor" href="#valeur-de-retour"></a>
 </h2>
-    <p>La liste gho_batch contient status, data, items, metadata et selection. Seules les requêtes complètes alimentent data. Les états success, empty, status_only et failed indiquent des réponses utilisables, aucune ligne, aucune réponse utilisable ou un échec. Zéro, Yes et No sont valides.</p>
+    <p>La liste gho_batch contient status, data, items, metadata et selection. Seules les requêtes complètes alimentent data. Les états success, empty, status_only et failed indiquent des réponses utilisables, aucune ligne, aucune réponse utilisable ou un échec. Zéro, Yes et No sont valides. Examinez progress, delivery, refresh et freshness pour chaque indicateur.</p>
     </div>
     <div class="section level2">
     <h2 id="voir-galement">Voir également<a class="anchor" aria-label="anchor" href="#voir-galement"></a>
@@ -168,7 +209,13 @@
 <span><span class="va">batch</span><span class="op">$</span><span class="va">status</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">batch</span><span class="op">$</span><span class="va">items</span><span class="op">[[</span><span class="st">"MH_6"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="va">batch</span> <span class="op">&lt;-</span> <span class="fu">gho_download</span><span class="op">(</span><span class="va">batch</span><span class="op">)</span></span>
-<span><span class="co"># }</span></span></code></pre></div>
+<span><span class="co"># }</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span>
+<span><span class="va">job</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu">tools</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/tools/userdir.html" class="external-link">R_user_dir</a></span><span class="op">(</span><span class="st">"DSIR"</span>, <span class="st">"data"</span><span class="op">)</span>, <span class="st">"coverage-run"</span><span class="op">)</span></span>
+<span><span class="va">codes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"MCV2"</span>, <span class="st">"NCDMORT3070"</span><span class="op">)</span></span>
+<span><span class="fu">gho_download</span><span class="op">(</span><span class="va">codes</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, backend <span class="op">=</span> <span class="st">"xmart"</span>, checkpoint <span class="op">=</span> <span class="va">job</span><span class="op">)</span></span>
+<span><span class="fu">gho_download</span><span class="op">(</span><span class="va">codes</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, backend <span class="op">=</span> <span class="st">"xmart"</span>, checkpoint <span class="op">=</span> <span class="va">job</span>, resume <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="op">}</span> <span class="co"># }</span></span></code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table des matières"><h2>Sur cette page</h2>
     </nav></aside>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Explicitly Create an Experimental DSIR Data Object — as_dsir_data • DSIR</title>
+<title>Explicitly Create a DSIR Data Object — as_dsir_data • DSIR</title>
 <!-- favicons --><link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -14,15 +14,17 @@
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<meta property="og:title" content="Explicitly Create an Experimental DSIR Data Object — as_dsir_data">
+<meta property="og:title" content="Explicitly Create a DSIR Data Object — as_dsir_data">
 <meta name="description" content="Adds a dsir_data tibble subclass to an already cleaned indicator table.
 Cleaners return this subclass by default; output = &quot;tibble&quot; opts out.
 GHO and SDG observation downloads also return this class by default.
-This experimental interface and its metadata schema may change.">
+The core columns, class and retrieval fields are stable. Additional
+diagnostics can evolve as providers change their services.">
 <meta property="og:description" content="Adds a dsir_data tibble subclass to an already cleaned indicator table.
 Cleaners return this subclass by default; output = &quot;tibble&quot; opts out.
 GHO and SDG observation downloads also return this class by default.
-This experimental interface and its metadata schema may change.">
+The core columns, class and retrieval fields are stable. Additional
+diagnostics can evolve as providers change their services.">
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/logo.png">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/reference/as_dsir_data.html">
@@ -39,7 +41,7 @@ This experimental interface and its metadata schema may change.">
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -58,6 +60,7 @@ This experimental interface and its metadata schema may change.">
     <li><a class="dropdown-item" href="../articles/DSIR.html">Getting started with DSIR</a></li>
     <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart and Global Health Estimates</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Visualizing indicators</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, resume and cite GHO data</a></li>
     <li><a class="dropdown-item" href="../articles/index.html">All tutorials</a></li>
   </ul>
 </li>
@@ -84,7 +87,7 @@ This experimental interface and its metadata schema may change.">
 </nav><div class="container template-reference-topic">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>Explicitly Create an Experimental DSIR Data Object</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Explicitly Create a DSIR Data Object</h1>
       <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/R/dsir_data.R" class="external-link"><code>R/dsir_data.R</code></a></small>
       <div class="d-none name"><code>as_dsir_data.Rd</code></div>
     </div>
@@ -93,7 +96,8 @@ This experimental interface and its metadata schema may change.">
     <p>Adds a <code>dsir_data</code> tibble subclass to an already cleaned indicator table.
 Cleaners return this subclass by default; <code>output = "tibble"</code> opts out.
 GHO and SDG observation downloads also return this class by default.
-This experimental interface and its metadata schema may change.</p>
+The core columns, class and retrieval fields are stable. Additional
+diagnostics can evolve as providers change their services.</p>
     </div>
 
     <div class="section level2">
@@ -160,7 +164,7 @@ tibble. Removing optional input columns records the loss of information.</p>
 object-level provenance. Per-row source and dimension columns remain.
 Use <code>.by</code> for transient dplyr grouping. Summary operations create new
 ordinary tables. Direct manipulation of attributes is outside this
-experimental contract.</p>
+contract.</p>
 <p><code><a href="data_snapshot.html">data_snapshot()</a></code> accepts an unchanged GHO object with the required
 detailed fields and original provenance. Row-selected objects need an
 explicit query scope. Objects whose metadata needs review are rejected;

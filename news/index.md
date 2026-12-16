@@ -1,5 +1,39 @@
 # Changelog
 
+## DSIR 1.0.0 (2026-12-16)
+
+- The `dsir_data` class, 15 core columns and core retrieval metadata are
+  stable. Existing GHO calls remain online by default. Maps, timestamps,
+  release checks and method-specific metadata remain experimental.
+- GHO downloads now check observation identity, geography and pagination
+  before returning results. Contradictory counts or keys trigger a
+  warning.
+  [`snapshot()`](https://shanlong-who.github.io/DSIR/reference/snapshot.md)
+  preserves the previous file when a GHO batch refresh fails, is
+  incomplete or uses a backup. Pass the whole batch to retain
+  diagnostics.
+- Use `cache = "prefer"` in
+  [`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md)
+  or
+  [`gho_download()`](https://shanlong-who.github.io/DSIR/reference/gho_download.md)
+  to reuse a local observation cache, `"refresh"` for an update or
+  `"only"` with a fixed backend for offline use. Opt in to bounded
+  recovery after temporary outages with `on_failure = "cache"`. Inspect
+  delivery and refresh separately in
+  [`dsir_metadata()`](https://shanlong-who.github.io/DSIR/reference/dsir_metadata.md).
+- Give
+  [`gho_download()`](https://shanlong-who.github.io/DSIR/reference/gho_download.md)
+  a local `checkpoint` directory. Repeat the same request with
+  `resume = TRUE` after a restart to reuse completed indicators.
+- Compare selected GHO estimates with official releases using
+  `check_freshness = TRUE`. The check now includes WHO/UNICEF national
+  immunization estimates for MCV2 and DTP3 alongside WHO TB incidence.
+  DSIR retains the values from the selected provider.
+- Use
+  [`dsir_citation()`](https://shanlong-who.github.io/DSIR/reference/dsir_citation.md)
+  offline to cite the original download or create a table of sources for
+  a report. Use `citation("DSIR")` for the software.
+
 ## DSIR 0.22.0 (2026-12-12)
 
 - Check an entire WHO region with

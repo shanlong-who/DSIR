@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Télécharger les observations GHO — gho_data • DSIR</title>
+<title>Télécharger ou relire les observations GHO hors ligne — gho_data • DSIR</title>
 <!-- favicons --><link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -14,9 +14,9 @@
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<meta property="og:title" content="Télécharger les observations GHO — gho_data">
-<meta name="description" content="Télécharge les observations. Indiquez le code, area et les années. Utilisez clean = FALSE pour obtenir les colonnes d’origine. Pour comparer l’incidence de la tuberculose dans le GHO aux données officielles de l’OMS, utilisez check_freshness = TRUE. Voir l’exemple sur la tuberculose.">
-<meta property="og:description" content="Télécharge les observations. Indiquez le code, area et les années. Utilisez clean = FALSE pour obtenir les colonnes d’origine. Pour comparer l’incidence de la tuberculose dans le GHO aux données officielles de l’OMS, utilisez check_freshness = TRUE. Voir l’exemple sur la tuberculose.">
+<meta property="og:title" content="Télécharger ou relire les observations GHO hors ligne — gho_data">
+<meta name="description" content="Précisez le code, area et les années. Utilisez clean = FALSE pour les champs d’origine. Fixez la source et utilisez cache = &quot;prefer&quot; pour enregistrer et réutiliser les observations ou &quot;only&quot; pour les relire hors ligne. Comparez l’incidence de la tuberculose, le MCV2 ou le DTP3 aux publications officielles avec check_freshness = TRUE.">
+<meta property="og:description" content="Précisez le code, area et les années. Utilisez clean = FALSE pour les champs d’origine. Fixez la source et utilisez cache = &quot;prefer&quot; pour enregistrer et réutiliser les observations ou &quot;only&quot; pour les relire hors ligne. Comparez l’incidence de la tuberculose, le MCV2 ou le DTP3 aux publications officielles avec check_freshness = TRUE.">
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/fr/logo.png">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/fr/reference/gho_data.html">
@@ -33,7 +33,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -52,6 +52,7 @@
     <li><a class="dropdown-item" href="../articles/DSIR.html">Premiers pas avec DSIR</a></li>
     <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart et estimations sanitaires mondiales</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Visualiser les indicateurs</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, reprise et citation des données GHO</a></li>
     <li><a class="dropdown-item" href="../articles/index.html">Tous les tutoriels</a></li>
   </ul>
 </li>
@@ -78,13 +79,13 @@
 </nav><div class="container template-reference-topic">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>Télécharger les observations GHO</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Télécharger ou relire les observations GHO hors ligne</h1>
 
       <div class="d-none name"><code>gho_data.Rd</code></div>
     </div>
 
     <div class="ref-description section level2">
-    <p>Télécharge les observations. Indiquez le code, <code>area</code> et les années. Utilisez <code>clean = FALSE</code> pour obtenir les colonnes d’origine. Pour comparer l’incidence de la tuberculose dans le GHO aux données officielles de l’OMS, utilisez <code>check_freshness = TRUE</code>. Voir l’exemple sur la tuberculose.</p>
+    <p>Précisez le code, <code>area</code> et les années. Utilisez <code>clean = FALSE</code> pour les champs d’origine. Fixez la source et utilisez <code>cache = "prefer"</code> pour enregistrer et réutiliser les observations ou <code>"only"</code> pour les relire hors ligne. Comparez l’incidence de la tuberculose, le MCV2 ou le DTP3 aux publications officielles avec <code>check_freshness = TRUE</code>.</p>
     </div>
 
     <div class="section level2">
@@ -104,7 +105,12 @@
 <span>  clean <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  keep_dimensions <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  keep_metadata <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  check_freshness <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  check_freshness <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  cache <span class="op">=</span> <span class="st">"off"</span>,</span>
+<span>  cache_dir <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  max_age <span class="op">=</span> <span class="fl">7</span>,</span>
+<span>  on_failure <span class="op">=</span> <span class="st">"fail"</span>,</span>
+<span>  max_stale <span class="op">=</span> <span class="fl">30</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -160,14 +166,34 @@
 
 <dt id="arg-check-freshness">check_freshness<a class="anchor" aria-label="anchor" href="#arg-check-freshness"></a>
 </dt>
-<dd><p>Comparer les indicateurs pris en charge à la publication officielle.</p></dd>
+<dd><p>Comparer les estimations nationales annuelles prises en charge à la publication officielle. Aucun nouveau contrôle en ligne en mode hors ligne.</p></dd>
+
+<dt id="arg-cache">cache<a class="anchor" aria-label="anchor" href="#arg-cache"></a>
+</dt>
+<dd><p>Cache disque GHO désactivé par défaut (off). Utilisez prefer pour consulter le cache en priorité, refresh pour actualiser ou only avec une source fixe pour rester hors ligne.</p></dd>
+
+<dt id="arg-cache-dir">cache_dir<a class="anchor" aria-label="anchor" href="#arg-cache-dir"></a>
+</dt>
+<dd><p>Dossier du cache GHO. Par défaut, le cache utilisateur de DSIR.</p></dd>
+
+<dt id="arg-max-age">max_age<a class="anchor" aria-label="anchor" href="#arg-max-age"></a>
+</dt>
+<dd><p>Durée de réutilisation normale, sept jours après le téléchargement initial par défaut.</p></dd>
+
+<dt id="arg-on-failure">on_failure<a class="anchor" aria-label="anchor" href="#arg-on-failure"></a>
+</dt>
+<dd><p>Par défaut fail. Avec cache, une panne temporaire ou une lecture hors ligne autorise une copie plus ancienne de la même requête et de la même source dans la limite de max_stale.</p></dd>
+
+<dt id="arg-max-stale">max_stale<a class="anchor" aria-label="anchor" href="#arg-max-stale"></a>
+</dt>
+<dd><p>Âge maximal de la copie de secours, 30 jours après le téléchargement initial par défaut.</p></dd>
 
 </dl>
 </div>
     <div class="section level2">
     <h2 id="valeur-de-retour">Valeur de retour<a class="anchor" aria-label="anchor" href="#valeur-de-retour"></a>
 </h2>
-    <p>Table nettoyée par défaut. Le mode automatique privilégie xMart. Un même code peut changer de sens selon la source. Consultez dsir_metadata().</p>
+    <p>Table nettoyée par défaut. La sélection automatique privilégie xMart. Seule une autorisation explicite permet de reprendre une copie de la même source après une panne temporaire. Consultez delivery et refresh dans dsir_metadata(). Une réponse vide valide reste vide.</p>
     </div>
     <div class="section level2">
     <h2 id="voir-galement">Voir également<a class="anchor" aria-label="anchor" href="#voir-galement"></a>

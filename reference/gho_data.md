@@ -21,7 +21,12 @@ gho_data(
   clean = TRUE,
   keep_dimensions = FALSE,
   keep_metadata = FALSE,
-  check_freshness = FALSE
+  check_freshness = FALSE,
+  cache = "off",
+  cache_dir = NULL,
+  max_age = 7,
+  on_failure = "fail",
+  max_stale = 30
 )
 ```
 
@@ -119,6 +124,33 @@ gho_data(
   Logical, default `FALSE`. Compare the selected observations against an
   official WHO release where supported.
 
+- cache:
+
+  Observation cache mode. `"off"` (default) bypasses disk. `"prefer"`
+  uses a current exact match or downloads it. `"refresh"` always
+  attempts a download. `"only"` requires an explicit or configured fixed
+  backend and makes no network requests, including for labels.
+
+- cache_dir:
+
+  Local directory for trusted DSIR records. Defaults to
+  `file.path(tools::R_user_dir("DSIR", "cache"), "gho", "v1")`.
+
+- max_age:
+
+  Maximum normal cache age in days since acquisition (default 7).
+
+- on_failure:
+
+  `"fail"` (default) keeps the documented failed result. `"cache"`
+  permits same-provider recovery on transient failures and explicitly
+  permits expired offline reads. Requires caching.
+
+- max_stale:
+
+  Absolute maximum age in days for recovery (default 30). This includes
+  `max_age`. Reading an entry does not extend its life.
+
 ## Value
 
 A cleaned
@@ -170,14 +202,31 @@ an informational message. Request or parsing failures warn, and do not
 establish that no data exist. Reference lookups are cached only in
 memory; no credentials or startup requests are required.
 
+## Observation cache
+
+Cache identities include origin, actual backend, code, geography, period
+and dimensions. Raw DSIR observations are validated before local
+storage. Cleaning options do not change the identity. With `"auto"`,
+online selection still precedes lookup. Pin a provider for reliable
+offline access. A valid empty response replaces earlier observations.
+Invalid selections, identity or schema failures never trigger automatic
+recovery. Inspect `dsir_metadata(x)$delivery` and
+`dsir_metadata(x)$refresh` before use. Only read trusted local files.
+Use
+[`data_snapshot()`](https://shanlong-who.github.io/DSIR/reference/data_snapshot.md)
+for a permanent copy.
+
 ## Checking freshness
 
-The optional check supports annual, unstratified country observations of
-TB incidence per 100,000 population (`"MDG_0000000020"`). Specify
-`spatial_type = "country"` or supply ISO3 area codes. DSIR finds the
-country estimates CSV linked from the [WHO tuberculosis data
+The experimental check supports annual, unstratified country
+observations of MCV2 (`"MCV2"`) and DTP3 (`"WHS4_100"`) against
+WHO/UNICEF estimates of national immunization coverage (WUENIC) from
+UNICEF SDMX, and TB incidence per 100,000 population
+(`"MDG_0000000020"`). Specify `spatial_type = "country"` or supply ISO3
+area codes. DSIR finds the country estimates CSV linked from the [WHO
+tuberculosis data
 page](https://www.who.int/teams/global-tuberculosis-programme/data) and
-compares country and year coverage, estimates and both bounds for the
+compares country and year coverage, estimates and both TB bounds for the
 requested scope, including all selected historical years. If a year
 bound is omitted, the check uses the available years on that side. An
 explicit year range must be covered by the reference for each selected
@@ -191,7 +240,9 @@ original GHO result. Inspect `dsir_metadata(x)$freshness` for the status
 (`"verified"`, `"mismatch"`, or `"unverified"`), the reference and any
 missing, extra, or changed country-year rows. Unsupported indicators or
 filters and an unavailable official reference are reported as
-unverified.
+unverified. Offline reads preserve a previous check separately without
+claiming a current match. A cache hit may contact the official reference
+when `check_freshness = TRUE` unless `cache = "only"`.
 
 ## Retrieval metadata
 
