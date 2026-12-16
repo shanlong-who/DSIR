@@ -63,6 +63,7 @@ Même après un téléchargement complet, il peut manquer une année pour un pay
 | `"only"` | Travailler hors ligne. Précisez `backend = "xmart"` ou `"legacy"`. En l’absence de copie utilisable, DSIR renvoie un avertissement et un état d’échec. |
 
 Le dossier par défaut est `file.path(tools::R_user_dir("DSIR", "cache"), "gho", "v1")`. Utilisez `cache_dir` pour choisir un autre dossier local de confiance. Séparez-le des fichiers de reprise, des instantanés et des projets partagés.
+Dans le dossier par défaut, chaque source dispose de 256 Mio, copie précédente de chaque entrée comprise. Si une écriture dépasse cette limite, DSIR renvoie les données téléchargées avec un avertissement et conserve les entrées existantes. Pour les volumes plus importants, choisissez un autre dossier local.
 
 Conservez l’indicateur, la source, les zones, les années, les ventilations et le répertoire du cache. L’ordre des codes de pays peut changer. Une sélection plus restreinte nécessite son propre téléchargement. La sélection automatique de la source peut demander une connexion même si le cache existe. La relecture hors ligne conserve la date du contrôle antérieur sans vérifier la publication actuelle. Un nouveau contrôle avec `cache = "only"` renvoie `unverified`. Le contrôle antérieur, le cas échéant, figure sous `freshness$previous`.
 

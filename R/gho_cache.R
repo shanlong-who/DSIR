@@ -20,6 +20,8 @@
   .dsi_gho_transient("request_failed", FALSE)
 }
 
+.gho_cache_root <- function() file.path(tools::R_user_dir("DSIR", "cache"), "gho", "v1")
+
 .gho_cache_config <- function(cache, cache_dir, max_age, on_failure, max_stale, backend) {
   if (!rlang::is_string(cache) || !cache %in% c("off", "prefer", "refresh", "only"))
     cli::cli_abort("Choose {.arg cache} from off, prefer, refresh or only.")
@@ -36,7 +38,7 @@
   if (!is.null(cache_dir) && (!rlang::is_string(cache_dir) || !nzchar(trimws(cache_dir))))
     cli::cli_abort("Provide one non-empty {.arg cache_dir}.")
   if (cache != "off" && is.null(cache_dir))
-    cache_dir <- file.path(tools::R_user_dir("DSIR", "cache"), "gho", "v1")
+    cache_dir <- .gho_cache_root()
   list(cache = cache, cache_dir = cache_dir, max_age = max_age,
        on_failure = on_failure, max_stale = max_stale, backend = backend)
 }
@@ -90,6 +92,18 @@
   })
 }
 
+# Count both generations, excluding the file that publication will replace.
+# Only the default cache has a budget. Never evict other queries or user files.
+.gho_cache_budget <- function(path, tmp, rotate, limit = 256 * 1024^2) {
+  entries <- list.files(dirname(path), pattern = "^[a-f0-9]{64}\\.rds(\\.previous)?$")
+  replaced <- if (rotate) paste0(basename(path), ".previous") else basename(path)
+  kept <- file.path(dirname(path), setdiff(entries, replaced))
+  total <- sum(file.size(c(kept, tmp)))
+  if (!is.finite(total) || total > limit)
+    stop("Default cache limit reached (256 MiB per backend). Choose another cache_dir.")
+  invisible(total)
+}
+
 # Readers see one committed file. A previous generation is never selected
 # automatically, even if the latest response is empty.
 .gho_cache_write <- function(path, record) {
@@ -104,10 +118,16 @@
     saveRDS(list(payload = payload, sha256 = digest::digest(payload, algo = "sha256",
       serialize = FALSE)), tmp)
     if (is.null(.gho_cache_read(tmp, record$key, FALSE))) stop("readback failed")
-    lock <- filelock::lock(paste0(path, ".lock"), timeout = 1000)
+    managed <- identical(normalizePath(dir, winslash = "/", mustWork = TRUE),
+      normalizePath(file.path(.gho_cache_root(), record$key$backend),
+                    winslash = "/", mustWork = FALSE))
+    # Serialize budget checks across different keys in the default directory.
+    guard <- if (managed) file.path(dir, ".budget.lock") else paste0(path, ".lock")
+    lock <- filelock::lock(guard, timeout = 1000)
     if (is.null(lock)) stop("another writer holds this entry")
     on.exit(filelock::unlock(lock), add = TRUE)
     previous <- .gho_cache_read(path, record$key, FALSE)
+    if (managed) .gho_cache_budget(path, tmp, !is.null(previous) && previous$started < record$started)
     if (!is.null(previous)) {
       if (previous$started > record$started) stop("a newer request was already saved")
       if (previous$started < record$started &&
@@ -255,7 +275,7 @@
   label <- NULL
   origin <- NULL
   if (!"IndicatorName" %in% names(x) && nrow(x)) {
-    catalog <- gho_catalog
+    catalog <- getExportedValue("DSIR", "gho_catalog")
     keep <- catalog$backend == key$backend & catalog$IndicatorCode == key$indicator
     label <- catalog$IndicatorName[which(keep)[1L]]
     origin <- if (is.na(label)) "unknown" else "bundled_catalog"

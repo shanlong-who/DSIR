@@ -267,6 +267,10 @@ if (nrow(coverage) != 9L || any(coverage$status != "observed")) {
 By default, DSIR uses `file.path(tools::R_user_dir("DSIR", "cache"), "gho", "v1")`.
 Set `cache_dir` to use another trusted local directory. Keep it separate
 from checkpoints, report snapshots and shared project files.
+The default directory allows 256 MiB per provider, including the previous
+copy of each entry. If a write would exceed this limit, DSIR returns the
+download with a warning and leaves existing entries intact. Choose another
+local directory for larger collections.
 
 Keep the same indicator, provider, areas, years, population breakdowns and
 cache directory. Reordering the same area codes is fine. A smaller selection
