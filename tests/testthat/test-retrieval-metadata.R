@@ -9,7 +9,7 @@ expect_acquisition_preserved <- function(clean, raw) {
 }
 
 test_that("legacy observations and empty selections preserve metadata through cleaning", {
-  bodies <- c('{"value":[{"IndicatorCode":"EXAMPLE","IndicatorName":"Example",',
+  bodies <- c('{"value":[{"Id":1,"IndicatorCode":"EXAMPLE","IndicatorName":"Example",',
               '"SpatialDim":"PHL","SpatialDimType":"COUNTRY","TimeDim":2020,"TimeDimType":"YEAR","NumericValue":10}]}')
   httr2::with_mocked_responses(list(retrieval_response(paste0(bodies, collapse = ""))), {
     raw <- gho_data("EXAMPLE", area = "PHL", backend = "legacy", clean = FALSE)
@@ -260,7 +260,7 @@ test_that("plain user tables acquire no invented retrieval record when cleaned",
 })
 
 test_that("xMart observations record valid emptiness separately from failed requests", {
-  context <- list(path = 'DATA_/RELAY_WHS', code = 'X', name = 'Example', unit = 'percent',
+  context <- list(path = 'DATA_/RELAY_WHS', code = 'X', id = 'X', name = 'Example', unit = 'percent',
     filter = "IND_ID eq 'X'", dimensions = 'DIM_SEX')
   testthat::local_mocked_bindings(.xmart_gho_context = function(...) context,
     .xmart_geo_code = function(code, inverse = FALSE) rep('PHL', length(code)), .package = 'DSIR')

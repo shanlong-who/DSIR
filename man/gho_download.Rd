@@ -15,7 +15,15 @@ gho_download(
   dim3 = NULL,
   dimensions = NULL,
   backend = NULL,
-  progress = interactive()
+  progress = interactive(),
+  cache = "off",
+  cache_dir = NULL,
+  max_age = 7,
+  on_failure = "fail",
+  max_stale = 30,
+  check_freshness = FALSE,
+  checkpoint = NULL,
+  resume = FALSE
 )
 }
 \arguments{
@@ -61,6 +69,32 @@ unset. An explicit argument overrides the option for this call without
 changing it. Use the same backend for discovery and retrieval.}
 
 \item{progress}{Show one progress message per request.}
+
+\item{cache}{Observation cache mode. \code{"off"} (default) bypasses disk.
+\code{"prefer"} uses a current exact match or downloads it. \code{"refresh"}
+always attempts a download. \code{"only"} requires an explicit or configured
+fixed backend and makes no network requests, including for labels.}
+
+\item{cache_dir}{Local directory for trusted DSIR records. Defaults to
+\code{file.path(tools::R_user_dir("DSIR", "cache"), "gho", "v1")}.}
+
+\item{max_age}{Maximum normal cache age in days since acquisition (default 7).}
+
+\item{on_failure}{\code{"fail"} (default) keeps the documented failed result.
+\code{"cache"} permits same-provider recovery on transient failures and
+explicitly permits expired offline reads. Requires caching.}
+
+\item{max_stale}{Absolute maximum age in days for recovery (default 30).
+This includes \code{max_age}. Reading an entry does not extend its life.}
+
+\item{check_freshness}{Logical, default \code{FALSE}. Compare the selected
+observations against an official WHO release where supported.}
+
+\item{checkpoint}{Optional directory dedicated to this job. Use a new or
+empty local directory. Save one self-contained record per indicator.}
+
+\item{resume}{Reopen a checkpoint using the original ordered inventory,
+filters, backend and cache settings. Only use trusted local checkpoints.}
 }
 \value{
 A \code{gho_batch} list. \code{data} is a combined table, \code{status} has one
@@ -72,7 +106,12 @@ settings. Outcomes are \code{success}, \code{empty}, \code{status_only} (rows wi
 usable responses) or \code{failed} (including incomplete requests). Only
 complete results enter the combined table. Numeric zero and text such as
 Yes and No are valid. Review other provider-specific response codes.
-Retry using the previous batch alone, optionally changing progress.
+Inspect \code{progress}, \code{delivery}, \code{refresh}, \code{freshness}, \code{retrieved_at}
+and \code{release} in the status table. \code{expired} flags data older than the
+age limit at delivery. A cached item can accompany a failed
+refresh. \code{retrieval_range} covers the first and last known UTC times.
+The optional \code{checkpoint} reports \code{durable} and \code{saved_codes}. After a
+write failure \code{saved_codes} gives the last confirmed manifest position.
 }
 \description{
 Download distinct codes sequentially using the same filters. Each request
@@ -80,12 +119,31 @@ uses \code{\link[=gho_data]{gho_data()}} with dimensions and provider metadata r
 usual bounded HTTP retry policy applies. A failed code does not interrupt
 the rest of the batch.
 }
+\details{
+Save the manifest before the first request. Each committed item includes
+its data and metadata, independent of the observation cache. On restart,
+verified items (including empty and status-only responses) are kept.
+Restart interrupted indicators from page one. Missing, damaged and failed
+items, including failed online refreshes, are retried. Compare acquisition
+times and releases before combining estimates across a long-running job.
+
+A directory error before starting stops the job. If saving fails during a
+batch, scheduling stops and completed results remain available in memory.
+Use the same call with \code{resume = TRUE} to continue from disk. Passing a
+previous batch alone retries in memory without updating the checkpoint.
+}
 \examples{
 \donttest{
 batch <- gho_download(c("MH_6", "SDGSUICIDE"), area = "PHL", backend = "legacy")
 batch$status
 summary(batch$items[["MH_6"]])
 batch <- gho_download(batch)
+}
+\dontrun{
+job <- file.path(tools::R_user_dir("DSIR", "data"), "coverage-run")
+codes <- c("MCV2", "NCDMORT3070")
+gho_download(codes, area = "PHL", backend = "xmart", checkpoint = job)
+gho_download(codes, area = "PHL", backend = "xmart", checkpoint = job, resume = TRUE)
 }
 }
 \seealso{

@@ -64,6 +64,7 @@ test_that("freshness is opt-in and verified metadata survives cleaning", {
   report <- dsir_metadata(checked)$freshness
   expect_identical(report$status, "verified")
   expect_identical(report$reference$edition, "WHO Global tuberculosis report 2027")
+  expect_match(report$reference$sha256, "^[a-f0-9]{64}$")
   expect_equal(report$expected_rows, 4L)
   expect_length(calls$urls, 3L)
   expect_identical(calls$backends, c("legacy", "legacy"))
@@ -137,7 +138,7 @@ test_that("unverifiable requests keep their data and explain the problem", {
   calls <- new.env()
   testthat::local_mocked_bindings(.who_gho = freshness_mock_gho(rows), .package = "DSIR")
   freshness_with_reference({
-    expect_warning(x <- gho_data("MCV2", check_freshness = TRUE),
+    expect_warning(x <- gho_data("UNREGISTERED", check_freshness = TRUE),
       "No official release comparison", class = "dsir_gho_freshness_warning")
     expect_identical(dsir_metadata(x)$freshness$status, "unverified")
     expect_warning(gho_data("MDG_0000000020", "country", dim1 = "SEX_BTSX",

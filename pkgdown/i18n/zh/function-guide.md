@@ -25,19 +25,19 @@ output: rmarkdown::html_vignette
 
 <!-- chunk:4 -->
 
-想查函数的完整用法，可以在控制台输入 `?gho_data`。如果 R 提示找不到 DSIR 的函数，先运行 `library(DSIR)`，再用 `packageVersion("DSIR")` 查看版本。下文以 0.22.0 为例。要把多个国家和指标整理成报告，可接着读[国家趋势矩阵教程](country-trend-matrix.html)。
+想查函数的完整用法，可以在控制台输入 `?gho_data`。如果 R 提示找不到 DSIR 的函数，先运行 `library(DSIR)`，再用 `packageVersion("DSIR")` 查看版本。下文以 1.0.0 为例。要把多个国家和指标整理成报告，可接着读[国家趋势矩阵教程](country-trend-matrix.html)。
 
 ## 查询 WHO 全球卫生观察站数据
 
-GHO 是 WHO 全球卫生观察站。一般先找指标代码，再选国家、年份，以及需要的人群分组。本节的查询函数需要联网。
+GHO 是 WHO 全球卫生观察站。一般先找指标代码，再选国家、年份，以及需要的人群分组。首次下载需要联网。重复查询可参阅[离线读取和批量续传](data-snapshots.html#offline-gho)。
 
 | 函数 | 什么时候用、怎么用 |
 | --- | --- |
 | `gho_indicators()` | 按关键词找指标。试试 `gho_indicators(search = "measles")`，然后从结果里找到要用的指标代码。 用 `gho_indicators("SDGSUICIDE", backend = "both")` 可同时查询两个目录。同码按来源分别列出，xMart 在前。下载数据时传入所选行的后端。 |
 | `gho_info()` | 按准确代码对照两个目录。指定地区可查覆盖情况，用 `details = TRUE` 下载观测并检查可用年份。 |
-| `gho_download()` | 传入代码或含 `indicator_code` 的表。先看 `batch$status`，再用 `batch$data`。用 `gho_download(batch)` 重试失败项。 |
+| `gho_download()` | 传入代码或含 `indicator_code` 的表。先看 `batch$status`，再用 `batch$data`。用 `gho_download(batch)` 重试失败项。需跨会话续传时，下载前设好 `checkpoint` 目录，重启后按原条件加 `resume = TRUE` 继续。 |
 | `gho_dimensions()` | 查看某个指标的分组或地区类型有哪些可选值。例如 `gho_dimensions("MCV2", dimension = "SpatialDimType")`。 |
-| `gho_data()` | 下载指标数据。主要填指标代码、`area` 和年份范围。需要原始字段时设 `clean = FALSE`。下载结核病发病率时，可用 `check_freshness = TRUE` 与 WHO 官方发布核对。见[结核病例子](ghe-xmart.html)。 |
+| `gho_data()` | 填入指标代码、`area` 和年份。用 `clean = FALSE` 保留原始字段。固定来源后用 `cache = "prefer"` 保存和复用数据，`"only"` 离线读取。用 `check_freshness = TRUE` 将结核病发病率、MCV2 或 DTP3 与[官方发布](ghe-xmart.html)核对。 |
 | `gho_clean()` | 整理手头已有的 GHO 原始表。用 `gho_clean(raw, keep_dimensions = TRUE, keep_metadata = TRUE)` 保留更多细节。 |
 | `gho_has_data()` | 快速检查筛选条件下有没有记录。例如 `gho_has_data("MCV2", area = "PHL", year_from = 2024)`。请求失败时返回 `NA`。 |
 | `gho_count()` | 统计符合条件的记录数。例如 `gho_count("MCV2", area = "PHL")`。同一年可能有多个人群分组，所以记录数可能多于年份数。 |
@@ -79,6 +79,7 @@ GHE 是 WHO 全球卫生估计。比较前先确认国家、年份、死因、�
 | `as_dsir_data()` | 把已经符合 DSIR 清洗格式的表转换为 DSIR 数据对象。查清列名和数据类型后，用 `as_dsir_data(table)` 转换。 |
 | `bind_indicators()` | 把几个清洗好的表按行叠起来。例如 `bind_indicators(a, b)`。比较数据前仍需核对指标和单位。 |
 | `dsir_metadata()` | 查看已记录的数据来源、查询条件和清洗过程。例如下载完成后查看 `dsir_metadata(mcv2)$sources`。 |
+| `dsir_citation()` | 离线引用有取数记录的数据、快照或批次。用 `dsir_citation(batch, format = "table")` 生成来源表。请核对缺失信息，另用 `citation("DSIR")` 引用软件。 |
 | `dsir_check_coverage()` | 逐个检查国家和年份。例如 `dsir_check_coverage(mcv2, "PHL", 2022:2024)`。可以分清有可用值、记录有但值缺失、没有匹配记录、请求失败和需要核查。 |
 | `dsir_profile()` | 查看单个指标的有效回答和同一地区同一年内的多条记录。用 `who_areas` 查会员国及其他地区。年份一致仍需核对口径。 |
 | `print()` | 快速预览清洗后的表和它的基本信息。试试 `print(clean)`，或直接输入表名。 |
@@ -120,6 +121,6 @@ DSIR 的饼图函数以后只做兼容性维护和错误修复。`theme_dsi()` �
 
 | 函数 | 什么时候用、怎么用 |
 | --- | --- |
-| `snapshot()` | 把一段代码的结果缓存到本地 RDS 文件。例如 `snapshot(1:3, "practice.rds")`。需要重新运行这段代码时设 `refresh = TRUE`。 |
+| `snapshot()` | 将表达式的结果保存到本地 RDS 文件。设 `refresh = TRUE` 重新执行。传入完整批次，某项失败时会保留旧文件。单独传入 `batch$data` 会丢失批次信息。 |
 | `data_snapshot()` | 把原始数据和查询条件一起保存下来。例如 `data_snapshot(raw, file = "old.rds")`。GHO 和 SDG 传入原始表，GHE 传入 `ghe_data()` 的结果。 |
 | `compare_snapshots()` | 比较同一来源、同一筛选条件的两次取数。用 `compare_snapshots("old.rds", "new.rds")` 查看新增、消失和修订的记录。 |

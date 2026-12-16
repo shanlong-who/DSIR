@@ -18,7 +18,12 @@ gho_data(
   clean = TRUE,
   keep_dimensions = FALSE,
   keep_metadata = FALSE,
-  check_freshness = FALSE
+  check_freshness = FALSE,
+  cache = "off",
+  cache_dir = NULL,
+  max_age = 7,
+  on_failure = "fail",
+  max_stale = 30
 )
 }
 \arguments{
@@ -90,6 +95,23 @@ network requests beyond the usual indicator-name lookup.}
 
 \item{check_freshness}{Logical, default \code{FALSE}. Compare the selected
 observations against an official WHO release where supported.}
+
+\item{cache}{Observation cache mode. \code{"off"} (default) bypasses disk.
+\code{"prefer"} uses a current exact match or downloads it. \code{"refresh"}
+always attempts a download. \code{"only"} requires an explicit or configured
+fixed backend and makes no network requests, including for labels.}
+
+\item{cache_dir}{Local directory for trusted DSIR records. Defaults to
+\code{file.path(tools::R_user_dir("DSIR", "cache"), "gho", "v1")}.}
+
+\item{max_age}{Maximum normal cache age in days since acquisition (default 7).}
+
+\item{on_failure}{\code{"fail"} (default) keeps the documented failed result.
+\code{"cache"} permits same-provider recovery on transient failures and
+explicitly permits expired offline reads. Requires caching.}
+
+\item{max_stale}{Absolute maximum age in days for recovery (default 30).
+This includes \code{max_age}. Reading an entry does not extend its life.}
 }
 \value{
 A cleaned \link[=as_dsir_data]{dsir_data} table, or the raw observation
@@ -142,13 +164,27 @@ failures warn, and do not establish that no data exist.
 Reference lookups are cached only in memory; no credentials
 or startup requests are required.
 }
+\section{Observation cache}{
+
+Cache identities include origin, actual backend, code, geography, period
+and dimensions. Raw DSIR observations are validated before local storage.
+Cleaning options do not change the identity. With \code{"auto"}, online
+selection still precedes lookup. Pin a provider for reliable offline access.
+A valid empty response replaces earlier observations. Invalid selections,
+identity or schema failures never trigger automatic recovery. Inspect
+\code{dsir_metadata(x)$delivery} and \code{dsir_metadata(x)$refresh} before use.
+Only read trusted local files. Use \code{\link[=data_snapshot]{data_snapshot()}} for a permanent copy.
+}
+
 \section{Checking freshness}{
 
-The optional check supports annual, unstratified country observations of
+The experimental check supports annual, unstratified country observations of
+MCV2 (\code{"MCV2"}) and DTP3 (\code{"WHS4_100"}) against WHO/UNICEF estimates
+of national immunization coverage (WUENIC) from UNICEF SDMX, and
 TB incidence per 100,000 population (\code{"MDG_0000000020"}). Specify
 \code{spatial_type = "country"} or supply ISO3 area codes. DSIR finds the country
 estimates CSV linked from the \href{https://www.who.int/teams/global-tuberculosis-programme/data}{WHO tuberculosis data page}
-and compares country and year coverage, estimates and both bounds for the
+and compares country and year coverage, estimates and both TB bounds for the
 requested scope, including all selected historical years. If a year bound
 is omitted, the check uses the available years on that side. An explicit
 year range must be covered by the reference for each selected country.
@@ -161,6 +197,9 @@ original GHO result. Inspect \code{dsir_metadata(x)$freshness} for the status
 (\code{"verified"}, \code{"mismatch"}, or \code{"unverified"}), the reference and any
 missing, extra, or changed country-year rows. Unsupported indicators or
 filters and an unavailable official reference are reported as unverified.
+Offline reads preserve a previous check separately without claiming a
+current match. A cache hit may contact the official reference when
+\code{check_freshness = TRUE} unless \code{cache = "only"}.
 }
 
 \section{Retrieval metadata}{

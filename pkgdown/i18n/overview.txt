@@ -14,3 +14,4 @@ id|zh|fr
 36|选择 GHO 数据源|Choisir une source GHO
 38|全球卫生估计|Estimations sanitaires mondiales
 39|2026 标准人口|Population type de 2026
+40|离线分析、续传和引用|Travail hors ligne, reprise et citation

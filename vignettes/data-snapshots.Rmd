@@ -215,3 +215,127 @@ Snapshots are plain local RDS files, not a cryptographic audit trail. No hash
 is based on serialized bytes: reordering rows does not create a change. No
 credentials or environment settings are collected. Check your own free-text
 data for sensitive information before saving or sharing a file.
+
+## Reuse GHO observations offline {#offline-gho}
+
+Suppose you are preparing a vaccination report before a trip. Download the
+observations while online and record the provider. This example requests the
+second dose of measles vaccine in three countries for three years. The code
+below is for an interactive session and does not run during a package build.
+
+```{r cache-fill, eval = FALSE}
+library(DSIR)
+countries <- c("PHL", "LAO", "VNM")
+online <- gho_data(
+  "MCV2", area = countries, year_from = 2022, year_to = 2024,
+  backend = "xmart", cache = "refresh", check_freshness = TRUE
+)
+dsir_metadata(online)$result
+dsir_metadata(online)$freshness
+```
+
+A complete download can still lack a country-year. Before leaving, try the
+same request in a fresh session. This time retain extra fields to check the
+nine expected country-years. The cache holds observations before cleaning.
+
+```{r cache-read, eval = FALSE}
+library(DSIR)
+countries <- c("PHL", "LAO", "VNM")
+saved <- gho_data(
+  "MCV2", area = countries, year_from = 2022, year_to = 2024,
+  backend = "xmart", cache = "only",
+  keep_dimensions = TRUE, keep_metadata = TRUE
+)
+record <- dsir_metadata(saved)
+record$delivery
+record$refresh
+record$sources
+coverage <- dsir_check_coverage(saved, countries, 2022:2024)
+print(coverage[, c("iso3", "year", "status")])
+if (nrow(coverage) != 9L || any(coverage$status != "observed")) {
+  stop("Review coverage and retrieval diagnostics before reporting.")
+}
+```
+
+| `cache` | When to use it |
+| --- | --- |
+| `"off"` | Default online request. No GHO observations are written to disk. |
+| `"refresh"` | Try to update the local entry now. |
+| `"prefer"` | Reuse the entry for `max_age` days (default 7), then try to refresh it. |
+| `"only"` | Work offline. Pin `backend` to `"xmart"` or `"legacy"`. An unusable entry produces a failed result with a warning. |
+
+By default, DSIR uses `file.path(tools::R_user_dir("DSIR", "cache"), "gho", "v1")`.
+Set `cache_dir` to use another trusted local directory. Keep it separate
+from checkpoints, report snapshots and shared project files.
+
+Keep the same indicator, provider, areas, years, population breakdowns and
+cache directory. Reordering the same area codes is fine. A smaller selection
+needs its own download. Automatic provider selection can require an online
+check even with a populated cache. A historical reference comparison retains
+its date. Reading the cache offline cannot establish the current release.
+Requesting a new check with `cache = "only"` returns `unverified`. Any
+earlier check appears under `freshness$previous`.
+
+### Decide whether an older copy is acceptable
+
+By default, a failed update reports a failure. Set `on_failure = "cache"`
+to allow the same provider's matching copy after a temporary outage or for
+an expired offline read. The default `max_stale = 30` counts days from
+the **original download**. For example, after a time-out on day 10,
+a 7-day normal limit and a 30-day recovery limit allow the previous copy.
+On day 31 the same settings reject it. A read never resets the clock.
+
+Check `delivery$mode` and `refresh$status` separately. A `fallback` delivery
+can contain a complete extract even though the refresh failed. A valid
+empty response stays empty. DSIR rejects inconsistent record counts or
+indicator identities. It will not patch missing years from another provider.
+
+### Resume a batch after a restart
+
+Choose a new local folder per job. A checkpoint stores the progress of
+that job independently of the ordinary observation cache. Save this script.
+For a first run leave `restart` at `FALSE`. If interrupted, change it to
+`TRUE` and rerun the same script in a new session.
+
+```{r checkpoint-example, eval = FALSE}
+library(DSIR)
+restart <- FALSE
+job <- file.path(tools::R_user_dir("DSIR", "data"), "vaccination-report")
+batch <- gho_download(
+  c("MCV2", "WHS4_100"), area = c("PHL", "LAO", "VNM"),
+  year_from = 2022, year_to = 2024, backend = "xmart",
+  checkpoint = job, resume = restart
+)
+batch$status
+```
+
+Keep the codes in their original order and preserve the filters and cache
+policy. Completed indicators can be reused. An interrupted indicator starts
+again at page one to avoid mixing revisions. Inspect progress, refresh
+outcomes and retrieval dates before combining results. For an in-memory
+retry, use `gho_download(batch)`. This does not update the checkpoint.
+If saving stops midway, check `batch$checkpoint$durable` and
+`batch$checkpoint$saved_codes` before resuming from disk.
+
+When using `snapshot()` to refresh a saved batch, pass the whole batch.
+A failed, incomplete or fallback-dependent batch leaves the previous file
+intact and returns the current diagnostics. A confirmed empty DSIR
+response can replace earlier records. The combined `batch$data` table
+alone cannot reveal which requests failed. Preserve each reviewed report
+extract separately with `data_snapshot()`.
+
+### Cite the observations and software
+
+```{r citation-example, eval = FALSE}
+dsir_citation(saved)
+sources <- dsir_citation(batch, format = "table")
+print(sources)
+citation("DSIR")
+```
+
+Citations use the recorded acquisition date, even after offline replay.
+Failed requests in a batch have no observations to cite and are omitted
+with a warning. In the source table, review `status` and `missing_fields`.
+Check missing fields and distinguish the original download from a later
+subset. A release used for comparison is a separate reference. Cite the
+software separately from the observations.

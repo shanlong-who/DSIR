@@ -82,6 +82,7 @@
   } else .dsi_request(paste0(url, '?', encoded), retry_on_html = TRUE)
   cli::cli_inform('Fetching WHO: {.val {path}}')
   resp <- tryCatch(httr2::req_perform(req), error = function(e) {
+    .dsi_gho_http_error(e)
     .dsi_update_request_error(e)
     msg <- conditionMessage(e)
     cli::cli_warn(c('WHO request failed; no observations returned.', 'x' = '{msg}'))
@@ -90,6 +91,7 @@
   if (is.null(resp)) return(NULL)
   .dsi_update_note(http_status = as.integer(httr2::resp_status(resp)))
   if (httr2::resp_content_type(resp) %in% c('text/html', 'application/xhtml+xml')) {
+    .dsi_gho_transient()
     .dsi_update_note(reason = 'unexpected_content')
     cli::cli_warn(c('WHO API returned an HTML page instead of JSON; no observations returned.',
       'i' = 'The service may be temporarily unavailable. Retry later; this is not a valid empty data result.'))
@@ -101,6 +103,35 @@
     cli::cli_warn(c('WHO response could not be parsed as JSON.', 'x' = '{msg}'))
     NULL
   })
+}
+
+# Full GHO observations only. Catalogues, projected columns and counts have
+# different schemas. Compare provider codes before assigning display labels.
+.gho_valid_codes <- function(x, n) {
+  (is.character(x) || is.numeric(x)) && is.null(dim(x)) && length(x) == n &&
+    !anyNA(x) && all(nzchar(trimws(x))) && (!is.numeric(x) || all(is.finite(x)))
+}
+
+.gho_valid_facts <- function(df, key, location, time, filters, from, to) {
+  n <- nrow(df)
+  for (field in c(key, location, time)) {
+    if (!.gho_valid_codes(df[[field]], n)) return(FALSE)
+  }
+  if (anyDuplicated(df[[key]])) return(FALSE)
+  for (field in names(filters)) {
+    allowed <- filters[[field]]
+    if (is.null(allowed)) next
+    if (!.gho_valid_codes(df[[field]], n) || !all(df[[field]] %in% allowed)) return(FALSE)
+  }
+  if (!is.null(from) || !is.null(to)) {
+    # A quarterly code can be checked against year bounds without turning
+    # the observation itself into an annual estimate.
+    value <- as.character(df[[time]])
+    if (!all(grepl('^[0-9]{4}([^0-9]|$)', value))) return(FALSE)
+    year <- as.integer(substr(value, 1L, 4L))
+    if ((!is.null(from) && any(year < from)) || (!is.null(to) && any(year > to))) return(FALSE)
+  }
+  TRUE
 }
 
 .who_odata <- function(path, filter = NULL, select = NULL, group = NULL,

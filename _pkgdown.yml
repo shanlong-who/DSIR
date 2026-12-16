@@ -58,13 +58,15 @@ navbar:
         href: articles/ghe-xmart.html
       - text: Visualizing indicators
         href: articles/visualizing-indicators.html
+      - text: Cache, resume and cite GHO data
+        href: articles/data-snapshots.html
       - text: All tutorials
         href: articles/index.html
     news:
       text: Updates
       href: news/index.html
 reference:
-- title: Experimental data objects and discovery catalogs
+- title: Data objects and discovery catalogs
   desc: Cleaned observations, dimension summaries, automatic plots with optional value labels and offline discovery catalogs.
   contents:
   - as_dsir_data
@@ -147,13 +149,14 @@ reference:
   - scale_x_dsi_col
   - scale_y_dsi_col
 - title: Utilities
-  desc: Small mathematical and data helpers.
+  desc: Calculate changes, preserve extracts and cite the data used in a report.
   contents:
   - geomean
   - aarr
   - snapshot
   - data_snapshot
   - compare_snapshots
+  - dsir_citation
 authors:
   Shanlong Ding:
     href: https://github.com/shanlong-who

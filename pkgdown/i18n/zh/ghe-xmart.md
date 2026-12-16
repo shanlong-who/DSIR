@@ -67,4 +67,10 @@ xMart 目录与旧版目录包含的代码和发布版本可能不同。未知�
 
 `verified` 表示所选记录与官方数据一致。 `mismatch` 表示有的国家年份缺失、多出，或数值不同。 `unverified` 表示检查未能完成，或这次请求超出支持范围。DSIR 会提示核对结果，仍返回原来所选数据源的记录。
 
+儿童免疫接种指标可与 WHO/UNICEF 国家免疫接种覆盖率估计（WUENIC）核对。按国家、年份比较百分比。GHO 的 `MCV2` 对应 `IM_MCV2`（各国推荐年龄），`WHS4_100` 对应 `IM_DTP3`（12 至 23 月龄）。请参阅 [WHO/UNICEF 方法说明](https://www.who.int/publications/m/item/WUENIC_notes)，区分估计值与行政报告的接种人数。
+
+<!-- chunk:9 -->
+
+这项试验性核验适用于不分层的年度国家数据。不能把缺失的估计值当成零。报告前请查看参照版本、核验日期和具体差异。离线工作可参阅[缓存与续传教程](data-snapshots.html#offline-gho)。
+
 下一步：[卫生指标可视化](visualizing-indicators.html)。

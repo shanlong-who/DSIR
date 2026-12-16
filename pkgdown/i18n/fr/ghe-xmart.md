@@ -67,4 +67,10 @@ Utilisez `check_freshness = TRUE` lorsque vous téléchargez l’incidence de la
 
 `verified` indique que les observations sélectionnées concordent avec la référence. `mismatch` indique des observations manquantes, supplémentaires ou des valeurs différentes. `unverified` signale que la vérification n’a pas pu aboutir ou que la requête sort du périmètre pris en charge. DSIR indique le résultat et renvoie les données du service sélectionné.
 
+Pour la vaccination des enfants, comparez les pourcentages nationaux annuels aux estimations OMS/UNICEF de la couverture vaccinale nationale (WUENIC). DSIR associe `MCV2` à `IM_MCV2` à l’âge recommandé dans le pays et `WHS4_100` à `IM_DTP3` entre 12 et 23 mois. Consultez les [notes méthodologiques de l’OMS et de l’UNICEF](https://www.who.int/publications/m/item/WUENIC_notes) pour distinguer ces estimations des effectifs administratifs.
+
+<!-- chunk:9 -->
+
+Ce contrôle expérimental concerne les séries nationales annuelles sans ventilation. Une estimation manquante ne vaut pas zéro. Examinez l’édition de référence, la date du contrôle et les écarts avant de publier. Voir aussi [le cache et la reprise des lots](data-snapshots.html#offline-gho).
+
 Étape suivante : [visualiser les indicateurs](visualizing-indicators.html).

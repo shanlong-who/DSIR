@@ -4,7 +4,7 @@
 \alias{as_dsir_data}
 \alias{print.dsir_data}
 \alias{summary.dsir_data}
-\title{Explicitly Create an Experimental DSIR Data Object}
+\title{Explicitly Create a DSIR Data Object}
 \usage{
 as_dsir_data(x)
 
@@ -29,7 +29,8 @@ attribute. Use \code{\link[=dsir_metadata]{dsir_metadata()}} to inspect it.
 Adds a \code{dsir_data} tibble subclass to an already cleaned indicator table.
 Cleaners return this subclass by default; \code{output = "tibble"} opts out.
 GHO and SDG observation downloads also return this class by default.
-This experimental interface and its metadata schema may change.
+The core columns, class and retrieval fields are stable. Additional
+diagnostics can evolve as providers change their services.
 }
 \details{
 Conversion does not retrieve data or recover discarded fields. Retain
@@ -53,7 +54,7 @@ Joins, row binding, persistent grouping and explicit conversion with
 object-level provenance. Per-row source and dimension columns remain.
 Use \code{.by} for transient dplyr grouping. Summary operations create new
 ordinary tables. Direct manipulation of attributes is outside this
-experimental contract.
+contract.
 
 \code{\link[=data_snapshot]{data_snapshot()}} accepts an unchanged GHO object with the required
 detailed fields and original provenance. Row-selected objects need an

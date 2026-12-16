@@ -1,7 +1,7 @@
 # DSIR design notes
 
 The original review covered main at `634c2bf` (DSIR 0.10.0) on 2026-10-04.
-The contracts below also record the later changes through DSIR 0.15.0.
+The contracts below also record the later changes through DSIR 1.0.0.
 For file locations and maintenance entry points, see the
 [repository maintenance guide](repository-hygiene.md).
 
@@ -36,6 +36,26 @@ tests, help pages, and [release notes](../../NEWS.md).
 
 ## Contracts worth preserving
 
+- **Stable interface in 1.0.0:** keep the DSIR data class, typed core columns,
+  acquisition timestamps and result fields compatible. Provider-specific
+  checks, timestamp interpretation, additional diagnostics and map interfaces
+  may evolve. Preserve acquisition evidence across cleaning and snapshot reads.
+- **Observation storage:** GHO disk caching is opt-in. Key by the full selection,
+  actual provider and origin. An online automatic selection still runs before
+  replay. Offline reads require a fixed backend. Only explicit permission
+  allows time-bounded recovery after a transient outage. A complete empty
+  selection supersedes existing observations. Keep refresh and delivery
+  separate from the original request, coverage and official verification.
+  Preserve a previous generation and publish a validated candidate under a
+  per-key lock. Never load an untrusted local RDS file.
+- **Restart and citation:** checkpoint complete items in the original code order,
+  independently of the observation cache. Restart an interrupted indicator at
+  the first page. Do not promote an unfinished or fallback-dependent batch to
+  a new snapshot. Generate citations from the original acquisition records.
+  The official TB or WHO/UNICEF reference used for checking is separate from
+  the backend used for download.
+
+
 - **Acquisition metadata:** raw and cleaned downloads and discovery
   results expose metadata through `dsir_metadata()`. Server
   retrieval time, cache delivery, historical fallback and current table size
@@ -45,7 +65,7 @@ tests, help pages, and [release notes](../../NEWS.md).
   including on empty results. Existing WHO attributes remain compatible;
   failed SDG list requests still return `NULL`. Plain-table metadata describes
   acquisition and does not track arbitrary later transformations.
-- **Experimental data objects:** development after 0.13.0 adds
+- **Data objects:** development after 0.13.0 adds
   `as_dsir_data()` conversion of cleaned tables. Since 0.13.0.9002, cleaners
   default to this subclass, with an explicit `output = "tibble"` alternative.
   Since 0.15.0, GHO and SDG observation downloads also use this subclass by

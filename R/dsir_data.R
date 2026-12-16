@@ -1,9 +1,10 @@
-#' Explicitly Create an Experimental DSIR Data Object
+#' Explicitly Create a DSIR Data Object
 #'
 #' Adds a `dsir_data` tibble subclass to an already cleaned indicator table.
 #' Cleaners return this subclass by default; `output = "tibble"` opts out.
 #' GHO and SDG observation downloads also return this class by default.
-#' This experimental interface and its metadata schema may change.
+#' The core columns, class and retrieval fields are stable. Additional
+#' diagnostics can evolve as providers change their services.
 #'
 #' @param x A data frame with the typed 15-column schema returned by
 #'   [gho_clean()], [ghe_clean()] or [sdg_clean()]. Optional columns are kept.
@@ -33,7 +34,7 @@
 #' object-level provenance. Per-row source and dimension columns remain.
 #' Use `.by` for transient dplyr grouping. Summary operations create new
 #' ordinary tables. Direct manipulation of attributes is outside this
-#' experimental contract.
+#' contract.
 #'
 #' [data_snapshot()] accepts an unchanged GHO object with the required
 #' detailed fields and original provenance. Row-selected objects need an
@@ -81,7 +82,7 @@ as_dsir_data <- function(x) {
   )
   acquisition <- attr(x, "dsir_metadata", exact = TRUE)
   if (isTRUE(acquisition$layout %in% c("retrieval", "cleaning"))) {
-    fields <- intersect(c("source", "kind", "sources", "query", "result", "cleaning", "freshness"), names(acquisition))
+    fields <- intersect(.dsi_acquisition_fields, names(acquisition))
     metadata[fields] <- acquisition[fields]
   }
   .new_dsir_data(x, metadata)
@@ -151,6 +152,13 @@ as_dsir_data <- function(x) {
 #' Recorded aliases link equivalent core and named dimensions. Cleaning time
 #' never substitutes for retrieval time. These records describe the cleaning
 #' input; current coverage and subsequent field status remain separate.
+#' @section GHO observation cache:
+#' For an opted-in query, `delivery` describes the mode, age in days,
+#' disk size, persistence and cache key. `refresh` records any live
+#' attempt, independently of the original acquisition in `sources`.
+#' A successful cached result can accompany a failed refresh.
+#' `freshness` describes an optional comparison with a specific release.
+#' An offline replay never establishes a new official verification.
 #' @section Map metadata:
 #' [dsir_map()] records `layout = "map"`, creation time, selected keys and
 #' value/year columns, input metadata and boundary provenance. Downloaded
@@ -216,6 +224,10 @@ print.dsir_metadata <- function(x, ..., full = FALSE) {
   line("Backend", sources$backend %||% provenance$backend)
   line("Retrieved (UTC)", sources$retrieved_at %||% provenance$retrieved)
   line("Retrieval", sources$retrieval_status)
+  line("Delivery", data$delivery$mode)
+  line("Cache age (days)", if (length(data$delivery$age_days)) round(data$delivery$age_days, 2))
+  line("Refresh", data$refresh$status)
+  line("Refresh detail", data$refresh$reason)
   line("Catalog", x$catalog_name)
   line("Snapshot version", x$catalog_version)
   line("Indicator", query$indicator %||% data$indicators$id)
@@ -234,7 +246,8 @@ print.dsir_metadata <- function(x, ..., full = FALSE) {
   if (identical(data$kind, "count")) line("Observations", sources$record_count)
   complete <- if (isTRUE(report$complete)) "complete" else if (isFALSE(report$complete)) "incomplete"
   line("Result", paste(c(report$status, complete), collapse = ", "))
-  line("GHO freshness", data$freshness$status)
+  line(if (isTRUE(data$freshness$historical)) "Previous GHO check" else "GHO freshness",
+       data$freshness$status)
   line("Boundary source", x$boundaries$origin)
   line("Coordinate snapshot (UTC)", x$boundaries$snapshot_dates)
   if (identical(data$processing$semantics, "needs_review")) {
@@ -281,7 +294,7 @@ print.dsir_metadata <- function(x, ..., full = FALSE) {
   if (!is.list(metadata) || !identical(metadata$schema_version, 1L) ||
       !identical(metadata$layout, "clean") || !is.list(metadata$processing) ||
       !is.data.frame(metadata$fields) || !identical(metadata$fields$column, names(x))) {
-    cli::cli_abort("Invalid experimental DSIR metadata; use the original cleaned table.")
+    cli::cli_abort("Invalid DSIR metadata; use the original cleaned table.")
   }
   metadata
 }

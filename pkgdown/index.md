@@ -15,7 +15,7 @@
 <a href="https://CRAN.R-project.org/package=DSIR"><img src="https://www.r-pkg.org/badges/version/DSIR" alt="CRAN version" height="20"></a>
 <a href="https://cran.r-project.org/package=DSIR"><img src="https://cranlogs.r-pkg.org/badges/grand-total/DSIR" alt="Total CRAN downloads" height="20"></a>
 <a href="https://github.com/shanlong-who/DSIR/actions/workflows/R-CMD-check.yaml"><img src="https://github.com/shanlong-who/DSIR/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main" alt="R CMD check status" height="20"></a>
-<a href="https://lifecycle.r-lib.org/articles/stages.html#maturing"><img src="https://img.shields.io/badge/lifecycle-maturing-blue.svg" alt="Lifecycle: maturing" height="20"></a>
+<a href="https://lifecycle.r-lib.org/articles/stages.html#stable"><img src="https://img.shields.io/badge/lifecycle-stable-brightgreen.svg" alt="Lifecycle: stable" height="20"></a>
 </div>
 <div class="dsi-actions">
 <a class="dsi-button dsi-button-primary" href="#core-capabilities">Explore Features</a>
@@ -134,10 +134,10 @@ plot(x, type = "trend", label_last = TRUE,
 <div class="dsi-section dsi-about-grid">
 <section class="dsi-roadmap" aria-labelledby="development-roadmap">
 <p class="dsi-eyebrow">Package updates</p>
-<h2 id="development-roadmap">New in DSIR 0.22.0</h2>
-<p>Check boundaries and centre coordinates for a whole WHO region.</p>
-<p class="dsi-small">Flag misplaced centres across the date line. Repair your own polygons only when you choose.</p>
-<a href="articles/visualizing-indicators.html">Check a region <span aria-hidden="true">&rarr;</span></a>
+<h2 id="development-roadmap">New in DSIR 1.0.0</h2>
+<p>Save GHO observations locally, work offline and resume interrupted batches.</p>
+<p class="dsi-small">Check a supported release and cite the original source, even when you read a cached copy.</p>
+<a href="articles/data-snapshots.html#offline-gho">Try the offline workflow <span aria-hidden="true">&rarr;</span></a>
 </section>
 <section class="dsi-developer" aria-labelledby="developer">
 <p class="dsi-eyebrow">The person behind the project</p>
@@ -154,7 +154,7 @@ plot(x, type = "trend", label_last = TRUE,
 <h2 id="getting-started">Getting started</h2>
 <p>Choose one version. Use GitHub for the examples on this page.</p>
 <div class="dsi-install" aria-label="R installation commands">
-<strong>GitHub · 0.22.0</strong>
+<strong>GitHub · 1.0.0</strong>
 
 ```r
 install.packages("remotes")

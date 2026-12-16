@@ -86,7 +86,18 @@ year_from|起始年份，含当年。|Première année incluse.
 year_to|结束年份，含当年。|Dernière année incluse.
 dim1, dim2, dim3|按顺序设置分组筛选代码。|Codes de filtrage des ventilations par position.
 dimensions|指定维度名称和取值的列表。|Liste nommée de dimensions et de modalités.
-check_freshness|是否核对受支持指标的官方发布。|Comparer les indicateurs pris en charge à la publication officielle.
+check_freshness|是否将支持的年度国家估计值与官方发布核对。离线时不会发起新的核验。|Comparer les estimations nationales annuelles prises en charge à la publication officielle. Aucun nouveau contrôle en ligne en mode hors ligne.
+cache|GHO 观测磁盘缓存默认 off。prefer 优先使用有效缓存，refresh 要求更新，only 固定来源后全程离线。|Cache disque GHO désactivé par défaut (off). Utilisez prefer pour consulter le cache en priorité, refresh pour actualiser ou only avec une source fixe pour rester hors ligne.
+gho_data.cache_dir|GHO 缓存目录。默认使用 DSIR 的用户缓存目录。|Dossier du cache GHO. Par défaut, le cache utilisateur de DSIR.
+gho_download.cache_dir|各指标共用的 GHO 缓存目录，与续传目录分开。|Dossier du cache GHO commun aux indicateurs, distinct du dossier de reprise.
+gho_data.max_age|正常复用的天数上限，默认从原始下载起算 7 天。|Durée de réutilisation normale, sept jours après le téléchargement initial par défaut.
+gho_download.max_age|每个指标从原始下载起算的缓存有效天数，默认 7 天。|Durée de validité par indicateur, sept jours après le téléchargement initial par défaut.
+on_failure|默认 fail。选 cache 可在临时故障或明确离线读取过期记录时，使用同一来源、相同查询且未超过 max_stale 的缓存。|Par défaut fail. Avec cache, une panne temporaire ou une lecture hors ligne autorise une copie plus ancienne de la même requête et de la même source dans la limite de max_stale.
+max_stale|允许回退的最长天数，默认从原始下载起算 30 天。|Âge maximal de la copie de secours, 30 jours après le téléchargement initial par défaut.
+checkpoint|用于保存单次任务进度的本地目录。默认不保存。|Dossier local réservé à un lot. Aucune sauvegarde de progression par défaut.
+resume|设为 TRUE 时按原清单和条件恢复任务。中断的指标从第一页重新下载。|Avec TRUE, reprenez le même lot avec la liste et les paramètres d’origine. Un indicateur interrompu est repris à la première page.
+dsir_citation.x|有取数记录的 GHO、GHE、SDG 数据，完整批次，快照对象或本地快照路径。|Observations GHO, GHE ou ODD avec provenance, lot entier, objet instantané ou chemin du fichier local.
+dsir_citation.format|text 返回英文引用，table 返回来源表。|text pour des citations en anglais, table pour une table de sources.
 gho_download.indicator|代码向量、含 indicator_code 或 IndicatorCode 的表，或要重试的批次。清除空值并去重。|Codes, table avec indicator_code ou IndicatorCode, ou lot à relancer. Les entrées vides et doublons sont ignorés.
 progress|是否逐项显示进度。|Afficher la progression par indicateur.
 gho_info.indicator|单个准确代码，区分大小写。|Un code exact, sensible à la casse.

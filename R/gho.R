@@ -202,6 +202,27 @@ gho_indicators <- function(search = NULL, backend = NULL) {
 #'   by default. Use `FALSE` for the original observation columns.
 #' @param check_freshness Logical, default `FALSE`. Compare the selected
 #'   observations against an official WHO release where supported.
+#' @param cache Observation cache mode. `"off"` (default) bypasses disk.
+#'   `"prefer"` uses a current exact match or downloads it. `"refresh"`
+#'   always attempts a download. `"only"` requires an explicit or configured
+#'   fixed backend and makes no network requests, including for labels.
+#' @param cache_dir Local directory for trusted DSIR records. Defaults to
+#'   `file.path(tools::R_user_dir("DSIR", "cache"), "gho", "v1")`.
+#' @param max_age Maximum normal cache age in days since acquisition (default 7).
+#' @param on_failure `"fail"` (default) keeps the documented failed result.
+#'   `"cache"` permits same-provider recovery on transient failures and
+#'   explicitly permits expired offline reads. Requires caching.
+#' @param max_stale Absolute maximum age in days for recovery (default 30).
+#'   This includes `max_age`. Reading an entry does not extend its life.
+#' @section Observation cache:
+#' Cache identities include origin, actual backend, code, geography, period
+#' and dimensions. Raw DSIR observations are validated before local storage.
+#' Cleaning options do not change the identity. With `"auto"`, online
+#' selection still precedes lookup. Pin a provider for reliable offline access.
+#' A valid empty response replaces earlier observations. Invalid selections,
+#' identity or schema failures never trigger automatic recovery. Inspect
+#' `dsir_metadata(x)$delivery` and `dsir_metadata(x)$refresh` before use.
+#' Only read trusted local files. Use [data_snapshot()] for a permanent copy.
 #' @inheritParams gho_clean
 #' @return A cleaned [dsir_data][as_dsir_data] table, or the raw observation
 #'   tibble with `clean = FALSE`. Empty cleaned results have the same core schema.
@@ -215,11 +236,13 @@ gho_indicators <- function(search = NULL, backend = NULL) {
 #'   counts, availability, coverage, dimension and timestamp results, including
 #'   scalar results. Failed selection records the attempted xMart backend.
 #' @section Checking freshness:
-#' The optional check supports annual, unstratified country observations of
+#' The experimental check supports annual, unstratified country observations of
+#' MCV2 (`"MCV2"`) and DTP3 (`"WHS4_100"`) against WHO/UNICEF estimates
+#' of national immunization coverage (WUENIC) from UNICEF SDMX, and
 #' TB incidence per 100,000 population (`"MDG_0000000020"`). Specify
 #' `spatial_type = "country"` or supply ISO3 area codes. DSIR finds the country
 #' estimates CSV linked from the [WHO tuberculosis data page](https://www.who.int/teams/global-tuberculosis-programme/data)
-#' and compares country and year coverage, estimates and both bounds for the
+#' and compares country and year coverage, estimates and both TB bounds for the
 #' requested scope, including all selected historical years. If a year bound
 #' is omitted, the check uses the available years on that side. An explicit
 #' year range must be covered by the reference for each selected country.
@@ -232,6 +255,9 @@ gho_indicators <- function(search = NULL, backend = NULL) {
 #' (`"verified"`, `"mismatch"`, or `"unverified"`), the reference and any
 #' missing, extra, or changed country-year rows. Unsupported indicators or
 #' filters and an unavailable official reference are reported as unverified.
+#' Offline reads preserve a previous check separately without claiming a
+#' current match. A cache hit may contact the official reference when
+#' `check_freshness = TRUE` unless `cache = "only"`.
 #' @seealso [gho_indicators()], [gho_dimensions()].
 #' @export
 #'
@@ -259,13 +285,21 @@ gho_indicators <- function(search = NULL, backend = NULL) {
 gho_data <- function(indicator, spatial_type = NULL, area = NULL, year_from = NULL,
                      year_to = NULL, dim1 = NULL, dim2 = NULL, dim3 = NULL,
                      dimensions = NULL, backend = NULL, clean = TRUE,
-                     keep_dimensions = FALSE, keep_metadata = FALSE, check_freshness = FALSE) {
+                     keep_dimensions = FALSE, keep_metadata = FALSE, check_freshness = FALSE,
+                     cache = "off", cache_dir = NULL, max_age = 7,
+                     on_failure = "fail", max_stale = 30) {
   .dsi_check_clean_options(clean, keep_dimensions, keep_metadata)
   .dsi_check_flag(check_freshness, "check_freshness")
-  data <- .who_gho("data", indicator = indicator, spatial_type = spatial_type,
+  config <- .gho_cache_config(cache, cache_dir, max_age, on_failure, max_stale, backend)
+  args <- list(indicator = indicator, spatial_type = spatial_type,
     area = area, year_from = year_from, year_to = year_to, dim1 = dim1,
-    dim2 = dim2, dim3 = dim3, dimensions = dimensions, backend = backend)
-  if (check_freshness) data <- .dsi_gho_check_freshness(data)
+    dim2 = dim2, dim3 = dim3, dimensions = dimensions)
+  if (cache == "off") {
+    data <- do.call(.who_gho, c(list(operation = "data", backend = backend), args))
+    if (check_freshness) data <- .dsi_gho_check_freshness(data)
+  } else {
+    data <- .gho_cache_fetch(args, config, check_freshness)
+  }
   if (clean) gho_clean(data, keep_dimensions, keep_metadata) else data
 }
 
@@ -540,6 +574,8 @@ Math.dsir_gho_query <- function(x, ...) {
 #' @noRd
 .gho_indicator_names <- function(df) {
   if ('IndicatorName' %in% names(df)) return(.dsi_pick_chr(df, 'IndicatorName'))
+  delivery <- attr(df, "dsir_metadata", exact = TRUE)$delivery
+  if (!is.null(delivery$label)) return(rep(delivery$label, nrow(df)))
   codes <- .dsi_pick_chr(df, 'IndicatorCode')
   out <- rep(NA_character_, nrow(df))
   if (all(is.na(codes))) return(out)

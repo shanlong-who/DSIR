@@ -75,6 +75,16 @@ never substitutes for retrieval time. These records describe the cleaning
 input; current coverage and subsequent field status remain separate.
 }
 
+\section{GHO observation cache}{
+
+For an opted-in query, \code{delivery} describes the mode, age in days,
+disk size, persistence and cache key. \code{refresh} records any live
+attempt, independently of the original acquisition in \code{sources}.
+A successful cached result can accompany a failed refresh.
+\code{freshness} describes an optional comparison with a specific release.
+An offline replay never establishes a new official verification.
+}
+
 \section{Map metadata}{
 
 \code{\link[=dsir_map]{dsir_map()}} records \code{layout = "map"}, creation time, selected keys and

@@ -21,7 +21,7 @@ validate_multilingual_site <- function(destination = "docs") {
   for (language in c("en", "zh", "fr")) {
     prefix <- if (language == "en") "" else paste0(language, "/")
     search <- paste(read_utf8(path(destination, prefix, "search.json")), collapse = "")
-    for (topic in c("gho_info", "gho_download", "dsir_profile", "who_areas",
+    for (topic in c("gho_info", "gho_download", "dsir_profile", "who_areas", "dsir_citation",
                     "dsir_map_cache", "dsir_map_status", "dsir_map_update")) {
       target <- paste0(base.url, prefix, "reference/", topic, ".html")
       check(grepl(target, search, fixed = TRUE), paste("Missing search result:", target))
@@ -32,6 +32,21 @@ validate_multilingual_site <- function(destination = "docs") {
       check(file_exists(file), paste("Missing page:", relative))
       if (!file_exists(file)) next
       document <- read_html(file, encoding = "UTF-8")
+      terms <- switch(page,
+        "articles/data-snapshots.html" = c("max_stale", "on_failure", "checkpoint",
+          "resume", "dsir_citation", "check_freshness"),
+        "articles/ghe-xmart.html" = c("IM_MCV2", "IM_DTP3", "WHS4_100"),
+        "articles/technical-overview.html" = c("dsir_citation", "checkpoint", "only"),
+        "reference/gho_download.html" = c("max_age", "max_stale", "checkpoint", "resume"),
+        "reference/gho_data.html" = c("cache_dir", "on_failure", "check_freshness"),
+        "reference/dsir_citation.html" = c("text", "table"),
+        "news/index.html" = c("1.0.0", "dsir_citation", "resume"),
+        character())
+      if (length(terms)) {
+        content <- xml_text(xml_find_first(document, "//main"))
+        for (term in terms) check(grepl(term, content, fixed = TRUE),
+          paste("Missing data workflow guidance:", term, relative))
+      }
       if (page %in% c("reference/dsir_map_status.html", "reference/dsir_map.html",
                       "articles/visualizing-indicators.html")) {
         required <- switch(page,

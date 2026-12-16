@@ -1,4 +1,7 @@
 # Acquisition records describe the original request, not later user edits.
+.dsi_acquisition_fields <- c("source", "kind", "sources", "query", "result",
+  "cleaning", "freshness", "delivery", "refresh", "validation")
+
 .dsi_timestamp <- function() format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
 
 .dsi_timestamp_utc <- function(x) {

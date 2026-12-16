@@ -17,5 +17,6 @@
 ^pkgdown$
 ^vignettes/articles$
 ^scratch$
+^joss-preparation$
 ^CRAN-SUBMISSION$
 ^\.claude-plugin$

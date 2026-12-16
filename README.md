@@ -2,7 +2,7 @@
 
 <!-- badges: start -->
 [![CRAN status](https://img.shields.io/cran/v/DSIR?color=087F83&label=CRAN)](https://CRAN.R-project.org/package=DSIR)
-[![Lifecycle: maturing](https://img.shields.io/badge/lifecycle-maturing-blue.svg)](https://lifecycle.r-lib.org/articles/stages.html#maturing)
+[![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 [![Total CRAN downloads](https://cranlogs.r-pkg.org/badges/grand-total/DSIR)](https://cran.r-project.org/package=DSIR)
 [![R-CMD-check](https://github.com/shanlong-who/DSIR/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main)](https://github.com/shanlong-who/DSIR/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
@@ -15,14 +15,14 @@ Find WHO and UN indicators in R, check which countries and years have comparable
 
 ## Choose one installation
 
-For the chart above and the advanced examples, use [v0.22.0](https://github.com/shanlong-who/DSIR/releases/tag/v0.22.0). To follow development, omit the tag.
+The examples use DSIR 1.0.0. Install the GitHub version for the latest features.
 
 ```r
 install.packages("remotes")
-remotes::install_github("shanlong-who/DSIR@v0.22.0", upgrade = "never")
+remotes::install_github("shanlong-who/DSIR", upgrade = "never")
 ```
 
-For the [CRAN version](https://cran.r-project.org/package=DSIR), use this command instead. The offline lookup below also works with CRAN 0.15.0.
+For the [CRAN version](https://cran.r-project.org/package=DSIR), use the command below. Check `packageVersion("DSIR")` before running the 1.0.0 examples.
 
 ```r
 install.packages("DSIR")
@@ -40,7 +40,7 @@ Use `wpro_cty` for the **28 Western Pacific Member States**. Use `subset(who_are
 
 ### Reproduce the chart with WHO data
 
-In v0.22.0, request second-dose measles vaccine coverage (MCV2) from the WHO Global Health Observatory (GHO). The example checks the requested country-years before it draws the trend.
+Request second-dose measles vaccine coverage (MCV2) from the WHO Global Health Observatory (GHO). The example checks the requested country-years before it draws the trend.
 
 ```r
 library(DSIR)
@@ -71,6 +71,8 @@ On 13 December 2026 the query returned nine observed country-years. Live data ca
 | Study mortality | `life_table()`, `age_standardize()` and `who_std_pop` |
 | Make charts, maps and tables | `theme_dsi()`, `dsir_map()` and `dsi_flextable_defaults()` in the [reference](https://shanlong-who.github.io/DSIR/reference/index.html) |
 | Track source revisions | `data_snapshot()` and `compare_snapshots()` in the [snapshot guide](https://shanlong-who.github.io/DSIR/articles/data-snapshots.html) |
+| Work offline or resume a batch | [GHO cache and checkpoints](https://shanlong-who.github.io/DSIR/articles/data-snapshots.html#offline-gho) |
+| Cite the data behind a report | `dsir_citation(x)` or `dsir_citation(batch, format = "table")` |
 
 A catalog match establishes that a series is listed. Check whether observations exist for the requested years and population. Keep WHO estimates separate from registered counts and check definitions before combining sources.
 
@@ -91,9 +93,11 @@ These hypothetical rates come from `?life_table`. Each point shows survivors at 
 
 </details>
 
-## Worked examples for v0.22.0
+## Worked examples for 1.0.0
 
-Run the blocks within each example in order. The data objects and maps are experimental. Online examples depend on the source service and may take time.
+Run the blocks within each example in order. The `dsir_data` class, 15 core columns and core retrieval metadata are stable. Maps, provider timestamps, official release checks and method-specific metadata remain experimental. Online examples depend on the source service and may take time.
+
+**Upgrading from 0.15.0.** Existing queries need no new arguments. Check retrieval status before using empty tables. Invalid indicator identities and conflicting page counts now cause the download to fail. For maps, `download = "allow"` can check for updated boundaries. Use `download = "never"` with a complete local map cache for offline work. Keep the GHO observation cache separate from the map cache.
 
 <details>
 <summary>Batch downloads, metadata and raw GHO cleaning</summary>
@@ -624,9 +628,43 @@ See the [WHO technical report](https://cdn.who.int/media/docs/default-source/gho
 
 </details>
 
+## Work offline and cite the original download
+
+GHO disk caching is off by default. Pin the provider and save the exact query before going offline. A refresh checks the indicator, locations and response completeness. Use the coverage table to check for missing country-years separately.
+
+```r
+library(DSIR)
+countries <- c("PHL", "LAO", "VNM")
+x <- gho_data("MCV2", area = countries, year_from = 2022, year_to = 2024,
+              backend = "xmart", cache = "refresh", check_freshness = TRUE)
+dsir_metadata(x)$freshness
+
+# Later, repeat the same query without contacting WHO.
+saved <- gho_data("MCV2", area = countries, year_from = 2022, year_to = 2024,
+                  backend = "xmart", cache = "only",
+                  keep_dimensions = TRUE, keep_metadata = TRUE)
+dsir_metadata(saved)$delivery
+dsir_check_coverage(saved, countries, 2022:2024)
+dsir_citation(saved)
+```
+
+A cache hit retains the original retrieval date. Use `cache = "prefer"` to reuse a record for seven days before trying to refresh it. With `on_failure = "cache"`, a temporary outage can return a matching record up to `max_stale` days old (30 by default). Inspect `dsir_metadata(x)$refresh` before using it in a report. A valid empty response stays empty. A provider error never authorizes a switch to a different source.
+
+For longer jobs, choose a new local directory and keep it until you finish the report. After an interruption, repeat the call with the same settings and `resume = TRUE`.
+
+```r
+library(DSIR)
+job <- file.path(tools::R_user_dir("DSIR", "data"), "vaccination-2024")
+batch <- gho_download(c("MCV2", "WHS4_100"), area = c("PHL", "LAO", "VNM"),
+                      year_from = 2022, year_to = 2024, backend = "xmart",
+                      checkpoint = job)
+batch$status
+dsir_citation(batch, format = "table")
+```
+
 ## Citation and support
 
-Use `citation("DSIR")` for the package. Cite the original data provider, retrieval date, filters and units separately. [Report an issue](https://github.com/shanlong-who/DSIR/issues) with a reproducible example and `sessionInfo()`.
+Use `citation("DSIR")` for the package and `dsir_citation(x)` for the data. Review the source, units, filters and any missing citation fields. [Report an issue](https://github.com/shanlong-who/DSIR/issues) with a reproducible example and `sessionInfo()`.
 
 [Earlier detailed examples](https://github.com/shanlong-who/DSIR/blob/9b585c90f495ff33f8a92b66cce1706dfee8790d/README.md) · [Repository maintenance guide](https://github.com/shanlong-who/DSIR/blob/main/.github/maintenance/repository-hygiene.md)
 

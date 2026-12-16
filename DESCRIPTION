@@ -1,6 +1,6 @@
 Package: DSIR
 Title: Data Science Infrastructure for Global Health
-Version: 0.22.0
+Version: 1.0.0
 Authors@R: person(given = "Shanlong",
                   family = "Ding",
                   role = c("aut", "cre"),
@@ -13,7 +13,8 @@ Description: Supports global health data analysis, including a
     indicator aggregation, an average annual rate of reduction function
     for indicator progress tracking, direct age standardization against
     the bundled WHO 2026 Standard Population, period life-table
-    construction, a snapshot helper for reproducible data pulls, and
+    construction, offline caching, restartable downloads, data source
+    citations, snapshots for reproducible comparisons, and
     convenience clients for the World Health Organization Global Health
     Observatory (GHO) through its legacy OData API
     <https://www.who.int/data/gho/info/gho-odata-api>
@@ -32,6 +33,8 @@ Depends:
     R (>= 4.1.0)
 Imports:
     cli,
+    digest,
+    filelock,
     ggplot2 (>= 3.4.0),
     httr2 (>= 1.0.0),
     rlang,

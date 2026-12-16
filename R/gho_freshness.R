@@ -16,16 +16,88 @@
   matches <- grep("^TB_burden_estimates_countries_[0-9]{4}-[0-9]{2}-[0-9]{2}[.]csv$", files, value = TRUE)
   if (length(matches) != 1L) stop("Could not identify one official TB country estimates CSV.", call. = FALSE)
   url <- paste0("https://raw.githubusercontent.com/GTB-TME/", repo, "/main/", directory, "/", matches)
-  csv <- .dsi_request(url) %>% httr2::req_headers(Accept = "text/csv") %>%
-    httr2::req_perform() %>% httr2::resp_body_string()
-  table <- utils::read.csv(text = csv, check.names = FALSE, stringsAsFactors = FALSE)
+  csv <- .dsi_gho_reference_csv(url)
+  # Verify the downloaded bytes against the indexed Git blob when supplied.
+  blob <- if ("sha" %in% names(index)) index$sha[index$name == matches] else NULL
+  if (!is.null(blob)) {
+    header <- c(charToRaw(paste("blob", length(csv$bytes))), as.raw(0))
+    sha <- digest::digest(c(header, csv$bytes), algo = "sha1", serialize = FALSE)
+    if (!identical(sha, blob)) stop("The indexed WHO TB file has changed.", call. = FALSE)
+  }
+  table <- csv$table
   fields <- c("iso3", "year", "e_inc_100k", "e_inc_100k_lo", "e_inc_100k_hi")
   if (anyDuplicated(names(table)) || !all(fields %in% names(table)) || !nrow(table)) {
     stop("The official TB CSV does not have the expected country estimates schema.", call. = FALSE)
   }
   data <- stats::setNames(table[fields], c("iso3", "year", "estimate", "low", "high"))
   list(edition = paste("WHO Global tuberculosis report", sub("^gtbreport", "", repo)),
-    dataset = matches, url = url, data = data)
+    dataset = matches, url = url, sha256 = csv$sha256, blob_sha = blob, data = data)
+}
+
+.dsi_gho_reference_csv <- function(url) {
+  bytes <- .dsi_request(url) %>% httr2::req_headers(Accept = "text/csv") %>%
+    httr2::req_perform() %>% httr2::resp_body_raw()
+  table <- utils::read.csv(text = rawToChar(bytes), check.names = FALSE,
+    stringsAsFactors = FALSE, fill = FALSE)
+  list(bytes = bytes, table = table,
+    sha256 = digest::digest(bytes, algo = "sha256", serialize = FALSE))
+}
+
+# Allow one reference fetch per programme within a single batch only.
+.dsi_gho_references <- new.env(parent = emptyenv())
+
+.dsi_gho_batch_references <- function() {
+  previous <- .dsi_gho_references$batch
+  .dsi_gho_references$batch <- new.env(parent = emptyenv())
+  function() .dsi_gho_references$batch <- previous
+}
+
+.dsi_gho_reference <- function(programme) {
+  cache <- .dsi_gho_references$batch
+  if (!is.null(cache[[programme]])) return(cache[[programme]])
+  result <- switch(programme, tb = .dsi_gho_tb_reference(),
+    wuenic = .dsi_gho_wuenic_reference())
+  if (!is.null(cache)) cache[[programme]] <- result
+  result
+}
+
+# Annual country estimates only. MCV2 uses each national schedule's target
+# age, while WHS4_100 is DTP3 coverage in children aged 12 to 23 months.
+.dsi_gho_reference_map <- list(
+  MDG_0000000020 = list(programme = "tb", measures = c("estimate", "low", "high")),
+  MCV2 = list(programme = "wuenic", series = "IM_MCV2", measures = "estimate"),
+  WHS4_100 = list(programme = "wuenic", series = "IM_DTP3", measures = "estimate")
+)
+
+.dsi_gho_wuenic_reference <- function() {
+  url <- paste0("https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/",
+    "UNICEF,IMMUNISATION,1.0/.IM_MCV2+IM_DTP3.?format=csv")
+  csv <- .dsi_gho_reference_csv(url)
+  table <- csv$table
+  fields <- c("REF_AREA", "INDICATOR", "VACCINE", "AGE", "UNIT_MULTIPLIER",
+    "UNIT_MEASURE", "TIME_PERIOD", "OBS_VALUE", "OBS_STATUS", "DATA_SOURCE")
+  if (anyDuplicated(names(table)) || !all(fields %in% names(table)) || !nrow(table)) {
+    stop("The UNICEF SDMX file does not have the expected WUENIC schema.", call. = FALSE)
+  }
+  # The SDMX file includes regional aggregates. Never use them as countries.
+  table <- table[table$REF_AREA %in% who_areas$iso3, fields, drop = FALSE]
+  edition <- unique(table$DATA_SOURCE)
+  pattern <- "^WHO/UNICEF estimates of national immunization coverage, [0-9]{4} revision$"
+  if (length(edition) != 1L || !grepl(pattern, edition) ||
+      !isTRUE(all(table$OBS_STATUS == "E" & table$UNIT_MEASURE == "PCNT" &
+                  table$UNIT_MULTIPLIER == 0))) {
+    stop("Expected one WUENIC revision of national percentage estimates.", call. = FALSE)
+  }
+  mcv <- table$INDICATOR == "IM_MCV2" & table$VACCINE == "MCV2" &
+    grepl("^(M12T23|Y[0-9]{2})$", table$AGE)
+  dtp <- table$INDICATOR == "IM_DTP3" & table$VACCINE == "DTP3" & table$AGE == "M12T23"
+  if (!isTRUE(all(mcv | dtp))) {
+    stop("Unexpected WUENIC vaccine, dose or target age.", call. = FALSE)
+  }
+  data <- data.frame(iso3 = table$REF_AREA, year = table$TIME_PERIOD,
+    estimate = table$OBS_VALUE, series = table$INDICATOR)
+  list(edition = edition, dataset = "UNICEF IMMUNISATION 1.0", url = url,
+    sha256 = csv$sha256, data = data)
 }
 
 .dsi_gho_freshness_keys <- function(data) {
@@ -66,7 +138,8 @@
     backend = query$actual_backend, indicator = query$indicator, observed_rows = nrow(data))
 
   report <- tryCatch({
-    if (!identical(query$indicator, "MDG_0000000020")) {
+    mapping <- .dsi_gho_reference_map[[query$indicator]]
+    if (is.null(mapping)) {
       stop("No official release comparison is registered for this indicator.", call. = FALSE)
     }
     country <- if (is.null(query$spatial_type)) length(query$area) > 0L else
@@ -85,9 +158,17 @@
     }
     if (!all(in_scope(observed))) stop("GHO returned rows outside the requested scope.", call. = FALSE)
 
-    reference <- .dsi_gho_tb_reference()
-    report$reference <- reference[c("edition", "dataset", "url")]
+    reference <- .dsi_gho_reference(mapping$programme)
+    report$reference <- reference[setdiff(names(reference), "data")]
     expected <- reference$data
+    if (mapping$programme == "wuenic") {
+      report$reference$series <- mapping$series
+      expected <- expected[expected$series == mapping$series, , drop = FALSE]
+      if ("MeasureField" %in% names(data) &&
+          !isTRUE(all(is.na(data$NumericValue) | data$MeasureField == "RATE_PER_100_N"))) {
+        stop("GHO did not return the expected percentage measure.", call. = FALSE)
+      }
+    }
     keys <- .dsi_gho_freshness_keys(expected)
     selected <- in_scope(expected)
     expected <- expected[selected, , drop = FALSE]
@@ -106,9 +187,10 @@
         stop("The official release does not cover the full requested year range for ", absent, ".", call. = FALSE)
       }
     }
-    measures <- c("estimate", "low", "high")
+    measures <- mapping$measures
     if (!all(vapply(expected[measures], function(x) is.numeric(x) && all(is.finite(x)), logical(1))) ||
-        any(expected$low > expected$estimate | expected$estimate > expected$high)) {
+        (mapping$programme == "tb" && any(expected$low > expected$estimate | expected$estimate > expected$high)) ||
+        (mapping$programme == "wuenic" && any(expected$estimate < 0 | expected$estimate > 100))) {
       stop("Official estimates or bounds are incomplete or invalid in the selected scope.", call. = FALSE)
     }
     matched <- match(keys, observed.keys)

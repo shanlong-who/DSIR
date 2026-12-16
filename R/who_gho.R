@@ -1,10 +1,10 @@
 # GHO adapters. Provider fields are confined to this file and the legacy adapter.
-.who_gho <- function(operation, ..., backend = NULL) {
+.who_gho <- function(operation, ..., backend = NULL, .selection = NULL) {
   args <- list(...)
   config <- .who_config(backend)
   started <- if (operation == 'last_updated' && config$backend == 'auto') Sys.time() else NULL
   selection <- list(backend = config$backend, ready = TRUE, fallback_reason = NULL)
-  if (config$backend == 'auto') selection <- .who_auto_select(operation, args)
+  if (config$backend == 'auto') selection <- .selection %||% .who_auto_select(operation, args)
   actual <- selection$backend
   out <- if (selection$ready) {
     do.call(get(paste0('.', actual, '_gho_', operation), mode = 'function'), args)
@@ -290,17 +290,26 @@
   if (!is.null(spatial_type)) spatial_type <- match.arg(tolower(spatial_type), c('country', 'region', 'global'))
   route <- .xmart_gho_route(indicator)
   if (is.null(route)) return(NULL)
+  if (!.gho_valid_codes(route$id, 1L)) {
+    cli::cli_warn('Malformed WHO indicator identifier; no observations requested.')
+    return(NULL)
+  }
   fields <- .xmart_fields(route$path)
   if (!all(c('IND_ID', 'DIM_TIME', 'DIM_GEO_CODE_M49') %in% fields)) {
     cli::cli_warn('Unsupported WHO observation schema for {.val {route$path}}.')
     return(NULL)
   }
   filters <- .who_in('IND_ID', route$id)
+  # Retain the same native values for checking the returned facts. Named
+  # and positional filters can target the same field, so keep both checks.
+  checks <- list()
+  alternatives <- list()
   if (!is.null(spatial_type)) {
     types <- switch(spatial_type, country = c('COUNTRY', 'NATIONAL LIBERATION MOVEMENT',
                                              'ORGANIZED, UNINCORPORATED TERRITORY', 'TERRITORY'),
                     region = c('REGION', 'WHO_REGION', 'WHOREGION'), global = c('GLOBAL', 'WORLD'))
     filters <- c(filters, .who_in('DIM_GEO_CODE_TYPE', types))
+    checks$DIM_GEO_CODE_TYPE <- types
   }
   if (!is.null(area)) {
     m49 <- .xmart_geo_code(area)
@@ -310,6 +319,7 @@
       return(NULL)
     }
     filters <- c(filters, .who_in('DIM_GEO_CODE_M49', m49))
+    checks$DIM_GEO_CODE_M49 <- m49
   }
   if (!is.null(year_from)) filters <- c(filters, paste0("DIM_TIME ge '", year_from, "'"))
   if (!is.null(year_to)) filters <- c(filters, paste0("DIM_TIME le '", year_to, "'"))
@@ -321,18 +331,23 @@
     if (is.null(values)) next
     if (long) {
       type_field <- paste0('DIM_', i, '_CODE')
-      member <- paste0('DIM_MEMBER_', i, '_CODE')
-      clauses <- vapply(values, function(value) {
-        type <- NULL
+      member <- .xmart_member_field(type_field, fields)
+      choices <- list()
+      for (value in values) {
         if (value %in% c('SEX_MLE', 'SEX_FMLE', 'SEX_BTSX')) {
-          native <- sub('^SEX_', '', value)
-          standard <- .xmart_legacy_sex(value)
-          return(paste0('(', .who_and(.who_in(type_field, c('DIM_SEX', 'SEX')), .who_in(member, standard)),
-                        ') or (', .who_and(.who_in(type_field, 'DIM_POP_SEX'), .who_in(member, native)), ')'))
+          choices <- c(choices, list(
+            list(type = c('DIM_SEX', 'SEX'), value = .xmart_legacy_sex(value)),
+            list(type = 'DIM_POP_SEX', value = sub('^SEX_', '', value))))
         } else if (startsWith(value, 'AGEGROUP_')) {
-          type <- c('DIM_AGE', 'AGEGROUP', 'DIM_POP_AGE_GRP'); value <- .xmart_age_code(value)
-        }
-        paste0('(', .who_and(.who_in(type_field, type), .who_in(member, value)), ')')
+          choices <- c(choices, list(list(type = c('DIM_AGE', 'AGEGROUP', 'DIM_POP_AGE_GRP'),
+            value = .xmart_age_code(value))))
+        } else choices <- c(choices, list(list(type = NULL, value = value)))
+      }
+      alternatives[[length(alternatives) + 1L]] <- lapply(choices, function(choice) {
+        stats::setNames(list(choice$type, choice$value), c(type_field, member))
+      })
+      clauses <- vapply(choices, function(choice) {
+        paste0('(', .who_and(.who_in(type_field, choice$type), .who_in(member, choice$value)), ')')
       }, character(1))
       filters <- c(filters, paste0('(', paste(clauses, collapse = ' or '), ')'))
     } else {
@@ -343,6 +358,7 @@
       if (named_fields[i] == 'DIM_SEX') values <- .xmart_legacy_sex(values)
       if (named_fields[i] == 'DIM_AGE') values <- .xmart_age_code(values)
       filters <- c(filters, .who_in(named_fields[i], values))
+      checks[[named_fields[i]]] <- values
     }
   }
   if (!is.null(dimensions)) {
@@ -360,6 +376,9 @@
         if (is.null(ref) || !nrow(ref)) return(NULL)
         if (!field %in% unlist(ref, use.names = FALSE)) cli::cli_abort('Unknown named dimension {.val {field}}.')
         positions <- names(ref)[vapply(ref, function(x) any(x %in% field), logical(1))]
+        alternatives[[length(alternatives) + 1L]] <- lapply(positions, function(type_field) {
+          stats::setNames(list(field, values), c(type_field, .xmart_member_field(type_field, fields)))
+        })
         clauses <- vapply(positions, function(type_field) {
           member <- .xmart_member_field(type_field, fields)
           paste0('(', .who_in(type_field, field), ' and ', .who_in(member, values), ')')
@@ -368,13 +387,41 @@
       } else {
         if (!field %in% named_fields) cli::cli_abort('Unknown named dimension {.val {field}} for this table.')
         filters <- c(filters, .who_in(field, values))
+        alternatives[[length(alternatives) + 1L]] <- list(stats::setNames(list(values), field))
       }
     }
   }
   route$filter <- paste(filters, collapse = ' and ')
   route$fields <- fields
   route$dimensions <- named_fields
+  route$checks <- checks
+  route$alternatives <- alternatives
+  route$year_from <- year_from
+  route$year_to <- year_to
   route
+}
+
+.xmart_gho_valid <- function(df, context) {
+  if (!.gho_valid_codes(context$id, 1L) ||
+      !.gho_valid_facts(df, 'Sys_PK', 'DIM_GEO_CODE_M49', 'DIM_TIME',
+        c(list(IND_ID = context$id), context$checks), context$year_from, context$year_to)) return(FALSE)
+  # For long tables a named dimension may move between positions by row.
+  # Match the type and member from the same position.
+  for (choices in context$alternatives) {
+    matched <- rep(FALSE, nrow(df))
+    for (choice in choices) {
+      ok <- rep(TRUE, nrow(df))
+      for (field in names(choice)) {
+        if (is.null(choice[[field]])) next
+        column <- df[[field]]
+        if (!is.atomic(column) || length(column) != nrow(df) || !is.null(dim(column))) return(FALSE)
+        ok <- ok & column %in% choice[[field]]
+      }
+      matched <- matched | ok
+    }
+    if (!all(matched)) return(FALSE)
+  }
+  TRUE
 }
 
 .xmart_gho_normalize <- function(df, context) {
@@ -432,7 +479,7 @@
   for (i in seq_len(3L)) {
     if (long) {
       type <- pick(paste0('DIM_', i, '_CODE'))
-      val <- pick(paste0('DIM_MEMBER_', i, '_CODE'))
+      val <- pick(.xmart_member_field(paste0('DIM_', i, '_CODE'), names(df)))
     } else if (i <= length(context$dimensions)) {
       field <- context$dimensions[i]
       type <- rep(field, n)
@@ -468,9 +515,29 @@
 .xmart_gho_data <- function(...) {
   context <- .xmart_gho_context(...)
   if (is.null(context)) return(tibble::tibble())
-  df <- .who_odata(context$path, filter = context$filter)
-  if (!is.null(df) && !nrow(df)) .gho_inform_empty('xmart')
-  out <- .xmart_gho_normalize(df, context)
+  df <- .who_odata(context$path, filter = context$filter, record_failure = TRUE)
+  if (identical(attr(df, 'dsir_metadata')$result$status, 'empty')) .gho_inform_empty('xmart')
+  if (!is.null(df) && nrow(df) && !.xmart_gho_valid(df, context)) {
+    cli::cli_warn('Invalid WHO observation identifiers or filters; xMart download discarded.')
+    out <- tibble::tibble()
+  } else {
+    out <- .xmart_gho_normalize(df, context)
+  }
+  if (!is.null(df)) {
+    metadata <- attr(df, 'dsir_metadata')
+    query <- metadata$sources$query[[1L]]
+    query$provider_indicator <- context$id
+    if (nrow(out)) {
+      missing <- is.na(out$SpatialDim) | !nzchar(trimws(out$SpatialDim))
+      if (any(missing)) {
+        query$unresolved_m49 <- unique(as.character(df$DIM_GEO_CODE_M49[missing]))
+        cli::cli_warn('WHO geography could not be resolved; xMart download discarded.')
+        out <- tibble::tibble()
+      }
+    }
+    metadata$sources$query[[1L]] <- query
+    attr(df, 'dsir_metadata') <- metadata
+  }
   .dsi_result(out, 'gho', 'observations', origin = df, backend = 'xmart',
     endpoint = paste0(.who_config('xmart')$base, '/', context$path),
     status = if (!is.null(df) && nrow(df) && !nrow(out)) 'invalid' else NULL)

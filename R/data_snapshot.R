@@ -59,6 +59,10 @@
 #' The original SDG table in the snapshot keeps its nested columns intact.
 #' If a source returns an empty table without its observation schema, the
 #' query alone cannot establish keys and the snapshot is rejected.
+#' The observation code must agree with the recorded query, including when
+#' a local scope is supplied. Comparison checks this agreement again on read.
+#' A cached extract retains any recorded delivery and freshness information.
+#' After a failed refresh, use a new file to archive a fallback extract.
 #'
 #' Four different times must remain separate:
 #' * Source modification time: a provider-reported field, if supplied.
@@ -131,7 +135,7 @@ data_snapshot <- function(data, file = NULL, source = NULL, indicator = NULL,
       attr(data, "who_provenance") <- metadata$provenance$retrieval
     }
     if (!is.null(metadata$sources) || !is.null(metadata$cleaning)) {
-      fields <- intersect(c("schema_version", "source", "kind", "sources", "query", "result", "cleaning"), names(metadata))
+      fields <- intersect(c("schema_version", .dsi_acquisition_fields), names(metadata))
       acquisition <- metadata[fields]
       acquisition$layout <- if (is.null(metadata$cleaning)) "retrieval" else "cleaning"
       fields <- c("schema_version", "layout", setdiff(fields, "schema_version"))
@@ -168,6 +172,9 @@ data_snapshot <- function(data, file = NULL, source = NULL, indicator = NULL,
       any(acquisition$result$status %in% c("failed", "invalid", "incomplete", "partial"))) {
     cli::cli_abort("The retrieval is marked incomplete; do not snapshot a failed download.")
   }
+  if (!is.null(file) && file.exists(file) && .dsi_snapshot_blocked(acquisition)) {
+    cli::cli_abort("A failed refresh cannot replace an existing snapshot. Use a new file to archive a fallback.")
+  }
   provider <- intersect(c("Provider", "provider"), names(data))
   if (length(provider) && is.null(backend) &&
       any(vapply(data[provider], function(x) any(is.na(x) | !nzchar(trimws(as.character(x)))), logical(1)))) {
@@ -184,9 +191,7 @@ data_snapshot <- function(data, file = NULL, source = NULL, indicator = NULL,
   indicator <- .dsi_snapshot_identity(indicator,
     comparison[[.dsi_snapshot_code_field(layout)]], "indicator",
     if (source != "gho" && !nrow(comparison) && length(recorded_code) == 1L) as.character(recorded_code))
-  if (source != "gho" && length(recorded_code) && !indicator %in% as.character(recorded_code)) {
-    cli::cli_abort("The observation code does not match the recorded query.")
-  }
+  .dsi_snapshot_check_query(indicator, source, backend, acquisition, provenance)
   definition <- .dsi_snapshot_definition(comparison, layout, backend, key, value_fields)
   .dsi_snapshot_check_keys(comparison, definition$key, layout, backend)
   if (!is.null(provenance$complete) && !isTRUE(provenance$complete)) {
@@ -210,7 +215,8 @@ data_snapshot <- function(data, file = NULL, source = NULL, indicator = NULL,
     }
     query <- if (backend == "legacy") {
       if (is.null(provenance$query_url)) cli::cli_abort("Recorded legacy scope lacks a query URL; supply {.arg scope}.")
-      list(query_url = provenance$query_url)
+      # Requesting an OData row count does not change the observation scope.
+      list(query_url = sub("[?&][$]count=true$", "", provenance$query_url))
     } else {
       if (is.null(provenance$table) || is.null(provenance$filter)) {
         cli::cli_abort("Recorded xMart scope lacks its table/filter; supply {.arg scope}.")
@@ -239,12 +245,26 @@ data_snapshot <- function(data, file = NULL, source = NULL, indicator = NULL,
     definition, list(data = data))
   class(out) <- "dsir_data_snapshot"
   if (is.null(file)) return(out)
-  parent <- dirname(file)
-  if (!dir.exists(parent) && !dir.create(parent, recursive = TRUE, showWarnings = FALSE)) {
-    cli::cli_abort("Cannot create snapshot directory {.file {parent}}.")
-  }
-  saveRDS(out, file)
+  .dsi_snapshot_write(out, file, overwrite)
   invisible(out)
+}
+
+.dsi_snapshot_check_query <- function(indicator, source, backend, acquisition, provenance) {
+  query <- acquisition$query
+  code <- if (source == "ghe") query$cause else query$indicator
+  if (length(code) && (!indicator %in% as.character(code) ||
+      (source == "gho" && length(unique(code)) != 1L))) {
+    cli::cli_abort("The observation indicator or cause does not match the recorded query.")
+  }
+  # Version 1 legacy extracts may only carry a query URL.
+  if (source == "gho" && backend == "legacy" && !is.null(provenance$query_url)) {
+    path <- sub("[?#].*$", "", provenance$query_url)
+    if (grepl("^https://ghoapi[.]azureedge[.]net/api/[^/]+$", path) &&
+        !identical(utils::URLdecode(basename(path)), unname(indicator))) {
+      cli::cli_abort("The observation indicator does not match the recorded query URL.")
+    }
+  }
+  invisible(NULL)
 }
 
 
@@ -589,6 +609,7 @@ data_snapshot <- function(data, file = NULL, source = NULL, indicator = NULL,
     c(sub("_.*$", "", x$layout), x$data[["source"]][x$layout != "sdg_raw"], acquisition$source), "source")
   comparison <- .dsi_snapshot_view(x$data, x$layout)
   .dsi_snapshot_identity(x$indicator, comparison[[.dsi_snapshot_code_field(x$layout)]], "indicator")
+  .dsi_snapshot_check_query(x$indicator, x$source, x$backend, acquisition, x$provenance)
   provider <- intersect(c("Provider", "provider"), names(x$data))
   .dsi_snapshot_identity(x$backend, c(unlist(x$data[provider], use.names = FALSE),
     x$provenance$backend, acquisition$sources$backend), "backend")

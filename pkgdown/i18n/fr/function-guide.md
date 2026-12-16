@@ -41,22 +41,23 @@ enregistré le fichier.
 Tapez `?gho_data` dans la console pour ouvrir l’aide complète. Si R ne
 trouve pas une fonction DSIR, lancez `library(DSIR)` et vérifiez la
 version avec `packageVersion("DSIR")`. Les exemples utilisent la version
-0.22.0. Pour préparer un rapport, consultez le
+1.0.0. Pour préparer un rapport, consultez le
 [tutoriel sur la matrice des tendances par pays](country-trend-matrix.html).
 
 ## Rechercher et télécharger les données GHO de l’OMS
 
 GHO désigne l’Observatoire mondial de la santé de l’OMS. Cherchez d’abord
 le code de l’indicateur, puis choisissez les pays, les années et les
-sous-groupes souhaités. Les fonctions de consultation utilisent Internet.
+sous-groupes souhaités. Le premier téléchargement exige une connexion.
+Voir aussi [le mode hors ligne et la reprise des lots](data-snapshots.html#offline-gho).
 
 | Fonction | À quoi elle sert et comment l’utiliser |
 | --- | --- |
 | `gho_indicators()` | Cherche des indicateurs par mot-clé. Essayez `gho_indicators(search = "measles")` et relevez le code de l’indicateur. Utilisez `gho_indicators("SDGSUICIDE", backend = "both")` pour consulter les deux répertoires. Un code partagé apparaît pour chaque source, xMart en premier. Pour télécharger les données, utilisez la source de la ligne choisie. |
 | `gho_info()` | Comparez les deux sources pour un code exact. Précisez le territoire pour connaître la couverture. Avec `details = TRUE`, téléchargez les observations et vérifiez les années utilisables. |
-| `gho_download()` | Passez des codes ou une table avec `indicator_code`. Vérifiez `batch$status` avant d’utiliser `batch$data`. Relancez les échecs avec `gho_download(batch)`. |
+| `gho_download()` | Passez des codes ou une table avec `indicator_code`. Vérifiez `batch$status` avant d’utiliser `batch$data`. Relancez les échecs avec `gho_download(batch)`. Pour reprendre après un redémarrage, choisissez un dossier `checkpoint` au départ puis répétez la requête avec `resume = TRUE`. |
 | `gho_dimensions()` | Liste les valeurs d’une dimension. Essayez `gho_dimensions("MCV2", dimension = "SpatialDimType")`. |
-| `gho_data()` | Télécharge les observations. Indiquez le code, `area` et les années. Utilisez `clean = FALSE` pour obtenir les colonnes d’origine. Pour comparer l’incidence de la tuberculose dans le GHO aux données officielles de l’OMS, utilisez `check_freshness = TRUE`. Voir l’[exemple sur la tuberculose](ghe-xmart.html). |
+| `gho_data()` | Précisez le code, `area` et les années. Utilisez `clean = FALSE` pour les champs d’origine. Fixez la source et utilisez `cache = "prefer"` pour enregistrer et réutiliser les observations ou `"only"` pour les relire hors ligne. Comparez l’incidence de la tuberculose, le MCV2 ou le DTP3 aux [publications officielles](ghe-xmart.html) avec `check_freshness = TRUE`. |
 | `gho_clean()` | Met une table GHO existante au format DSIR. Utilisez `gho_clean(raw, keep_dimensions = TRUE, keep_metadata = TRUE)` pour garder les détails. |
 | `gho_has_data()` | Vérifie si la sélection contient des observations. Essayez `gho_has_data("MCV2", area = "PHL", year_from = 2024)`. Une requête échouée renvoie `NA`. |
 | `gho_count()` | Compte les observations. Essayez `gho_count("MCV2", area = "PHL")`. Plusieurs sous-groupes peuvent être comptés pour une même année. |
@@ -101,6 +102,7 @@ quelles observations télécharger.
 | `as_dsir_data()` | Convertit une table déjà conforme au format DSIR. Vérifiez les noms et les types des colonnes, puis essayez `as_dsir_data(table)`. |
 | `bind_indicators()` | Empile les lignes de plusieurs tables nettoyées. Essayez `bind_indicators(a, b)`. Vérifiez l’indicateur et l’unité avant toute comparaison. |
 | `dsir_metadata()` | Affiche la source, les critères de requête et le nettoyage enregistrés. Après le téléchargement, essayez `dsir_metadata(mcv2)$sources`. |
+| `dsir_citation()` | Citez hors ligne une extraction documentée, un instantané ou un lot. Utilisez `dsir_citation(batch, format = "table")` pour produire la table des sources. Vérifiez les champs manquants et citez le logiciel séparément avec `citation("DSIR")`. |
 | `dsir_check_coverage()` | Vérifie chaque combinaison de pays et d’année. Essayez `dsir_check_coverage(mcv2, "PHL", 2022:2024)`. Le résultat distingue la valeur utilisable, la valeur manquante, l’absence d’observation, l’échec de requête et les cas à vérifier. |
 | `dsir_profile()` | Repérez les réponses utilisables et les années avec plusieurs lignes par territoire. Consultez `who_areas` pour inclure les autres territoires. Une année commune ne garantit pas la comparabilité. |
 | `print()` | Affiche un aperçu de la table et de son contexte. Essayez `print(clean)` ou tapez le nom de la table. |
@@ -146,6 +148,6 @@ DSIR maintient sa fonction de diagramme circulaire pour préserver la compatibil
 
 | Fonction | À quoi elle sert et comment l’utiliser |
 | --- | --- |
-| `snapshot()` | Met le résultat d’une expression en cache dans un fichier RDS. Essayez `snapshot(1:3, "practice.rds")`. Utilisez `refresh = TRUE` pour relancer l’expression. |
+| `snapshot()` | Enregistre une expression dans un fichier RDS local. Utilisez `refresh = TRUE` pour la réévaluer. Passez le lot GHO entier pour préserver le fichier en cas d’échec. `batch$data` seul perd les informations sur le lot. |
 | `data_snapshot()` | Enregistre un extrait avec les critères de la requête. Utilisez `data_snapshot(raw, file = "old.rds")` avec les données brutes GHO ou ODD, ou le résultat de `ghe_data()`. |
 | `compare_snapshots()` | Compare des extraits de même source et de même sélection. Utilisez `compare_snapshots("old.rds", "new.rds")` pour voir les ajouts, retraits et révisions. |

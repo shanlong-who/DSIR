@@ -112,7 +112,23 @@ gho_info <- function(indicator, area = NULL, year_from = NULL, year_to = NULL,
 #'   Surrounding spaces, missing codes, blank cells and literal `"NA"` are
 #'   removed. Duplicate codes are requested once, in first appearance order.
 #' @param progress Show one progress message per request.
+#' @param checkpoint Optional directory dedicated to this job. Use a new or
+#'   empty local directory. Save one self-contained record per indicator.
+#' @param resume Reopen a checkpoint using the original ordered inventory,
+#'   filters, backend and cache settings. Only use trusted local checkpoints.
 #' @inheritParams gho_data
+#' @details
+#' Save the manifest before the first request. Each committed item includes
+#' its data and metadata, independent of the observation cache. On restart,
+#' verified items (including empty and status-only responses) are kept.
+#' Restart interrupted indicators from page one. Missing, damaged and failed
+#' items, including failed online refreshes, are retried. Compare acquisition
+#' times and releases before combining estimates across a long-running job.
+#'
+#' A directory error before starting stops the job. If saving fails during a
+#' batch, scheduling stops and completed results remain available in memory.
+#' Use the same call with `resume = TRUE` to continue from disk. Passing a
+#' previous batch alone retries in memory without updating the checkpoint.
 #' @return A `gho_batch` list. `data` is a combined table, `status` has one
 #'   row per code with actual backend, row counts, last recorded year
 #'   (`latest_year`), last usable year (`latest_usable`) and diagnostics.
@@ -122,7 +138,12 @@ gho_info <- function(indicator, area = NULL, year_from = NULL, year_to = NULL,
 #'   usable responses) or `failed` (including incomplete requests). Only
 #'   complete results enter the combined table. Numeric zero and text such as
 #'   Yes and No are valid. Review other provider-specific response codes.
-#'   Retry using the previous batch alone, optionally changing progress.
+#'   Inspect `progress`, `delivery`, `refresh`, `freshness`, `retrieved_at`
+#'   and `release` in the status table. `expired` flags data older than the
+#'   age limit at delivery. A cached item can accompany a failed
+#'   refresh. `retrieval_range` covers the first and last known UTC times.
+#'   The optional `checkpoint` reports `durable` and `saved_codes`. After a
+#'   write failure `saved_codes` gives the last confirmed manifest position.
 #' @seealso [gho_info()], [bind_indicators()]
 #' @export
 #' @examples
@@ -132,18 +153,29 @@ gho_info <- function(indicator, area = NULL, year_from = NULL, year_to = NULL,
 #' summary(batch$items[["MH_6"]])
 #' batch <- gho_download(batch)
 #' }
+#' \dontrun{
+#' job <- file.path(tools::R_user_dir("DSIR", "data"), "coverage-run")
+#' codes <- c("MCV2", "NCDMORT3070")
+#' gho_download(codes, area = "PHL", backend = "xmart", checkpoint = job)
+#' gho_download(codes, area = "PHL", backend = "xmart", checkpoint = job, resume = TRUE)
+#' }
 gho_download <- function(indicator, spatial_type = "country", area = NULL,
                          year_from = NULL, year_to = NULL, dim1 = NULL, dim2 = NULL,
-                         dim3 = NULL, dimensions = NULL, backend = NULL, progress = interactive()) {
+                         dim3 = NULL, dimensions = NULL, backend = NULL, progress = interactive(),
+                         cache = "off", cache_dir = NULL, max_age = 7, on_failure = "fail",
+                         max_stale = 30, check_freshness = FALSE, checkpoint = NULL, resume = FALSE) {
   .dsi_check_flag(progress, "progress")
+  .dsi_check_flag(resume, "resume")
+  .dsi_check_flag(check_freshness, "check_freshness")
+  if (resume && is.null(checkpoint)) cli::cli_abort("Supply {.arg checkpoint} to resume.")
+  cp <- NULL
   if (inherits(indicator, "gho_batch")) {
     if (length(setdiff(names(match.call())[-1L], c("indicator", "progress")))) {
       cli::cli_abort("Retry the batch with its original selection or start a new download.")
     }
     selection <- indicator$selection
     records <- indicator$records
-    codes <- indicator$status$code[indicator$status$status == "failed"]
-    if (!length(codes)) return(indicator)
+    codes <- names(records)
   } else {
     if (is.data.frame(indicator)) {
       indicator <- indicator[["indicator_code"]] %||% indicator[["IndicatorCode"]]
@@ -153,16 +185,70 @@ gho_download <- function(indicator, spatial_type = "country", area = NULL,
     codes <- unique(trimws(indicator))
     codes <- codes[!is.na(codes) & !codes %in% c("", "NA")]
     if (!length(codes)) cli::cli_abort("No indicator codes supplied.")
+    config <- .gho_cache_config(cache, cache_dir, max_age, on_failure, max_stale, backend)
     selection <- list(spatial_type = spatial_type, area = area, year_from = year_from,
       year_to = year_to, dim1 = dim1, dim2 = dim2, dim3 = dim3, dimensions = dimensions,
-      backend = .who_config(backend)$backend, keep_dimensions = TRUE, keep_metadata = TRUE)
-    records <- list()
+      backend = config$backend, keep_dimensions = TRUE, keep_metadata = TRUE,
+      cache = cache, cache_dir = cache_dir, max_age = max_age, on_failure = on_failure,
+      max_stale = max_stale, check_freshness = check_freshness)
+    records <- stats::setNames(vector("list", length(codes)), codes)
+    if (!is.null(checkpoint)) {
+      .who_auto_validate("data", c(list(indicator = codes[1L]), selection))
+      unlock <- .gho_checkpoint_lock(checkpoint, resume)
+      on.exit(unlock(), add = TRUE)
+      if (cache != "off" && dir.exists(config$cache_dir) &&
+          identical(normalizePath(checkpoint), normalizePath(config$cache_dir))) {
+        cli::cli_abort("Use separate {.arg cache_dir} and {.arg checkpoint} directories.")
+      }
+      cp <- .gho_checkpoint_open(checkpoint, codes, selection, resume)
+      records <- cp$records
+      cp$records <- NULL
+    }
   }
-  for (i in seq_along(codes)) {
+  needs_request <- function(record) {
+    is.null(record) || identical(record$status$status, "failed") ||
+      (identical(record$status$refresh, "failed") && !identical(selection$cache, "only"))
+  }
+  todo <- which(vapply(records, needs_request, logical(1)))
+  if (inherits(indicator, "gho_batch") && !length(todo)) return(indicator)
+  if (isTRUE(selection$check_freshness)) {
+    cleanup <- .dsi_gho_batch_references()
+    on.exit(cleanup(), add = TRUE)
+  }
+  durable <- TRUE
+  for (i in todo) {
     code <- codes[i]
     if (progress) cli::cli_inform("[{i}/{length(codes)}] {code}")
-    records[[code]] <- .gho_download_one(code, selection)
+    # A failure to persist progress must not silently allow later requests.
+    ok <- tryCatch({
+      if (!is.null(cp)) cp <- .gho_checkpoint_save(cp, i)
+      records[[i]] <- .gho_download_one(code, selection)
+      if (!is.null(cp)) cp <- .gho_checkpoint_save(cp, i, records[[i]])
+      TRUE
+    }, error = function(e) {
+      if (is.null(cp)) stop(e)
+      msg <- conditionMessage(e)
+      cli::cli_warn(c("Batch stopped at {.val {code}}. Check the saved progress before resuming.",
+                      "x" = "{msg}"))
+      FALSE
+    })
+    if (!ok) {
+      durable <- FALSE
+      break
+    }
   }
+  saved <- NULL
+  if (!is.null(cp)) {
+    for (i in which(!lengths(records))) {
+      records[[i]] <- .gho_batch_record(codes[i], NULL, "Not completed", cp$job$state[i])
+    }
+    saved <- list(id = cp$job$id, started_at = cp$job$started_at, durable = durable,
+                  saved_codes = codes[cp$job$state == "completed"])
+  }
+  .gho_batch_result(records, selection, saved)
+}
+
+.gho_batch_result <- function(records, selection, saved) {
   status <- do.call(vctrs::vec_rbind, unname(lapply(records, `[[`, "status")))
   items <- lapply(records, `[[`, "item")
   metadata <- lapply(records, `[[`, "metadata")
@@ -170,8 +256,22 @@ gho_download <- function(indicator, spatial_type = "country", area = NULL,
   if (any(status$status == "failed")) {
     cli::cli_warn("Some GHO requests failed. Inspect the status table and retry with {.fn gho_download}.")
   }
+  if (any(status$delivery %in% "fallback")) {
+    cli::cli_warn("Some GHO results used fallback data. Review retrieval times and refresh outcomes.")
+  } else if (any(status$expired %in% TRUE)) {
+    cli::cli_warn("Some cached GHO results were expired at delivery. Review retrieval times.")
+  }
+  if (any(status$freshness %in% c("unverified", "mismatch"))) {
+    cli::cli_warn("Some GHO reference checks did not confirm agreement. Inspect the status table.")
+  }
+  if (length(unique(stats::na.omit(status$release))) > 1L) {
+    cli::cli_warn("The batch contains different source releases. Review before comparing.")
+  }
+  times <- stats::na.omit(status$retrieved_at)
   structure(list(data = data, status = status, items = items, metadata = metadata,
-                 selection = selection, records = records), class = "gho_batch")
+                 selection = selection, records = records, checkpoint = saved,
+                 retrieval_range = if (length(times)) range(times) else rep(NA_character_, 2L)),
+            class = "gho_batch")
 }
 
 .gho_download_one <- function(code, selection) {
@@ -182,9 +282,15 @@ gho_download <- function(indicator, spatial_type = "country", area = NULL,
       diagnostics <<- c(diagnostics, conditionMessage(w))
       invokeRestart("muffleWarning")
     }), error = identity)
-  error <- inherits(item, "error")
-  if (error) diagnostics <- c(diagnostics, conditionMessage(item))
-  metadata <- if (!error) dsir_metadata(item)
+  if (inherits(item, "error")) {
+    diagnostics <- c(diagnostics, conditionMessage(item))
+    item <- NULL
+  }
+  .gho_batch_record(code, item, diagnostics, "completed")
+}
+
+.gho_batch_record <- function(code, item, diagnostics, progress) {
+  metadata <- if (!is.null(item)) dsir_metadata(item)
   complete <- isTRUE(metadata$result$complete) &&
     metadata$result$status %in% c("success", "empty")
   status <- if (!complete) {
@@ -200,8 +306,15 @@ gho_download <- function(indicator, spatial_type = "country", area = NULL,
     status = status, rows = if (complete) nrow(item) else NA_integer_,
     latest_year = if (complete && any(!is.na(item$year))) max(item$year, na.rm = TRUE) else NA_integer_,
     latest_usable = if (complete) .dsi_last_usable(item) else NA_integer_,
-    message = paste(unique(diagnostics), collapse = " | "))
-  list(item = if (!error) item, metadata = metadata, status = row)
+    message = paste(unique(diagnostics), collapse = " | "),
+    progress = progress,
+    delivery = metadata$delivery$mode %||% metadata$sources$retrieval_status[1L] %||% NA_character_,
+    expired = metadata$delivery$expired %||% FALSE,
+    refresh = metadata$refresh$status %||% NA_character_,
+    freshness = metadata$freshness$status %||% NA_character_,
+    retrieved_at = metadata$sources$retrieved_at[1L] %||% NA_character_,
+    release = metadata$sources$source_release[1L] %||% NA_character_)
+  list(item = item, metadata = metadata, status = row)
 }
 
 #' @export

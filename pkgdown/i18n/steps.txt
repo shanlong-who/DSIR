@@ -38,3 +38,5 @@ id|zh|fr
 37|记录实际使用的数据源和筛选条件。|Consignez la source effective et les critères de sélection.
 38|选择死因、年龄、性别和度量。报告时区分 WHO 估计与登记死亡。|Choisissez cause, âge, sexe et mesure. Distinguez estimations OMS et décès enregistrés.
 39|年龄组须与标准人口对齐，跨版本比较请确认所用权重。|Alignez les classes d’âge sur la population type et vérifiez les poids entre versions.
+40|固定来源并保存查询。离线用 cache = "only" 重放，核对覆盖情况后引用原始来源。cache = "prefer" 默认七天内复用。只有明确设置 on_failure = "cache" 才允许在临时故障后读取旧数据，默认最多 30 天。|Fixez la source et enregistrez la requête. Relisez-la avec cache = "only", contrôlez la couverture et citez la source d’origine. Le mode "prefer" réutilise les données pendant sept jours. Seul on_failure = "cache" autorise le recours à une copie en cas de panne temporaire, dans la limite de 30 jours par défaut.
+41|每项任务选一个新的本地目录。中断后用相同的参数加 resume = TRUE 继续。检查 batch$status，再生成来源表。|Choisissez un nouveau dossier local par lot. Après une interruption, reprenez avec les mêmes paramètres et resume = TRUE. Vérifiez batch$status avant de produire la table des sources.

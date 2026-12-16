@@ -38,15 +38,18 @@ The decision logic is:
 \item If \code{file} exists, \code{refresh = FALSE}, and the snapshot is younger
 than \code{max_age} days, the snapshot is read and returned. \code{expr} is
 \strong{not} evaluated.
-\item Otherwise \code{expr} is evaluated. A usable result (anything other
-than \code{NULL}, a 0-row data frame, or an empty list) is written to
-\code{file} (directories are created as needed) and returned.
-\item An \emph{empty} result — the signature of an unreachable API, since
-DSIR's network functions fail soft — is never written, so a
-failed refresh cannot destroy a good snapshot. If an older
-snapshot exists it is returned instead, with a warning; otherwise
-the empty result is returned as-is.
+\item Otherwise \code{expr} is evaluated. A usable result is saved and returned.
+A confirmed, complete empty DSIR response supersedes any earlier rows.
+\item For ordinary R objects, \code{NULL}, a zero-row data frame or an empty list
+triggers a warning. The previous snapshot is returned when available,
+otherwise the empty result is returned. No file is written.
 }
+
+A failed, incomplete or fallback-dependent DSIR refresh returns the
+attempted result with a warning and leaves the file unchanged. Inspect
+\code{\link[=dsir_metadata]{dsir_metadata()}} or the batch status before using it. Pass the entire
+\code{\link[=gho_download]{gho_download()}} batch so that pending and failed items can be detected.
+The combined table alone has no record of omitted indicators.
 
 \code{snapshot()} deliberately does \strong{not} invent file names, manage a
 cache directory, or hash arguments: you choose the path, so a project

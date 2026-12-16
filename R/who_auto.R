@@ -30,6 +30,7 @@
     if (is.na(available)) return(selection)
     if (available) {
       selection$ready <- TRUE
+      selection$route <- list(path = route$path, id = as.character(route$id))
       return(selection)
     }
     fallback <- 'indicator_empty'

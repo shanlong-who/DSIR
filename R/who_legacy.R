@@ -46,12 +46,28 @@
 .legacy_gho_data <- function(indicator, spatial_type = NULL, area = NULL, year_from = NULL, year_to = NULL,
     dim1 = NULL, dim2 = NULL, dim3 = NULL, dimensions = NULL) {
     if (!is.null(dimensions)) cli::cli_abort("Named dimensions require the xMart backend.")
+    year_from <- .who_year(year_from, 'year_from')
+    year_to <- .who_year(year_to, 'year_to')
+    if (length(year_from) > 1L || length(year_to) > 1L ||
+        (!is.null(year_from) && !is.null(year_to) && year_from > year_to)) {
+      cli::cli_abort('Supply an ordered, scalar year range.')
+    }
     url <- .gho_build_url(indicator, spatial_type = spatial_type, area = area, year_from = year_from,
-        year_to = year_to, dim1 = dim1, dim2 = dim2, dim3 = dim3)
-    res <- .gho_get(url, indicator = indicator)
-    if (is.null(res)) return(.dsi_result(tibble::tibble(), 'gho', 'observations',
-      backend = 'legacy', endpoint = sub('[?].*$', '', url)))
-    if (!nrow(res)) .gho_inform_empty('legacy')
+        year_to = year_to, dim1 = dim1, dim2 = dim2, dim3 = dim3, count = TRUE)
+    res <- .gho_get(url, indicator = indicator, observations = TRUE)
+    if (!nrow(res)) {
+      if (identical(attr(res, 'dsir_metadata')$result$status, 'empty')) .gho_inform_empty('legacy')
+      return(res)
+    }
+    if (is.null(spatial_type) && !is.null(area)) spatial_type <- 'country'
+    filters <- list(IndicatorCode = indicator, SpatialDim = area,
+      SpatialDimType = if (!is.null(spatial_type)) toupper(spatial_type),
+      Dim1 = dim1, Dim2 = dim2, Dim3 = dim3)
+    if (!.gho_valid_facts(res, 'Id', 'SpatialDim', 'TimeDim', filters, year_from, year_to) ||
+        !any(c('Value', 'NumericValue') %in% names(res))) {
+      cli::cli_warn('Invalid legacy GHO observation identifiers, filters or measure schema; download discarded.')
+      return(.dsi_result(tibble::tibble(), 'gho', 'observations', origin = res, status = 'invalid'))
+    }
     res
 }
 
@@ -238,6 +254,7 @@
   resp <- tryCatch(
     httr2::req_perform(.dsi_request(url)),
     error = function(e) {
+      .dsi_gho_http_error(e)
       # Only a 404 triggers a small directory probe. A service failure must
       # not be reported as an absent indicator, and does not trigger fallback.
       if (!is.null(indicator) && !is.null(e$resp) &&
@@ -267,7 +284,7 @@
 
 
 #' @noRd
-.gho_get <- function(url, indicator = NULL, record_failure = FALSE) {
+.gho_get <- function(url, indicator = NULL, record_failure = FALSE, observations = FALSE) {
   all_data <- list()
   next_url <- url
   visited <- character()
@@ -275,7 +292,7 @@
   received_rows <- 0L
   expected_rows <- NULL
   failure <- function() {
-    if (!record_failure) return(NULL)
+    if (!record_failure && !observations) return(NULL)
     .dsi_record(tibble::tibble(), 'gho', 'legacy', sub('[?].*$', '', url),
       query = list(url = url, pages_received = pages_received, rows_received = received_rows,
                    expected_rows = expected_rows),
@@ -327,13 +344,17 @@
     pages_received <- pages_received + 1L
     received_rows <- received_rows + NROW(val)
     count <- body[['@odata.count']]
-    if (record_failure && !is.null(count)) {
+    if ((record_failure || observations) && !is.null(count)) {
       if (!is.numeric(count) || length(count) != 1L || !is.finite(count) ||
           count < 0 || count != floor(count) || (!is.null(expected_rows) && expected_rows != count)) {
         cli::cli_warn('Invalid or inconsistent legacy WHO page count; download discarded.')
         return(failure())
       }
       expected_rows <- count
+    }
+    if (!is.null(expected_rows) && received_rows > expected_rows) {
+      cli::cli_warn('Incomplete legacy WHO download; row count differs from the declared total.')
+      return(failure())
     }
     if (is.data.frame(val) && nrow(val) > 0L) {
       all_data <- c(all_data, list(val))
@@ -347,7 +368,7 @@
     }
   }
 
-  if (record_failure && !is.null(expected_rows) && received_rows != expected_rows) {
+  if (!is.null(expected_rows) && received_rows != expected_rows) {
     cli::cli_warn('Incomplete legacy WHO download; row count differs from the declared total.')
     return(failure())
   }
@@ -366,7 +387,13 @@
   attr(out, 'who_provenance') <- list(backend = 'legacy',
     base_url = sub('^(https://[^/]+).*', '\\1', url), query_url = url,
     retrieved = format(Sys.time(), tz = 'UTC'), complete = TRUE, rows = nrow(out))
+  query <- list(url = url)
+  if (observations) {
+    query$pages_received <- pages_received
+    query$count_verified <- !is.null(expected_rows)
+    query$expected_rows <- expected_rows
+  }
   .dsi_record(out, 'gho', 'legacy', sub('[?].*$', '', url),
-    query = list(url = url), retrieved_at = attr(out, 'who_provenance')$retrieved,
+    query = query, retrieved_at = attr(out, 'who_provenance')$retrieved,
     complete = TRUE)
 }

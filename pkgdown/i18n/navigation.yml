@@ -20,6 +20,7 @@ zh:
   - DSIR 入门
   - WHO xMart 与全球卫生估计
   - 卫生指标可视化
+  - 缓存、续传及引用 GHO 数据
   - 全部教程
 fr:
   html_lang: fr
@@ -40,4 +41,5 @@ fr:
   - Premiers pas avec DSIR
   - WHO xMart et estimations sanitaires mondiales
   - Visualiser les indicateurs
+  - Cache, reprise et citation des données GHO
   - Tous les tutoriels

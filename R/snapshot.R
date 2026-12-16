@@ -12,14 +12,17 @@
 #' 1. If `file` exists, `refresh = FALSE`, and the snapshot is younger
 #'    than `max_age` days, the snapshot is read and returned. `expr` is
 #'    **not** evaluated.
-#' 2. Otherwise `expr` is evaluated. A usable result (anything other
-#'    than `NULL`, a 0-row data frame, or an empty list) is written to
-#'    `file` (directories are created as needed) and returned.
-#' 3. An *empty* result — the signature of an unreachable API, since
-#'    DSIR's network functions fail soft — is never written, so a
-#'    failed refresh cannot destroy a good snapshot. If an older
-#'    snapshot exists it is returned instead, with a warning; otherwise
-#'    the empty result is returned as-is.
+#' 2. Otherwise `expr` is evaluated. A usable result is saved and returned.
+#'    A confirmed, complete empty DSIR response supersedes any earlier rows.
+#' 3. For ordinary R objects, `NULL`, a zero-row data frame or an empty list
+#'    triggers a warning. The previous snapshot is returned when available,
+#'    otherwise the empty result is returned. No file is written.
+#'
+#' A failed, incomplete or fallback-dependent DSIR refresh returns the
+#' attempted result with a warning and leaves the file unchanged. Inspect
+#' [dsir_metadata()] or the batch status before using it. Pass the entire
+#' [gho_download()] batch so that pending and failed items can be detected.
+#' The combined table alone has no record of omitted indicators.
 #'
 #' `snapshot()` deliberately does **not** invent file names, manage a
 #' cache directory, or hash arguments: you choose the path, so a project
@@ -102,8 +105,19 @@ snapshot <- function(expr, file, refresh = FALSE, max_age = Inf) {
   # ── Evaluate (lazy promise forced here) ───────────────────────
   obj <- expr
 
-  # ── Empty result: never overwrite a good snapshot ─────────────
-  if (.is_empty_result(obj)) {
+  # Preserve failed attempts for diagnosis without publishing them as fresh.
+  metadata <- attr(obj, "dsir_metadata", exact = TRUE)
+  if (.dsi_snapshot_blocked(metadata) ||
+      (inherits(obj, "gho_batch") && !.dsi_snapshot_batch_ready(obj))) {
+    cli::cli_warn(c(
+      "Incomplete DSIR result or unsuccessful refresh; snapshot not updated.",
+      "i" = "Returning the attempted result. Inspect its metadata or batch status."
+    ))
+    return(obj)
+  }
+  confirmed_empty <- is.data.frame(obj) && is.list(metadata) && isTRUE(metadata$result$complete) &&
+    identical(metadata$result$status, "empty") && isTRUE(metadata$result$rows == 0)
+  if (!confirmed_empty && .is_empty_result(obj)) {
     if (has_snapshot) {
       cli::cli_warn(c(
         "The expression returned an empty result; snapshot not updated.",
@@ -119,20 +133,55 @@ snapshot <- function(expr, file, refresh = FALSE, max_age = Inf) {
   }
 
   # ── Write and return ──────────────────────────────────────────
-  dir <- dirname(file)
-  if (!dir.exists(dir)) {
-    dir.create(dir, recursive = TRUE, showWarnings = FALSE)
-  }
-  saveRDS(obj, file)
+  .dsi_snapshot_write(obj, file, overwrite = has_snapshot)
   cli::cli_inform("Snapshot written to {.file {file}}.")
   obj
 }
 
+.dsi_snapshot_blocked <- function(metadata) {
+  if (!is.list(metadata)) return(FALSE)
+  isFALSE(metadata$result$complete) ||
+    any(metadata$result$status %in% c("failed", "invalid", "incomplete", "partial")) ||
+    identical(metadata$delivery$mode, "fallback") || identical(metadata$refresh$status, "failed")
+}
 
-#' An "empty" result is the signature of a failed fail-soft API pull:
-#' NULL, a data frame with no rows, or a bare list with no elements.
-#'
-#' @noRd
+.dsi_snapshot_batch_ready <- function(batch) {
+  status <- batch$status
+  if (!is.data.frame(status) || !nrow(status) ||
+      !all(c("code", "status") %in% names(status)) ||
+      anyNA(status$code) || anyDuplicated(status$code) ||
+      !identical(unname(status$code), names(batch$items)) ||
+      !all(status$status %in% c("success", "empty", "status_only")) ||
+      isFALSE(batch$checkpoint$durable)) return(FALSE)
+  if ("progress" %in% names(status) && !all(status$progress %in% "completed")) return(FALSE)
+  if ("delivery" %in% names(status) && any(status$delivery %in% "fallback")) return(FALSE)
+  if ("refresh" %in% names(status) && any(status$refresh %in% "failed")) return(FALSE)
+  all(vapply(batch$items, function(item) {
+    is.data.frame(item) && !.dsi_snapshot_blocked(attr(item, "dsir_metadata", exact = TRUE))
+  }, logical(1)))
+}
+
+# Close and read the candidate before replacing a published RDS file.
+.dsi_snapshot_write <- function(obj, file, overwrite) {
+  parent <- dirname(file)
+  if (!dir.exists(parent) && !dir.create(parent, recursive = TRUE, showWarnings = FALSE)) {
+    cli::cli_abort("Cannot create snapshot directory {.file {parent}}.")
+  }
+  candidate <- tempfile(".dsir-snapshot-", tmpdir = parent, fileext = ".rds")
+  on.exit(unlink(candidate), add = TRUE)
+  saveRDS(obj, candidate)
+  invisible(readRDS(candidate))
+  if (!overwrite && file.exists(file)) {
+    cli::cli_abort("Snapshot file already exists. Choose another path.")
+  }
+  if (!file.rename(candidate, file)) {
+    cli::cli_abort("Could not publish snapshot {.file {file}}. Any existing file was retained.")
+  }
+  invisible(NULL)
+}
+
+
+# Ordinary R objects lack the recorded outcome of a DSIR acquisition.
 .is_empty_result <- function(obj) {
   is.null(obj) ||
     (is.data.frame(obj) && nrow(obj) == 0L) ||
