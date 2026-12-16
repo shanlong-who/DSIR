@@ -44,6 +44,6 @@ m49_to_iso3 <- function(m49) {
   # formatC(NA_integer_) returns "NA" — turn it back into NA_character_
   # so match() returns NA, not a spurious match against a literal "NA".
   padded[padded == "NA"] <- NA_character_
-  m <- match(padded, who_countries$m49_code)
-  who_countries$iso3[m]
+  m <- match(padded, DSIR::who_countries$m49_code)
+  DSIR::who_countries$iso3[m]
 }

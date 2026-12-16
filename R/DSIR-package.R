@@ -33,7 +33,3 @@
 #' @importFrom tibble as_tibble tibble
 ## usethis namespace: end
 NULL
-
-# Silence R CMD check NOTE for the lazy-loaded `who_countries` dataset
-# referenced unqualified inside package functions (e.g. iso3_to_region()).
-utils::globalVariables(c("who_countries", "who_areas"))

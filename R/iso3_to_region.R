@@ -37,8 +37,8 @@ iso3_to_region <- function(iso3, long = FALSE) {
     cli::cli_abort("{.arg long} must be a single logical value.")
   }
 
-  m <- match(chartr("abcdefghijklmnopqrstuvwxyz", "ABCDEFGHIJKLMNOPQRSTUVWXYZ", iso3), who_countries$iso3)
-  codes <- who_countries$who_region[m]
+  m <- match(chartr("abcdefghijklmnopqrstuvwxyz", "ABCDEFGHIJKLMNOPQRSTUVWXYZ", iso3), DSIR::who_countries$iso3)
+  codes <- DSIR::who_countries$who_region[m]
 
   if (!long) return(codes)
 

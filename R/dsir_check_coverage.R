@@ -62,7 +62,7 @@ dsir_check_coverage <- function(data, area, year) {
   keys <- data[c("iso3", "year")]
   # Older cleaned GHO tables carry territories only in the location field.
   if (identical(source, "gho")) {
-    missing <- is.na(keys$iso3) & data$location %in% who_areas$iso3
+    missing <- is.na(keys$iso3) & data$location %in% DSIR::who_areas$iso3
     keys$iso3[missing] <- data$location[missing]
   }
   if (identical(source, "sdg")) {
@@ -147,7 +147,7 @@ dsir_check_coverage <- function(data, area, year) {
       if (!identical(country, "country")) area[] <- NA
     }
   }
-  area[!grid$iso3 %in% who_areas$iso3] <- NA
+  area[!grid$iso3 %in% DSIR::who_areas$iso3] <- NA
   area & (is.null(query[["year"]]) | grid$year %in% query[["year"]]) &
     grid$year >= (query$year_from %||% -Inf) & grid$year <= (query$year_to %||% Inf)
 }

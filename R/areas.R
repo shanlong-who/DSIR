@@ -26,9 +26,9 @@
   code <- trimws(as.character(code))
   code[!grepl("^[0-9]{1,3}$", code)] <- NA_character_
   padded <- sprintf("%03d", as.integer(code))
-  who_areas$iso3[match(padded, who_areas$m49_code)]
+  DSIR::who_areas$iso3[match(padded, DSIR::who_areas$m49_code)]
 }
 
 .dsi_area_m49 <- function(code) {
-  who_areas$m49_code[match(toupper(code), who_areas$iso3)]
+  DSIR::who_areas$m49_code[match(toupper(code), DSIR::who_areas$iso3)]
 }

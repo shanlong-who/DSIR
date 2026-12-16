@@ -547,9 +547,9 @@ Math.dsir_gho_query <- function(x, ...) {
 
   out <- rep(NA_character_, length(location))
 
-  iso3_match <- match(location, who_areas$iso3)
+  iso3_match <- match(location, DSIR::who_areas$iso3)
   has_iso3 <- !is.na(iso3_match)
-  out[has_iso3] <- who_areas$name_short[iso3_match[has_iso3]]
+  out[has_iso3] <- DSIR::who_areas$name_short[iso3_match[has_iso3]]
 
   region_match <- match(location, names(region_names))
   has_region <- !is.na(region_match)
@@ -722,7 +722,7 @@ gho_clean <- function(df, keep_dimensions = FALSE, keep_metadata = FALSE,
   }
 
   location <- pick_chr("SpatialDim")
-  iso3     <- ifelse(location %in% who_areas$iso3,
+  iso3     <- ifelse(location %in% DSIR::who_areas$iso3,
                      location, NA_character_)
 
   out <- tibble::tibble(

@@ -49,7 +49,7 @@
 .ghe_reference_area <- function() {
   areas <- .ghe_areas()
   if (is.null(areas) || !nrow(areas)) return(NULL)
-  sort(intersect(areas$DIM_COUNTRY_CODE, who_countries$iso3))[1]
+  sort(intersect(areas$DIM_COUNTRY_CODE, DSIR::who_countries$iso3))[1]
 }
 
 #' Explore Global Health Estimates Dimensions
@@ -116,7 +116,7 @@ ghe_dimensions <- function(dimension = 'measure') {
   origins <- list(df)
   code <- as.character(df[[field]])
   if (dimension == 'area') {
-    label <- who_countries$name_short[match(code, who_countries$iso3)]
+    label <- DSIR::who_countries$name_short[match(code, DSIR::who_countries$iso3)]
     query$labels <- 'DSIR who_countries'
   } else {
     ref <- .who_cached('ghe_age_labels', function() .who_reference('DEX_CMS/REF_AGE_COD', top = 100L))
@@ -322,7 +322,7 @@ ghe_data <- function(area = NULL, year = NULL, year_from = NULL, year_to = NULL,
     lower <- sub('_NUMERIC$', '_LOW', field)
     upper <- sub('_NUMERIC$', '_HIGH', field)
     tibble::tibble(iso3 = as.character(df$DIM_COUNTRY_CODE),
-      location_name = who_countries$name_short[match(df$DIM_COUNTRY_CODE, who_countries$iso3)],
+      location_name = DSIR::who_countries$name_short[match(df$DIM_COUNTRY_CODE, DSIR::who_countries$iso3)],
       year = as.integer(df$DIM_YEAR_CODE), sex = df$DIM_SEX_CODE, age = df$DIM_AGEGROUP_CODE,
       cause_code = as.character(df$DIM_GHECAUSE_CODE), cause_name = df$DIM_GHECAUSE_TITLE,
       measure = rep(available$code[i], nrow(df)), value = as.numeric(df[[field]]),
@@ -398,7 +398,7 @@ ghe_clean <- function(df, keep_dimensions = FALSE, output = c("dsir_data", "tibb
   if (!nrow(df)) df <- .ghe_empty()
   out <- tibble::tibble(source = rep('ghe', nrow(df)), id = df$cause_code,
     indicator = if (nrow(df)) paste(df$cause_name, df$measure, sep = ': ') else character(),
-    location = df$iso3, iso3 = as.character(ifelse(df$iso3 %in% who_countries$iso3, df$iso3, NA_character_)),
+    location = df$iso3, iso3 = as.character(ifelse(df$iso3 %in% DSIR::who_countries$iso3, df$iso3, NA_character_)),
     location_name = df$location_name, year = df$year, value = as.character(df$value),
     value_num = df$value, low = df$low, high = df$high, series = df$measure,
     dim1 = df$sex, dim2 = df$age, dim3 = rep(NA_character_, nrow(df)))

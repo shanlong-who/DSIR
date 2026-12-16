@@ -336,9 +336,9 @@ sdg_data <- function(indicator, area = NULL,
 
   out <- rep(NA_character_, length(iso3))
 
-  iso3_match <- match(iso3, who_areas$iso3)
+  iso3_match <- match(iso3, DSIR::who_areas$iso3)
   has_iso3 <- !is.na(iso3_match)
-  out[has_iso3] <- who_areas$name_short[iso3_match[has_iso3]]
+  out[has_iso3] <- DSIR::who_areas$name_short[iso3_match[has_iso3]]
 
   if (!is.null(raw_geo_area_name)) {
     still_na <- is.na(out)

@@ -133,7 +133,7 @@
       c('SpatialDim', 'SpatialDimType', 'TimeDim', 'TimeDimType')) {
     return('This dimension column has no verified equivalent in the legacy adapter.')
   }
-  known <- c(who_countries$iso3, 'AFR', 'AMR', 'SEAR', 'EUR', 'EMR', 'WPR', 'GLOBAL')
+  known <- c(DSIR::who_countries$iso3, 'AFR', 'AMR', 'SEAR', 'EUR', 'EMR', 'WPR', 'GLOBAL')
   if (!is.null(args$area) && any(!args$area %in% known)) {
     return('Automatic legacy fallback requires known WHO ISO3 or region codes; M49/native codes are not converted.')
   }

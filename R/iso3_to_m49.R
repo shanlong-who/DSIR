@@ -42,6 +42,6 @@ iso3_to_m49 <- function(iso3) {
       "{.arg iso3} must be a character vector, not {.cls {class(iso3)}}."
     )
   }
-  m <- match(toupper(iso3), who_countries$iso3)
-  who_countries$m49_code[m]
+  m <- match(toupper(iso3), DSIR::who_countries$iso3)
+  DSIR::who_countries$m49_code[m]
 }

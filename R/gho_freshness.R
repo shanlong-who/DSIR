@@ -80,7 +80,7 @@
     stop("The UNICEF SDMX file does not have the expected WUENIC schema.", call. = FALSE)
   }
   # The SDMX file includes regional aggregates. Never use them as countries.
-  table <- table[table$REF_AREA %in% who_areas$iso3, fields, drop = FALSE]
+  table <- table[table$REF_AREA %in% DSIR::who_areas$iso3, fields, drop = FALSE]
   edition <- unique(table$DATA_SOURCE)
   pattern <- "^WHO/UNICEF estimates of national immunization coverage, [0-9]{4} revision$"
   if (length(edition) != 1L || !grepl(pattern, edition) ||

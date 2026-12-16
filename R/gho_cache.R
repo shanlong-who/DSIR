@@ -275,7 +275,7 @@
   label <- NULL
   origin <- NULL
   if (!"IndicatorName" %in% names(x) && nrow(x)) {
-    catalog <- getExportedValue("DSIR", "gho_catalog")
+    catalog <- DSIR::gho_catalog
     keep <- catalog$backend == key$backend & catalog$IndicatorCode == key$indicator
     label <- catalog$IndicatorName[which(keep)[1L]]
     origin <- if (is.na(label)) "unknown" else "bundled_catalog"
