@@ -37,7 +37,7 @@ Pour conserver un fichier distinct, exécutez cette commande dans le terminal de
 
 ## Interroger la base pour un autre pays
 
-Dans la console R, exécutez `install.packages("DSIR")` pour installer DSIR 0.15.0 ou une version ultérieure. Choisissez un code dans `DSIR::who_countries$iso3`. Avec une connexion Internet, essayez la Thaïlande dans le terminal.
+Pour les requêtes en ligne, exécutez `install.packages("DSIR")` dans la console R pour installer ou mettre à jour DSIR depuis le CRAN. Cet exemple utilise DSIR 1.0.0. Choisissez un code dans `DSIR::who_countries$iso3`. Avec une connexion Internet, essayez la Thaïlande dans le terminal.
 
 <!-- chunk:4 -->
 

@@ -230,11 +230,12 @@
 - en: Explore Tutorials
   zh: 浏览教程
   fr: Voir les tutoriels
-- en: Use the GitHub revision below for the chart. The offline lookup also works with
-    CRAN 0.15.0.
-  zh: 本页图表示例使用下方指定的 GitHub 版本。CRAN 0.15.0 也可运行离线查询。
-  fr: Pour le graphique, utilisez la révision GitHub ci-dessous. La recherche hors
-    ligne fonctionne aussi avec la version 0.15.0 du CRAN.
+- en: DSIR 1.0.0 is available on CRAN.
+  zh: DSIR 1.0.0 已在 CRAN 发布。
+  fr: DSIR 1.0.0 est disponible sur le CRAN.
+- en: Release notes →
+  zh: 查看更新说明 →
+  fr: Notes de version →
 - en: Cite DSIR →
   zh: 引用 DSIR →
   fr: Citer DSIR →
@@ -244,20 +245,15 @@
 - en: Install DSIR
   zh: 安装 DSIR
   fr: Installer DSIR
-- en: For the WHO chart, install this revision of DSIR 1.0.0 once using R 4.1 or later.
-    It includes fixes made after the v1.0.0 tag.
-  zh: 要绘制 WHO 数据图，请在 R 4.1 或更高版本中安装以下 DSIR 1.0.0 修订版。它包含 v1.0.0 标签发布后的修复，只需安装一次。
-  fr: Pour le graphique de l’OMS, installez une fois cette révision de DSIR 1.0.0
-    avec R 4.1 ou plus. Elle inclut les correctifs publiés après la version étiquetée
-    v1.0.0.
-- en: Prefer CRAN for the offline example?
-  zh: 只想先用 CRAN 版试试？
-  fr: Utiliser le CRAN pour l’exercice hors ligne ?
-- en: Choose one installation. DSIR 0.15.0 supports the lookup but lacks the coverage
-    check used in step 3.
-  zh: 两种安装方式选一种即可。0.15.0 支持查询地区，但没有第 3 步使用的覆盖检查函数。
-  fr: Choisissez une seule installation. La version 0.15.0 permet de trouver la région,
-    mais ne propose pas le contrôle de couverture de l’étape 3.
+- en: Use R 4.1 or later to install or update DSIR from CRAN.
+  zh: 使用 R 4.1 或更高版本，运行以下命令即可从 CRAN 安装或更新 DSIR。
+  fr: Avec R 4.1 ou une version ultérieure, installez ou mettez à jour DSIR depuis le CRAN.
+- en: Check your version in step 2. The chart in step 3 requires DSIR 1.0.0 or later.
+  zh: 第 3 步的绘图示例需要 DSIR 1.0.0 或更高版本。请在第 2 步查看版本号。
+  fr: Vérifiez votre version à l’étape 2. Le graphique de l’étape 3 nécessite DSIR 1.0.0 ou une version ultérieure.
+- en: Source code for the documented R functions →
+  zh: 查看文档中 R 函数的源代码 →
+  fr: Code source des fonctions R documentées →
 - en: 02 / Offline
   zh: 02 / 离线练习
   fr: 02 / Hors ligne

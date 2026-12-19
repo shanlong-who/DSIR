@@ -116,7 +116,9 @@ finish_metadata <- function(document, language, page, relative, base.url) {
 build_inventory <- function(root, destination, base.url) {
   package <- read.dcf(path(root, "DESCRIPTION"), fields = c("Package", "Version"))
   home <- paste(read_utf8(path(root, "pkgdown/index.md")), collapse = "\n")
-  revision <- regmatches(home, gregexpr('ref\\s*=\\s*"[0-9a-f]{40}"', home))[[1L]]
+  # This revision identifies the R functions linked from the documentation.
+  revision <- regmatches(home, gregexpr('(?<=/DSIR/tree/)[0-9a-f]{40}(?=/R")',
+                                       home, perl = TRUE))[[1L]]
   stopifnot(length(revision) == 1L)
   exports <- grep("^export\\(", read_utf8(path(root, "NAMESPACE")), value = TRUE)
   exports <- sub("^export\\(([^)]+)\\)$", "\\1", exports)
@@ -145,7 +147,7 @@ build_inventory <- function(root, destination, base.url) {
   }
   stopifnot(setequal(names(entries), exports))
   inventory <- list(package = package[1L, "Package"], version = package[1L, "Version"],
-                    revision = strsplit(revision, '"')[[1L]][2L],
+                    revision = revision[[1L]],
                     functions = unname(entries[exports]))
   jsonlite::write_json(inventory, path(destination, "functions.json"),
                        auto_unbox = TRUE, pretty = TRUE)

@@ -37,7 +37,7 @@ output: rmarkdown::html_document
 
 ## 联网查询其他国家
 
-在 R 控制台运行 `install.packages("DSIR")`，安装 DSIR 0.15.0 或更高版本。从 `DSIR::who_countries$iso3` 中选择国家代码。联网后，在终端中试试泰国。
+联网查询前，在 R 控制台运行 `install.packages("DSIR")`，从 CRAN 安装或更新 DSIR。本示例使用 DSIR 1.0.0。从 `DSIR::who_countries$iso3` 中选择国家代码。联网后，在终端中试试泰国。
 
 <!-- chunk:4 -->
 

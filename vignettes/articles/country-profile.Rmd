@@ -48,7 +48,7 @@ Rscript render.R LAO offline 2019 2024
 
 ## Retrieve another country
 
-In the R console, run `install.packages("DSIR")` to install DSIR 0.15.0 or later. Choose a country code from `DSIR::who_countries$iso3`. With internet access, try Thailand in the Terminal.
+For live queries, run `install.packages("DSIR")` in the R console to install or update DSIR from CRAN. This example uses DSIR 1.0.0. Choose a country code from `DSIR::who_countries$iso3`. With internet access, try Thailand in the Terminal.
 
 ```sh
 Rscript render.R THA live 2019 2024

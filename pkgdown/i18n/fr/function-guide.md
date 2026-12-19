@@ -11,12 +11,10 @@ les Philippines. Les guillemets indiquent à R que `"PHL"` est du texte.
 
 ## Votre premier graphique
 
-1. Pour suivre tout le tutoriel, installez une fois la révision GitHub
-   ci-dessous dans une nouvelle session R. La version 0.15.0 du CRAN permet
-   de rechercher des pays, mais le contrôle de l’étape 4 en est absent.
-   Cette révision et la version GitHub `v1.0.0` affichent toutes deux 1.0.0.
-   Vérifiez `RemoteSha` pour les distinguer. Lancez `library(DSIR)` à
-   chaque démarrage de R.
+1. Dans une nouvelle session R, installez DSIR une seule fois depuis le
+   CRAN. Ce tutoriel nécessite DSIR 1.0.0 ou une version ultérieure.
+   Lancez `library(DSIR)` à chaque démarrage de R et vérifiez la version
+   installée avant de continuer.
 
 <!-- chunk:1 -->
 
@@ -47,7 +45,7 @@ enregistré le fichier.
 
 Tapez `?gho_data` dans la console pour ouvrir l’aide complète. Si R ne
 trouve pas une fonction DSIR, lancez `library(DSIR)` et vérifiez la
-version et la révision comme à l’étape 1. Pour préparer un rapport, consultez le
+version avec `packageVersion("DSIR")`. Pour préparer un rapport, consultez le
 [tutoriel sur la matrice des tendances par pays](country-trend-matrix.html).
 
 ## Rechercher et télécharger les données GHO de l’OMS

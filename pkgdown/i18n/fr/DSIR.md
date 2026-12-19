@@ -12,7 +12,7 @@ Ce tutoriel présente le parcours habituel : rechercher des pays, obtenir les do
 
 ## Installation et préparation
 
-Pour exécuter tous les exemples, installez la révision GitHub indiquée dans le [tutoriel du premier graphique](function-guide.html). La version 0.15.0 du CRAN permet aussi de rechercher des pays.
+Installez DSIR 1.0.0 ou une version ultérieure depuis le CRAN avec `install.packages("DSIR")`. Consultez le [tutoriel du premier graphique](function-guide.html) pour un exemple pas à pas.
 
 Ce tutoriel utilise aussi `dplyr` et `ggplot2`. Si nécessaire, installez-les avec `install.packages(c("dplyr", "ggplot2"))`.
 

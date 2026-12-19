@@ -12,9 +12,9 @@ DSIR 是面向全球卫生数据工作的轻量级 R 包，提供 WHO 会员国�
 
 ## 安装与准备
 
-要运行全部示例，请按[第一张图教程](function-guide.html)安装指定的 GitHub 版本。CRAN 版 0.15.0 也可用于查询国家信息。
+运行 `install.packages("DSIR")` 从 CRAN 安装 DSIR 1.0.0 或更高版本。分步示例见[第一张图教程](function-guide.html)。
 
-本教程还使用 `dplyr` 和 `ggplot2`；如未安装，请先运行 `install.packages(c("dplyr", "ggplot2"))`。
+本教程还使用 `dplyr` 和 `ggplot2`。如未安装，请先运行 `install.packages(c("dplyr", "ggplot2"))`。
 
 <!-- chunk:2 -->
 

@@ -116,18 +116,30 @@ validate_multilingual_site <- function(destination = "docs") {
         original <- read_html(path(destination, page), encoding = "UTF-8")
         check(identical(examples(document), examples(original)), paste("Changed usage or examples:", relative))
       }
+      if (page %in% c("index.html", "articles/DSIR.html", "articles/function-guide.html",
+                      "articles/technical-overview.html", "articles/country-profile.html")) {
+        main <- xml_text(xml_find_first(document, "//main"))
+        check(grepl('install.packages("DSIR")', main, fixed = TRUE) &&
+              grepl("CRAN", main, fixed = TRUE) && grepl(version, main, fixed = TRUE) &&
+              !grepl("install_github", main, fixed = TRUE),
+              paste("Check CRAN installation guidance:", relative))
+      }
       if (page == "index.html") {
         schema <- xml_text(xml_find_first(document, "//script[@type='application/ld+json']"))
         check(jsonlite::validate(schema) && jsonlite::fromJSON(schema)[["@type"]] == "SoftwareSourceCode",
               paste("Invalid homepage structured data:", relative))
-        check(grepl(inventory$revision, xml_text(xml_find_first(document, "//main")), fixed = TRUE),
-              paste("Installation revision mismatch:", relative))
+        source.url <- paste0("https://github.com/shanlong-who/DSIR/tree/", inventory$revision, "/R")
+        check(source.url %in% xml_attr(xml_find_all(document, "//main//a[@href]"), "href"),
+              paste("R function source mismatch:", relative))
+        install.code <- xml_text(xml_find_first(document, "//main//div[@class='dsi-install']//pre"))
+        check(identical(trimws(install.code), 'install.packages("DSIR")'),
+              paste("Unexpected first installation command:", relative))
+        note <- xml_find_first(document, "//main//p[@class='dsi-project-note']")
+        check(grepl(version, xml_text(note), fixed = TRUE) &&
+              length(xml_find_all(note, "./a[@href='news/index.html']")) == 1L,
+              paste("Check homepage release announcement:", relative))
         release <- xml_text(xml_find_first(document, "//*[@id='development-roadmap']"))
         check(grepl(version, release, fixed = TRUE), paste("Incorrect release on homepage:", relative))
-      }
-      if (page == "articles/function-guide.html") {
-        functions <- xml_text(xml_find_all(document, "//tbody/tr/td[1]//code"))
-        check(identical(sort(functions), sort(expected.functions)), paste("Incomplete function guide:", relative))
       }
       if (page %in% c("index.html", "articles/country-profile.html")) {
         links <- xml_attr(xml_find_all(document, "//main//a[@href]"), "href")
@@ -154,6 +166,10 @@ validate_multilingual_site <- function(destination = "docs") {
                       xml_text(xml_find_all(document, "//main//code"))),
                 paste("Missing local GHO data or report path:", relative))
         }
+      }
+      if (page == "articles/function-guide.html") {
+        functions <- xml_text(xml_find_all(document, "//tbody/tr/td[1]//code"))
+        check(identical(sort(functions), sort(expected.functions)), paste("Incomplete function guide:", relative))
       }
       check(length(xml_find_all(document, "//pre//span[@class='dsi-english-label'] | //code//span[@class='dsi-english-label']")) == 0L,
             paste("Language label changes copied code:", relative))

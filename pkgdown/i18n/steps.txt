@@ -1,6 +1,6 @@
 id|zh|fr
-1|两种安装方式选一种。本页示例使用指定的 GitHub 修订版，包含 v1.0.0 标签发布后的修复。请同时记录版本号和提交编号。|Choisissez une installation. Ces exemples utilisent la révision GitHub indiquée qui inclut les correctifs apportés après la version étiquetée v1.0.0. Notez la version et le numéro du commit.
-2|也可从 CRAN 安装。0.15.0 支持离线查询，但缺少下方图表示例所需的 dsir_check_coverage()。|Vous pouvez aussi installer DSIR depuis le CRAN. La version 0.15.0 permet la recherche hors ligne, mais ne propose pas dsir_check_coverage() pour le graphique.
+1|DSIR 1.0.0 已在 CRAN 发布。使用 R 4.1 或更高版本安装或更新 DSIR。|DSIR 1.0.0 est disponible sur le CRAN. Utilisez R 4.1 ou une version ultérieure pour installer ou mettre à jour le package.
+2|下方图表示例需要 DSIR 1.0.0 或更高版本。核对已安装的版本，分享分析时请注明版本号。|Le graphique ci-dessous nécessite DSIR 1.0.0 ou une version ultérieure. Vérifiez la version installée et précisez-la lorsque vous partagez votre analyse.
 3|安装后重启 R，离线查询老挝、菲律宾和越南所属的 WHO 区域。三国均属西太平洋区域。|Redémarrez R et cherchez hors ligne la région de l’OMS pour la RDP lao, les Philippines et le Viet Nam. Les trois pays se trouvent dans la Région du Pacifique occidental.
 4|先找代码，核实数据来源，再对照三国的年份和分组。只有覆盖检查通过后才宜比较数值。|Trouvez le code et vérifiez la source, les années et les ventilations dans les trois pays avant de comparer les valeurs.
 5|安装 readxl，选择含 indicator_code 的工作簿。西太区 38 个国家和地区来自 who_areas。检查 status，重试失败项。文字回答在 value 列。|Installez readxl et sélectionnez un classeur contenant indicator_code. Les 38 pays et territoires proviennent de who_areas. Vérifiez status, relancez les échecs et lisez les réponses textuelles dans value.

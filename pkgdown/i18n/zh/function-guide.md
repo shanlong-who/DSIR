@@ -8,7 +8,7 @@ output: rmarkdown::html_vignette
 
 ## 先画出第一张图
 
-1. 要运行完整教程，请在新的 R 会话中安装下面指定的 GitHub 版本，只需安装一次。CRAN 版 0.15.0 可查询国家信息，但缺少第 4 步使用的覆盖检查函数。此版本与 GitHub 标签 `v1.0.0` 都显示为 1.0.0，可通过 `RemoteSha` 核对具体提交。每次启动 R 时运行 `library(DSIR)`。
+1. 在新的 R 会话中从 CRAN 安装 DSIR，只需安装一次。本教程需要 DSIR 1.0.0 或更高版本。每次启动 R 时运行 `library(DSIR)`，继续前请先核对已安装的版本。
 
 <!-- chunk:1 -->
 
@@ -26,7 +26,7 @@ output: rmarkdown::html_vignette
 
 <!-- chunk:4 -->
 
-想查函数的完整用法，可以在控制台输入 `?gho_data`。如果 R 提示找不到 DSIR 的函数，先运行 `library(DSIR)`，再核对第 1 步中的版本号和提交编号。要把多个国家和指标整理成报告，可接着读[国家趋势矩阵教程](country-trend-matrix.html)。
+想查函数的完整用法，可以在控制台输入 `?gho_data`。如果 R 提示找不到 DSIR 的函数，先运行 `library(DSIR)`，再用 `packageVersion("DSIR")` 核对版本号。要把多个国家和指标整理成报告，可接着读[国家趋势矩阵教程](country-trend-matrix.html)。
 
 ## 查询 WHO 全球卫生观察站数据
 

@@ -26,7 +26,7 @@
 <a href="https://github.com/shanlong-who/DSIR">GitHub <span aria-hidden="true">&rarr;</span></a>
 <a href="authors.html#citation">Cite DSIR →</a>
 </div>
-<p class="dsi-project-note">Use the GitHub revision below for the chart. The offline lookup also works with CRAN 0.15.0.</p>
+<p class="dsi-project-note">DSIR 1.0.0 is available on CRAN. <a href="news/index.html">Release notes →</a></p>
 </div>
 
 <figure class="dsi-workflow" aria-labelledby="workflow-title">
@@ -45,25 +45,13 @@
 <div class="dsi-install">
 <p class="dsi-eyebrow">01 / Installation</p>
 <h2 id="getting-started">Install DSIR</h2>
-<p>For the WHO chart, install this revision of DSIR 1.0.0 once using R 4.1 or later. It includes fixes made after the v1.0.0 tag.</p>
-
-```r
-install.packages("remotes")
-remotes::install_github(
-  "shanlong-who/DSIR", ref = "a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39",
-  upgrade = "never"
-)
-```
-
-<details>
-<summary>Prefer CRAN for the offline example?</summary>
-<p>Choose one installation. DSIR 0.15.0 supports the lookup but lacks the coverage check used in step 3.</p>
+<p>Use R 4.1 or later to install or update DSIR from CRAN.</p>
 
 ```r
 install.packages("DSIR")
 ```
 
-</details>
+<p>Check your version in step 2. The chart in step 3 requires DSIR 1.0.0 or later.</p>
 </div>
 <div class="dsi-install">
 <p class="dsi-eyebrow">02 / Offline</p>
@@ -237,6 +225,7 @@ dsir_citation(x)
 <a href="articles/technical-overview.html">Technical overview →</a>
 <a href="news/index.html">Updates →</a>
 <a href="https://cran.r-project.org/package=DSIR">CRAN →</a>
+<a href="https://github.com/shanlong-who/DSIR/tree/a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39/R">Source code for the documented R functions →</a>
 <a href="https://github.com/shanlong-who/DSIR/blob/main/.github/CONTRIBUTING.md">How to contribute →</a>
 </nav>
 </section>
