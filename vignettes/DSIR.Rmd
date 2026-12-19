@@ -19,10 +19,9 @@ knitr::opts_chunk$set(
 )
 ```
 
-For the full set of examples, use the GitHub revision in the
-[first chart tutorial](function-guide.html). Install `dplyr` and
-`ggplot2` if needed. The country lookup also works with DSIR 0.15.0
-from CRAN.
+Install DSIR 1.0.0 or later from CRAN with `install.packages("DSIR")`.
+Install `dplyr` and `ggplot2` if needed. For a step-by-step example,
+see the [first chart tutorial](function-guide.html).
 
 ```{r setup}
 library(DSIR)

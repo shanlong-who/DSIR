@@ -15,22 +15,18 @@ Find WHO and UN indicators in R, check which countries and years have comparable
 
 This chart shows an earlier xMart extract. The example below queries the live service, so revised estimates may differ from the chart.
 
-## Choose one installation
+## Install DSIR
 
-For these examples, install the revision of DSIR 1.0.0 below. It includes fixes made after the `v1.0.0` tag. Record the commit as well as the package version when sharing your analysis.
-
-```r
-install.packages("remotes")
-remotes::install_github(
-  "shanlong-who/DSIR", ref = "247109b7211bb7cf01d816dec76665fb616e98b1",
-  upgrade = "never"
-)
-```
-
-Alternatively, install the [CRAN version](https://cran.r-project.org/package=DSIR). DSIR 0.15.0 supports the offline lookup below, but lacks `dsir_check_coverage()` for the chart.
+Install DSIR from [CRAN](https://CRAN.R-project.org/package=DSIR) using R 4.1 or later.
 
 ```r
 install.packages("DSIR")
+```
+
+The chart below requires DSIR 1.0.0 or later. Check your installed version and record it when sharing your analysis.
+
+```r
+packageVersion("DSIR")
 ```
 
 ### First result without internet access
