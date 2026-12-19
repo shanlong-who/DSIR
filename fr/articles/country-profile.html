@@ -174,10 +174,11 @@ terminal de RStudio, à la racine du projet.</p>
 <div class="section level2">
 <h2 id="interroger-la-base-pour-un-autre-pays">Interroger la base pour un autre pays<a class="anchor" aria-label="anchor" href="#interroger-la-base-pour-un-autre-pays"></a>
 </h2>
-<p>Dans la console R, exécutez <code>install.packages("DSIR")</code>
-pour installer DSIR 0.15.0 ou une version ultérieure. Choisissez un code
-dans <code>DSIR::who_countries$iso3</code>. Avec une connexion Internet,
-essayez la Thaïlande dans le terminal.</p>
+<p>Pour les requêtes en ligne, exécutez
+<code>install.packages("DSIR")</code> dans la console R pour installer
+ou mettre à jour DSIR depuis le CRAN. Cet exemple utilise DSIR 1.0.0.
+Choisissez un code dans <code>DSIR::who_countries$iso3</code>. Avec une
+connexion Internet, essayez la Thaïlande dans le terminal.</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="ex">Rscript</span> render.R THA live 2019 2024</span></code></pre></div>
 <p>Le mode en ligne interroge le GHO de l’OMS via
 <code><a href="../reference/gho_data.html">gho_data()</a></code> avec <code>backend = "legacy"</code> et

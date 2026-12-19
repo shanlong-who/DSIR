@@ -111,22 +111,15 @@ sélectionne les Philippines. Les guillemets indiquent à R que
 <h2 id="votre-premier-graphique">Votre premier graphique<a class="anchor" aria-label="anchor" href="#votre-premier-graphique"></a>
 </h2>
 <ol style="list-style-type: decimal">
-<li>Pour suivre tout le tutoriel, installez une fois la révision GitHub
-ci-dessous dans une nouvelle session R. La version 0.15.0 du CRAN permet
-de rechercher des pays, mais le contrôle de l’étape 4 en est absent.
-Cette révision et la version GitHub <code>v1.0.0</code> affichent toutes
-deux 1.0.0. Vérifiez <code>RemoteSha</code> pour les distinguer. Lancez
-<code><a href="https://github.com/shanlong-who/DSIR" class="external-link">library(DSIR)</a></code> à chaque démarrage de R.</li>
+<li>Dans une nouvelle session R, installez DSIR une seule fois depuis le
+CRAN. Ce tutoriel nécessite DSIR 1.0.0 ou une version ultérieure. Lancez
+<code><a href="https://github.com/shanlong-who/DSIR" class="external-link">library(DSIR)</a></code> à chaque démarrage de R et vérifiez la
+version installée avant de continuer.</li>
 </ol>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span></span>
-<span>  <span class="st">"shanlong-who/DSIR"</span>, ref <span class="op">=</span> <span class="st">"a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39"</span>,</span>
-<span>  upgrade <span class="op">=</span> <span class="st">"never"</span></span>
-<span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html" class="external-link">packageVersion</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html" class="external-link">packageDescription</a></span><span class="op">(</span><span class="st">"DSIR"</span>, fields <span class="op">=</span> <span class="st">"RemoteSha"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html" class="external-link">packageVersion</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span></code></pre></div>
 <ol start="2" style="list-style-type: decimal">
 <li>Copiez tout le bloc suivant dans la console. Les chiffres sont
 fictifs. Après l’installation, vous pouvez faire cet exercice sans
@@ -229,9 +222,10 @@ estimation utilisable. Si le code s’arrête, consultez le motif dans
 <span><span class="fu"><a href="../reference/dsir_citation.html">dsir_citation</a></span><span class="op">(</span><span class="va">mcv2</span><span class="op">)</span></span></code></pre></div>
 <p>Tapez <code><a href="../reference/gho_data.html">?gho_data</a></code> dans la console pour ouvrir l’aide
 complète. Si R ne trouve pas une fonction DSIR, lancez
-<code><a href="https://github.com/shanlong-who/DSIR" class="external-link">library(DSIR)</a></code> et vérifiez la version et la révision comme à
-l’étape 1. Pour préparer un rapport, consultez le <a href="country-trend-matrix.html">tutoriel sur la matrice des tendances
-par pays</a>.</p>
+<code><a href="https://github.com/shanlong-who/DSIR" class="external-link">library(DSIR)</a></code> et vérifiez la version avec
+<code>packageVersion("DSIR")</code>. Pour préparer un rapport, consultez
+le <a href="country-trend-matrix.html">tutoriel sur la matrice des
+tendances par pays</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="rechercher-et-télécharger-les-données-gho-de-loms">Rechercher et télécharger les données GHO de l’OMS<a class="anchor" aria-label="anchor" href="#rechercher-et-t%C3%A9l%C3%A9charger-les-donn%C3%A9es-gho-de-loms"></a>

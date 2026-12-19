@@ -96,6 +96,7 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0.0" id="dsir-100-2026-12-16">DSIR 1.0.0 (2026-12-16)<a class="anchor" aria-label="anchor" href="#dsir-100-2026-12-16"></a>
 </h2>
+<p class="text-muted">CRAN发布版本：2026-12-19</p>
 <ul>
 <li>稳定支持 <code>dsir_data</code>、15 个核心字段和基本取数记录。对未设置分层筛选的国家查询，结核病发病率、MCV2、DTP3、婴儿、五岁以下儿童和新生儿死亡率默认优先 legacy。依据有日期的比较选择来源，仍需核验当前下载。试验性 <code>backend = "release"</code> 可直接读取 <code>gtb-2026</code> 和 <code>wuenic-2025</code>，固定版本校验文件摘要。用 <code>gtb-latest</code> 或 <code>wuenic-latest</code> 读取当前版本。元数据、快照和引用保留版本。xMart 在提供发布状态时只取已发布数据，并提示地区缺失。请重新生成旧 xMart 缓存以及 auto 和 xMart 的续传记录。打印结果区分失败和空结果。合并时提示并记录不完整的输入，清洗时提示分层和时间精度丢失。共享 SDG 系列优先使用匹配的请求代码。GHO 加强了指标、地区和分页检查。批次刷新失败、未完成或回退到缓存时，<code><a href="../reference/snapshot.html">snapshot()</a></code> 保留旧文件。磁盘缓存默认关闭。用 <code>cache = "prefer"</code> 优先读缓存，<code>"refresh"</code> 更新，固定来源后用 <code>"only"</code> 离线读取。临时故障时需明确设置 <code>on_failure = "cache"</code> 才能回用旧数据。用 <code>checkpoint</code> 和 <code>resume = TRUE</code> 继续批量下载。用 <code>check_freshness = TRUE</code> 核对结核病发病率和 WHO/UNICEF 的 MCV2、DTP3 估计。用 <code><a href="../reference/dsir_citation.html">dsir_citation()</a></code> 离线生成数据引用。地图、时间戳、版本核验及方法专属元数据仍属试验性功能。</li>
 </ul>

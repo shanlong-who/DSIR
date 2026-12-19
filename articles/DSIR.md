@@ -1,10 +1,9 @@
 # Access WHO GHO and UN SDG indicators in R
 
-For the full set of examples, use the GitHub revision in the [first
-chart
+Install DSIR 1.0.0 or later from CRAN with `install.packages("DSIR")`.
+Install `dplyr` and `ggplot2` if needed. For a step-by-step example, see
+the [first chart
 tutorial](https://shanlong-who.github.io/DSIR/articles/function-guide.md).
-Install `dplyr` and `ggplot2` if needed. The country lookup also works
-with DSIR 0.15.0 from CRAN.
 
 ``` r
 

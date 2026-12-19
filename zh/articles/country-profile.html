@@ -159,8 +159,9 @@ DSIR。打开 <code>outputs/country-profile.html</code>
 <div class="section level2">
 <h2 id="联网查询其他国家">联网查询其他国家<a class="anchor" aria-label="anchor" href="#%E8%81%94%E7%BD%91%E6%9F%A5%E8%AF%A2%E5%85%B6%E4%BB%96%E5%9B%BD%E5%AE%B6"></a>
 </h2>
-<p>在 R 控制台运行 <code>install.packages("DSIR")</code>，安装 DSIR
-0.15.0 或更高版本。从 <code>DSIR::who_countries$iso3</code>
+<p>联网查询前，在 R 控制台运行 <code>install.packages("DSIR")</code>，从
+CRAN 安装或更新 DSIR。本示例使用 DSIR 1.0.0。从
+<code>DSIR::who_countries$iso3</code>
 中选择国家代码。联网后，在终端中试试泰国。</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="ex">Rscript</span> render.R THA live 2019 2024</span></code></pre></div>
 <p>联网模式通过 <code><a href="../reference/gho_data.html">gho_data()</a></code> 的

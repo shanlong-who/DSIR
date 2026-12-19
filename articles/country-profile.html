@@ -167,10 +167,10 @@ at the project root.</p>
 <div class="section level2">
 <h2 id="retrieve-another-country">Retrieve another country<a class="anchor" aria-label="anchor" href="#retrieve-another-country"></a>
 </h2>
-<p>In the R console, run <code>install.packages("DSIR")</code> to
-install DSIR 0.15.0 or later. Choose a country code from
-<code>DSIR::who_countries$iso3</code>. With internet access, try
-Thailand in the Terminal.</p>
+<p>For live queries, run <code>install.packages("DSIR")</code> in the R
+console to install or update DSIR from CRAN. This example uses DSIR
+1.0.0. Choose a country code from <code>DSIR::who_countries$iso3</code>.
+With internet access, try Thailand in the Terminal.</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="ex">Rscript</span> render.R THA live 2019 2024</span></code></pre></div>
 <p>Live mode queries WHO GHO through <code><a href="../reference/gho_data.html">gho_data()</a></code> with
 <code>backend = "legacy"</code> and saves reports in

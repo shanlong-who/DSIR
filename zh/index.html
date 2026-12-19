@@ -119,7 +119,7 @@ DSIR 是一个开源 R 包。你可以用它获取 WHO 全球卫生观察站（G
 <p><a href="articles/technical-overview.html">技术概览 <span aria-hidden="true">→</span></a> <a href="https://github.com/shanlong-who/DSIR" class="external-link">GitHub <span aria-hidden="true">→</span></a> <a href="authors.html#citation">引用 DSIR →</a></p>
 </div>
 <p class="dsi-project-note">
-本页图表示例使用下方指定的 GitHub 版本。CRAN 0.15.0 也可运行离线查询。
+DSIR 1.0.0 已在 CRAN 发布。 <a href="news/index.html">查看更新说明 →</a>
 </p>
 </div>
 <figure class="dsi-workflow" aria-labelledby="workflow-title"><figcaption id="workflow-title">
@@ -161,22 +161,13 @@ DSIR 是一个开源 R 包。你可以用它获取 WHO 全球卫生观察站（G
 安装 DSIR
 </h2>
 <p>
-要绘制 WHO 数据图，请在 R 4.1 或更高版本中安装以下 DSIR 1.0.0 修订版。它包含 v1.0.0 标签发布后的修复，只需安装一次。
+使用 R 4.1 或更高版本，运行以下命令即可从 CRAN 安装或更新 DSIR。
 </p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span></span>
-<span>  <span class="st">"shanlong-who/DSIR"</span>, ref <span class="op">=</span> <span class="st">"a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39"</span>,</span>
-<span>  upgrade <span class="op">=</span> <span class="st">"never"</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<details><summary>
-只想先用 CRAN 版试试？
-</summary><p>
-两种安装方式选一种即可。0.15.0 支持查询地区，但没有第 3 步使用的覆盖检查函数。
-</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span></code></pre></div>
-</details>
+<p>
+第 3 步的绘图示例需要 DSIR 1.0.0 或更高版本。请在第 2 步查看版本号。
+</p>
 </div>
 <div class="dsi-install">
 <p class="dsi-eyebrow">
@@ -188,7 +179,7 @@ DSIR 是一个开源 R 包。你可以用它获取 WHO 全球卫生观察站（G
 <p>
 安装后重启 R，查询老挝、菲律宾和越南所属的 WHO 区域。
 </p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html" class="external-link">packageVersion</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/iso3_to_region.html">iso3_to_region</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"LAO"</span>, <span class="st">"PHL"</span>, <span class="st">"VNM"</span><span class="op">)</span><span class="op">)</span></span>
@@ -208,7 +199,7 @@ DSIR 是一个开源 R 包。你可以用它获取 WHO 全球卫生观察站（G
 <p>
 比较老挝、菲律宾和越南 2022 至 2024 年的接种覆盖率。画图前先核对年份和分组。
 </p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
 <span><span class="va">areas</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"LAO"</span>, <span class="st">"PHL"</span>, <span class="st">"VNM"</span><span class="op">)</span></span>
 <span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/gho_data.html">gho_data</a></span><span class="op">(</span></span>
@@ -425,7 +416,7 @@ DSIR 是由个人维护的开源项目，并非 WHO 官方软件产品，也未�
 使用 citation(“DSIR”) 引用软件，使用 dsir_citation(x) 引用数据。
 </p>
 </div>
-<nav class="dsi-resource-links" aria-label="文档与 R 包资源"><a href="authors.html#citation">引用 DSIR →</a> <a href="reference/dsir_citation.html">引用数据 →</a> <a href="https://github.com/shanlong-who/DSIR/issues" class="external-link">GitHub 问题与反馈 →</a> <a href="articles/technical-overview.html">技术概览 →</a> <a href="news/index.html">更新记录 →</a> <a href="https://cran.r-project.org/package=DSIR" class="external-link">CRAN →</a> <a href="https://github.com/shanlong-who/DSIR/blob/main/.github/CONTRIBUTING.md" class="external-link">参与贡献 →</a>
+<nav class="dsi-resource-links" aria-label="文档与 R 包资源"><a href="authors.html#citation">引用 DSIR →</a> <a href="reference/dsir_citation.html">引用数据 →</a> <a href="https://github.com/shanlong-who/DSIR/issues" class="external-link">GitHub 问题与反馈 →</a> <a href="articles/technical-overview.html">技术概览 →</a> <a href="news/index.html">更新记录 →</a> <a href="https://cran.r-project.org/package=DSIR" class="external-link">CRAN →</a> <a href="https://github.com/shanlong-who/DSIR/tree/a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39/R" class="external-link">查看文档中 R 函数的源代码 →</a> <a href="https://github.com/shanlong-who/DSIR/blob/main/.github/CONTRIBUTING.md" class="external-link">参与贡献 →</a>
 </nav></section>
 </div>
   </main><aside class="col-md-3"></aside>

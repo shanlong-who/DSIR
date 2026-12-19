@@ -27,8 +27,8 @@ Tutorials](https://shanlong-who.github.io/DSIR/articles/index.md)
 [GitHub →](https://github.com/shanlong-who/DSIR) [Cite DSIR
 →](https://shanlong-who.github.io/DSIR/authors.html#citation)
 
-Use the GitHub revision below for the chart. The offline lookup also
-works with CRAN 0.15.0.
+DSIR 1.0.0 is available on CRAN. [Release notes
+→](https://shanlong-who.github.io/DSIR/news/index.md)
 
 1.  01
     **Access**WHO GHO · WHO GHE · UN SDG
@@ -47,27 +47,15 @@ A consistent R workflow
 
 ## Install DSIR
 
-For the WHO chart, install this revision of DSIR 1.0.0 once using R 4.1
-or later. It includes fixes made after the v1.0.0 tag.
-
-``` r
-
-install.packages("remotes")
-remotes::install_github(
-  "shanlong-who/DSIR", ref = "a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39",
-  upgrade = "never"
-)
-```
-
-Prefer CRAN for the offline example?
-
-Choose one installation. DSIR 0.15.0 supports the lookup but lacks the
-coverage check used in step 3.
+Use R 4.1 or later to install or update DSIR from CRAN.
 
 ``` r
 
 install.packages("DSIR")
 ```
+
+Check your version in step 2. The chart in step 3 requires DSIR 1.0.0 or
+later.
 
 02 / Offline
 
@@ -312,5 +300,8 @@ dsir_citation(x).
 [Technical overview
 →](https://shanlong-who.github.io/DSIR/articles/technical-overview.md)
 [Updates →](https://shanlong-who.github.io/DSIR/news/index.md) [CRAN
-→](https://cran.r-project.org/package=DSIR) [How to contribute
+→](https://cran.r-project.org/package=DSIR) [Source code for the
+documented R functions
+→](https://github.com/shanlong-who/DSIR/tree/a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39/R)
+[How to contribute
 →](https://github.com/shanlong-who/DSIR/blob/main/.github/CONTRIBUTING.md)

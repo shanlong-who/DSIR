@@ -7,24 +7,16 @@ Philippines. Quotation marks tell R that `"PHL"` is text.
 
 ## Your first chart
 
-1.  For the full tutorial, install the GitHub revision below once in a
-    fresh R session. The CRAN release 0.15.0 supports country lookups
-    but lacks the coverage check in step 4. The GitHub tag `v1.0.0` and
-    this revision both report version 1.0.0. Check `RemoteSha` to tell
-    them apart. Run
+1.  Install DSIR from CRAN once in a fresh R session. This tutorial
+    requires DSIR 1.0.0 or later. Run
     [`library(DSIR)`](https://github.com/shanlong-who/DSIR) each time
-    you start R.
+    you start R and check the installed version before continuing.
 
 ``` r
 
-install.packages("remotes")
-remotes::install_github(
-  "shanlong-who/DSIR", ref = "a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39",
-  upgrade = "never"
-)
+install.packages("DSIR")
 library(DSIR)
 packageVersion("DSIR")
-packageDescription("DSIR", fields = "RemoteSha")
 ```
 
 2.  Copy the whole block below into the Console. The numbers are made up
@@ -147,9 +139,8 @@ Use
 in the Console to see the full help for that function. If R cannot find
 a DSIR function, run
 [`library(DSIR)`](https://github.com/shanlong-who/DSIR) and check
-`packageVersion("DSIR")` and
-`packageDescription("DSIR", fields = "RemoteSha")`. For a full reporting
-workflow, see the [country trend matrix
+`packageVersion("DSIR")`. For a full reporting workflow, see the
+[country trend matrix
 tutorial](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.md).
 
 ## Find and download WHO GHO data

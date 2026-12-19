@@ -119,7 +119,7 @@ DSIR est un package R libre pour exploiter les données de l’OMS (GHO et GHE) 
 <p><a href="articles/technical-overview.html">Présentation technique <span aria-hidden="true">→</span></a> <a href="https://github.com/shanlong-who/DSIR" class="external-link">GitHub <span aria-hidden="true">→</span></a> <a href="authors.html#citation">Citer DSIR →</a></p>
 </div>
 <p class="dsi-project-note">
-Pour le graphique, utilisez la révision GitHub ci-dessous. La recherche hors ligne fonctionne aussi avec la version 0.15.0 du CRAN.
+DSIR 1.0.0 est disponible sur le CRAN. <a href="news/index.html">Notes de version →</a>
 </p>
 </div>
 <figure class="dsi-workflow" aria-labelledby="workflow-title"><figcaption id="workflow-title">
@@ -161,22 +161,13 @@ Des outils réutilisables à chaque étape de votre analyse.
 Installer DSIR
 </h2>
 <p>
-Pour le graphique de l’OMS, installez une fois cette révision de DSIR 1.0.0 avec R 4.1 ou plus. Elle inclut les correctifs publiés après la version étiquetée v1.0.0.
+Avec R 4.1 ou une version ultérieure, installez ou mettez à jour DSIR depuis le CRAN.
 </p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span></span>
-<span>  <span class="st">"shanlong-who/DSIR"</span>, ref <span class="op">=</span> <span class="st">"a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39"</span>,</span>
-<span>  upgrade <span class="op">=</span> <span class="st">"never"</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<details><summary>
-Utiliser le CRAN pour l’exercice hors ligne ?
-</summary><p>
-Choisissez une seule installation. La version 0.15.0 permet de trouver la région, mais ne propose pas le contrôle de couverture de l’étape 3.
-</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span></code></pre></div>
-</details>
+<p>
+Vérifiez votre version à l’étape 2. Le graphique de l’étape 3 nécessite DSIR 1.0.0 ou une version ultérieure.
+</p>
 </div>
 <div class="dsi-install">
 <p class="dsi-eyebrow">
@@ -188,7 +179,7 @@ Votre premier résultat avec R
 <p>
 Après l’installation, redémarrez R et cherchez la région de l’OMS pour la RDP lao, les Philippines et le Viet Nam.
 </p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html" class="external-link">packageVersion</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/iso3_to_region.html">iso3_to_region</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"LAO"</span>, <span class="st">"PHL"</span>, <span class="st">"VNM"</span><span class="op">)</span><span class="op">)</span></span>
@@ -208,7 +199,7 @@ Couverture de la deuxième dose de vaccin contre la rougeole
 <p>
 Comparez la RDP lao, les Philippines et le Viet Nam de 2022 à 2024. Vérifiez les années et les ventilations avant de tracer le graphique.
 </p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
 <span><span class="va">areas</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"LAO"</span>, <span class="st">"PHL"</span>, <span class="st">"VNM"</span><span class="op">)</span></span>
 <span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/gho_data.html">gho_data</a></span><span class="op">(</span></span>
@@ -425,7 +416,7 @@ Vous utilisez DSIR pour la recherche, l’enseignement ou des rapports ? Vous po
 Citez le logiciel avec citation(“DSIR”) et les données avec dsir_citation(x).
 </p>
 </div>
-<nav class="dsi-resource-links" aria-label="Documentation et ressources du package"><a href="authors.html#citation">Citer DSIR →</a> <a href="reference/dsir_citation.html">Citer les données →</a> <a href="https://github.com/shanlong-who/DSIR/issues" class="external-link">Tickets GitHub →</a> <a href="articles/technical-overview.html">Présentation technique →</a> <a href="news/index.html">Actualités →</a> <a href="https://cran.r-project.org/package=DSIR" class="external-link">CRAN →</a> <a href="https://github.com/shanlong-who/DSIR/blob/main/.github/CONTRIBUTING.md" class="external-link">Comment contribuer →</a>
+<nav class="dsi-resource-links" aria-label="Documentation et ressources du package"><a href="authors.html#citation">Citer DSIR →</a> <a href="reference/dsir_citation.html">Citer les données →</a> <a href="https://github.com/shanlong-who/DSIR/issues" class="external-link">Tickets GitHub →</a> <a href="articles/technical-overview.html">Présentation technique →</a> <a href="news/index.html">Actualités →</a> <a href="https://cran.r-project.org/package=DSIR" class="external-link">CRAN →</a> <a href="https://github.com/shanlong-who/DSIR/tree/a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39/R" class="external-link">Code source des fonctions R documentées →</a> <a href="https://github.com/shanlong-who/DSIR/blob/main/.github/CONTRIBUTING.md" class="external-link">Comment contribuer →</a>
 </nav></section>
 </div>
   </main><aside class="col-md-3"></aside>

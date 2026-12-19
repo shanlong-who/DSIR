@@ -2,6 +2,8 @@
 
 ## DSIR 1.0.0 (2026-12-16)
 
+CRAN release: 2026-12-19
+
 - The `dsir_data` class, 15 core columns and core retrieval metadata are
   stable. Existing GHO calls remain online by default. Maps, timestamps,
   release checks and method-specific metadata remain experimental.

@@ -111,22 +111,14 @@ is text.</p>
 <h2 id="your-first-chart">Your first chart<a class="anchor" aria-label="anchor" href="#your-first-chart"></a>
 </h2>
 <ol style="list-style-type: decimal">
-<li>For the full tutorial, install the GitHub revision below once in a
-fresh R session. The CRAN release 0.15.0 supports country lookups but
-lacks the coverage check in step 4. The GitHub tag <code>v1.0.0</code>
-and this revision both report version 1.0.0. Check
-<code>RemoteSha</code> to tell them apart. Run
-<code><a href="https://github.com/shanlong-who/DSIR" class="external-link">library(DSIR)</a></code> each time you start R.</li>
+<li>Install DSIR from CRAN once in a fresh R session. This tutorial
+requires DSIR 1.0.0 or later. Run <code><a href="https://github.com/shanlong-who/DSIR" class="external-link">library(DSIR)</a></code> each time
+you start R and check the installed version before continuing.</li>
 </ol>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span></span>
-<span>  <span class="st">"shanlong-who/DSIR"</span>, ref <span class="op">=</span> <span class="st">"a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39"</span>,</span>
-<span>  upgrade <span class="op">=</span> <span class="st">"never"</span></span>
-<span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html" class="external-link">packageVersion</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html" class="external-link">packageDescription</a></span><span class="op">(</span><span class="st">"DSIR"</span>, fields <span class="op">=</span> <span class="st">"RemoteSha"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html" class="external-link">packageVersion</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span></code></pre></div>
 <ol start="2" style="list-style-type: decimal">
 <li>Copy the whole block below into the Console. The numbers are made up
 for practice. After installation you can run this block without an
@@ -228,9 +220,10 @@ with <code><a href="../reference/dsir_citation.html">dsir_citation()</a></code>.
 <span><span class="fu"><a href="../reference/dsir_citation.html">dsir_citation</a></span><span class="op">(</span><span class="va">mcv2</span><span class="op">)</span></span></code></pre></div>
 <p>Use <code><a href="../reference/gho_data.html">?gho_data</a></code> in the Console to see the full help for
 that function. If R cannot find a DSIR function, run
-<code><a href="https://github.com/shanlong-who/DSIR" class="external-link">library(DSIR)</a></code> and check <code>packageVersion("DSIR")</code>
-and <code>packageDescription("DSIR", fields = "RemoteSha")</code>. For a
-full reporting workflow, see the <a href="country-trend-matrix.html">country trend matrix tutorial</a>.</p>
+<code><a href="https://github.com/shanlong-who/DSIR" class="external-link">library(DSIR)</a></code> and check
+<code>packageVersion("DSIR")</code>. For a full reporting workflow, see
+the <a href="country-trend-matrix.html">country trend matrix
+tutorial</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="find-and-download-who-gho-data">Find and download WHO GHO data<a class="anchor" aria-label="anchor" href="#find-and-download-who-gho-data"></a>
