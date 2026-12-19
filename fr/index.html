@@ -58,6 +58,7 @@
     <li><h6 class="dropdown-header" data-toc-skip>Analyse et rapports</h6></li>
     <li><a class="dropdown-item" href="articles/visualizing-indicators.html">Tendances et incertitude</a></li>
     <li><a class="dropdown-item" href="articles/country-trend-matrix.html">Matrice des tendances par pays</a></li>
+    <li><a class="dropdown-item" href="articles/country-profile.html">Profil sanitaire national</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>Documentation technique</h6></li>
     <li><a class="dropdown-item" href="articles/technical-overview.html">Présentation technique</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -228,10 +229,12 @@ Comparez la RDP lao, les Philippines et le Viet Nam de 2022 à 2024. Vérifiez l
 Vérifiez les neuf combinaisons pays-année. En cas d’arrêt, examinez les avertissements et les groupes de population. Ne remplacez jamais une valeur manquante par zéro.
 </p>
 <p class="dsi-small">
-OMS, GHO, xMart · 12 décembre 2026. Les données en ligne peuvent évoluer.
+Le code interroge le GHO de l’OMS via xMart. Le graphique utilise des données extraites séparément auprès de l’UNICEF. Vos résultats peuvent donc différer.
 </p>
 </div>
-<figure><img src="reference/figures/mcv2-preview.png" width="975" height="600" alt="Couverture de la deuxième dose de vaccin contre la rougeole en 2024, RDP lao 66 %, Philippines 71 %, Viet Nam 95 %"></figure></section><nav class="dsi-tasks"><a href="reference/gho_info.html">Comparer les sources</a> <a href="reference/gho_download.html">Télécharger une liste d’indicateurs</a> <a href="reference/dsir_profile.html">Vérifier les années utilisables</a> <a href="articles/country-trend-matrix.html">Matrice des tendances par pays</a>
+<figure><img src="reference/figures/mcv2-preview.png" width="975" height="600" alt="Couverture de la deuxième dose de vaccin contre la rougeole en 2024, RDP lao 54 %, Philippines 71 %, Viet Nam 95 %"><figcaption class="dsi-small">
+Graphique adapté des estimations OMS/UNICEF (WUENIC), révision de 2025 · <a href="https://data.unicef.org/resources/dataset/immunization/" class="external-link">UNICEF Data Warehouse</a> · 2026-12-19 · <a href="https://creativecommons.org/licenses/by/3.0/igo/" class="external-link">CC BY 3.0 IGO</a>
+</figcaption></figure></section><nav class="dsi-tasks"><a href="reference/gho_info.html">Comparer les sources</a> <a href="reference/gho_download.html">Télécharger une liste d’indicateurs</a> <a href="reference/dsir_profile.html">Vérifier les années utilisables</a> <a href="articles/country-trend-matrix.html">Matrice des tendances par pays</a>
 </nav><section class="dsi-section dsi-why" aria-labelledby="why-dsir"><div>
 <p class="dsi-eyebrow">
 Le défi au quotidien
@@ -353,7 +356,30 @@ Réutiliser les étapes de préparation, les graphiques et les styles de tableau
 <p class="dsi-small">
 Il s’agit d’utilisations possibles du package, sans affirmation d’une adoption officielle par l’OMS.
 </p>
-</section><div class="dsi-section dsi-about-grid">
+</section><section class="dsi-section dsi-example dsi-profile" aria-labelledby="country-health-profile"><div>
+<p class="dsi-eyebrow">
+Projet à découvrir · Quarto
+</p>
+<h2 id="country-health-profile">
+Créer un profil sanitaire national
+</h2>
+<p>
+Changez le code du pays pour étudier la vaccination, la survie de l’enfant et la tuberculose dans un rapport HTML. Explorez quatre exemples hors ligne ou utilisez DSIR pour obtenir des données de l’OMS.
+</p>
+<p class="dsi-small">
+Les exemples utilisent les données de l’UNICEF et de la Banque mondiale. En ligne, le projet interroge l’ancienne API du GHO de l’OMS. <a href="https://shanlong-who.github.io/dsir-country-profile/data.html" class="external-link">Sources et licences ↗</a>
+</p>
+<div class="dsi-actions">
+<p><a class="external-link dsi-button dsi-button-primary" href="https://shanlong-who.github.io/dsir-country-profile/fr/">Voir les exemples</a> <a class="external-link dsi-button dsi-button-secondary" href="https://github.com/shanlong-who/dsir-country-profile/releases/latest/download/dsir-country-profile.zip">Télécharger le modèle</a></p>
+</div>
+<div class="dsi-hero-links">
+<p><a href="articles/country-profile.html">Suivre le tutoriel →</a> <a href="https://github.com/shanlong-who/dsir-country-profile" class="external-link">Projet sur GitHub ↗</a></p>
+</div>
+</div>
+<figure><a href="https://shanlong-who.github.io/dsir-country-profile/reports/PHL.html" class="external-link"><img src="reference/figures/profile-preview.png" width="1280" height="1070" loading="lazy" alt="Ouvrir le rapport des Philippines en anglais"></a>
+<figcaption class="dsi-small">
+Rapport sur les Philippines adapté des données de l’UNICEF (OMS/UNICEF WUENIC, UN IGME) · <a href="https://creativecommons.org/licenses/by/3.0/igo/" class="external-link">CC BY 3.0 IGO</a><br>The World Bank: World Development Indicators: Global Tuberculosis Report, World Health Organization (WHO) · <a href="https://creativecommons.org/licenses/by/4.0/" class="external-link">CC BY 4.0</a> · <a href="https://www.worldbank.org/ext/en/legal/terms-conditions/datasets" class="external-link">Conditions de la Banque mondiale</a>
+</figcaption></figure></section><div class="dsi-section dsi-about-grid">
 <section class="dsi-roadmap" aria-labelledby="development-roadmap"><p class="dsi-eyebrow">
 Mises à jour du package
 </p>

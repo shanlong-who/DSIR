@@ -120,10 +120,16 @@ Check all nine country-years before plotting. If the check stops,
 inspect the warnings and population groups. Never replace a missing
 value with zero.
 
-WHO GHO, xMart · 2026-12-12. Live values may change.
+The code queries WHO GHO via xMart. The illustration uses a separate
+UNICEF extract, so your results may differ.
 
-![MCV2, 2024 (%) — LAO 66, PHL 71, VNM
+![MCV2, 2024 (%) — LAO 54, PHL 71, VNM
 95](reference/figures/mcv2-preview.png)
+
+Chart adapted from WHO/UNICEF WUENIC, 2025 revision · [UNICEF Data
+Warehouse](https://data.unicef.org/resources/dataset/immunization/) ·
+2026-12-19 · [CC BY 3.0
+IGO](https://creativecommons.org/licenses/by/3.0/igo/)
 
 [Compare data
 sources](https://shanlong-who.github.io/DSIR/reference/gho_info.md)
@@ -228,6 +234,38 @@ international health data.
 
 These are potential uses of the package, not claims of official adoption
 by WHO.
+
+Featured project · Quarto
+
+## Create a country health profile
+
+Change the country code to explore vaccination, child survival and
+tuberculosis in one HTML report. Start with four offline examples or use
+DSIR to retrieve data from WHO.
+
+The examples use UNICEF and World Bank data. Live reports use the WHO
+GHO legacy API. [Data sources and licences
+↗](https://shanlong-who.github.io/dsir-country-profile/data.html)
+
+[Preview reports](https://shanlong-who.github.io/dsir-country-profile/)
+[Download
+template](https://github.com/shanlong-who/dsir-country-profile/releases/latest/download/dsir-country-profile.zip)
+
+[Follow the tutorial
+→](https://shanlong-who.github.io/DSIR/articles/country-profile.md)
+[Project on GitHub
+↗](https://github.com/shanlong-who/dsir-country-profile)
+
+[![Open the Philippines report in
+English](reference/figures/profile-preview.png)](https://shanlong-who.github.io/dsir-country-profile/reports/PHL.html)
+
+Philippines report adapted from UNICEF Data Warehouse (WHO/UNICEF
+WUENIC, UN IGME) · [CC BY 3.0
+IGO](https://creativecommons.org/licenses/by/3.0/igo/)  
+The World Bank: World Development Indicators: Global Tuberculosis
+Report, World Health Organization (WHO) · [CC BY
+4.0](https://creativecommons.org/licenses/by/4.0/) · [World Bank dataset
+terms](https://www.worldbank.org/ext/en/legal/terms-conditions/datasets)
 
 Package updates
 

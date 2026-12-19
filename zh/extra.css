@@ -256,3 +256,9 @@ html[lang="zh-CN"] .dsi-landing h3 { line-height: 1.35; letter-spacing: 0; }
 @media (max-width: 850px) {
   .dsi-example { grid-template-columns: minmax(0, 1fr); }
 }
+
+.dsi-profile figure { padding: .6rem; background: #fff; border: 1px solid var(--dsi-rule); border-radius: .85rem; box-shadow: 0 .6rem 1.8rem rgba(0,63,94,.09); }
+.dsi-profile figure > a { display: block; }
+.dsi-example figcaption { margin-top: .6rem; font-size: .83rem; line-height: 1.5; }
+.dsi-profile .dsi-hero-links { margin-bottom: .5rem; }
+@media (min-width: 992px) { .dsi-profile { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; } }

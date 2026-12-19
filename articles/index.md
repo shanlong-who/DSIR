@@ -42,6 +42,12 @@
   Check missing years and actual endpoints before summarising changes in
   a country table.
 
+- [Creating a country health profile with DSIR and
+  Quarto](https://shanlong-who.github.io/DSIR/articles/country-profile.md):
+
+  Generate an offline report, change the country and retrieve WHO data
+  with DSIR.
+
 ### Technical reference
 
 - [DSIR technical

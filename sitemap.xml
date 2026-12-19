@@ -217,6 +217,9 @@
     <loc>https://shanlong-who.github.io/DSIR/articles/data-snapshots.html</loc>
   </url>
   <url>
+    <loc>https://shanlong-who.github.io/DSIR/articles/country-profile.html</loc>
+  </url>
+  <url>
     <loc>https://shanlong-who.github.io/DSIR/zh/index.html</loc>
   </url>
   <url>
@@ -433,6 +436,9 @@
     <loc>https://shanlong-who.github.io/DSIR/zh/articles/data-snapshots.html</loc>
   </url>
   <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/articles/country-profile.html</loc>
+  </url>
+  <url>
     <loc>https://shanlong-who.github.io/DSIR/fr/index.html</loc>
   </url>
   <url>
@@ -647,5 +653,8 @@
   </url>
   <url>
     <loc>https://shanlong-who.github.io/DSIR/fr/articles/data-snapshots.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/articles/country-profile.html</loc>
   </url>
 </urlset>

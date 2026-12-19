@@ -58,6 +58,7 @@
     <li><h6 class="dropdown-header" data-toc-skip>分析与报告</h6></li>
     <li><a class="dropdown-item" href="articles/visualizing-indicators.html">趋势与不确定性</a></li>
     <li><a class="dropdown-item" href="articles/country-trend-matrix.html">国家趋势矩阵</a></li>
+    <li><a class="dropdown-item" href="articles/country-profile.html">国家卫生概况报告</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>技术参考</h6></li>
     <li><a class="dropdown-item" href="articles/technical-overview.html">技术概览</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -228,10 +229,12 @@ DSIR 是一个开源 R 包。你可以用它获取 WHO 全球卫生观察站（G
 作图前核对三个国家、三个年份的九个国家与年份组合。若检查未通过，请查看警告和人群分组。不要把缺失值填成零。
 </p>
 <p class="dsi-small">
-WHO GHO，xMart · 2026-12-12。在线数据可能修订。
+这段代码通过 xMart 查询 WHO GHO。示意图使用的是从联合国儿童基金会（UNICEF）另行获取的数据，结果可能有所不同。
 </p>
 </div>
-<figure><img src="reference/figures/mcv2-preview.png" width="975" height="600" alt="2024 年麻疹疫苗第二剂接种覆盖率，老挝 66%，菲律宾 71%，越南 95%"></figure></section><nav class="dsi-tasks"><a href="reference/gho_info.html">比较数据来源</a> <a href="reference/gho_download.html">按清单批量下载</a> <a href="reference/dsir_profile.html">查看可用年份</a> <a href="articles/country-trend-matrix.html">国家趋势矩阵</a>
+<figure><img src="reference/figures/mcv2-preview.png" width="975" height="600" alt="2024 年麻疹疫苗第二剂接种覆盖率，老挝 54%，菲律宾 71%，越南 95%"><figcaption class="dsi-small">
+根据 WHO 与 UNICEF 联合估计的国家免疫接种覆盖率（WUENIC，2025 年修订版）绘制 · <a href="https://data.unicef.org/resources/dataset/immunization/" class="external-link">UNICEF Data Warehouse</a> · 2026-12-19 · <a href="https://creativecommons.org/licenses/by/3.0/igo/" class="external-link">CC BY 3.0 IGO</a>
+</figcaption></figure></section><nav class="dsi-tasks"><a href="reference/gho_info.html">比较数据来源</a> <a href="reference/gho_download.html">按清单批量下载</a> <a href="reference/dsir_profile.html">查看可用年份</a> <a href="articles/country-trend-matrix.html">国家趋势矩阵</a>
 </nav><section class="dsi-section dsi-why" aria-labelledby="why-dsir"><div>
 <p class="dsi-eyebrow">
 日常工作中的挑战
@@ -353,7 +356,30 @@ DSIR 将常用的全球卫生数据源与分析工具整合到一套连贯的 R 
 <p class="dsi-small">
 这些是本包可能的应用场景，不表示 WHO 已正式采用本包。
 </p>
-</section><div class="dsi-section dsi-about-grid">
+</section><section class="dsi-section dsi-example dsi-profile" aria-labelledby="country-health-profile"><div>
+<p class="dsi-eyebrow">
+精选项目 · Quarto
+</p>
+<h2 id="country-health-profile">
+生成国家卫生概况报告
+</h2>
+<p>
+更换国家代码，即可在一份 HTML 报告中查看疫苗接种、儿童生存和结核病指标。先试用四个国家的离线示例，也可以通过 DSIR 联网获取 WHO 数据。
+</p>
+<p class="dsi-small">
+示例采用 UNICEF 和世界银行的数据。联网生成报告时，项目通过 WHO GHO 旧版接口获取数据。 <a href="https://shanlong-who.github.io/dsir-country-profile/data.html" class="external-link">数据来源与许可 ↗</a>
+</p>
+<div class="dsi-actions">
+<p><a class="external-link dsi-button dsi-button-primary" href="https://shanlong-who.github.io/dsir-country-profile/zh/">在线预览</a> <a class="external-link dsi-button dsi-button-secondary" href="https://github.com/shanlong-who/dsir-country-profile/releases/latest/download/dsir-country-profile.zip">下载模板</a></p>
+</div>
+<div class="dsi-hero-links">
+<p><a href="articles/country-profile.html">查看使用教程 →</a> <a href="https://github.com/shanlong-who/dsir-country-profile" class="external-link">在 GitHub 查看项目 ↗</a></p>
+</div>
+</div>
+<figure><a href="https://shanlong-who.github.io/dsir-country-profile/reports/PHL.html" class="external-link"><img src="reference/figures/profile-preview.png" width="1280" height="1070" loading="lazy" alt="打开菲律宾卫生概况报告（英文）"></a>
+<figcaption class="dsi-small">
+菲律宾报告采用联合国儿童基金会数据仓库的疫苗接种与儿童死亡率数据（WHO/UNICEF WUENIC、UN IGME） · <a href="https://creativecommons.org/licenses/by/3.0/igo/" class="external-link">CC BY 3.0 IGO</a><br>The World Bank: World Development Indicators: Global Tuberculosis Report, World Health Organization (WHO) · <a href="https://creativecommons.org/licenses/by/4.0/" class="external-link">CC BY 4.0</a> · <a href="https://www.worldbank.org/ext/en/legal/terms-conditions/datasets" class="external-link">世界银行数据集使用条款</a>
+</figcaption></figure></section><div class="dsi-section dsi-about-grid">
 <section class="dsi-roadmap" aria-labelledby="development-roadmap"><p class="dsi-eyebrow">
 版本更新
 </p>
@@ -407,7 +433,7 @@ DSIR 是由个人维护的开源项目，并非 WHO 官方软件产品，也未�
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>开发者： <a href="https://github.com/shanlong-who" class="external-link">丁善龙</a>.</p>
+  <p>开发者：<a href="https://github.com/shanlong-who" class="external-link">丁善龙</a></p>
 </div>
 
 <div class="pkgdown-footer-right">
