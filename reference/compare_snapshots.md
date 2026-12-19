@@ -45,7 +45,8 @@ counts. The underlying list contains:
   backend, indicator, query scope, observation counts, `n_added`,
   `n_removed`, `n_modified`, `n_unchanged`, `n_value_modified`,
   `n_metadata_only`, `n_metadata_modified`, selected fields and
-  tolerance.
+  tolerance. Programme release comparisons also report the actual
+  `old_release` and `new_release` identifiers.
 
 - added,removed:
 
@@ -80,7 +81,9 @@ measure family at the same observation coordinates also stop comparison.
 For GHO, observed unit and measure code sets must also agree. Equal
 scope is necessary, not sufficient proof of scientific comparability.
 Imported data and local subsets require an explicit, honest scope
-declaration when making their snapshots.
+declaration when making their snapshots. For `backend = "release"`,
+different editions of the same programme series can be compared when the
+selection and observation keys agree.
 
 Matching ignores row order, column order and row names. Missing values
 match missing values. An entirely missing logical column from JSON can

@@ -1,11 +1,10 @@
 # Summarise Per-Location Data Coverage of a GHO Indicator
 
-Fetches only the `SpatialDim` and `TimeDim` columns for a GHO indicator
-(much lighter than
-[`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md))
-and summarises the year range and observation count per location. Useful
-for answering "which countries have data, and for what years?" before
-committing to a full download.
+Summarises years and observation counts by location before a full
+[`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md)
+download. The legacy query selects `SpatialDim` and `TimeDim`. The xMart
+query also requests row identifiers and, where available, publication
+status to validate the response.
 
 ## Usage
 
@@ -77,7 +76,12 @@ gho_coverage(
   Character scalar. `"auto"`, `"xmart"` or `"legacy"`. Default `NULL`
   uses the `DSIR.who_backend` option, or `"auto"` when that option is
   unset. An explicit argument overrides the option for this call without
-  changing it. Use the same backend for discovery and retrieval.
+  changing it. The experimental `"release"` backend is available
+  explicitly in
+  [`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md)
+  and
+  [`gho_download()`](https://shanlong-who.github.io/DSIR/reference/gho_download.md)
+  only.
 
 ## Value
 
@@ -115,11 +119,9 @@ Missing estimates still count as observations.
 ## Examples
 
 ``` r
-# \donttest{
-# Year coverage of life expectancy for three countries
-gho_coverage("WHOSIS_000001", area = c("FRA", "DEU", "JPN"))
-
-# All countries with any life-expectancy data, since 2010
-gho_coverage("WHOSIS_000001", year_from = 2010)
-# }
+if (FALSE) { # interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
+# Inspect coverage for three countries before downloading the series.
+gho_coverage("WHOSIS_000001", area = c("FRA", "DEU", "JPN"),
+             year_from = 2018, year_to = 2020)
+}
 ```

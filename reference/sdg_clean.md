@@ -81,7 +81,7 @@ the core columns, including on zero-row subsets of raw data. With
 
 The mapping (SDG source → unified column) is:
 
-- `indicator` (list-column, flattened) → `id` (e.g. `"3.4.1"`)
+- `indicator` (linked codes) → `id` (e.g. `"3.4.1"`)
 
 - `seriesDescription` → `indicator` (human-readable label; `NA` if the
   API response does not include it)
@@ -106,6 +106,14 @@ The mapping (SDG source → unified column) is:
 - `lowerBound`, `upperBound` → `low`, `high` (numeric)
 
 - `series` → `series`
+
+For a series linked to several indicators, `id` is the first code in
+source order that matches the recorded
+[`sdg_data()`](https://shanlong-who.github.io/DSIR/reference/sdg_data.md)
+request. If there is no recorded request or no match, the first linked
+code is used. Observations are never duplicated to represent additional
+links. Set `keep_metadata = TRUE` to retain every link in
+`indicator_codes`.
 
 Three columns are always present but never populated for SDG output:
 `dim1`, `dim2`, `dim3` (GHO-only positions). SDG uses named dimensions,
@@ -176,8 +184,10 @@ field status remain separate.
 ## Examples
 
 ``` r
-# \donttest{
-sdg_data("3.2.1", area = "156", year_from = 2015, clean = FALSE) |>
-  sdg_clean(keep_dimensions = TRUE)
-# }
+# Synthetic SDG records use M49 area codes and text values.
+raw <- data.frame(
+  indicator = "B", seriesDescription = "Example B", geoAreaCode = "156",
+  timePeriodStart = 2019:2020, value = c("17.4", "16.8")
+)
+sdg_clean(raw)[c("location", "iso3", "year", "value_num")]
 ```

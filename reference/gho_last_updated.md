@@ -118,9 +118,10 @@ The legacy backend orders observations by `Date`; xMart uses
 [`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md).
 Each date query requests only the latest non-missing value. xMart also
 consults the existing, session-cached indicator directory and table
-fields. Automatic selection follows
-[`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md):
-a verified absent or completely empty xMart indicator can fall back to
+fields. This query has no country filter. Automatic selection starts
+with xMart even if a country query would prefer legacy. Specify the
+actual backend used for the download to inspect its timestamp. A
+verified absent or completely empty xMart indicator can fall back to
 legacy, with a warning. Missing timestamps never trigger fallback.
 Explicit backends never switch. The `who_provenance` attribute records
 automatic selection and its reason; the `backend` column and timestamp

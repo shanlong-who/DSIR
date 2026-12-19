@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>卫生指标可视化 • DSIR</title>
+<title>用 R 展示卫生指标及其不确定性 • DSIR</title>
 <!-- favicons --><link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -14,13 +14,18 @@
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<meta property="og:title" content="卫生指标可视化">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/zh/articles/visualizing-indicators.html">
 <link rel="alternate" hreflang="en" href="https://shanlong-who.github.io/DSIR/articles/visualizing-indicators.html">
 <link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/articles/visualizing-indicators.html">
 <link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/articles/visualizing-indicators.html">
 <link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/articles/visualizing-indicators.html">
+<meta name="description" content="按分析问题选择趋势图、国家对比图或带原始不确定区间的图表。">
+<meta property="og:title" content="用 R 展示卫生指标及其不确定性 • DSIR">
+<meta property="og:description" content="按分析问题选择趋势图、国家对比图或带原始不确定区间的图表。">
+<meta property="og:image" content="https://shanlong-who.github.io/DSIR/reference/figures/logo.png">
+<meta property="og:url" content="https://shanlong-who.github.io/DSIR/zh/articles/visualizing-indicators.html">
+<meta property="og:type" content="website">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">跳到正文</a>
@@ -39,21 +44,28 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li>
-<li class="nav-item"><a class="nav-link" href="../articles/technical-overview.html">技术概览</a></li>
-<li class="nav-item"><a class="nav-link" href="../reference/index.html">函数参考</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#getting-started">开始使用</a></li>
 <li class="active nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown--" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">教程</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown--">
-<li><a class="dropdown-item" href="../articles/function-guide.html">入门与函数指南</a></li>
-    <li><a class="dropdown-item" href="../articles/DSIR.html">DSIR 入门</a></li>
-    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart 与全球卫生估计</a></li>
-    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">卫生指标可视化</a></li>
-    <li><a class="dropdown-item" href="../articles/data-snapshots.html">缓存、续传及引用 GHO 数据</a></li>
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutorials" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">教程</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-tutorials">
+<li><h6 class="dropdown-header" data-toc-skip>快速入门</h6></li>
+    <li><a class="dropdown-item" href="../articles/function-guide.html">绘制第一张图</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>获取与管理数据</h6></li>
+    <li><a class="dropdown-item" href="../articles/DSIR.html">WHO GHO 与联合国 SDG</a></li>
+    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO 死亡估计</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">缓存、续传与引用</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>分析与报告</h6></li>
+    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">趋势与不确定性</a></li>
+    <li><a class="dropdown-item" href="../articles/country-trend-matrix.html">国家趋势矩阵</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>技术参考</h6></li>
+    <li><a class="dropdown-item" href="../articles/technical-overview.html">技术概览</a></li>
+    <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">全部教程</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="nav-link" href="../reference/index.html">函数参考</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">更新记录</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#support">支持与引用</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item dropdown">
@@ -80,10 +92,10 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>卫生指标可视化</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>用 R 展示卫生指标及其不确定性</h1>
             
       
-      <small class="dont-index">来源： <a href="https://github.com/shanlong-who/DSIR/blob/v1.0.0/vignettes/visualizing-indicators.Rmd" class="external-link"><code>vignettes/visualizing-indicators.Rmd</code></a></small>
+      <small class="dont-index">来源： <a href="https://github.com/shanlong-who/DSIR/blob/main/pkgdown/i18n/zh/visualizing-indicators.md" class="external-link"><code>pkgdown/i18n/zh/visualizing-indicators.md</code></a></small>
       <div class="d-none name"><code>visualizing-indicators.Rmd</code></div>
     </div>
 
@@ -185,11 +197,11 @@ tibble，保留相同的 15 列核心结构。使用 <code>output = "tibble"</co
 <span>  <span class="fu"><a href="../reference/as_dsir_data.html">as_dsir_data</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">data.plot</span>, country <span class="op">=</span> <span class="st">"PHL"</span>, interval <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="visualizing-indicators_files/figure-html/s3-trend-1.png" class="r-plt" alt="" width="624" style="display: block; margin: auto;"></p>
+<p><img src="visualizing-indicators_files/figure-html/s3-trend-1.png" class="r-plt" alt="模拟数据中，菲律宾非传染性疾病过早死亡风险在 2000 至 2023 年间总体下降，阴影表示估计值的上下限。" width="624" style="display: block; margin: auto;"></p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">data.plot</span>, year <span class="op">=</span> <span class="fl">2023</span>, country_order <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span><span class="op">)</span>, interval <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Illustrative country comparison"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="visualizing-indicators_files/figure-html/s3-compare-1.png" class="r-plt" alt="" width="624" style="display: block; margin: auto;"></p>
+<p><img src="visualizing-indicators_files/figure-html/s3-compare-1.png" class="r-plt" alt="六国 2023 年非传染性疾病过早死亡风险的模拟估计值及区间，菲律宾和老挝列在最前。" width="624" style="display: block; margin: auto;"></p>
 <p>这张同年比较图把菲律宾排在第一行、老挝排在第二行，其余国家按默认的名称顺序接在后面。用
 <code>country</code> 选择要显示的国家，用 <code>country_order</code>
 把指定的国家排到最上面。</p>
@@ -229,7 +241,7 @@ ggplot。原始数据提供的上下界显示为区间，不假定置信水平�
 <span>    caption  <span class="op">=</span> <span class="st">"Simulated data for illustration."</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/theme_dsi_facet.html">theme_dsi_facet</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="visualizing-indicators_files/figure-html/ribbon-1.png" class="r-plt" alt="" width="624" style="display: block; margin: auto;"></p>
+<p><img src="visualizing-indicators_files/figure-html/ribbon-1.png" class="r-plt" alt="模拟数据中，2000 至 2023 年非传染性疾病过早死亡风险在五国下降，在斐济上升。阴影表示估计区间。" width="624" style="display: block; margin: auto;"></p>
 <p>模拟区间用于演示绘图方式；用于真实分析时，应核对数据源对不确定性区间的定义。</p>
 </div>
 <div class="section level2">
@@ -256,7 +268,7 @@ xMart 命名维度时，应按实际字段调整。</p>
 <span>    caption  <span class="op">=</span> <span class="st">"Simulated data for illustration."</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/theme_dsi_facet.html">theme_dsi_facet</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="visualizing-indicators_files/figure-html/dim-breakdown-1.png" class="r-plt" alt="" width="624" style="display: block; margin: auto;"></p>
+<p><img src="visualizing-indicators_files/figure-html/dim-breakdown-1.png" class="r-plt" alt="模拟数据中，2000 至 2023 年六国男性的非传染性疾病过早死亡风险均高于女性。" width="624" style="display: block; margin: auto;"></p>
 </div>
 <div class="section level2">
 <h2 id="森林图式的国家比较">森林图式的国家比较<a class="anchor" aria-label="anchor" href="#%E6%A3%AE%E6%9E%97%E5%9B%BE%E5%BC%8F%E7%9A%84%E5%9B%BD%E5%AE%B6%E6%AF%94%E8%BE%83"></a>
@@ -277,7 +289,7 @@ xMart 命名维度时，应按实际字段调整。</p>
 <span>    caption <span class="op">=</span> <span class="st">"Point estimate and 95% interval. Simulated data."</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/theme_dsi.html">theme_dsi</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="visualizing-indicators_files/figure-html/forest-1.png" class="r-plt" alt="" width="624" style="display: block; margin: auto;"></p>
+<p><img src="visualizing-indicators_files/figure-html/forest-1.png" class="r-plt" alt="点和横线表示 2023 年非传染性疾病过早死亡风险的模拟估计值和区间，斐济最高，越南最低。" width="624" style="display: block; margin: auto;"></p>
 </div>
 <div class="section level2">
 <h2 id="用哑铃图比较进展">用哑铃图比较进展<a class="anchor" aria-label="anchor" href="#%E7%94%A8%E5%93%91%E9%93%83%E5%9B%BE%E6%AF%94%E8%BE%83%E8%BF%9B%E5%B1%95"></a>
@@ -313,7 +325,7 @@ Okabe–Ito 配色。</p>
 <span>    caption <span class="op">=</span> <span class="st">"Grey dot = 2000, colored dot = 2023. Simulated data."</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/theme_dsi.html">theme_dsi</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="visualizing-indicators_files/figure-html/dumbbell-1.png" class="r-plt" alt="" width="624" style="display: block; margin: auto;"></p>
+<p><img src="visualizing-indicators_files/figure-html/dumbbell-1.png" class="r-plt" alt="线段连接 2000 年与 2023 年非传染性疾病过早死亡风险的模拟值。五国下降，斐济上升。" width="624" style="display: block; margin: auto;"></p>
 </div>
 <div class="section level2">
 <h2 id="使用-aarr-跟踪进展">使用 aarr() 跟踪进展<a class="anchor" aria-label="anchor" href="#%E4%BD%BF%E7%94%A8-aarr-%E8%B7%9F%E8%B8%AA%E8%BF%9B%E5%B1%95"></a>
@@ -362,10 +374,19 @@ Okabe–Ito 配色。</p>
 </h2>
 <p>点图和面图都可以加上
 <code>repel = TRUE</code>，让挤在一起的数值标签自动错开。绘制地图需要安装
-sf，开启避让还需要安装 ggrepel。可以连接 WHO
-服务时，运行下面的代码。</p>
+sf，开启避让还需要安装 ggrepel。这个联网示例先核查西太平洋区域 28
+个会员国 2024 年的 MCV2
+数据。请在使用地图前核对没有可用估计值的国家。地图未显示某国或缺少数值都不代表接种覆盖率为零。</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">mcv2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, spatial_type <span class="op">=</span> <span class="st">"country"</span>, area <span class="op">=</span> <span class="va">wpro_cty</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">mcv2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, spatial_type <span class="op">=</span> <span class="st">"country"</span>, area <span class="op">=</span> <span class="va">wpro_cty</span>,</span>
+<span>                 backend <span class="op">=</span> <span class="st">"xmart"</span>, year_from <span class="op">=</span> <span class="fl">2024</span>, year_to <span class="op">=</span> <span class="fl">2024</span>,</span>
+<span>                 keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">coverage</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_check_coverage.html">dsir_check_coverage</a></span><span class="op">(</span><span class="va">mcv2</span>, <span class="va">wpro_cty</span>, <span class="fl">2024</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">coverage</span>, <span class="va">status</span> <span class="op">!=</span> <span class="st">"observed"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/any.html" class="external-link">any</a></span><span class="op">(</span><span class="va">coverage</span><span class="op">$</span><span class="va">status</span> <span class="op">==</span> <span class="st">"observed"</span><span class="op">)</span> <span class="op">||</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/any.html" class="external-link">any</a></span><span class="op">(</span><span class="va">coverage</span><span class="op">$</span><span class="va">status</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"request_failed"</span>, <span class="st">"needs_review"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="kw"><a href="https://rdrr.io/r/base/stop.html" class="external-link">stop</a></span><span class="op">(</span><span class="st">"Review the coverage table before mapping."</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
 <span><span class="fu"><a href="../reference/dsir_map.html">dsir_map</a></span><span class="op">(</span><span class="va">mcv2</span>, year <span class="op">=</span> <span class="fl">2024</span>, type <span class="op">=</span> <span class="st">"point"</span>, download <span class="op">=</span> <span class="st">"allow"</span>, repel <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p>点的位置来自 WHO ADM0
 图层的中心坐标。点图标签会显示国家或地区代码，有覆盖率数值时也会一并显示。地图会注明坐标获取日期，并说明

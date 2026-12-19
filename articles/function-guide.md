@@ -1,4 +1,4 @@
-# DSIR function guide for beginners
+# Your first health indicator chart in R
 
 Start with a small example. Then use the tables to find a function for
 your task. A function name is followed by parentheses. Inside the
@@ -7,16 +7,24 @@ Philippines. Quotation marks tell R that `"PHL"` is text.
 
 ## Your first chart
 
-1.  Open R or the Console tab in RStudio. Run the installation lines
-    once to install the GitHub version. Run
+1.  For the full tutorial, install the GitHub revision below once in a
+    fresh R session. The CRAN release 0.15.0 supports country lookups
+    but lacks the coverage check in step 4. The GitHub tag `v1.0.0` and
+    this revision both report version 1.0.0. Check `RemoteSha` to tell
+    them apart. Run
     [`library(DSIR)`](https://github.com/shanlong-who/DSIR) each time
-    you start a new R session. A line beginning with `#` is a comment.
+    you start R.
 
 ``` r
 
 install.packages("remotes")
-remotes::install_github("shanlong-who/DSIR")
+remotes::install_github(
+  "shanlong-who/DSIR", ref = "a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39",
+  upgrade = "never"
+)
 library(DSIR)
+packageVersion("DSIR")
+packageDescription("DSIR", fields = "RemoteSha")
 ```
 
 2.  Copy the whole block below into the Console. The numbers are made up
@@ -112,14 +120,26 @@ getwd()
 4.  When you are ready, try real data. This step needs an internet
     connection. `MCV2` is the GHO code for second-dose measles vaccine
     coverage. The argument `area` takes country codes, and `year_from`
-    and `year_to` set the year range.
+    and `year_to` set the year range. The example uses xMart for the
+    Philippines. Check that each of the three years has a single usable
+    estimate before plotting. If the check stops, inspect `coverage` for
+    the reason. Cite the downloaded data with
+    [`dsir_citation()`](https://shanlong-who.github.io/DSIR/reference/dsir_citation.md).
 
 ``` r
 
+library(DSIR)
+
 mcv2 <- gho_data("MCV2", area = "PHL", year_from = 2022, year_to = 2024,
-  keep_dimensions = TRUE, keep_metadata = TRUE)
-summary(mcv2)
-plot(mcv2, type = "trend", label_last = TRUE)
+  backend = "xmart", keep_dimensions = TRUE, keep_metadata = TRUE)
+coverage <- dsir_check_coverage(mcv2, "PHL", 2022:2024)
+print(coverage[, c("iso3", "year", "status")])
+if (nrow(coverage) != 3L || !all(coverage$status %in% "observed")) {
+  stop("Review the coverage table before plotting.")
+}
+plot(mcv2, type = "trend", label_last = TRUE,
+     title = "MCV2", ylab = "Coverage (%)")
+dsir_citation(mcv2)
 ```
 
 Use
@@ -127,8 +147,9 @@ Use
 in the Console to see the full help for that function. If R cannot find
 a DSIR function, run
 [`library(DSIR)`](https://github.com/shanlong-who/DSIR) and check
-`packageVersion("DSIR")`. The examples below use version 1.0.0. For a
-full reporting workflow, see the [country trend matrix
+`packageVersion("DSIR")` and
+`packageDescription("DSIR", fields = "RemoteSha")`. For a full reporting
+workflow, see the [country trend matrix
 tutorial](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.md).
 
 ## Find and download WHO GHO data
@@ -145,7 +166,7 @@ recovery](https://shanlong-who.github.io/DSIR/articles/data-snapshots.html#offli
 | [`gho_info()`](https://shanlong-who.github.io/DSIR/reference/gho_info.md) | Compare both providers for one exact code. Add an area to check coverage. Use `details = TRUE` to download observations and inspect usable years. |
 | [`gho_download()`](https://shanlong-who.github.io/DSIR/reference/gho_download.md) | Supply codes or a table with `indicator_code`. Check `batch$status` before using `batch$data`. Retry failures with `gho_download(batch)`. For a restart, set a `checkpoint` directory before downloading and repeat the request with `resume = TRUE`. |
 | [`gho_dimensions()`](https://shanlong-who.github.io/DSIR/reference/gho_dimensions.md) | Lists available values for a dimension of an indicator. Try `gho_dimensions("MCV2", dimension = "SpatialDimType")`. |
-| [`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md) | Supply the indicator, `area` and years. Set `clean = FALSE` for provider columns. Pin the backend and use `cache = "prefer"` to save and reuse observations or `"only"` to read offline. Check TB incidence, MCV2 or DTP3 with `check_freshness = TRUE`. See [official releases](https://shanlong-who.github.io/DSIR/articles/ghe-xmart.md). |
+| [`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md) | Supply the indicator, `area` and years. Set `clean = FALSE` for provider columns. Pin the backend and use `cache = "prefer"` to reuse observations or `"only"` to read offline. For TB incidence, MCV2 and DTP3, use `check_freshness = TRUE` to compare estimates or `backend = "release"` with a `release` identifier to read [official releases](https://shanlong-who.github.io/DSIR/articles/ghe-xmart.md) directly. |
 | [`gho_clean()`](https://shanlong-who.github.io/DSIR/reference/gho_clean.md) | Standardizes a GHO table you already have. Use `gho_clean(raw, keep_dimensions = TRUE, keep_metadata = TRUE)` to retain extra detail. |
 | [`gho_has_data()`](https://shanlong-who.github.io/DSIR/reference/gho_has_data.md) | Checks whether a selection has records. Try `gho_has_data("MCV2", area = "PHL", year_from = 2024)`. An unsuccessful request returns `NA`. |
 | [`gho_count()`](https://shanlong-who.github.io/DSIR/reference/gho_count.md) | Counts matching records. Try `gho_count("MCV2", area = "PHL")`. Counts can include multiple strata per year. |

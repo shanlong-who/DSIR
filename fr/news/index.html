@@ -14,14 +14,18 @@
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<meta property="og:title" content="Changements">
-<meta property="og:image" content="https://shanlong-who.github.io/DSIR/fr/logo.png">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/fr/news/index.html">
 <link rel="alternate" hreflang="en" href="https://shanlong-who.github.io/DSIR/news/index.html">
 <link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/news/index.html">
 <link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/news/index.html">
 <link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/news/index.html">
+<meta name="description" content="Découvrez les nouveautés, les corrections et les changements apportés à chaque version de DSIR.">
+<meta property="og:title" content="Changements • DSIR">
+<meta property="og:description" content="Découvrez les nouveautés, les corrections et les changements apportés à chaque version de DSIR.">
+<meta property="og:image" content="https://shanlong-who.github.io/DSIR/reference/figures/logo.png">
+<meta property="og:url" content="https://shanlong-who.github.io/DSIR/fr/news/index.html">
+<meta property="og:type" content="website">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Passer au contenu</a>
@@ -40,21 +44,28 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="../index.html">Accueil</a></li>
-<li class="nav-item"><a class="nav-link" href="../articles/technical-overview.html">Présentation technique</a></li>
-<li class="nav-item"><a class="nav-link" href="../reference/index.html">Fonctions</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#getting-started">Commencer</a></li>
 <li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutoriels" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutoriels</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-tutoriels">
-<li><a class="dropdown-item" href="../articles/function-guide.html">Guide des fonctions pour débuter</a></li>
-    <li><a class="dropdown-item" href="../articles/DSIR.html">Premiers pas avec DSIR</a></li>
-    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart et estimations sanitaires mondiales</a></li>
-    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Visualiser les indicateurs</a></li>
-    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, reprise et citation des données GHO</a></li>
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutorials" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutoriels</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-tutorials">
+<li><h6 class="dropdown-header" data-toc-skip>Premiers pas</h6></li>
+    <li><a class="dropdown-item" href="../articles/function-guide.html">Premier graphique</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Accès et gestion des données</h6></li>
+    <li><a class="dropdown-item" href="../articles/DSIR.html">GHO et ODD</a></li>
+    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">Estimations de mortalité de l’OMS</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, reprise et citation</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Analyse et rapports</h6></li>
+    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Tendances et incertitude</a></li>
+    <li><a class="dropdown-item" href="../articles/country-trend-matrix.html">Matrice des tendances par pays</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Documentation technique</h6></li>
+    <li><a class="dropdown-item" href="../articles/technical-overview.html">Présentation technique</a></li>
+    <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">Tous les tutoriels</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="nav-link" href="../reference/index.html">Fonctions</a></li>
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">Actualités</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#support">Aide</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item dropdown">
@@ -78,14 +89,14 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changements</h1>
-      <small>Source : <a href="https://github.com/shanlong-who/DSIR/blob/v1.0.0/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source : <a href="https://github.com/shanlong-who/DSIR/blob/main/pkgdown/i18n/news.txt" class="external-link"><code>pkgdown/i18n/news.txt</code></a></small>
     </div>
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0.0" id="dsir-100-2026-12-16">DSIR 1.0.0 (2026-12-16)<a class="anchor" aria-label="anchor" href="#dsir-100-2026-12-16"></a>
 </h2>
 <ul>
-<li>La classe <code>dsir_data</code>, les 15 colonnes principales et les métadonnées de base sont stables. DSIR vérifie les indicateurs, les zones et la pagination du GHO. En cas d’échec, de lot incomplet ou de recours à une copie de secours, <code><a href="../reference/snapshot.html">snapshot()</a></code> conserve le fichier précédent. Le cache disque est désactivé par défaut. Utilisez <code>cache = "prefer"</code> pour le consulter en priorité, <code>"refresh"</code> pour le renouveler ou <code>"only"</code> avec une source fixe pour travailler hors ligne. En cas de panne temporaire, autorisez le recours au cache avec <code>on_failure = "cache"</code>. Reprenez un lot avec <code>checkpoint</code> et <code>resume = TRUE</code>. Vérifiez l’incidence de la tuberculose et les estimations OMS/UNICEF du MCV2 et du DTP3 avec <code>check_freshness = TRUE</code>. Citez les données hors ligne avec <code><a href="../reference/dsir_citation.html">dsir_citation()</a></code>. Les cartes, les horodatages, les contrôles de publication et les métadonnées propres aux méthodes restent expérimentaux.</li>
+<li>La classe <code>dsir_data</code>, les 15 colonnes principales et les métadonnées de base sont stables. Pour les pays sans filtre de dimension, le mode automatique privilégie legacy pour l’incidence de la tuberculose, le MCV2, le DTP3 et la mortalité infantile, néonatale et des moins de cinq ans. Ce choix repose sur une comparaison datée. La source expérimentale <code>backend = "release"</code> donne accès à <code>gtb-2026</code> et <code>wuenic-2025</code> avec vérification de l’empreinte du fichier, ou à <code>gtb-latest</code> et <code>wuenic-latest</code> pour les séries actuelles. Métadonnées, instantanés et citations conservent l’édition. Quand le statut est disponible, seules les lignes publiées de xMart sont retenues. Les territoires manquants sont signalés. Recréez les caches xMart et les points de reprise auto et xMart. L’affichage distingue échec et résultat vide. L’empilement signale et consigne les entrées incomplètes. Le nettoyage signale les pertes de dimensions et de précision temporelle. Les séries ODD partagées privilégient un code demandé. DSIR vérifie les indicateurs, les zones et la pagination du GHO. En cas d’échec, de lot incomplet ou de recours à une copie de secours, <code><a href="../reference/snapshot.html">snapshot()</a></code> conserve le fichier précédent. Le cache disque est désactivé par défaut. Utilisez <code>cache = "prefer"</code> pour le consulter en priorité, <code>"refresh"</code> pour le renouveler ou <code>"only"</code> avec une source fixe pour travailler hors ligne. En cas de panne temporaire, autorisez le recours au cache avec <code>on_failure = "cache"</code>. Reprenez un lot avec <code>checkpoint</code> et <code>resume = TRUE</code>. Vérifiez l’incidence de la tuberculose et les estimations OMS/UNICEF du MCV2 et du DTP3 avec <code>check_freshness = TRUE</code>. Citez les données hors ligne avec <code><a href="../reference/dsir_citation.html">dsir_citation()</a></code>. Les cartes, les horodatages, les contrôles de publication et les métadonnées propres aux méthodes restent expérimentaux.</li>
 </ul>
 </div>
     <div class="section level2">

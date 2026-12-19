@@ -106,11 +106,11 @@ Missing estimates still count as observations.
 ## Examples
 
 ``` r
-# \donttest{
+if (FALSE) { # interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 # Series available for NCD mortality in China and Brazil
 sdg_coverage("3.4.1", area = c("156", "076"))
 
 # Filter to a year range
 sdg_coverage("3.4.1", area = "156", year_from = 2015)
-# }
+}
 ```

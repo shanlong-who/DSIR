@@ -1,26 +1,51 @@
 # Articles
 
-### All vignettes
+### Getting started
 
-- [Reviewing a country indicator trend
-  matrix](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.md):
+- [Your first health indicator chart in
+  R](https://shanlong-who.github.io/DSIR/articles/function-guide.md):
 
-- [Auditable global health data
-  snapshots](https://shanlong-who.github.io/DSIR/articles/data-snapshots.md):
+  Practise with an offline example, then plot measles vaccination
+  coverage using WHO data.
 
-- [DSIR](https://shanlong-who.github.io/DSIR/articles/DSIR.md):
+### Access and manage data
 
-- [DSIR function guide for
-  beginners](https://shanlong-who.github.io/DSIR/articles/function-guide.md):
+- [Access WHO GHO and UN SDG indicators in
+  R](https://shanlong-who.github.io/DSIR/articles/DSIR.md):
 
-- [WHO xMart and Global Health
-  Estimates](https://shanlong-who.github.io/DSIR/articles/ghe-xmart.md):
+  Find an indicator code, select countries and years, and keep the
+  population breakdowns you need.
 
-- [Technical
-  Overview](https://shanlong-who.github.io/DSIR/articles/technical-overview.md):
+- [Download WHO Global Health Estimates in
+  R](https://shanlong-who.github.io/DSIR/articles/ghe-xmart.md):
 
-  The complete DSIR technical README, including installation, features
-  and examples.
+  Select a cause of death, age group, sex and measure. Check which
+  estimates the source provides.
 
-- [Visualizing
-  indicators](https://shanlong-who.github.io/DSIR/articles/visualizing-indicators.md):
+- [Cache, resume and compare health data
+  downloads](https://shanlong-who.github.io/DSIR/articles/data-snapshots.md):
+
+  Resume a GHO download, cite the original source and compare two saved
+  extracts.
+
+### Analysis and reporting
+
+- [Visualize health indicators and uncertainty in
+  R](https://shanlong-who.github.io/DSIR/articles/visualizing-indicators.md):
+
+  Choose a trend chart, a country comparison or a plot with reported
+  uncertainty intervals.
+
+- [Compare country health indicator
+  trends](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.md):
+
+  Check missing years and actual endpoints before summarising changes in
+  a country table.
+
+### Technical reference
+
+- [DSIR technical
+  overview](https://shanlong-who.github.io/DSIR/articles/technical-overview.md):
+
+  Explore data structures, source metadata, coverage checks and worked
+  examples.

@@ -1,4 +1,4 @@
-# Technical Overview
+# DSIR technical overview
 
 **DSIR**
 
@@ -31,20 +31,29 @@ Second-dose measles vaccine coverage in Lao PDR, the Philippines and
 Viet Nam from 2022 through 2024. In 2024 the respective values were 66%,
 71% and 95%.
 
+This chart shows an earlier xMart extract. The example below queries the
+live service, so revised estimates may differ from the chart.
+
 ## Choose one installation
 
-The examples use DSIR 1.0.0. Install the GitHub version for the latest
-features.
+For these examples, install the revision of DSIR 1.0.0 below. It
+includes fixes made after the `v1.0.0` tag. Record the commit as well as
+the package version when sharing your analysis.
 
 ``` r
 
 install.packages("remotes")
-remotes::install_github("shanlong-who/DSIR", upgrade = "never")
+remotes::install_github(
+  "shanlong-who/DSIR", ref = "a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39",
+  upgrade = "never"
+)
 ```
 
-For the [CRAN version](https://cran.r-project.org/package=DSIR), use the
-command below. Check `packageVersion("DSIR")` before running the 1.0.0
-examples.
+Alternatively, install the [CRAN
+version](https://cran.r-project.org/package=DSIR). DSIR 0.15.0 supports
+the offline lookup below, but lacks
+[`dsir_check_coverage()`](https://shanlong-who.github.io/DSIR/reference/dsir_check_coverage.md)
+for the chart.
 
 ``` r
 
@@ -53,18 +62,22 @@ install.packages("DSIR")
 
 ### First result without internet access
 
-Start a fresh R session after installation. Look up the Philippines, Lao
-PDR and Viet Nam.
+Start a fresh R session after installation. Look up Lao PDR, the
+Philippines and Viet Nam.
 
-    library(DSIR)
-    iso3_to_region(c("PHL", "LAO", "VNM"))
-    # [1] "WPR" "WPR" "WPR"
+``` r
+
+library(DSIR)
+packageVersion("DSIR")
+iso3_to_region(c("LAO", "PHL", "VNM"))
+# [1] "WPR" "WPR" "WPR"
+```
 
 Use `wpro_cty` for the **28 Western Pacific Member States**. Use
 `subset(who_areas, who_region == "WPR")` for the **38 countries and
 areas**. Choose the roster before checking coverage.
 
-### Reproduce the chart with WHO data
+### Draw the chart with WHO data
 
 Request second-dose measles vaccine coverage (MCV2) from the WHO Global
 Health Observatory (GHO). The example checks the requested country-years
@@ -79,12 +92,13 @@ x <- gho_data("MCV2", area = countries, backend = "xmart",
               keep_dimensions = TRUE, keep_metadata = TRUE)
 coverage <- dsir_check_coverage(x, countries, 2022:2024)
 print(coverage[, c("iso3", "year", "status")])
-if (nrow(coverage) != length(countries) * 3L || any(coverage$status != "observed")) {
+if (nrow(coverage) != length(countries) * 3L || !all(coverage$status %in% "observed")) {
   stop("Review missing or unexpected country-years before plotting.")
 }
 p <- plot(x, type = "trend", label_last = TRUE,
           title = "Second dose of measles vaccine (MCV2)", ylab = "Coverage (%)")
 p
+dsir_citation(x)
 ```
 
 On 13 December 2026 the query returned nine observed country-years. Live
@@ -142,6 +156,12 @@ timestamps, official release checks and method-specific metadata remain
 experimental. Online examples depend on the source service and may take
 time.
 
+In the R help pages, examples that contact WHO or the UN run
+interactively. For a scripted run, set `DSIR_RUN_LIVE_TESTS=true` in
+that process before calling
+[`example()`](https://rdrr.io/r/utils/example.html). Local examples work
+offline.
+
 **Upgrading from 0.15.0.** Existing queries need no new arguments. Check
 retrieval status before using empty tables. Invalid indicator identities
 and conflicting page counts now cause the download to fail. For maps,
@@ -166,16 +186,20 @@ batch <- gho_download(batch)  # Retry failed requests only
 names(batch$items)
 ```
 
-**SDG metadata.** Inspect the result of the request directly. Save it
-with [`saveRDS()`](https://rdrr.io/r/base/readRDS.html) to retain the
+**SDG metadata.** A series may link to several indicators. DSIR keeps
+each observation once. The cleaned `id` uses the first linked code in
+source order matching the request, or the first link if no match is
+available. Keep `indicator_codes` to inspect all links. Save with
+[`saveRDS()`](https://rdrr.io/r/base/readRDS.html) to preserve the
 object class and metadata.
 
 ``` r
 
 library(DSIR)
-x <- sdg_data("3.2.1", area = "PHL", keep_dimensions = TRUE)
+x <- sdg_data("3.2.1", area = "PHL", keep_dimensions = TRUE, keep_metadata = TRUE)
 print(x)
 summary(x)
+head(x$indicator_codes)
 ```
 
 ``` r
@@ -501,9 +525,21 @@ gho_data("NCDMORT3070", area = wpro_cty, dim1 = "SEX_BTSX") %>%
 
 GHO · Availability, update dates and dimensions
 
-An empty filtered query differs from a failed request. Pin the backend
-for reproducibility. Automatic selection tries xMart first. A filtered
-empty response or a failed request does not trigger a switch to legacy.
+For annual country estimates, `backend = "auto"` prefers legacy for TB
+incidence, MCV2, DTP3 and neonatal, infant and under-five mortality.
+This requires country scope or known ISO3 country codes and no dimension
+filters. Other queries start with xMart. A filtered empty result,
+incomplete coverage or a failed request never triggers a switch. Pin the
+backend for comparisons and retain dimensions to check for multiple
+strata per country-year.
+
+Provider timestamps record activity in a system. They cannot identify a
+publication edition. To compare supported estimates with an official
+source, use `check_freshness = TRUE`. To read a supported edition
+directly, use the experimental `backend = "release"` with
+`release = "gtb-2026"` for TB incidence or `release = "wuenic-2025"` for
+MCV2 and DTP3. See [provider selection and release
+examples](https://shanlong-who.github.io/DSIR/articles/ghe-xmart.html).
 
 ``` r
 
@@ -776,13 +812,32 @@ batch$status
 dsir_citation(batch, format = "table")
 ```
 
+## Using DSIR with an AI assistant
+
+Use the [function
+index](https://shanlong-who.github.io/DSIR/functions.json) to check
+names and arguments against the documented revision. The [documentation
+index](https://shanlong-who.github.io/DSIR/llms.txt) links to the
+guides. Share only public or simulated examples.
+
+For example, ask the assistant to keep the source, units and population
+breakdowns, check each requested country and year, and flag failed
+requests separately from missing data. Verify the result against the
+original source before reporting it.
+
 ## Citation and support
 
-Use `citation("DSIR")` for the package and `dsir_citation(x)` for the
-data. Review the source, units, filters and any missing citation fields.
-[Report an issue](https://github.com/shanlong-who/DSIR/issues) with a
-reproducible example and
-[`sessionInfo()`](https://rdrr.io/r/utils/sessionInfo.html).
+Use `citation("DSIR")` for the
+[software](https://doi.org/10.32614/CRAN.package.DSIR) and
+`dsir_citation(x)` for the data. Review the source, units, filters and
+any missing citation fields.
+
+[Ask a question, report a problem or share public
+work](https://github.com/shanlong-who/DSIR/issues/new/choose). For a bug
+report, include a reproducible example and review
+[`sessionInfo()`](https://rdrr.io/r/utils/sessionInfo.html) for private
+details before posting. See [how to
+contribute](https://github.com/shanlong-who/DSIR/blob/main/.github/CONTRIBUTING.md).
 
 [Earlier detailed
 examples](https://github.com/shanlong-who/DSIR/blob/9b585c90f495ff33f8a92b66cce1706dfee8790d/README.md)

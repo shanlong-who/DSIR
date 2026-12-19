@@ -14,16 +14,18 @@
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<meta property="og:title" content="统计 GHO 记录 — gho_count">
-<meta name="description" content="统计符合条件的记录数。例如 gho_count(&quot;MCV2&quot;, area = &quot;PHL&quot;)。同一年可能有多个人群分组，所以记录数可能多于年份数。">
-<meta property="og:description" content="统计符合条件的记录数。例如 gho_count(&quot;MCV2&quot;, area = &quot;PHL&quot;)。同一年可能有多个人群分组，所以记录数可能多于年份数。">
-<meta property="og:image" content="https://shanlong-who.github.io/DSIR/zh/logo.png">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/zh/reference/gho_count.html">
 <link rel="alternate" hreflang="en" href="https://shanlong-who.github.io/DSIR/reference/gho_count.html">
 <link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/reference/gho_count.html">
 <link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/reference/gho_count.html">
 <link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/reference/gho_count.html">
+<meta name="description" content="统计符合条件的记录数。例如 gho_count(&quot;MCV2&quot;, area = &quot;PHL&quot;)。同一年可能有多个人群分组，所以记录数可能多于年份数。">
+<meta property="og:title" content="统计 GHO 记录 — gho_count • DSIR">
+<meta property="og:description" content="统计符合条件的记录数。例如 gho_count(&quot;MCV2&quot;, area = &quot;PHL&quot;)。同一年可能有多个人群分组，所以记录数可能多于年份数。">
+<meta property="og:image" content="https://shanlong-who.github.io/DSIR/reference/figures/logo.png">
+<meta property="og:url" content="https://shanlong-who.github.io/DSIR/zh/reference/gho_count.html">
+<meta property="og:type" content="website">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">跳到正文</a>
@@ -42,21 +44,28 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li>
-<li class="nav-item"><a class="nav-link" href="../articles/technical-overview.html">技术概览</a></li>
-<li class="active nav-item"><a class="nav-link" href="../reference/index.html">函数参考</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#getting-started">开始使用</a></li>
 <li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown--" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">教程</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown--">
-<li><a class="dropdown-item" href="../articles/function-guide.html">入门与函数指南</a></li>
-    <li><a class="dropdown-item" href="../articles/DSIR.html">DSIR 入门</a></li>
-    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart 与全球卫生估计</a></li>
-    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">卫生指标可视化</a></li>
-    <li><a class="dropdown-item" href="../articles/data-snapshots.html">缓存、续传及引用 GHO 数据</a></li>
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutorials" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">教程</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-tutorials">
+<li><h6 class="dropdown-header" data-toc-skip>快速入门</h6></li>
+    <li><a class="dropdown-item" href="../articles/function-guide.html">绘制第一张图</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>获取与管理数据</h6></li>
+    <li><a class="dropdown-item" href="../articles/DSIR.html">WHO GHO 与联合国 SDG</a></li>
+    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO 死亡估计</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">缓存、续传与引用</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>分析与报告</h6></li>
+    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">趋势与不确定性</a></li>
+    <li><a class="dropdown-item" href="../articles/country-trend-matrix.html">国家趋势矩阵</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>技术参考</h6></li>
+    <li><a class="dropdown-item" href="../articles/technical-overview.html">技术概览</a></li>
+    <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">全部教程</a></li>
   </ul>
 </li>
+<li class="active nav-item"><a class="nav-link" href="../reference/index.html">函数参考</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">更新记录</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#support">支持与引用</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item dropdown">
@@ -141,7 +150,7 @@
 
 <dt id="arg-backend">backend<a class="anchor" aria-label="anchor" href="#arg-backend"></a>
 </dt>
-<dd><p>数据后端。GHO 可选择 auto、xmart 或 legacy。</p></dd>
+<dd><p>GHO 可选 auto、xmart、legacy。直接下载项目数据时还可在 gho_data() 和 gho_download() 中指定 release 并选择版本。</p></dd>
 
 </dl>
 </div>
@@ -159,14 +168,14 @@
     <div class="section level2">
     <h2 id="ref-examples">范例<a class="anchor" aria-label="anchor" href="#ref-examples"></a>
 </h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="co"># \donttest{</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")</span></span>
 <span><span class="co"># How many rows would gho_data() pull for France?</span></span>
 <span><span class="fu">gho_count</span><span class="op">(</span><span class="st">"WHOSIS_000001"</span>, area <span class="op">=</span> <span class="st">"FRA"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Compare coverage across regions</span></span>
 <span><span class="fu">gho_count</span><span class="op">(</span><span class="st">"NCDMORT3070"</span>, spatial_type <span class="op">=</span> <span class="st">"country"</span><span class="op">)</span></span>
 <span><span class="fu">gho_count</span><span class="op">(</span><span class="st">"NCDMORT3070"</span>, spatial_type <span class="op">=</span> <span class="st">"region"</span><span class="op">)</span></span>
-<span><span class="co"># }</span></span></code></pre></div>
+<span><span class="op">}</span></span></code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="目录"><h2>该页面</h2>
     </nav></aside>

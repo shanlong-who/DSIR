@@ -53,9 +53,9 @@ data_snapshot(
 
 - backend:
 
-  Optional backend identifier: `"legacy"` or `"xmart"` for GHO,
-  `"xmart"` for GHE and `"unsdg"` for SDG. Session options are never
-  used to guess an imported table's origin.
+  Optional backend identifier: `"legacy"`, `"xmart"` or `"release"` for
+  GHO, `"xmart"` for GHE and `"unsdg"` for SDG. Session options are
+  never used to guess an imported table's origin.
 
 - scope:
 
@@ -111,6 +111,11 @@ is metadata. Row numbers, service record IDs and modification timestamps
 are not matching keys. Duplicate keys, untyped active dimensions and
 missing core identifiers are errors. An inactive dimension may have both
 type and code missing.
+
+Programme releases require the original acquisition record. The
+programme and series identify the source across editions. The requested
+and actual releases are retained in the acquisition record and excluded
+from the automatically recorded selection so editions can be compared.
 
 GHE identity includes country, year, sex, age, cause and measure, with
 the unit required. SDG identity includes indicator, series, M49 area,

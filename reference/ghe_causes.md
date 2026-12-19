@@ -84,8 +84,9 @@ field status remain separate.
 ## Examples
 
 ``` r
-# \donttest{
+head(ghe_catalog[ghe_catalog$kind == "cause", c("code", "label")])
+if (FALSE) { # interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 ghe_causes('diabetes')
 ghe_causes('stroke')
-# }
+}
 ```

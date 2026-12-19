@@ -41,7 +41,8 @@ age_standardize(
 - per:
 
   Numeric. The rate is expressed per this many people. Default `1e5`
-  (per 100,000). Use `1` for a proportion, `1000` for per-mille.
+  (per 100,000). Use `1` for a proportion or `1000` for a rate per
+  1,000.
 
 - ci:
 
@@ -86,7 +87,7 @@ returned using the gamma-distribution method of Fay and Feuer (1997),
 which has good coverage even when rates are based on small numbers of
 events. This is the method used by, for example, `epitools`. The
 interval requires the age-specific event counts, so it is only available
-when `count` and `pop` are supplied (not a pre-computed rate).
+when you supply both `count` and `pop`.
 
 ## References
 

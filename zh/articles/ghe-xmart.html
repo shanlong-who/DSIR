@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>WHO xMart 与全球卫生估计 • DSIR</title>
+<title>用 R 获取 WHO 全球卫生估计数据 • DSIR</title>
 <!-- favicons --><link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -14,13 +14,18 @@
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<meta property="og:title" content="WHO xMart 与全球卫生估计">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/zh/articles/ghe-xmart.html">
 <link rel="alternate" hreflang="en" href="https://shanlong-who.github.io/DSIR/articles/ghe-xmart.html">
 <link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/articles/ghe-xmart.html">
 <link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/articles/ghe-xmart.html">
 <link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/articles/ghe-xmart.html">
+<meta name="description" content="选择死因、年龄组、性别和度量，核对数据源实际提供的估计值。">
+<meta property="og:title" content="用 R 获取 WHO 全球卫生估计数据 • DSIR">
+<meta property="og:description" content="选择死因、年龄组、性别和度量，核对数据源实际提供的估计值。">
+<meta property="og:image" content="https://shanlong-who.github.io/DSIR/reference/figures/logo.png">
+<meta property="og:url" content="https://shanlong-who.github.io/DSIR/zh/articles/ghe-xmart.html">
+<meta property="og:type" content="website">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">跳到正文</a>
@@ -39,21 +44,28 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li>
-<li class="nav-item"><a class="nav-link" href="../articles/technical-overview.html">技术概览</a></li>
-<li class="nav-item"><a class="nav-link" href="../reference/index.html">函数参考</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#getting-started">开始使用</a></li>
 <li class="active nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown--" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">教程</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown--">
-<li><a class="dropdown-item" href="../articles/function-guide.html">入门与函数指南</a></li>
-    <li><a class="dropdown-item" href="../articles/DSIR.html">DSIR 入门</a></li>
-    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart 与全球卫生估计</a></li>
-    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">卫生指标可视化</a></li>
-    <li><a class="dropdown-item" href="../articles/data-snapshots.html">缓存、续传及引用 GHO 数据</a></li>
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutorials" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">教程</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-tutorials">
+<li><h6 class="dropdown-header" data-toc-skip>快速入门</h6></li>
+    <li><a class="dropdown-item" href="../articles/function-guide.html">绘制第一张图</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>获取与管理数据</h6></li>
+    <li><a class="dropdown-item" href="../articles/DSIR.html">WHO GHO 与联合国 SDG</a></li>
+    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO 死亡估计</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">缓存、续传与引用</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>分析与报告</h6></li>
+    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">趋势与不确定性</a></li>
+    <li><a class="dropdown-item" href="../articles/country-trend-matrix.html">国家趋势矩阵</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>技术参考</h6></li>
+    <li><a class="dropdown-item" href="../articles/technical-overview.html">技术概览</a></li>
+    <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">全部教程</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="nav-link" href="../reference/index.html">函数参考</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">更新记录</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#support">支持与引用</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item dropdown">
@@ -80,27 +92,100 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>WHO xMart 与全球卫生估计</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>用 R 获取 WHO 全球卫生估计数据</h1>
             
       
-      <small class="dont-index">来源： <a href="https://github.com/shanlong-who/DSIR/blob/v1.0.0/vignettes/ghe-xmart.Rmd" class="external-link"><code>vignettes/ghe-xmart.Rmd</code></a></small>
+      <small class="dont-index">来源： <a href="https://github.com/shanlong-who/DSIR/blob/main/pkgdown/i18n/zh/ghe-xmart.md" class="external-link"><code>pkgdown/i18n/zh/ghe-xmart.md</code></a></small>
       <div class="d-none name"><code>ghe-xmart.Rmd</code></div>
     </div>
 
     
     
-<p>DSIR 默认使用 <code>backend = 'auto'</code>，优先查询 WHO 公共 xMart
-服务。仅当成功读取的目录未列出该确切代码，或确认整个指标的观测数为零时，才尝试旧版服务。在应用国家、年份或维度筛选前，系统通过一个小型请求核实指标是否有数据。筛选后没有结果或覆盖不完整不会触发回退，也不会合并不同发布版本。显式设置
-<code>backend = 'xmart'</code> 或 <code>backend = 'legacy'</code>
-始终固定数据服务。全球卫生估计（GHE）始终使用
-xMart。下载失败后不会切换服务。构建教程时，下列联网示例仅展示代码，不执行。</p>
+<p>要查询死亡估计值，可直接从下方的<strong>查询 GHE
+可选值</strong>开始。选好死因和人群后，先核对数据是否可用，再比较死亡人数和死亡率。开头两节介绍如何为相关的
+GHO 指标选择数据来源。</p>
+<div class="section level2">
+<h2 id="选择-gho-数据来源">选择 GHO 数据来源<a class="anchor" aria-label="anchor" href="#%E9%80%89%E6%8B%A9-gho-%E6%95%B0%E6%8D%AE%E6%9D%A5%E6%BA%90"></a>
+</h2>
+<p>显式指定 <code>backend = "xmart"</code> 或
+<code>backend = "legacy"</code>
+可固定服务。两者都有可能修订历史估计值。不能用 xMart 系统提交时间或
+legacy 时间戳的先后来判断数据属于哪一版发布。全球卫生估计（GHE）始终使用
+xMart。构建教程时，下列联网示例仅展示代码，不执行。</p>
+<p>查询年度国家估计值时，默认的 <code>backend = "auto"</code>
+会为以下六项指标选择 legacy。需要指定
+<code>spatial_type = "country"</code> 或提供 ISO3
+国家代码。指定的地区必须全部属于
+<code>who_countries</code>，且不能设置分层筛选条件。这项公共服务选择规则依据
+2026 年 12 月 19
+日的比较结果制定。选择提示会给出当时的依据，后续下载仍需单独核验。 用
+<code>dsir_metadata(x)$query</code> 查看实际后端
+<code>actual_backend</code>、规则版本 <code>policy_id</code> 及优先选择
+legacy 的原因 <code>policy_reason</code>。</p>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr class="header">
+<th>指标</th>
+<th>GHO 代码</th>
+<th>选择依据</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>结核病发病率</td>
+<td><code>MDG_0000000020</code></td>
+<td>WHO《2026 年全球结核病报告》</td>
+</tr>
+<tr class="even">
+<td>麻疹疫苗第二剂、百白破疫苗第三剂</td>
+<td>
+<code>MCV2</code>、<code>WHS4_100</code>
+</td>
+<td>WHO/UNICEF WUENIC 2025 年修订版</td>
+</tr>
+<tr class="odd">
+<td>婴儿、五岁以下儿童和新生儿死亡率</td>
+<td>
+<code>MDG_0000000001</code>、<code>MDG_0000000007</code>、<code>WHOSIS_000003</code>
+</td>
+<td>UNICEF SDMX 发布的 UN IGME 估计值</td>
+</tr>
+</tbody>
+</table>
+<p>其他自动查询先查
+xMart。只有确认目录中缺少该代码或整个指标的观测数为零，且筛选条件兼容时，才尝试
+legacy。请求失败、筛选结果为空或覆盖不完整均不会触发切换。DSIR
+不会混用来源填补缺口。</p>
+<p>未设置分层筛选时，同一国家同一年也可能返回多行。设置
+<code>keep_dimensions = TRUE</code>，先查看性别、年龄等分层，再选取合计值。对于包含
+<code>DIM_PUBLISH_STATE_CODE</code> 的 xMart 表，DSIR 仅接受
+<code>PUBLISHED</code>
+记录。这个字段也无法识别发布版本。筛选下载结果后，仍可用
+<code>dsir_metadata(x)$result</code>
+区分原始请求失败与成功但无匹配记录的情况。</p>
+<p>如果 DSIR 警告某些记录仅能靠省略的维度区分，请用
+<code>keep_dimensions = TRUE</code>
+重新清洗原始数据。如果仅有年份无法准确表达观测期，请用
+<code>keep_metadata = TRUE</code> 查看
+<code>time_detail</code>，再比较各年数据。</p>
 <p>本文代码与英文版共用；数据源的代码、字段名和返回标签保持原样。首次使用请先阅读
 <a href="DSIR.html">DSIR 入门</a>。</p>
+<p>请求成功后仍要核对地区覆盖。2026 年 12 月 19 日查询 xMart 已发布的
+<code>NCDMORT3070</code> 数据时，即使不限定地区，也没有
+<code>COK</code>、<code>MHL</code>、<code>NIU</code>、<code>NRU</code>、<code>PLW</code>
+和 <code>TUV</code>
+的观测记录。跨国比较时应标明这些缺口，不能将缺失的估计值当作零死亡率。</p>
+</div>
 <div class="section level2">
 <h2 id="查询-gho-代码并保留命名维度">查询 GHO 代码并保留命名维度<a class="anchor" aria-label="anchor" href="#%E6%9F%A5%E8%AF%A2-gho-%E4%BB%A3%E7%A0%81%E5%B9%B6%E4%BF%9D%E7%95%99%E5%91%BD%E5%90%8D%E7%BB%B4%E5%BA%A6"></a>
 </h2>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/gho_indicators.html">gho_indicators</a></span><span class="op">(</span><span class="st">'mortality'</span>, backend <span class="op">=</span> <span class="st">'xmart'</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/gho_indicators.html">gho_indicators</a></span><span class="op">(</span><span class="st">'mortality'</span>, backend <span class="op">=</span> <span class="st">'xmart'</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/gho_dimensions.html">gho_dimensions</a></span><span class="op">(</span><span class="st">'NCDMORT3070'</span>, <span class="st">'DIM_SEX'</span>, backend <span class="op">=</span> <span class="st">'xmart'</span><span class="op">)</span></span>
 <span><span class="va">ncd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">'NCDMORT3070'</span>, area <span class="op">=</span> <span class="st">'PHL'</span>, year_from <span class="op">=</span> <span class="fl">2020</span>,</span>
 <span>                year_to <span class="op">=</span> <span class="fl">2021</span>, dimensions <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>DIM_SEX <span class="op">=</span> <span class="st">'TOTAL'</span><span class="op">)</span>,</span>
@@ -152,7 +237,9 @@ M49／原生地区代码。这些筛选会阻止回退，不会被丢弃。维�
 <h2 id="查询-ghe-可选值">查询 GHE 可选值<a class="anchor" aria-label="anchor" href="#%E6%9F%A5%E8%AF%A2-ghe-%E5%8F%AF%E9%80%89%E5%80%BC"></a>
 </h2>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/ghe_dimensions.html">ghe_dimensions</a></span><span class="op">(</span><span class="st">'year'</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/ghe_dimensions.html">ghe_dimensions</a></span><span class="op">(</span><span class="st">'year'</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/ghe_dimensions.html">ghe_dimensions</a></span><span class="op">(</span><span class="st">'area'</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/ghe_dimensions.html">ghe_dimensions</a></span><span class="op">(</span><span class="st">'sex'</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/ghe_dimensions.html">ghe_dimensions</a></span><span class="op">(</span><span class="st">'age'</span><span class="op">)</span></span>
@@ -281,6 +368,37 @@ POST 发送。</p>
 <span><span class="va">vaccines</span><span class="op">$</span><span class="va">status</span></span>
 <span><span class="va">vaccines</span><span class="op">$</span><span class="va">metadata</span><span class="op">[[</span><span class="st">"MCV2"</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">freshness</span></span></code></pre></div>
 <p>这项试验性核验适用于不分层的年度国家数据。不能把缺失的估计值当成零。报告前请查看参照版本、核验日期和具体差异。离线工作可参阅<a href="data-snapshots.html#offline-gho">缓存与续传教程</a>。</p>
+</div>
+<div class="section level2">
+<h2 id="直接读取官方发布数据">直接读取官方发布数据<a class="anchor" aria-label="anchor" href="#%E7%9B%B4%E6%8E%A5%E8%AF%BB%E5%8F%96%E5%AE%98%E6%96%B9%E5%8F%91%E5%B8%83%E6%95%B0%E6%8D%AE"></a>
+</h2>
+<p>若要直接使用项目组发布的估计值，请在 <code><a href="../reference/gho_data.html">gho_data()</a></code> 或
+<code><a href="../reference/gho_download.html">gho_download()</a></code> 中显式指定试验性后端
+<code>backend = "release"</code>。自动选择不会使用该后端。仅支持不分层的年度国家估计值，每批只选择一个项目。指标检索和维度查询仍使用
+GHO 目录。这里不能同时设置
+<code>check_freshness = TRUE</code>，该选项用于将 GHO
+下载结果与参照数据比较。</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">tb</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MDG_0000000020"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year_from <span class="op">=</span> <span class="fl">2023</span>,</span>
+<span>               year_to <span class="op">=</span> <span class="fl">2025</span>, backend <span class="op">=</span> <span class="st">"release"</span>, release <span class="op">=</span> <span class="st">"gtb-2026"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">tb</span><span class="op">)</span><span class="op">$</span><span class="va">result</span></span>
+<span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">tb</span><span class="op">)</span><span class="op">$</span><span class="va">release</span></span>
+<span></span>
+<span><span class="va">vaccines</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_download.html">gho_download</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"MCV2"</span>, <span class="st">"WHS4_100"</span><span class="op">)</span>, area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span>, <span class="st">"VNM"</span><span class="op">)</span>,</span>
+<span>  year_from <span class="op">=</span> <span class="fl">2022</span>, year_to <span class="op">=</span> <span class="fl">2024</span>, backend <span class="op">=</span> <span class="st">"release"</span>,</span>
+<span>  release <span class="op">=</span> <span class="st">"wuenic-2025"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">vaccines</span><span class="op">$</span><span class="va">status</span></span>
+<span><span class="va">vaccines</span><span class="op">$</span><span class="va">metadata</span><span class="op">[[</span><span class="st">"MCV2"</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">release</span></span></code></pre></div>
+<p>发布版本年份和观测年份含义不同。固定版本会校验源文件的 SHA-256
+摘要。UNICEF SDMX
+地址相同，文件却可能会随新版发布而变化。若无法取得匹配文件，DSIR
+会报告失败，不会替换成其他版本或 GHO
+服务。如需发布方当前提供的序列，可选 <code>"gtb-latest"</code> 或
+<code>"wuenic-latest"</code>。请一并保存发布元数据与观测值。设置
+<code>checkpoint</code>
+续传时必须固定版本。离线缓存可以读取之前的下载结果，无法发现新的发布。</p>
 <p>下一步：<a href="visualizing-indicators.html">卫生指标可视化</a>。</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="目录"><h2>该页面</h2>

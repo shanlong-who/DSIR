@@ -1,43 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://shanlong-who.github.io/DSIR/404.html</loc>
-  </url>
-  <url>
-    <loc>https://shanlong-who.github.io/DSIR/LICENSE-text.html</loc>
-  </url>
-  <url>
-    <loc>https://shanlong-who.github.io/DSIR/articles/DSIR.html</loc>
-  </url>
-  <url>
-    <loc>https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.html</loc>
-  </url>
-  <url>
-    <loc>https://shanlong-who.github.io/DSIR/articles/data-snapshots.html</loc>
-  </url>
-  <url>
-    <loc>https://shanlong-who.github.io/DSIR/articles/function-guide.html</loc>
-  </url>
-  <url>
-    <loc>https://shanlong-who.github.io/DSIR/articles/ghe-xmart.html</loc>
+    <loc>https://shanlong-who.github.io/DSIR/index.html</loc>
   </url>
   <url>
     <loc>https://shanlong-who.github.io/DSIR/articles/index.html</loc>
   </url>
   <url>
-    <loc>https://shanlong-who.github.io/DSIR/articles/technical-overview.html</loc>
-  </url>
-  <url>
-    <loc>https://shanlong-who.github.io/DSIR/articles/visualizing-indicators.html</loc>
+    <loc>https://shanlong-who.github.io/DSIR/news/index.html</loc>
   </url>
   <url>
     <loc>https://shanlong-who.github.io/DSIR/authors.html</loc>
   </url>
   <url>
-    <loc>https://shanlong-who.github.io/DSIR/index.html</loc>
+    <loc>https://shanlong-who.github.io/DSIR/LICENSE-text.html</loc>
   </url>
   <url>
-    <loc>https://shanlong-who.github.io/DSIR/news/index.html</loc>
+    <loc>https://shanlong-who.github.io/DSIR/reference/index.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/articles/technical-overview.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/dsir_map_cache.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/dsir_map_status.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/dsir_map_update.html</loc>
   </url>
   <url>
     <loc>https://shanlong-who.github.io/DSIR/reference/DSIR-package.html</loc>
@@ -67,22 +58,13 @@
     <loc>https://shanlong-who.github.io/DSIR/reference/dsir_check_coverage.html</loc>
   </url>
   <url>
-    <loc>https://shanlong-who.github.io/DSIR/reference/dsir_citation.html</loc>
-  </url>
-  <url>
     <loc>https://shanlong-who.github.io/DSIR/reference/dsir_map.html</loc>
   </url>
   <url>
-    <loc>https://shanlong-who.github.io/DSIR/reference/dsir_map_cache.html</loc>
-  </url>
-  <url>
-    <loc>https://shanlong-who.github.io/DSIR/reference/dsir_map_status.html</loc>
-  </url>
-  <url>
-    <loc>https://shanlong-who.github.io/DSIR/reference/dsir_map_update.html</loc>
-  </url>
-  <url>
     <loc>https://shanlong-who.github.io/DSIR/reference/dsir_metadata.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/dsir_citation.html</loc>
   </url>
   <url>
     <loc>https://shanlong-who.github.io/DSIR/reference/dsir_profile.html</loc>
@@ -143,9 +125,6 @@
   </url>
   <url>
     <loc>https://shanlong-who.github.io/DSIR/reference/gho_last_updated.html</loc>
-  </url>
-  <url>
-    <loc>https://shanlong-who.github.io/DSIR/reference/index.html</loc>
   </url>
   <url>
     <loc>https://shanlong-who.github.io/DSIR/reference/iso3_to_m49.html</loc>
@@ -220,6 +199,24 @@
     <loc>https://shanlong-who.github.io/DSIR/reference/who_std_pop.html</loc>
   </url>
   <url>
+    <loc>https://shanlong-who.github.io/DSIR/articles/DSIR.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/articles/ghe-xmart.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/articles/visualizing-indicators.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/articles/function-guide.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/articles/data-snapshots.html</loc>
+  </url>
+  <url>
     <loc>https://shanlong-who.github.io/DSIR/zh/index.html</loc>
   </url>
   <url>
@@ -227,9 +224,6 @@
   </url>
   <url>
     <loc>https://shanlong-who.github.io/DSIR/zh/news/index.html</loc>
-  </url>
-  <url>
-    <loc>https://shanlong-who.github.io/DSIR/zh/404.html</loc>
   </url>
   <url>
     <loc>https://shanlong-who.github.io/DSIR/zh/authors.html</loc>
@@ -446,9 +440,6 @@
   </url>
   <url>
     <loc>https://shanlong-who.github.io/DSIR/fr/news/index.html</loc>
-  </url>
-  <url>
-    <loc>https://shanlong-who.github.io/DSIR/fr/404.html</loc>
   </url>
   <url>
     <loc>https://shanlong-who.github.io/DSIR/fr/authors.html</loc>

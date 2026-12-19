@@ -218,6 +218,15 @@ html[lang="zh-CN"] .dsi-landing h3 { line-height: 1.35; letter-spacing: 0; }
 .navbar .dropdown-menu { max-width: calc(100vw - 2rem); }
 .navbar .dropdown-item { white-space: normal; }
 .navbar [aria-current="true"] { font-weight: 700; }
+.navbar [aria-labelledby="dropdown-tutorials"] { width: 19rem; max-height: 68vh; overflow-y: auto; }
+.navbar .dropdown-header { color: #475e6e; font-weight: 600; }
+.dsi-landing details { margin: 1rem 0; }
+.dsi-landing summary { font-weight: 600; color: #005b88; }
+.dsi-getting-started[aria-labelledby="getting-started"] { border-bottom: 1px solid var(--dsi-rule); }
+#support, #getting-started, #chart-example { scroll-margin-top: 5rem; }
+@media (max-width: 991.98px) {
+  #navbar { max-height: 82vh; overflow-y: auto; }
+}
 .template-article aside { min-width: 0; max-width: 100%; }
 .template-article #toc a { white-space: normal; overflow-wrap: anywhere; }
 @media (max-width: 767.98px) {
@@ -236,6 +245,12 @@ html[lang="zh-CN"] .dsi-landing h3 { line-height: 1.35; letter-spacing: 0; }
 .dsi-tasks { padding: 1.25rem 0; }
 .dsi-example img { width: 100%; height: auto; border-radius: 0.75rem; }
 .dsi-example pre, .dsi-install pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.dsi-landing .sourceCode { min-width: 0; max-width: 100%; }
+.dsi-landing pre.sourceCode code, .dsi-landing pre.sourceCode code span {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.dsi-landing pre.sourceCode code > span { display: inline; }
 .dsi-tasks { display: flex; flex-wrap: wrap; gap: .7rem 1.5rem; }
 .dsi-tasks a { font-weight: 600; text-underline-offset: .25em; }
 @media (max-width: 850px) {

@@ -1,4 +1,4 @@
-# Reviewing a country indicator trend matrix
+# Compare country health indicator trends
 
 ``` r
 
@@ -22,27 +22,34 @@ plan <- tribble(
 )
 plan$dimensions <- list(NULL, NULL)
 areas <- c("PHL", "FJI", "KIR")
+use.live <- identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 ```
 
 ## Confirm the requested observations
 
-The live example below is opt-in. For a report, verify source
-definitions and population codes before downloading. Pin the provider
-and retain the available dimensions and metadata. The MCV2 check shows
-how to review one common year for every country in the bundled Western
-Pacific vector.
+The default is an offline exercise. For a live report, check the
+indicator definitions and population codes, then set `use.live <- TRUE`
+after the plan and run all remaining blocks in order. When rendering,
+setting `DSIR_RUN_LIVE_TESTS=true` also enables live queries.
+
+This separate live check uses `wpro_cty` for the 28 Western Pacific
+Member States in 2024. The 38 countries and areas in
+`subset(who_areas, who_region == "WPR")` include 10 other areas. The
+matrix below uses only the three countries in `areas`.
 
 ``` r
 
-mcv2 <- gho_data("MCV2", "country", wpro_cty, year_from = 2024, year_to = 2024,
-  backend = "xmart", keep_dimensions = TRUE, keep_metadata = TRUE)
-mcv2.check <- dsir_check_coverage(mcv2, wpro_cty, 2024)
-count(mcv2.check, status)
+if (use.live) {
+  mcv2 <- gho_data("MCV2", "country", wpro_cty, year_from = 2024, year_to = 2024,
+    backend = "xmart", keep_dimensions = TRUE, keep_metadata = TRUE)
+  mcv2.check <- dsir_check_coverage(mcv2, wpro_cty, 2024)
+  print(count(mcv2.check, status))
+}
 ```
 
-For this offline walkthrough, screen a small fixed table against the
-same kind of requested grid. The illustrative table has no retrieval
-record, so an absent row stays unverified.
+Both modes use the same screening function. The illustrative table is
+used only offline. It has no retrieval record, so an absent row stays
+unverified.
 
 ``` r
 
@@ -84,49 +91,62 @@ screen_indicator <- function(selection, areas, observations = NULL) {
   dsir_check_coverage(values, areas, seq.int(selection$first.year, selection$last.year)) %>%
     mutate(label = selection$label, planned.population = selection$population, .before = 1)
 }
-
-audit <- bind_rows(lapply(seq_len(nrow(plan)), function(i) {
-  screen_indicator(plan[i, ], areas, observations)
-}))
-audit %>%
-  select(label, iso3, year, indicator, unit, status, value_num, reason)
 ```
 
-    ## # A tibble: 18 × 8
-    ##    label                    iso3   year indicator  unit  status value_num reason
-    ##    <chr>                    <chr> <int> <chr>      <chr> <chr>      <dbl> <chr> 
-    ##  1 Measles second dose      PHL    2022 MCV2       perc… obser…      69.8 NA    
-    ##  2 Measles second dose      PHL    2023 MCV2       perc… obser…      70.1 NA    
-    ##  3 Measles second dose      PHL    2024 MCV2       perc… obser…      71.2 NA    
-    ##  4 Measles second dose      FJI    2022 MCV2       perc… obser…      84.8 NA    
-    ##  5 Measles second dose      FJI    2023 MCV2       perc… obser…      84.9 NA    
-    ##  6 Measles second dose      FJI    2024 MCV2       perc… obser…      85.1 NA    
-    ##  7 Measles second dose      KIR    2022 MCV2       perc… obser…      49.4 NA    
-    ##  8 Measles second dose      KIR    2023 MCV2       perc… missi…      NA   The e…
-    ##  9 Measles second dose      KIR    2024 MCV2       perc… obser…      47.3 NA    
-    ## 10 Skilled birth attendance PHL    2019 MDG_00000… perc… obser…      92.1 NA    
-    ## 11 Skilled birth attendance PHL    2020 MDG_00000… perc… obser…      92.4 NA    
-    ## 12 Skilled birth attendance PHL    2021 MDG_00000… perc… obser…      93.7 NA    
-    ## 13 Skilled birth attendance FJI    2019 MDG_00000… perc… obser…      99.9 NA    
-    ## 14 Skilled birth attendance FJI    2020 MDG_00000… perc… missi…      NA   The e…
-    ## 15 Skilled birth attendance FJI    2021 MDG_00000… perc… obser…      99.9 NA    
-    ## 16 Skilled birth attendance KIR    2019 MDG_00000… perc… obser…      91   NA    
-    ## 17 Skilled birth attendance KIR    2020 MDG_00000… perc… obser…      91.3 NA    
-    ## 18 Skilled birth attendance KIR    2021 MDG_00000… perc… missi…      NA   The e…
+## Choose the input for the matrix
 
-For a live report, omit the illustrative observations to run the plan.
-The population note describes the intended definition, while the
-optional `dimensions` list applies exact published codes when needed.
-The audit shows the actual backend when recorded. Review failed requests
-and ambiguous strata before interpreting a country cell.
+With `use.live` enabled, the function downloads each indicator from
+xMart. The population note describes the intended definition. Use
+`dimensions` for exact published subgroup codes when needed. Check the
+actual backend and resolve failures or ambiguous strata before
+interpreting results. All subsequent tables use the same `audit`. A
+failed download never substitutes practice data.
 
 ``` r
 
-live.audit <- bind_rows(lapply(seq_len(nrow(plan)), function(i) {
-  screen_indicator(plan[i, ], areas)
-}))
-count(live.audit, label, status)
+data.input <- if (use.live) NULL else observations
+audit <- bind_rows(lapply(seq_len(nrow(plan)), function(i) {
+  screen_indicator(plan[i, ], areas, data.input)
+})) %>%
+  mutate(dataset = if (use.live) "Live" else "Illustrative", .before = 1)
+audit %>%
+  select(dataset, label, iso3, year, backend, indicator, unit, status, value_num, reason)
 ```
+
+    ## # A tibble: 18 × 10
+    ##    dataset     label iso3   year backend indicator unit  status value_num reason
+    ##    <chr>       <chr> <chr> <int> <chr>   <chr>     <chr> <chr>      <dbl> <chr> 
+    ##  1 Illustrati… Meas… PHL    2022 NA      MCV2      perc… obser…      69.8 NA    
+    ##  2 Illustrati… Meas… PHL    2023 NA      MCV2      perc… obser…      70.1 NA    
+    ##  3 Illustrati… Meas… PHL    2024 NA      MCV2      perc… obser…      71.2 NA    
+    ##  4 Illustrati… Meas… FJI    2022 NA      MCV2      perc… obser…      84.8 NA    
+    ##  5 Illustrati… Meas… FJI    2023 NA      MCV2      perc… obser…      84.9 NA    
+    ##  6 Illustrati… Meas… FJI    2024 NA      MCV2      perc… obser…      85.1 NA    
+    ##  7 Illustrati… Meas… KIR    2022 NA      MCV2      perc… obser…      49.4 NA    
+    ##  8 Illustrati… Meas… KIR    2023 NA      MCV2      perc… missi…      NA   The e…
+    ##  9 Illustrati… Meas… KIR    2024 NA      MCV2      perc… obser…      47.3 NA    
+    ## 10 Illustrati… Skil… PHL    2019 NA      MDG_0000… perc… obser…      92.1 NA    
+    ## 11 Illustrati… Skil… PHL    2020 NA      MDG_0000… perc… obser…      92.4 NA    
+    ## 12 Illustrati… Skil… PHL    2021 NA      MDG_0000… perc… obser…      93.7 NA    
+    ## 13 Illustrati… Skil… FJI    2019 NA      MDG_0000… perc… obser…      99.9 NA    
+    ## 14 Illustrati… Skil… FJI    2020 NA      MDG_0000… perc… missi…      NA   The e…
+    ## 15 Illustrati… Skil… FJI    2021 NA      MDG_0000… perc… obser…      99.9 NA    
+    ## 16 Illustrati… Skil… KIR    2019 NA      MDG_0000… perc… obser…      91   NA    
+    ## 17 Illustrati… Skil… KIR    2020 NA      MDG_0000… perc… obser…      91.3 NA    
+    ## 18 Illustrati… Skil… KIR    2021 NA      MDG_0000… perc… missi…      NA   The e…
+
+``` r
+
+count(audit, dataset, label, status)
+```
+
+    ## # A tibble: 4 × 4
+    ##   dataset      label                    status            n
+    ##   <chr>        <chr>                    <chr>         <int>
+    ## 1 Illustrative Measles second dose      missing_value     1
+    ## 2 Illustrative Measles second dose      observed          8
+    ## 3 Illustrative Skilled birth attendance missing_value     2
+    ## 4 Illustrative Skilled birth attendance observed          7
 
 ## Calculate at full precision
 
@@ -157,19 +177,19 @@ compare_cell <- function(data) {
 }
 
 cells <- audit %>%
-  reframe(compare_cell(pick(year, status, value_num)), .by = c(label, iso3))
+  reframe(compare_cell(pick(year, status, value_num)), .by = c(dataset, label, iso3))
 cells
 ```
 
-    ## # A tibble: 6 × 8
-    ##   label         iso3  status first.year last.year first.value last.value  change
-    ##   <chr>         <chr> <chr>       <int>     <int>       <dbl>      <dbl>   <dbl>
-    ## 1 Measles seco… PHL   compa…       2022      2024        69.8       71.2  1.40  
-    ## 2 Measles seco… FJI   compa…       2022      2024        84.8       85.1  0.330 
-    ## 3 Measles seco… KIR   compa…       2022      2024        49.4       47.3 -2.10  
-    ## 4 Skilled birt… PHL   compa…       2019      2021        92.1       93.7  1.60  
-    ## 5 Skilled birt… FJI   compa…       2019      2021        99.9       99.9 -0.0500
-    ## 6 Skilled birt… KIR   compa…       2019      2020        91         91.3  0.300
+    ## # A tibble: 6 × 9
+    ##   dataset label iso3  status first.year last.year first.value last.value  change
+    ##   <chr>   <chr> <chr> <chr>       <int>     <int>       <dbl>      <dbl>   <dbl>
+    ## 1 Illust… Meas… PHL   compa…       2022      2024        69.8       71.2  1.40  
+    ## 2 Illust… Meas… FJI   compa…       2022      2024        84.8       85.1  0.330 
+    ## 3 Illust… Meas… KIR   compa…       2022      2024        49.4       47.3 -2.10  
+    ## 4 Illust… Skil… PHL   compa…       2019      2021        92.1       93.7  1.60  
+    ## 5 Illust… Skil… FJI   compa…       2019      2021        99.9       99.9 -0.0500
+    ## 6 Illust… Skil… KIR   compa…       2019      2020        91         91.3  0.300
 
 ## Format and review the matrix
 
@@ -182,6 +202,7 @@ formatted matrix.
 
 display <- cells %>%
   mutate(direction = case_when(
+    is.na(change) ~ NA_character_,
     change > 0 ~ "Increased",
     change < 0 ~ "Decreased",
     TRUE ~ "Unchanged"
@@ -193,15 +214,15 @@ display <- cells %>%
       last.value, direction, if_else(tied.display, ", unrounded", "")),
     status))
 
-management <- reshape(as.data.frame(select(display, label, iso3, cell)),
-  idvar = "label", timevar = "iso3", direction = "wide")
+management <- reshape(as.data.frame(select(display, dataset, label, iso3, cell)),
+  idvar = c("dataset", "label"), timevar = "iso3", direction = "wide")
 names(management) <- sub("^cell\\.", "", names(management))
 management
 ```
 
-    ##                      label                                PHL
-    ## 1      Measles second dose 2022 69.8 to 2024 71.2 (Increased)
-    ## 4 Skilled birth attendance 2019 92.1 to 2021 93.7 (Increased)
+    ##        dataset                    label                                PHL
+    ## 1 Illustrative      Measles second dose 2022 69.8 to 2024 71.2 (Increased)
+    ## 4 Illustrative Skilled birth attendance 2019 92.1 to 2021 93.7 (Increased)
     ##                                             FJI
     ## 1            2022 84.8 to 2024 85.1 (Increased)
     ## 4 2019 99.9 to 2021 99.9 (Decreased, unrounded)

@@ -14,16 +14,18 @@
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<meta property="og:title" content="Télécharger ou relire les observations GHO hors ligne — gho_data">
-<meta name="description" content="Précisez le code, area et les années. Utilisez clean = FALSE pour les champs d’origine. Fixez la source et utilisez cache = &quot;prefer&quot; pour enregistrer et réutiliser les observations ou &quot;only&quot; pour les relire hors ligne. Comparez l’incidence de la tuberculose, le MCV2 ou le DTP3 aux publications officielles avec check_freshness = TRUE.">
-<meta property="og:description" content="Précisez le code, area et les années. Utilisez clean = FALSE pour les champs d’origine. Fixez la source et utilisez cache = &quot;prefer&quot; pour enregistrer et réutiliser les observations ou &quot;only&quot; pour les relire hors ligne. Comparez l’incidence de la tuberculose, le MCV2 ou le DTP3 aux publications officielles avec check_freshness = TRUE.">
-<meta property="og:image" content="https://shanlong-who.github.io/DSIR/fr/logo.png">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/fr/reference/gho_data.html">
 <link rel="alternate" hreflang="en" href="https://shanlong-who.github.io/DSIR/reference/gho_data.html">
 <link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/reference/gho_data.html">
 <link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/reference/gho_data.html">
 <link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/reference/gho_data.html">
+<meta name="description" content="Précisez le code, area et les années. Utilisez clean = FALSE pour les champs d’origine. Fixez la source et utilisez cache = &quot;prefer&quot; pour réutiliser les observations ou &quot;only&quot; pour les relire hors ligne. Pour l’incidence de la tuberculose, le MCV2 et le DTP3, comparez les données avec check_freshness = TRUE ou consultez les publications officielles directement avec backend = &quot;release&quot; et release.">
+<meta property="og:title" content="Télécharger ou relire les observations GHO hors ligne — gho_data • DSIR">
+<meta property="og:description" content="Précisez le code, area et les années. Utilisez clean = FALSE pour les champs d’origine. Fixez la source et utilisez cache = &quot;prefer&quot; pour réutiliser les observations ou &quot;only&quot; pour les relire hors ligne. Pour l’incidence de la tuberculose, le MCV2 et le DTP3, comparez les données avec check_freshness = TRUE ou consultez les publications officielles directement avec backend = &quot;release&quot; et release.">
+<meta property="og:image" content="https://shanlong-who.github.io/DSIR/reference/figures/logo.png">
+<meta property="og:url" content="https://shanlong-who.github.io/DSIR/fr/reference/gho_data.html">
+<meta property="og:type" content="website">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Passer au contenu</a>
@@ -42,21 +44,28 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="../index.html">Accueil</a></li>
-<li class="nav-item"><a class="nav-link" href="../articles/technical-overview.html">Présentation technique</a></li>
-<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Fonctions</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#getting-started">Commencer</a></li>
 <li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutoriels" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutoriels</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-tutoriels">
-<li><a class="dropdown-item" href="../articles/function-guide.html">Guide des fonctions pour débuter</a></li>
-    <li><a class="dropdown-item" href="../articles/DSIR.html">Premiers pas avec DSIR</a></li>
-    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart et estimations sanitaires mondiales</a></li>
-    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Visualiser les indicateurs</a></li>
-    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, reprise et citation des données GHO</a></li>
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutorials" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutoriels</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-tutorials">
+<li><h6 class="dropdown-header" data-toc-skip>Premiers pas</h6></li>
+    <li><a class="dropdown-item" href="../articles/function-guide.html">Premier graphique</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Accès et gestion des données</h6></li>
+    <li><a class="dropdown-item" href="../articles/DSIR.html">GHO et ODD</a></li>
+    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">Estimations de mortalité de l’OMS</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, reprise et citation</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Analyse et rapports</h6></li>
+    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Tendances et incertitude</a></li>
+    <li><a class="dropdown-item" href="../articles/country-trend-matrix.html">Matrice des tendances par pays</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Documentation technique</h6></li>
+    <li><a class="dropdown-item" href="../articles/technical-overview.html">Présentation technique</a></li>
+    <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">Tous les tutoriels</a></li>
   </ul>
 </li>
+<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Fonctions</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Actualités</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#support">Aide</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item dropdown">
@@ -85,7 +94,7 @@
     </div>
 
     <div class="ref-description section level2">
-    <p>Précisez le code, <code>area</code> et les années. Utilisez <code>clean = FALSE</code> pour les champs d’origine. Fixez la source et utilisez <code>cache = "prefer"</code> pour enregistrer et réutiliser les observations ou <code>"only"</code> pour les relire hors ligne. Comparez l’incidence de la tuberculose, le MCV2 ou le DTP3 aux publications officielles avec <code>check_freshness = TRUE</code>.</p>
+    <p>Précisez le code, <code>area</code> et les années. Utilisez <code>clean = FALSE</code> pour les champs d’origine. Fixez la source et utilisez <code>cache = "prefer"</code> pour réutiliser les observations ou <code>"only"</code> pour les relire hors ligne. Pour l’incidence de la tuberculose, le MCV2 et le DTP3, comparez les données avec <code>check_freshness = TRUE</code> ou consultez les publications officielles directement avec <code>backend = "release"</code> et <code>release</code>.</p>
     </div>
 
     <div class="section level2">
@@ -110,7 +119,8 @@
 <span>  cache_dir <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  max_age <span class="op">=</span> <span class="fl">7</span>,</span>
 <span>  on_failure <span class="op">=</span> <span class="st">"fail"</span>,</span>
-<span>  max_stale <span class="op">=</span> <span class="fl">30</span></span>
+<span>  max_stale <span class="op">=</span> <span class="fl">30</span>,</span>
+<span>  release <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -150,7 +160,7 @@
 
 <dt id="arg-backend">backend<a class="anchor" aria-label="anchor" href="#arg-backend"></a>
 </dt>
-<dd><p>Source des données. Pour GHO, choisissez auto, xmart ou legacy.</p></dd>
+<dd><p>Pour GHO, choisissez auto, xmart ou legacy. Pour lire une publication directement avec gho_data() ou gho_download(), choisissez release et indiquez l’édition.</p></dd>
 
 <dt id="arg-clean">clean<a class="anchor" aria-label="anchor" href="#arg-clean"></a>
 </dt>
@@ -162,11 +172,11 @@
 
 <dt id="arg-keep-metadata">keep_metadata<a class="anchor" aria-label="anchor" href="#arg-keep-metadata"></a>
 </dt>
-<dd><p>Conserver les attributs supplémentaires de provenance et d’observation.</p></dd>
+<dd><p>Conserver les attributs supplémentaires de provenance et d’observation. Pour une publication téléchargée directement, release_id indique l’édition obtenue pour chaque ligne.</p></dd>
 
 <dt id="arg-check-freshness">check_freshness<a class="anchor" aria-label="anchor" href="#arg-check-freshness"></a>
 </dt>
-<dd><p>Comparer les estimations nationales annuelles prises en charge à la publication officielle. Aucun nouveau contrôle en ligne en mode hors ligne.</p></dd>
+<dd><p>Comparer les estimations nationales annuelles prises en charge à la publication officielle. Option incompatible avec la lecture directe d’une publication. Aucun nouveau contrôle en ligne en mode hors ligne.</p></dd>
 
 <dt id="arg-cache">cache<a class="anchor" aria-label="anchor" href="#arg-cache"></a>
 </dt>
@@ -188,12 +198,16 @@
 </dt>
 <dd><p>Âge maximal de la copie de secours, 30 jours après le téléchargement initial par défaut.</p></dd>
 
+<dt id="arg-release">release<a class="anchor" aria-label="anchor" href="#arg-release"></a>
+</dt>
+<dd><p>Choisissez gtb-2026 (incidence de la tuberculose) ou wuenic-2025 (MCV2 et DTP3). Pour la série actuelle, utilisez gtb-latest ou wuenic-latest. La reprise exige une édition fixe.</p></dd>
+
 </dl>
 </div>
     <div class="section level2">
     <h2 id="valeur-de-retour">Valeur de retour<a class="anchor" aria-label="anchor" href="#valeur-de-retour"></a>
 </h2>
-    <p>Table nettoyée par défaut. La sélection automatique privilégie xMart. Seule une autorisation explicite permet de reprendre une copie de la même source après une panne temporaire. Consultez delivery et refresh dans dsir_metadata(). Une réponse vide valide reste vide.</p>
+    <p>Table nettoyée par défaut. Pour six indicateurs, la sélection automatique privilégie legacy pour les pays sans filtre de dimension. Les autres requêtes commencent par xMart. La source release donne accès aux publications sur l’incidence de la tuberculose, le MCV2 et le DTP3. Seule une autorisation explicite permet de reprendre une copie de la même source après une panne temporaire. Consultez delivery et refresh dans dsir_metadata(). Une réponse vide valide reste vide.</p>
     </div>
     <div class="section level2">
     <h2 id="voir-galement">Voir également<a class="anchor" aria-label="anchor" href="#voir-galement"></a>
@@ -204,24 +218,29 @@
     <div class="section level2">
     <h2 id="ref-examples">Exemples<a class="anchor" aria-label="anchor" href="#ref-examples"></a>
 </h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="co"># \donttest{</span></span>
-<span><span class="co"># Country-level data for one indicator</span></span>
-<span><span class="fu">gho_data</span><span class="op">(</span><span class="st">"NCDMORT3070"</span>, spatial_type <span class="op">=</span> <span class="st">"country"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Specific countries and years</span></span>
-<span><span class="fu">gho_data</span><span class="op">(</span><span class="st">"WHOSIS_000001"</span>, area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"FRA"</span>, <span class="st">"DEU"</span><span class="op">)</span>, year_from <span class="op">=</span> <span class="fl">2015</span><span class="op">)</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="co"># Find the provider names for a code offline.</span></span>
+<span><span class="va">gho_catalog</span><span class="op">[</span><span class="va">gho_catalog</span><span class="op">$</span><span class="va">IndicatorCode</span> <span class="op">==</span> <span class="st">"NCDMORT3070"</span>,</span>
+<span>            <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"backend"</span>, <span class="st">"IndicatorName"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")</span></span>
+<span><span class="co"># Compare two countries over three years.</span></span>
+<span><span class="fu">gho_data</span><span class="op">(</span><span class="st">"WHOSIS_000001"</span>, area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"FRA"</span>, <span class="st">"DEU"</span><span class="op">)</span>,</span>
+<span>         year_from <span class="op">=</span> <span class="fl">2018</span>, year_to <span class="op">=</span> <span class="fl">2020</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Keep only the both-sexes breakdown, filtered server-side</span></span>
-<span><span class="fu">gho_data</span><span class="op">(</span><span class="st">"NCDMORT3070"</span>, spatial_type <span class="op">=</span> <span class="st">"country"</span>, dim1 <span class="op">=</span> <span class="st">"SEX_BTSX"</span><span class="op">)</span></span>
+<span><span class="fu">gho_data</span><span class="op">(</span><span class="st">"NCDMORT3070"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year_from <span class="op">=</span> <span class="fl">2020</span>, year_to <span class="op">=</span> <span class="fl">2021</span>,</span>
+<span>         dim1 <span class="op">=</span> <span class="st">"SEX_BTSX"</span>, backend <span class="op">=</span> <span class="st">"legacy"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Select xMart for one call without changing the session default</span></span>
 <span><span class="fu">gho_data</span><span class="op">(</span><span class="st">"NCDMORT3070"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year_from <span class="op">=</span> <span class="fl">2020</span>, year_to <span class="op">=</span> <span class="fl">2021</span>,</span>
 <span>         dimensions <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>DIM_SEX <span class="op">=</span> <span class="st">"TOTAL"</span><span class="op">)</span>, backend <span class="op">=</span> <span class="st">"xmart"</span><span class="op">)</span></span>
-<span><span class="co"># }</span></span>
+<span><span class="op">}</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span>
 <span><span class="va">tb</span> <span class="op">&lt;-</span> <span class="fu">gho_data</span><span class="op">(</span><span class="st">"MDG_0000000020"</span>, spatial_type <span class="op">=</span> <span class="st">"country"</span>, area <span class="op">=</span> <span class="st">"MNG"</span>,</span>
 <span>               year_from <span class="op">=</span> <span class="fl">2023</span>, backend <span class="op">=</span> <span class="st">"legacy"</span>, check_freshness <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">tb</span><span class="op">)</span><span class="op">$</span><span class="va">freshness</span></span>
+<span><span class="va">vaccine</span> <span class="op">&lt;-</span> <span class="fu">gho_data</span><span class="op">(</span><span class="st">"MCV2"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, backend <span class="op">=</span> <span class="st">"release"</span>,</span>
+<span>                    release <span class="op">=</span> <span class="st">"wuenic-2025"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">vaccine</span><span class="op">)</span><span class="op">$</span><span class="va">release</span></span>
 <span><span class="op">}</span> <span class="co"># }</span></span></code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table des matières"><h2>Sur cette page</h2>

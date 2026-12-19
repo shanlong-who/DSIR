@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>DSIR — 全球卫生数据科学工具 • DSIR</title>
+<title>DSIR — 用 R 分析 WHO 与联合国全球卫生数据</title>
 <!-- favicons --><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -14,16 +14,19 @@
 <link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><link href="extra.css" rel="stylesheet">
-<meta property="og:title" content="DSIR — 全球卫生数据科学工具">
-<meta name="description" content="使用 R 获取全球卫生数据、整理指标、开展分析，并制作可复用的图表。">
-<meta property="og:description" content="使用 R 获取全球卫生数据、整理指标、开展分析，并制作可复用的图表。">
-<meta property="og:image" content="https://shanlong-who.github.io/DSIR/zh/logo.png">
 <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/zh/index.html">
 <link rel="alternate" hreflang="en" href="https://shanlong-who.github.io/DSIR/index.html">
 <link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/index.html">
 <link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/index.html">
 <link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/index.html">
+<meta name="description" content="DSIR 是一个开源 R 包。你可以用它获取 WHO 全球卫生观察站（GHO）、全球卫生估计（GHE）和联合国可持续发展目标（SDG）数据，查看各国有数据的年份、比较趋势，并为图表注明来源。">
+<meta property="og:title" content="DSIR — 用 R 分析 WHO 与联合国全球卫生数据">
+<meta property="og:description" content="DSIR 是一个开源 R 包。你可以用它获取 WHO 全球卫生观察站（GHO）、全球卫生估计（GHE）和联合国可持续发展目标（SDG）数据，查看各国有数据的年份、比较趋势，并为图表注明来源。">
+<meta property="og:image" content="https://shanlong-who.github.io/DSIR/reference/figures/logo.png">
+<meta property="og:url" content="https://shanlong-who.github.io/DSIR/zh/index.html">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"DSIR","description":"DSIR 是一个开源 R 包。你可以用它获取 WHO 全球卫生观察站（GHO）、全球卫生估计（GHE）和联合国可持续发展目标（SDG）数据，查看各国有数据的年份、比较趋势，并为图表注明来源。","programmingLanguage":"R","version":"1.0.0","inLanguage":"zh-CN","url":"https://shanlong-who.github.io/DSIR/zh/index.html","image":"https://shanlong-who.github.io/DSIR/reference/figures/logo.png","codeRepository":"https://github.com/shanlong-who/DSIR","license":"https://opensource.org/license/mit"}</script>
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">跳到正文</a>
@@ -42,24 +45,31 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="active nav-item"><a class="nav-link" href="index.html">首页</a></li>
-<li class="nav-item"><a class="nav-link" href="articles/technical-overview.html">技术概览</a></li>
-<li class="nav-item"><a class="nav-link" href="reference/index.html">函数参考</a></li>
+<li class="nav-item"><a class="nav-link" href="index.html#getting-started">开始使用</a></li>
 <li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown--" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">教程</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown--">
-<li><a class="dropdown-item" href="articles/function-guide.html">入门与函数指南</a></li>
-    <li><a class="dropdown-item" href="articles/DSIR.html">DSIR 入门</a></li>
-    <li><a class="dropdown-item" href="articles/ghe-xmart.html">WHO xMart 与全球卫生估计</a></li>
-    <li><a class="dropdown-item" href="articles/visualizing-indicators.html">卫生指标可视化</a></li>
-    <li><a class="dropdown-item" href="articles/data-snapshots.html">缓存、续传及引用 GHO 数据</a></li>
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutorials" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">教程</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-tutorials">
+<li><h6 class="dropdown-header" data-toc-skip>快速入门</h6></li>
+    <li><a class="dropdown-item" href="articles/function-guide.html">绘制第一张图</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>获取与管理数据</h6></li>
+    <li><a class="dropdown-item" href="articles/DSIR.html">WHO GHO 与联合国 SDG</a></li>
+    <li><a class="dropdown-item" href="articles/ghe-xmart.html">WHO 死亡估计</a></li>
+    <li><a class="dropdown-item" href="articles/data-snapshots.html">缓存、续传与引用</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>分析与报告</h6></li>
+    <li><a class="dropdown-item" href="articles/visualizing-indicators.html">趋势与不确定性</a></li>
+    <li><a class="dropdown-item" href="articles/country-trend-matrix.html">国家趋势矩阵</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>技术参考</h6></li>
+    <li><a class="dropdown-item" href="articles/technical-overview.html">技术概览</a></li>
+    <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="articles/index.html">全部教程</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="nav-link" href="reference/index.html">函数参考</a></li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">更新记录</a></li>
+<li class="nav-item"><a class="nav-link" href="index.html#support">支持与引用</a></li>
       </ul>
 <ul class="navbar-nav">
-<li class="nav-item dropdown">
+<li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-language" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">语言</button>
   <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdown-language">
 <li><a class="dropdown-item" href="../index.html" lang="en" hreflang="en">English</a></li>
@@ -91,24 +101,24 @@ DSIR
 </div>
 </div>
 <div class="page-header">
-<img src="logo.png" class="logo" alt=""><h1 id="dsi-title">
+<h1 id="dsi-title">
 从全球卫生数据到清晰的分析结果
 </h1>
 </div>
 <p class="dsi-lead">
-DSIR 是一个开源 R 包，帮助你获取全球卫生数据、规范数据处理流程，并复用分析和可视化工具。
+DSIR 是一个开源 R 包。你可以用它获取 WHO 全球卫生观察站（GHO）、全球卫生估计（GHE）和联合国可持续发展目标（SDG）数据，查看各国有数据的年份、比较趋势，并为图表注明来源。
 </p>
 <div class="dsi-status-badges" role="group" aria-label="R 包状态">
 <p><a href="https://CRAN.R-project.org/package=DSIR" class="external-link"><img src="https://www.r-pkg.org/badges/version/DSIR" alt="CRAN 版本" height="20"></a> <a href="https://cran.r-project.org/package=DSIR" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/grand-total/DSIR" alt="CRAN 累计下载量" height="20"></a> <a href="https://github.com/shanlong-who/DSIR/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/shanlong-who/DSIR/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main" alt="R CMD check 检查状态" height="20"></a> <a href="https://lifecycle.r-lib.org/articles/stages.html#stable" class="external-link"><img src="https://img.shields.io/badge/lifecycle-stable-brightgreen.svg" alt="生命周期：稳定" height="20"></a></p>
 </div>
 <div class="dsi-actions">
-<p><a class="dsi-button dsi-button-primary" href="#core-capabilities">了解主要功能</a> <a class="dsi-button dsi-button-secondary" href="#getting-started">开始使用</a></p>
+<p><a class="dsi-button dsi-button-primary" href="#getting-started">开始使用</a> <a class="dsi-button dsi-button-secondary" href="articles/index.html">浏览教程</a></p>
 </div>
 <div class="dsi-hero-links">
-<p><a href="articles/technical-overview.html">技术概览 <span aria-hidden="true">→</span></a> <a href="https://github.com/shanlong-who/DSIR" class="external-link">GitHub <span aria-hidden="true">→</span></a></p>
+<p><a href="articles/technical-overview.html">技术概览 <span aria-hidden="true">→</span></a> <a href="https://github.com/shanlong-who/DSIR" class="external-link">GitHub <span aria-hidden="true">→</span></a> <a href="authors.html#citation">引用 DSIR →</a></p>
 </div>
 <p class="dsi-project-note">
-开源 · 已发布于 CRAN · MIT 许可证
+本页图表示例使用下方指定的 GitHub 版本。CRAN 0.15.0 也可运行离线查询。
 </p>
 </div>
 <figure class="dsi-workflow" aria-labelledby="workflow-title"><figcaption id="workflow-title">
@@ -142,9 +152,54 @@ DSIR 是一个开源 R 包，帮助你获取全球卫生数据、规范数据处
 <p>
 在分析的每个环节复用工具。
 </p>
-</figure></section><section class="dsi-section dsi-example" aria-labelledby="chart-example"><div>
+</figure></section><section class="dsi-section dsi-getting-started" aria-labelledby="getting-started"><div class="dsi-install">
 <p class="dsi-eyebrow">
-试一试真实数据
+01 / 安装
+</p>
+<h2 id="getting-started">
+安装 DSIR
+</h2>
+<p>
+要绘制 WHO 数据图，请在 R 4.1 或更高版本中安装以下 DSIR 1.0.0 修订版。它包含 v1.0.0 标签发布后的修复，只需安装一次。
+</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span></span>
+<span>  <span class="st">"shanlong-who/DSIR"</span>, ref <span class="op">=</span> <span class="st">"a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39"</span>,</span>
+<span>  upgrade <span class="op">=</span> <span class="st">"never"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<details><summary>
+只想先用 CRAN 版试试？
+</summary><p>
+两种安装方式选一种即可。0.15.0 支持查询地区，但没有第 3 步使用的覆盖检查函数。
+</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span></code></pre></div>
+</details>
+</div>
+<div class="dsi-install">
+<p class="dsi-eyebrow">
+02 / 离线练习
+</p>
+<h2>
+在 R 中查看第一个结果
+</h2>
+<p>
+安装后重启 R，查询老挝、菲律宾和越南所属的 WHO 区域。
+</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html" class="external-link">packageVersion</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/iso3_to_region.html">iso3_to_region</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"LAO"</span>, <span class="st">"PHL"</span>, <span class="st">"VNM"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co"># [1] "WPR" "WPR" "WPR"</span></span></code></pre></div>
+<p>
+三国的结果都是 WPR，代表西太平洋区域。
+</p>
+<p><a href="articles/function-guide.html">用练习数据离线作图 →</a></p>
+</div>
+</section><section class="dsi-section dsi-example" aria-labelledby="chart-example"><div>
+<p class="dsi-eyebrow">
+03 / WHO 数据 · 需要联网
 </p>
 <h2 id="chart-example">
 麻疹疫苗第二剂接种覆盖率
@@ -152,21 +207,31 @@ DSIR 是一个开源 R 包，帮助你获取全球卫生数据、规范数据处
 <p>
 比较老挝、菲律宾和越南 2022 至 2024 年的接种覆盖率。画图前先核对年份和分组。
 </p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
 <span><span class="va">areas</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"LAO"</span>, <span class="st">"PHL"</span>, <span class="st">"VNM"</span><span class="op">)</span></span>
-<span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, area <span class="op">=</span> <span class="va">areas</span>,</span>
+<span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/gho_data.html">gho_data</a></span><span class="op">(</span></span>
+<span>  <span class="st">"MCV2"</span>, area <span class="op">=</span> <span class="va">areas</span>, backend <span class="op">=</span> <span class="st">"xmart"</span>,</span>
 <span>  year_from <span class="op">=</span> <span class="fl">2022</span>, year_to <span class="op">=</span> <span class="fl">2024</span>,</span>
-<span>  backend <span class="op">=</span> <span class="st">"xmart"</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/dsir_profile.html">dsir_profile</a></span><span class="op">(</span><span class="va">x</span>, area <span class="op">=</span> <span class="va">areas</span><span class="op">)</span></span>
+<span>  keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">coverage</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/dsir_check_coverage.html">dsir_check_coverage</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">areas</span>, <span class="fl">2022</span><span class="op">:</span><span class="fl">2024</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">coverage</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"iso3"</span>, <span class="st">"year"</span>, <span class="st">"status"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">coverage</span><span class="op">)</span> <span class="op">!=</span> <span class="fl">9L</span> <span class="op">||</span></span>
+<span>    <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/all.html" class="external-link">all</a></span><span class="op">(</span><span class="va">coverage</span><span class="op">$</span><span class="va">status</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="st">"observed"</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="kw"><a href="https://rdrr.io/r/base/stop.html" class="external-link">stop</a></span><span class="op">(</span><span class="st">"Review the coverage table before plotting."</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, type <span class="op">=</span> <span class="st">"trend"</span>, label_last <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  title <span class="op">=</span> <span class="st">"MCV2"</span>, subtitle <span class="op">=</span> <span class="st">""</span>, ylab <span class="op">=</span> <span class="st">"%"</span>,</span>
-<span>  caption <span class="op">=</span> <span class="st">"WHO GHO / xMart"</span><span class="op">)</span></span></code></pre></div>
+<span>     title <span class="op">=</span> <span class="st">"MCV2"</span>, ylab <span class="op">=</span> <span class="st">"Coverage (%)"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/dsir_citation.html">dsir_citation</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
+<p class="dsi-context-note">
+作图前核对三个国家、三个年份的九个国家与年份组合。若检查未通过，请查看警告和人群分组。不要把缺失值填成零。
+</p>
 <p class="dsi-small">
 WHO GHO，xMart · 2026-12-12。在线数据可能修订。
 </p>
 </div>
-<figure><img src="reference/figures/mcv2-preview.png" width="975" height="600" alt="MCV2, 2024 (%) — LAO 66, PHL 71, VNM 95"></figure></section><nav class="dsi-tasks"><a href="reference/gho_info.html">比较数据来源</a> <a href="reference/gho_download.html">按清单批量下载</a> <a href="reference/dsir_profile.html">查看可用年份</a> <a href="articles/country-trend-matrix.html">制作国家报告</a>
+<figure><img src="reference/figures/mcv2-preview.png" width="975" height="600" alt="2024 年麻疹疫苗第二剂接种覆盖率，老挝 66%，菲律宾 71%，越南 95%"></figure></section><nav class="dsi-tasks"><a href="reference/gho_info.html">比较数据来源</a> <a href="reference/gho_download.html">按清单批量下载</a> <a href="reference/dsir_profile.html">查看可用年份</a> <a href="articles/country-trend-matrix.html">国家趋势矩阵</a>
 </nav><section class="dsi-section dsi-why" aria-labelledby="why-dsir"><div>
 <p class="dsi-eyebrow">
 日常工作中的挑战
@@ -317,29 +382,24 @@ DSIR 是由个人维护的开源项目，并非 WHO 官方软件产品，也未�
 </p>
 </section>
 </div>
-<section class="dsi-section dsi-getting-started" aria-labelledby="getting-started"><div>
+<section class="dsi-section dsi-getting-started" aria-labelledby="support"><div>
 <p class="dsi-eyebrow">
-开始使用 R 包
+社区
 </p>
-<h2 id="getting-started">
-快速入门
+<h2 id="support">
+支持与引用
 </h2>
 <p>
-选择一个版本即可。本页示例请用 GitHub 版。
+你可以在 GitHub 提问、报告问题或建议新功能。请注明 DSIR 版本，示例只使用公开或模拟数据。
 </p>
-<div class="dsi-install" aria-label="R 安装命令">
-<p><strong>GitHub · 1.0.0</strong></p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"shanlong-who/DSIR"</span>, upgrade <span class="op">=</span> <span class="st">"never"</span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span></code></pre></div>
-<p><strong>CRAN</strong></p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span></code></pre></div>
+<p>
+如果你在研究、教学或报告中使用 DSIR，欢迎自愿分享已公开的成果链接。GitHub 议题对所有人公开。
+</p>
+<p class="dsi-small">
+使用 citation(“DSIR”) 引用软件，使用 dsir_citation(x) 引用数据。
+</p>
 </div>
-</div>
-<nav class="dsi-resource-links" aria-label="文档与 R 包资源"><a href="articles/function-guide.html">R 初学者的函数指南 <span aria-hidden="true">→</span></a> <a href="https://CRAN.R-project.org/package=DSIR" class="external-link">CRAN 页面 <span aria-hidden="true">→</span></a> <a href="reference/index.html">函数参考 <span aria-hidden="true">→</span></a> <a href="articles/index.html">教程与文章 <span aria-hidden="true">→</span></a> <a href="articles/technical-overview.html">完整技术概览 <span aria-hidden="true">→</span></a> <a href="https://github.com/shanlong-who/DSIR#readme" class="external-link">GitHub 仓库与技术 README <span aria-hidden="true">→</span></a> <a href="news/index.html">版本更新记录 <span aria-hidden="true">→</span></a>
+<nav class="dsi-resource-links" aria-label="文档与 R 包资源"><a href="authors.html#citation">引用 DSIR →</a> <a href="reference/dsir_citation.html">引用数据 →</a> <a href="https://github.com/shanlong-who/DSIR/issues" class="external-link">GitHub 问题与反馈 →</a> <a href="articles/technical-overview.html">技术概览 →</a> <a href="news/index.html">更新记录 →</a> <a href="https://cran.r-project.org/package=DSIR" class="external-link">CRAN →</a> <a href="https://github.com/shanlong-who/DSIR/blob/main/.github/CONTRIBUTING.md" class="external-link">参与贡献 →</a>
 </nav></section>
 </div>
   </main><aside class="col-md-3"></aside>

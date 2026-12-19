@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>WHO xMart and Global Health Estimates • DSIR</title>
+<title>Download WHO Global Health Estimates in R • DSIR</title>
 <!-- favicons --><link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -14,13 +14,18 @@
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<meta property="og:title" content="WHO xMart and Global Health Estimates">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/articles/ghe-xmart.html">
 <link rel="alternate" hreflang="en" href="https://shanlong-who.github.io/DSIR/articles/ghe-xmart.html">
 <link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/articles/ghe-xmart.html">
 <link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/articles/ghe-xmart.html">
 <link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/articles/ghe-xmart.html">
+<meta name="description" content="Select a cause of death, age group, sex and measure. Check which estimates the source provides.">
+<meta property="og:title" content="Download WHO Global Health Estimates in R • DSIR">
+<meta property="og:description" content="Select a cause of death, age group, sex and measure. Check which estimates the source provides.">
+<meta property="og:image" content="https://shanlong-who.github.io/DSIR/reference/figures/logo.png">
+<meta property="og:url" content="https://shanlong-who.github.io/DSIR/articles/ghe-xmart.html">
+<meta property="og:type" content="website">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -39,21 +44,28 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
-<li class="nav-item"><a class="nav-link" href="../articles/technical-overview.html">Technical Overview</a></li>
-<li class="nav-item"><a class="nav-link" href="../reference/index.html">Function Reference</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#getting-started">Get Started</a></li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutorials" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutorials</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-tutorials">
-<li><a class="dropdown-item" href="../articles/function-guide.html">Beginner function guide</a></li>
-    <li><a class="dropdown-item" href="../articles/DSIR.html">Getting started with DSIR</a></li>
-    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart and Global Health Estimates</a></li>
-    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Visualizing indicators</a></li>
-    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, resume and cite GHO data</a></li>
+<li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
+    <li><a class="dropdown-item" href="../articles/function-guide.html">Your first chart</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Access and manage data</h6></li>
+    <li><a class="dropdown-item" href="../articles/DSIR.html">WHO GHO and UN SDG</a></li>
+    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO mortality estimates</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, resume and cite</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Analysis and reporting</h6></li>
+    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Trends and uncertainty</a></li>
+    <li><a class="dropdown-item" href="../articles/country-trend-matrix.html">Country trend matrix</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Technical reference</h6></li>
+    <li><a class="dropdown-item" href="../articles/technical-overview.html">Technical overview</a></li>
+    <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">All tutorials</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Updates</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#support">Support</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item dropdown">
@@ -80,30 +92,103 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>WHO xMart and Global Health Estimates</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Download WHO Global Health Estimates in R</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v1.0.0/vignettes/ghe-xmart.Rmd" class="external-link"><code>vignettes/ghe-xmart.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/ghe-xmart.Rmd" class="external-link"><code>vignettes/ghe-xmart.Rmd</code></a></small>
       <div class="d-none name"><code>ghe-xmart.Rmd</code></div>
     </div>
 
     
     
-<p>DSIR defaults to <code>backend = 'auto'</code>, preferring WHO’s
-public xMart service. It tries legacy only for an exact code absent from
-a successfully read directory or a verified whole-indicator zero count.
-A bounded query checks indicator availability before applying country,
-year or dimension filters. Filtered empty results and partial coverage
-do not trigger fallback or combine releases. Explicit
-<code>backend = 'xmart'</code> and <code>backend = 'legacy'</code>
-always fix the provider. GHE always uses xMart. Downloads never switch
-providers after a failure. Network examples below are shown without
-running during vignette builds.</p>
+<p>For mortality estimates, start with <strong>Discover GHE
+selections</strong> below. Choose the cause and population, then check
+availability before comparing deaths and rates. The opening sections
+explain how provider selection works for related GHO indicators.</p>
+<div class="section level2">
+<h2 id="choose-a-gho-provider">Choose a GHO provider<a class="anchor" aria-label="anchor" href="#choose-a-gho-provider"></a>
+</h2>
+<p>Use <code>backend = "xmart"</code> or <code>backend = "legacy"</code>
+for a reproducible choice of service. Both can revise historical
+estimates. A later xMart system commit or legacy timestamp cannot tell
+you which edition you received. GHE always uses xMart. Network examples
+below are shown without running during vignette builds.</p>
+<p>For annual country estimates, the default
+<code>backend = "auto"</code> selects legacy for the six indicators
+below. Use <code>spatial_type = "country"</code> or supply ISO3 country
+codes. All supplied areas must belong to <code>who_countries</code> and
+there must be no dimension filters. This rule for the public service
+reflects comparisons on 19 December 2026. A selection message describes
+the evidence. It does not establish that a later download matches a
+release. Inspect <code>dsir_metadata(x)$query</code> for
+<code>actual_backend</code>, <code>policy_id</code> and the reason for a
+legacy preference (<code>policy_reason</code>).</p>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr class="header">
+<th>Indicator</th>
+<th>GHO code</th>
+<th>Reference used for selection</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>TB incidence</td>
+<td><code>MDG_0000000020</code></td>
+<td>WHO Global tuberculosis report 2026</td>
+</tr>
+<tr class="even">
+<td>Second measles dose, third DTP dose</td>
+<td>
+<code>MCV2</code>, <code>WHS4_100</code>
+</td>
+<td>WHO/UNICEF WUENIC 2025 revision</td>
+</tr>
+<tr class="odd">
+<td>Infant, under-five and neonatal mortality</td>
+<td>
+<code>MDG_0000000001</code>, <code>MDG_0000000007</code>,
+<code>WHOSIS_000003</code>
+</td>
+<td>UN IGME via UNICEF SDMX</td>
+</tr>
+</tbody>
+</table>
+<p>Other automatic queries start with xMart. A switch to legacy requires
+a verified absence from the directory or a zero count for the whole
+indicator and compatible filters. A failed request, empty filtered
+result or partial coverage never triggers a switch. DSIR never fills
+gaps from another provider.</p>
+<p>An unfiltered country request can still return multiple rows per
+year. Use <code>keep_dimensions = TRUE</code> to inspect sex, age and
+other breakdowns before selecting totals. On xMart tables with
+<code>DIM_PUBLISH_STATE_CODE</code>, DSIR accepts only
+<code>PUBLISHED</code> rows. This field cannot identify the edition
+either. Inspect <code>dsir_metadata(x)$result</code> to distinguish
+retrieval failure from a successful empty selection, even after
+filtering a downloaded table.</p>
+<p>If DSIR warns that omitted dimensions distinguish otherwise identical
+keys, repeat the cleaning step on the original observations with
+<code>keep_dimensions = TRUE</code>. When a year alone cannot describe
+the period, use <code>keep_metadata = TRUE</code> to inspect
+<code>time_detail</code> before comparing years.</p>
+<p>Check area coverage even after a successful request. On 19 December
+2026, the published xMart series for <code>NCDMORT3070</code> had no
+observations for <code>COK</code>, <code>MHL</code>, <code>NIU</code>,
+<code>NRU</code>, <code>PLW</code> or <code>TUV</code>, even with no
+geography filter. Keep these gaps visible when comparing countries. A
+missing estimate does not imply zero mortality.</p>
+</div>
 <div class="section level2">
 <h2 id="discover-gho-codes-and-preserve-named-dimensions">Discover GHO codes and preserve named dimensions<a class="anchor" aria-label="anchor" href="#discover-gho-codes-and-preserve-named-dimensions"></a>
 </h2>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/gho_indicators.html">gho_indicators</a></span><span class="op">(</span><span class="st">'mortality'</span>, backend <span class="op">=</span> <span class="st">'xmart'</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/gho_indicators.html">gho_indicators</a></span><span class="op">(</span><span class="st">'mortality'</span>, backend <span class="op">=</span> <span class="st">'xmart'</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/gho_dimensions.html">gho_dimensions</a></span><span class="op">(</span><span class="st">'NCDMORT3070'</span>, <span class="st">'DIM_SEX'</span>, backend <span class="op">=</span> <span class="st">'xmart'</span><span class="op">)</span></span>
 <span><span class="va">ncd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">'NCDMORT3070'</span>, area <span class="op">=</span> <span class="st">'PHL'</span>, year_from <span class="op">=</span> <span class="fl">2020</span>,</span>
 <span>                year_to <span class="op">=</span> <span class="fl">2021</span>, dimensions <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>DIM_SEX <span class="op">=</span> <span class="st">'TOTAL'</span><span class="op">)</span>,</span>
@@ -165,7 +250,9 @@ never trigger automatic fallback.</p>
 <h2 id="discover-ghe-selections">Discover GHE selections<a class="anchor" aria-label="anchor" href="#discover-ghe-selections"></a>
 </h2>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/ghe_dimensions.html">ghe_dimensions</a></span><span class="op">(</span><span class="st">'year'</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/ghe_dimensions.html">ghe_dimensions</a></span><span class="op">(</span><span class="st">'year'</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/ghe_dimensions.html">ghe_dimensions</a></span><span class="op">(</span><span class="st">'area'</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/ghe_dimensions.html">ghe_dimensions</a></span><span class="op">(</span><span class="st">'sex'</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/ghe_dimensions.html">ghe_dimensions</a></span><span class="op">(</span><span class="st">'age'</span><span class="op">)</span></span>
@@ -309,6 +396,41 @@ series. A missing estimate is never a zero. Review the reference
 edition, the date of the check and any differences before reporting.
 When working offline, see <a href="data-snapshots.html#offline-gho">cache and checkpoint
 guidance</a>.</p>
+</div>
+<div class="section level2">
+<h2 id="read-an-official-release-directly">Read an official release directly<a class="anchor" aria-label="anchor" href="#read-an-official-release-directly"></a>
+</h2>
+<p>Use the experimental <code>backend = "release"</code> in
+<code><a href="../reference/gho_data.html">gho_data()</a></code> or <code><a href="../reference/gho_download.html">gho_download()</a></code> when you need the
+programme’s estimates. Automatic selection never uses it. Only annual
+country estimates without dimension filters are supported. Choose one
+programme per batch. Indicator search and dimension discovery still use
+the GHO directories. Omit <code>check_freshness = TRUE</code> here. That
+option compares GHO downloads with a reference and cannot be combined
+with a direct release request.</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">tb</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MDG_0000000020"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year_from <span class="op">=</span> <span class="fl">2023</span>,</span>
+<span>               year_to <span class="op">=</span> <span class="fl">2025</span>, backend <span class="op">=</span> <span class="st">"release"</span>, release <span class="op">=</span> <span class="st">"gtb-2026"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">tb</span><span class="op">)</span><span class="op">$</span><span class="va">result</span></span>
+<span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">tb</span><span class="op">)</span><span class="op">$</span><span class="va">release</span></span>
+<span></span>
+<span><span class="va">vaccines</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_download.html">gho_download</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"MCV2"</span>, <span class="st">"WHS4_100"</span><span class="op">)</span>, area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"LAO"</span>, <span class="st">"VNM"</span><span class="op">)</span>,</span>
+<span>  year_from <span class="op">=</span> <span class="fl">2022</span>, year_to <span class="op">=</span> <span class="fl">2024</span>, backend <span class="op">=</span> <span class="st">"release"</span>,</span>
+<span>  release <span class="op">=</span> <span class="st">"wuenic-2025"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">vaccines</span><span class="op">$</span><span class="va">status</span></span>
+<span><span class="va">vaccines</span><span class="op">$</span><span class="va">metadata</span><span class="op">[[</span><span class="st">"MCV2"</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">release</span></span></code></pre></div>
+<p>The edition year and observation year serve different purposes. For
+fixed editions, DSIR checks the source file against a recorded SHA-256
+digest. The UNICEF SDMX endpoint may change when a new revision is
+published. If DSIR cannot retrieve the expected file, it reports a
+failure without substituting another edition or a GHO service. Use
+<code>"gtb-latest"</code> or <code>"wuenic-latest"</code> only when you
+want the publisher’s current series. Save the release metadata and
+observations together. Use a fixed edition for a batch with
+<code>checkpoint</code>. An offline cache can replay a previous download
+but cannot detect a new publication.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

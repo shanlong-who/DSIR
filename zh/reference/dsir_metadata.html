@@ -14,16 +14,18 @@
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<meta property="og:title" content="查看数据来源和查询记录 — dsir_metadata">
-<meta name="description" content="查看已记录的数据来源、查询条件和清洗过程。例如下载完成后查看 dsir_metadata(mcv2)$sources。">
-<meta property="og:description" content="查看已记录的数据来源、查询条件和清洗过程。例如下载完成后查看 dsir_metadata(mcv2)$sources。">
-<meta property="og:image" content="https://shanlong-who.github.io/DSIR/zh/logo.png">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/zh/reference/dsir_metadata.html">
 <link rel="alternate" hreflang="en" href="https://shanlong-who.github.io/DSIR/reference/dsir_metadata.html">
 <link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/reference/dsir_metadata.html">
 <link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/reference/dsir_metadata.html">
 <link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/reference/dsir_metadata.html">
+<meta name="description" content="查看已记录的数据来源、查询条件和清洗过程。例如下载完成后查看 dsir_metadata(mcv2)$sources。">
+<meta property="og:title" content="查看数据来源和查询记录 — dsir_metadata • DSIR">
+<meta property="og:description" content="查看已记录的数据来源、查询条件和清洗过程。例如下载完成后查看 dsir_metadata(mcv2)$sources。">
+<meta property="og:image" content="https://shanlong-who.github.io/DSIR/reference/figures/logo.png">
+<meta property="og:url" content="https://shanlong-who.github.io/DSIR/zh/reference/dsir_metadata.html">
+<meta property="og:type" content="website">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">跳到正文</a>
@@ -42,21 +44,28 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li>
-<li class="nav-item"><a class="nav-link" href="../articles/technical-overview.html">技术概览</a></li>
-<li class="active nav-item"><a class="nav-link" href="../reference/index.html">函数参考</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#getting-started">开始使用</a></li>
 <li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown--" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">教程</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown--">
-<li><a class="dropdown-item" href="../articles/function-guide.html">入门与函数指南</a></li>
-    <li><a class="dropdown-item" href="../articles/DSIR.html">DSIR 入门</a></li>
-    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart 与全球卫生估计</a></li>
-    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">卫生指标可视化</a></li>
-    <li><a class="dropdown-item" href="../articles/data-snapshots.html">缓存、续传及引用 GHO 数据</a></li>
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutorials" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">教程</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-tutorials">
+<li><h6 class="dropdown-header" data-toc-skip>快速入门</h6></li>
+    <li><a class="dropdown-item" href="../articles/function-guide.html">绘制第一张图</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>获取与管理数据</h6></li>
+    <li><a class="dropdown-item" href="../articles/DSIR.html">WHO GHO 与联合国 SDG</a></li>
+    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO 死亡估计</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">缓存、续传与引用</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>分析与报告</h6></li>
+    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">趋势与不确定性</a></li>
+    <li><a class="dropdown-item" href="../articles/country-trend-matrix.html">国家趋势矩阵</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>技术参考</h6></li>
+    <li><a class="dropdown-item" href="../articles/technical-overview.html">技术概览</a></li>
+    <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">全部教程</a></li>
   </ul>
 </li>
+<li class="active nav-item"><a class="nav-link" href="../reference/index.html">函数参考</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">更新记录</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#support">支持与引用</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item dropdown">
@@ -109,7 +118,7 @@
     <div class="section level2">
     <h2 id="--1">值<a class="anchor" aria-label="anchor" href="#--1"></a>
 </h2>
-    <p>核对 sources 的原始获取时间、delivery 的读取方式、refresh 的更新状态和 freshness 的官方核验结果。</p>
+    <p>查看 result 中的取数状态。直接下载项目数据时，release 记录实际版本和文件摘要。核对 sources 的原始获取时间、delivery 的读取方式、refresh 的更新状态和 freshness 的官方核验结果。</p>
     </div>
     <div class="section level2">
     <h2 id="--2">相关话题<a class="anchor" aria-label="anchor" href="#--2"></a>

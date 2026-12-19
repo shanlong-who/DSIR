@@ -134,7 +134,7 @@ Preston SH, Heuveline P, Guillot M (2001). *Demography: Measuring and
 Modeling Population Processes.* Blackwell, Oxford. Chapter 3.
 
 Coale AJ, Demeny P, Vaughan B (1983). *Regional Model Life Tables and
-Stable Populations.* 2nd ed. Academic Press, New York.
+Stable Populations.* Second edition. Academic Press, New York.
 
 ## See also
 

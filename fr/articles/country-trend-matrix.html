@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Créer une matrice des tendances par pays avec R • DSIR</title>
+<title>Comparer les tendances des indicateurs de santé par pays • DSIR</title>
 <!-- favicons --><link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -14,13 +14,18 @@
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<meta property="og:title" content="Créer une matrice des tendances par pays avec R">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/fr/articles/country-trend-matrix.html">
 <link rel="alternate" hreflang="en" href="https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.html">
 <link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/articles/country-trend-matrix.html">
 <link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/articles/country-trend-matrix.html">
 <link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.html">
+<meta name="description" content="Vérifiez les années manquantes et les années de début et de fin avant de comparer les évolutions.">
+<meta property="og:title" content="Comparer les tendances des indicateurs de santé par pays • DSIR">
+<meta property="og:description" content="Vérifiez les années manquantes et les années de début et de fin avant de comparer les évolutions.">
+<meta property="og:image" content="https://shanlong-who.github.io/DSIR/reference/figures/logo.png">
+<meta property="og:url" content="https://shanlong-who.github.io/DSIR/fr/articles/country-trend-matrix.html">
+<meta property="og:type" content="website">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Passer au contenu</a>
@@ -39,21 +44,28 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="../index.html">Accueil</a></li>
-<li class="nav-item"><a class="nav-link" href="../articles/technical-overview.html">Présentation technique</a></li>
-<li class="nav-item"><a class="nav-link" href="../reference/index.html">Fonctions</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#getting-started">Commencer</a></li>
 <li class="active nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutoriels" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutoriels</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-tutoriels">
-<li><a class="dropdown-item" href="../articles/function-guide.html">Guide des fonctions pour débuter</a></li>
-    <li><a class="dropdown-item" href="../articles/DSIR.html">Premiers pas avec DSIR</a></li>
-    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart et estimations sanitaires mondiales</a></li>
-    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Visualiser les indicateurs</a></li>
-    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, reprise et citation des données GHO</a></li>
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutorials" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutoriels</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-tutorials">
+<li><h6 class="dropdown-header" data-toc-skip>Premiers pas</h6></li>
+    <li><a class="dropdown-item" href="../articles/function-guide.html">Premier graphique</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Accès et gestion des données</h6></li>
+    <li><a class="dropdown-item" href="../articles/DSIR.html">GHO et ODD</a></li>
+    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">Estimations de mortalité de l’OMS</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, reprise et citation</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Analyse et rapports</h6></li>
+    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Tendances et incertitude</a></li>
+    <li><a class="dropdown-item" href="../articles/country-trend-matrix.html">Matrice des tendances par pays</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Documentation technique</h6></li>
+    <li><a class="dropdown-item" href="../articles/technical-overview.html">Présentation technique</a></li>
+    <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">Tous les tutoriels</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="nav-link" href="../reference/index.html">Fonctions</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Actualités</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#support">Aide</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item dropdown">
@@ -80,10 +92,10 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>Créer une matrice des tendances par pays avec R</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Comparer les tendances des indicateurs de santé par pays</h1>
             
       
-      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/v1.0.0/vignettes/country-trend-matrix.Rmd" class="external-link"><code>vignettes/country-trend-matrix.Rmd</code></a></small>
+      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/main/pkgdown/i18n/fr/country-trend-matrix.md" class="external-link"><code>pkgdown/i18n/fr/country-trend-matrix.md</code></a></small>
       <div class="d-none name"><code>country-trend-matrix.Rmd</code></div>
     </div>
 
@@ -109,24 +121,35 @@ code.</p>
 <span>  <span class="st">"Skilled birth attendance"</span>, <span class="st">"gho"</span>, <span class="st">"xmart"</span>, <span class="st">"MDG_0000000025"</span>, <span class="st">"Live births"</span>, <span class="fl">2019L</span>, <span class="fl">2021L</span>, <span class="st">"percent"</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">plan</span><span class="op">$</span><span class="va">dimensions</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="cn">NULL</span>, <span class="cn">NULL</span><span class="op">)</span></span>
-<span><span class="va">areas</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"FJI"</span>, <span class="st">"KIR"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">areas</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"FJI"</span>, <span class="st">"KIR"</span><span class="op">)</span></span>
+<span><span class="va">use.live</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Sys.getenv.html" class="external-link">Sys.getenv</a></span><span class="op">(</span><span class="st">"DSIR_RUN_LIVE_TESTS"</span><span class="op">)</span>, <span class="st">"true"</span><span class="op">)</span></span></code></pre></div>
 <div class="section level2">
 <h2 id="vérifier-chaque-combinaison-de-pays-et-dannée">Vérifier chaque combinaison de pays et d’année<a class="anchor" aria-label="anchor" href="#v%C3%A9rifier-chaque-combinaison-de-pays-et-dann%C3%A9e"></a>
 </h2>
-<p>L’exemple en ligne vérifie la couverture de la deuxième dose de
-vaccin contre la rougeole en 2024 pour les 28 pays et zones du Pacifique
-occidental. Pour l’exécuter, utilisez d’abord
-<code>Sys.setenv(DSIR_RUN_LIVE_TESTS = "true")</code>. Vérifiez au
-préalable la définition et la population de l’indicateur.</p>
+<p>Par défaut, l’exercice se déroule hors ligne. Pour un rapport réel,
+vérifiez la définition des indicateurs et les codes de population, puis
+exécutez <code>use.live &lt;- TRUE</code> après le plan. Exécutez
+ensuite tous les blocs dans l’ordre. Lors du rendu,
+<code>DSIR_RUN_LIVE_TESTS=true</code> active également les requêtes en
+ligne.</p>
+<p>Le contrôle ci-dessous utilise <code>wpro_cty</code> pour vérifier la
+deuxième dose de vaccin contre la rougeole en 2024 dans les 28 États
+Membres du Pacifique occidental. Avec
+<code>subset(who_areas, who_region == "WPR")</code>, on obtient 10
+autres territoires, soit 38 pays et territoires en tout. Seuls les trois
+pays de <code>areas</code> figurent dans la matrice.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">mcv2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, <span class="st">"country"</span>, <span class="va">wpro_cty</span>, year_from <span class="op">=</span> <span class="fl">2024</span>, year_to <span class="op">=</span> <span class="fl">2024</span>,</span>
-<span>  backend <span class="op">=</span> <span class="st">"xmart"</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="va">mcv2.check</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_check_coverage.html">dsir_check_coverage</a></span><span class="op">(</span><span class="va">mcv2</span>, <span class="va">wpro_cty</span>, <span class="fl">2024</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">mcv2.check</span>, <span class="va">status</span><span class="op">)</span></span></code></pre></div>
-<p>L’exercice hors ligne suit la même méthode.
+<code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="va">use.live</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">mcv2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, <span class="st">"country"</span>, <span class="va">wpro_cty</span>, year_from <span class="op">=</span> <span class="fl">2024</span>, year_to <span class="op">=</span> <span class="fl">2024</span>,</span>
+<span>    backend <span class="op">=</span> <span class="st">"xmart"</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>  <span class="va">mcv2.check</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_check_coverage.html">dsir_check_coverage</a></span><span class="op">(</span><span class="va">mcv2</span>, <span class="va">wpro_cty</span>, <span class="fl">2024</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">mcv2.check</span>, <span class="va">status</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<p>Les deux modes utilisent la même fonction.
 <code><a href="../reference/dsir_check_coverage.html">dsir_check_coverage()</a></code> donne un statut par pays et par
-année. La table d’exercice ne contient pas d’historique de
-téléchargement. L’absence d’une ligne reste donc à vérifier.</p>
+année. Seul l’exercice hors ligne utilise le tableau fictif. Faute
+d’historique de téléchargement, l’absence d’une ligne reste à
+vérifier.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">observations</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
 <span>  <span class="op">~</span><span class="va">IndicatorCode</span>, <span class="op">~</span><span class="va">SpatialDim</span>, <span class="op">~</span><span class="va">TimeDim</span>, <span class="op">~</span><span class="va">NumericValue</span>,</span>
@@ -165,44 +188,58 @@ téléchargement. L’absence d’une ligne reste donc à vérifier.</p>
 <span>  <span class="op">}</span></span>
 <span>  <span class="fu"><a href="../reference/dsir_check_coverage.html">dsir_check_coverage</a></span><span class="op">(</span><span class="va">values</span>, <span class="va">areas</span>, <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq.int</a></span><span class="op">(</span><span class="va">selection</span><span class="op">$</span><span class="va">first.year</span>, <span class="va">selection</span><span class="op">$</span><span class="va">last.year</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>label <span class="op">=</span> <span class="va">selection</span><span class="op">$</span><span class="va">label</span>, planned.population <span class="op">=</span> <span class="va">selection</span><span class="op">$</span><span class="va">population</span>, .before <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span></span>
+<span><span class="op">}</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="choisir-les-données-de-la-matrice">Choisir les données de la matrice<a class="anchor" aria-label="anchor" href="#choisir-les-donn%C3%A9es-de-la-matrice"></a>
+</h2>
+<p>Lorsque <code>use.live</code> est activé, la fonction télécharge
+chaque indicateur depuis xMart. La description de la population indique
+la définition attendue. Ajoutez au besoin les codes de sous-groupes
+publiés dans <code>dimensions</code>. Vérifiez la source effective et
+traitez les requêtes échouées et les sous-groupes ambigus avant
+d’interpréter les résultats. Tous les tableaux suivants utilisent le
+même <code>audit</code> et indiquent le mode retenu, <code>Live</code>
+ou <code>Illustrative</code>. Si le téléchargement échoue, les données
+fictives ne sont jamais utilisées.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">data.input</span> <span class="op">&lt;-</span> <span class="kw">if</span> <span class="op">(</span><span class="va">use.live</span><span class="op">)</span> <span class="cn">NULL</span> <span class="kw">else</span> <span class="va">observations</span></span>
 <span><span class="va">audit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">plan</span><span class="op">)</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu">screen_indicator</span><span class="op">(</span><span class="va">plan</span><span class="op">[</span><span class="va">i</span>, <span class="op">]</span>, <span class="va">areas</span>, <span class="va">observations</span><span class="op">)</span></span>
-<span><span class="op">}</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu">screen_indicator</span><span class="op">(</span><span class="va">plan</span><span class="op">[</span><span class="va">i</span>, <span class="op">]</span>, <span class="va">areas</span>, <span class="va">data.input</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>dataset <span class="op">=</span> <span class="kw">if</span> <span class="op">(</span><span class="va">use.live</span><span class="op">)</span> <span class="st">"Live"</span> <span class="kw">else</span> <span class="st">"Illustrative"</span>, .before <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="va">audit</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">label</span>, <span class="va">iso3</span>, <span class="va">year</span>, <span class="va">indicator</span>, <span class="va">unit</span>, <span class="va">status</span>, <span class="va">value_num</span>, <span class="va">reason</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 18 × 8</span></span></span>
-<span><span class="co">##    label                    iso3   year indicator  unit  status value_num reason</span></span>
-<span><span class="co">##    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 1</span> Measles second dose      PHL    <span style="text-decoration: underline;">2</span>022 MCV2       perc… obser…      69.8 <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 2</span> Measles second dose      PHL    <span style="text-decoration: underline;">2</span>023 MCV2       perc… obser…      70.1 <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 3</span> Measles second dose      PHL    <span style="text-decoration: underline;">2</span>024 MCV2       perc… obser…      71.2 <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 4</span> Measles second dose      FJI    <span style="text-decoration: underline;">2</span>022 MCV2       perc… obser…      84.8 <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 5</span> Measles second dose      FJI    <span style="text-decoration: underline;">2</span>023 MCV2       perc… obser…      84.9 <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 6</span> Measles second dose      FJI    <span style="text-decoration: underline;">2</span>024 MCV2       perc… obser…      85.1 <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 7</span> Measles second dose      KIR    <span style="text-decoration: underline;">2</span>022 MCV2       perc… obser…      49.4 <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 8</span> Measles second dose      KIR    <span style="text-decoration: underline;">2</span>023 MCV2       perc… missi…      <span style="color: #BB0000;">NA</span>   The e…</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 9</span> Measles second dose      KIR    <span style="text-decoration: underline;">2</span>024 MCV2       perc… obser…      47.3 <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">10</span> Skilled birth attendance PHL    <span style="text-decoration: underline;">2</span>019 MDG_00000… perc… obser…      92.1 <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">11</span> Skilled birth attendance PHL    <span style="text-decoration: underline;">2</span>020 MDG_00000… perc… obser…      92.4 <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">12</span> Skilled birth attendance PHL    <span style="text-decoration: underline;">2</span>021 MDG_00000… perc… obser…      93.7 <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">13</span> Skilled birth attendance FJI    <span style="text-decoration: underline;">2</span>019 MDG_00000… perc… obser…      99.9 <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">14</span> Skilled birth attendance FJI    <span style="text-decoration: underline;">2</span>020 MDG_00000… perc… missi…      <span style="color: #BB0000;">NA</span>   The e…</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">15</span> Skilled birth attendance FJI    <span style="text-decoration: underline;">2</span>021 MDG_00000… perc… obser…      99.9 <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">16</span> Skilled birth attendance KIR    <span style="text-decoration: underline;">2</span>019 MDG_00000… perc… obser…      91   <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">17</span> Skilled birth attendance KIR    <span style="text-decoration: underline;">2</span>020 MDG_00000… perc… obser…      91.3 <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">18</span> Skilled birth attendance KIR    <span style="text-decoration: underline;">2</span>021 MDG_00000… perc… missi…      <span style="color: #BB0000;">NA</span>   The e…</span></span></code></pre>
-<p>Pour utiliser les vraies données, appelez
-<code>screen_indicator()</code> sans fournir la table d’exercice.
-Ajoutez les codes de sous-groupes publiés dans <code>dimensions</code>
-si nécessaire. Traitez les requêtes échouées et les sous-groupes ambigus
-avant d’interpréter les changements.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">live.audit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">plan</span><span class="op">)</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu">screen_indicator</span><span class="op">(</span><span class="va">plan</span><span class="op">[</span><span class="va">i</span>, <span class="op">]</span>, <span class="va">areas</span><span class="op">)</span></span>
-<span><span class="op">}</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">live.audit</span>, <span class="va">label</span>, <span class="va">status</span><span class="op">)</span></span></code></pre></div>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">dataset</span>, <span class="va">label</span>, <span class="va">iso3</span>, <span class="va">year</span>, <span class="va">backend</span>, <span class="va">indicator</span>, <span class="va">unit</span>, <span class="va">status</span>, <span class="va">value_num</span>, <span class="va">reason</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 18 × 10</span></span></span>
+<span><span class="co">##    dataset     label iso3   year backend indicator unit  status value_num reason</span></span>
+<span><span class="co">##    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 1</span> Illustrati… Meas… PHL    <span style="text-decoration: underline;">2</span>022 <span style="color: #BB0000;">NA</span>      MCV2      perc… obser…      69.8 <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 2</span> Illustrati… Meas… PHL    <span style="text-decoration: underline;">2</span>023 <span style="color: #BB0000;">NA</span>      MCV2      perc… obser…      70.1 <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 3</span> Illustrati… Meas… PHL    <span style="text-decoration: underline;">2</span>024 <span style="color: #BB0000;">NA</span>      MCV2      perc… obser…      71.2 <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 4</span> Illustrati… Meas… FJI    <span style="text-decoration: underline;">2</span>022 <span style="color: #BB0000;">NA</span>      MCV2      perc… obser…      84.8 <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 5</span> Illustrati… Meas… FJI    <span style="text-decoration: underline;">2</span>023 <span style="color: #BB0000;">NA</span>      MCV2      perc… obser…      84.9 <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 6</span> Illustrati… Meas… FJI    <span style="text-decoration: underline;">2</span>024 <span style="color: #BB0000;">NA</span>      MCV2      perc… obser…      85.1 <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 7</span> Illustrati… Meas… KIR    <span style="text-decoration: underline;">2</span>022 <span style="color: #BB0000;">NA</span>      MCV2      perc… obser…      49.4 <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 8</span> Illustrati… Meas… KIR    <span style="text-decoration: underline;">2</span>023 <span style="color: #BB0000;">NA</span>      MCV2      perc… missi…      <span style="color: #BB0000;">NA</span>   The e…</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 9</span> Illustrati… Meas… KIR    <span style="text-decoration: underline;">2</span>024 <span style="color: #BB0000;">NA</span>      MCV2      perc… obser…      47.3 <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">10</span> Illustrati… Skil… PHL    <span style="text-decoration: underline;">2</span>019 <span style="color: #BB0000;">NA</span>      MDG_0000… perc… obser…      92.1 <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">11</span> Illustrati… Skil… PHL    <span style="text-decoration: underline;">2</span>020 <span style="color: #BB0000;">NA</span>      MDG_0000… perc… obser…      92.4 <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">12</span> Illustrati… Skil… PHL    <span style="text-decoration: underline;">2</span>021 <span style="color: #BB0000;">NA</span>      MDG_0000… perc… obser…      93.7 <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">13</span> Illustrati… Skil… FJI    <span style="text-decoration: underline;">2</span>019 <span style="color: #BB0000;">NA</span>      MDG_0000… perc… obser…      99.9 <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">14</span> Illustrati… Skil… FJI    <span style="text-decoration: underline;">2</span>020 <span style="color: #BB0000;">NA</span>      MDG_0000… perc… missi…      <span style="color: #BB0000;">NA</span>   The e…</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">15</span> Illustrati… Skil… FJI    <span style="text-decoration: underline;">2</span>021 <span style="color: #BB0000;">NA</span>      MDG_0000… perc… obser…      99.9 <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">16</span> Illustrati… Skil… KIR    <span style="text-decoration: underline;">2</span>019 <span style="color: #BB0000;">NA</span>      MDG_0000… perc… obser…      91   <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">17</span> Illustrati… Skil… KIR    <span style="text-decoration: underline;">2</span>020 <span style="color: #BB0000;">NA</span>      MDG_0000… perc… obser…      91.3 <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">18</span> Illustrati… Skil… KIR    <span style="text-decoration: underline;">2</span>021 <span style="color: #BB0000;">NA</span>      MDG_0000… perc… missi…      <span style="color: #BB0000;">NA</span>   The e…</span></span></code></pre>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">audit</span>, <span class="va">dataset</span>, <span class="va">label</span>, <span class="va">status</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 4 × 4</span></span></span>
+<span><span class="co">##   dataset      label                    status            n</span></span>
+<span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span> Illustrative Measles second dose      missing_value     1</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">2</span> Illustrative Measles second dose      observed          8</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">3</span> Illustrative Skilled birth attendance missing_value     2</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">4</span> Illustrative Skilled birth attendance observed          7</span></span></code></pre>
 </div>
 <div class="section level2">
 <h2 id="calculer-avant-darrondir">Calculer avant d’arrondir<a class="anchor" aria-label="anchor" href="#calculer-avant-darrondir"></a>
@@ -212,7 +249,7 @@ utilisables de la période. Gardez leurs années exactes, qui peuvent
 varier selon les pays. Pour une comparaison sur une période identique,
 exigez les deux années prévues. Les écarts pour ces deux indicateurs de
 couverture s’expriment en points de pourcentage.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">compare_cell</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">data</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">eligible</span> <span class="op">&lt;-</span> <span class="va">data</span><span class="op">[</span><span class="va">data</span><span class="op">$</span><span class="va">status</span> <span class="op">==</span> <span class="st">"observed"</span>, , drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span></span>
 <span>  <span class="va">flag</span> <span class="op">&lt;-</span> <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/any.html" class="external-link">any</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">status</span> <span class="op">==</span> <span class="st">"request_failed"</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
@@ -232,17 +269,17 @@ couverture s’expriment en points de pourcentage.</p>
 <span><span class="op">}</span></span>
 <span></span>
 <span><span class="va">cells</span> <span class="op">&lt;-</span> <span class="va">audit</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/reframe.html" class="external-link">reframe</a></span><span class="op">(</span><span class="fu">compare_cell</span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/pick.html" class="external-link">pick</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">status</span>, <span class="va">value_num</span><span class="op">)</span><span class="op">)</span>, .by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">label</span>, <span class="va">iso3</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/reframe.html" class="external-link">reframe</a></span><span class="op">(</span><span class="fu">compare_cell</span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/pick.html" class="external-link">pick</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">status</span>, <span class="va">value_num</span><span class="op">)</span><span class="op">)</span>, .by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">dataset</span>, <span class="va">label</span>, <span class="va">iso3</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">cells</span></span></code></pre></div>
-<pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 6 × 8</span></span></span>
-<span><span class="co">##   label         iso3  status first.year last.year first.value last.value  change</span></span>
-<span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span> Measles seco… PHL   compa…       <span style="text-decoration: underline;">2</span>022      <span style="text-decoration: underline;">2</span>024        69.8       71.2  1.40  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">2</span> Measles seco… FJI   compa…       <span style="text-decoration: underline;">2</span>022      <span style="text-decoration: underline;">2</span>024        84.8       85.1  0.330 </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">3</span> Measles seco… KIR   compa…       <span style="text-decoration: underline;">2</span>022      <span style="text-decoration: underline;">2</span>024        49.4       47.3 -<span style="color: #BB0000;">2.10</span>  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">4</span> Skilled birt… PHL   compa…       <span style="text-decoration: underline;">2</span>019      <span style="text-decoration: underline;">2</span>021        92.1       93.7  1.60  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">5</span> Skilled birt… FJI   compa…       <span style="text-decoration: underline;">2</span>019      <span style="text-decoration: underline;">2</span>021        99.9       99.9 -<span style="color: #BB0000;">0.050</span><span style="color: #BB0000; text-decoration: underline;">0</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">6</span> Skilled birt… KIR   compa…       <span style="text-decoration: underline;">2</span>019      <span style="text-decoration: underline;">2</span>020        91         91.3  0.300</span></span></code></pre>
+<pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 6 × 9</span></span></span>
+<span><span class="co">##   dataset label iso3  status first.year last.year first.value last.value  change</span></span>
+<span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span> Illust… Meas… PHL   compa…       <span style="text-decoration: underline;">2</span>022      <span style="text-decoration: underline;">2</span>024        69.8       71.2  1.40  </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">2</span> Illust… Meas… FJI   compa…       <span style="text-decoration: underline;">2</span>022      <span style="text-decoration: underline;">2</span>024        84.8       85.1  0.330 </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">3</span> Illust… Meas… KIR   compa…       <span style="text-decoration: underline;">2</span>022      <span style="text-decoration: underline;">2</span>024        49.4       47.3 -<span style="color: #BB0000;">2.10</span>  </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">4</span> Illust… Skil… PHL   compa…       <span style="text-decoration: underline;">2</span>019      <span style="text-decoration: underline;">2</span>021        92.1       93.7  1.60  </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">5</span> Illust… Skil… FJI   compa…       <span style="text-decoration: underline;">2</span>019      <span style="text-decoration: underline;">2</span>021        99.9       99.9 -<span style="color: #BB0000;">0.050</span><span style="color: #BB0000; text-decoration: underline;">0</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">6</span> Illust… Skil… KIR   compa…       <span style="text-decoration: underline;">2</span>019      <span style="text-decoration: underline;">2</span>020        91         91.3  0.300</span></span></code></pre>
 </div>
 <div class="section level2">
 <h2 id="présenter-la-matrice-et-sa-vérification">Présenter la matrice et sa vérification<a class="anchor" aria-label="anchor" href="#pr%C3%A9senter-la-matrice-et-sa-v%C3%A9rification"></a>
@@ -253,9 +290,10 @@ signalez-le dans la cellule. Dans un classeur, gardez la matrice de
 présentation, la table de vérification des cellules et la vérification
 annuelle. Conservez aussi les définitions et les critères de
 requête.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">display</span> <span class="op">&lt;-</span> <span class="va">cells</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>direction <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html" class="external-link">case_when</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">change</span><span class="op">)</span> <span class="op">~</span> <span class="cn">NA_character_</span>,</span>
 <span>    <span class="va">change</span> <span class="op">&gt;</span> <span class="fl">0</span> <span class="op">~</span> <span class="st">"Increased"</span>,</span>
 <span>    <span class="va">change</span> <span class="op">&lt;</span> <span class="fl">0</span> <span class="op">~</span> <span class="st">"Decreased"</span>,</span>
 <span>    <span class="cn">TRUE</span> <span class="op">~</span> <span class="st">"Unchanged"</span></span>
@@ -267,13 +305,13 @@ requête.</p>
 <span>      <span class="va">last.value</span>, <span class="va">direction</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/if_else.html" class="external-link">if_else</a></span><span class="op">(</span><span class="va">tied.display</span>, <span class="st">", unrounded"</span>, <span class="st">""</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>    <span class="va">status</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">management</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/reshape.html" class="external-link">reshape</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">display</span>, <span class="va">label</span>, <span class="va">iso3</span>, <span class="va">cell</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>  idvar <span class="op">=</span> <span class="st">"label"</span>, timevar <span class="op">=</span> <span class="st">"iso3"</span>, direction <span class="op">=</span> <span class="st">"wide"</span><span class="op">)</span></span>
+<span><span class="va">management</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/reshape.html" class="external-link">reshape</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">display</span>, <span class="va">dataset</span>, <span class="va">label</span>, <span class="va">iso3</span>, <span class="va">cell</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  idvar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dataset"</span>, <span class="st">"label"</span><span class="op">)</span>, timevar <span class="op">=</span> <span class="st">"iso3"</span>, direction <span class="op">=</span> <span class="st">"wide"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">management</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">sub</a></span><span class="op">(</span><span class="st">"^cell\\."</span>, <span class="st">""</span>, <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">management</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">management</span></span></code></pre></div>
-<pre><code><span><span class="co">##                      label                                PHL</span></span>
-<span><span class="co">## 1      Measles second dose 2022 69.8 to 2024 71.2 (Increased)</span></span>
-<span><span class="co">## 4 Skilled birth attendance 2019 92.1 to 2021 93.7 (Increased)</span></span>
+<pre><code><span><span class="co">##        dataset                    label                                PHL</span></span>
+<span><span class="co">## 1 Illustrative      Measles second dose 2022 69.8 to 2024 71.2 (Increased)</span></span>
+<span><span class="co">## 4 Illustrative Skilled birth attendance 2019 92.1 to 2021 93.7 (Increased)</span></span>
 <span><span class="co">##                                             FJI</span></span>
 <span><span class="co">## 1            2022 84.8 to 2024 85.1 (Increased)</span></span>
 <span><span class="co">## 4 2019 99.9 to 2021 99.9 (Decreased, unrounded)</span></span>

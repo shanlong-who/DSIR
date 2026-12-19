@@ -159,10 +159,11 @@ field status remain separate.
 ## Examples
 
 ``` r
-# \donttest{
+ghe_catalog[ghe_catalog$kind == "measure", c("code", "label", "unit")]
+if (FALSE) { # interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 ghe_data(area = 'PHL', year = 2023, age = 'TOTAL', sex = 'TOTAL',
          cause = 0, measure = 'deaths')
 ghe_data(area = 'PHL', year = 2023, age = 'Y40T44',
          sex = c('FEMALE', 'MALE'), cause = 0, measure = 'death_rate')
-# }
+}
 ```

@@ -14,22 +14,18 @@
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<meta property="og:title" content="Download Multiple GHO Indicators and Track Each Outcome — gho_download">
-<meta name="description" content="Download distinct codes sequentially using the same filters. Each request
-uses gho_data() with dimensions and provider metadata retained. The
-usual bounded HTTP retry policy applies. A failed code does not interrupt
-the rest of the batch.">
-<meta property="og:description" content="Download distinct codes sequentially using the same filters. Each request
-uses gho_data() with dimensions and provider metadata retained. The
-usual bounded HTTP retry policy applies. A failed code does not interrupt
-the rest of the batch.">
-<meta property="og:image" content="https://shanlong-who.github.io/DSIR/logo.png">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/reference/gho_download.html">
 <link rel="alternate" hreflang="en" href="https://shanlong-who.github.io/DSIR/reference/gho_download.html">
 <link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/reference/gho_download.html">
 <link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/reference/gho_download.html">
 <link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/reference/gho_download.html">
+<meta name="description" content="Download distinct codes sequentially using the same filters. Each request uses gho_data() with dimensions and provider metadata retained. The usual bounded HTTP retry policy applies. A failed code does not interrupt the rest of the batch.">
+<meta property="og:title" content="Download Multiple GHO Indicators and Track Each Outcome — gho_download • DSIR">
+<meta property="og:description" content="Download distinct codes sequentially using the same filters. Each request uses gho_data() with dimensions and provider metadata retained. The usual bounded HTTP retry policy applies. A failed code does not interrupt the rest of the batch.">
+<meta property="og:image" content="https://shanlong-who.github.io/DSIR/reference/figures/logo.png">
+<meta property="og:url" content="https://shanlong-who.github.io/DSIR/reference/gho_download.html">
+<meta property="og:type" content="website">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -48,21 +44,28 @@ the rest of the batch.">
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
-<li class="nav-item"><a class="nav-link" href="../articles/technical-overview.html">Technical Overview</a></li>
-<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Function Reference</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#getting-started">Get Started</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutorials" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutorials</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-tutorials">
-<li><a class="dropdown-item" href="../articles/function-guide.html">Beginner function guide</a></li>
-    <li><a class="dropdown-item" href="../articles/DSIR.html">Getting started with DSIR</a></li>
-    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart and Global Health Estimates</a></li>
-    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Visualizing indicators</a></li>
-    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, resume and cite GHO data</a></li>
+<li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
+    <li><a class="dropdown-item" href="../articles/function-guide.html">Your first chart</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Access and manage data</h6></li>
+    <li><a class="dropdown-item" href="../articles/DSIR.html">WHO GHO and UN SDG</a></li>
+    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO mortality estimates</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, resume and cite</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Analysis and reporting</h6></li>
+    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Trends and uncertainty</a></li>
+    <li><a class="dropdown-item" href="../articles/country-trend-matrix.html">Country trend matrix</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Technical reference</h6></li>
+    <li><a class="dropdown-item" href="../articles/technical-overview.html">Technical overview</a></li>
+    <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">All tutorials</a></li>
   </ul>
 </li>
+<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Updates</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#support">Support</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item dropdown">
@@ -86,7 +89,7 @@ the rest of the batch.">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Download Multiple GHO Indicators and Track Each Outcome</h1>
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v1.0.0/R/gho_workflows.R" class="external-link"><code>R/gho_workflows.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/R/gho_workflows.R" class="external-link"><code>R/gho_workflows.R</code></a></small>
       <div class="d-none name"><code>gho_download.Rd</code></div>
     </div>
 
@@ -119,7 +122,8 @@ the rest of the batch.</p>
 <span>  max_stale <span class="op">=</span> <span class="fl">30</span>,</span>
 <span>  check_freshness <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  checkpoint <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  resume <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  resume <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  release <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -191,7 +195,8 @@ selection never translates these filters to legacy.</p></dd>
 <dd><p>Character scalar. <code>"auto"</code>, <code>"xmart"</code> or <code>"legacy"</code>. Default <code>NULL</code>
 uses the <code>DSIR.who_backend</code> option, or <code>"auto"</code> when that option is
 unset. An explicit argument overrides the option for this call without
-changing it. Use the same backend for discovery and retrieval.</p></dd>
+changing it. The experimental <code>"release"</code> backend is available explicitly
+in <code><a href="gho_data.html">gho_data()</a></code> and <code>gho_download()</code> only.</p></dd>
 
 
 <dt id="arg-progress">progress<a class="anchor" aria-label="anchor" href="#arg-progress"></a>
@@ -248,6 +253,13 @@ empty local directory. Save one self-contained record per indicator.</p></dd>
 <dd><p>Reopen a checkpoint using the original ordered inventory,
 filters, backend and cache settings. Only use trusted local checkpoints.</p></dd>
 
+
+<dt id="arg-release">release<a class="anchor" aria-label="anchor" href="#arg-release"></a>
+</dt>
+<dd><p>Required with <code>backend = "release"</code>. Use <code>"gtb-2026"</code> or
+<code>"gtb-latest"</code> for TB incidence, <code>"wuenic-2025"</code> or <code>"wuenic-latest"</code>
+for MCV2 and DTP3. Use a fixed edition for checkpoints.</p></dd>
+
 </dl>
 </div>
     <div class="section level2">
@@ -292,12 +304,12 @@ previous batch alone retries in memory without updating the checkpoint.</p>
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a>
 </h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="co"># \donttest{</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")</span></span>
 <span><span class="va">batch</span> <span class="op">&lt;-</span> <span class="fu">gho_download</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"MH_6"</span>, <span class="st">"SDGSUICIDE"</span><span class="op">)</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, backend <span class="op">=</span> <span class="st">"legacy"</span><span class="op">)</span></span>
 <span><span class="va">batch</span><span class="op">$</span><span class="va">status</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">batch</span><span class="op">$</span><span class="va">items</span><span class="op">[[</span><span class="st">"MH_6"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="va">batch</span> <span class="op">&lt;-</span> <span class="fu">gho_download</span><span class="op">(</span><span class="va">batch</span><span class="op">)</span></span>
-<span><span class="co"># }</span></span>
+<span><span class="op">}</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span>
 <span><span class="va">job</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu">tools</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/tools/userdir.html" class="external-link">R_user_dir</a></span><span class="op">(</span><span class="st">"DSIR"</span>, <span class="st">"data"</span><span class="op">)</span>, <span class="st">"coverage-run"</span><span class="op">)</span></span>
 <span><span class="va">codes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"MCV2"</span>, <span class="st">"NCDMORT3070"</span><span class="op">)</span></span>

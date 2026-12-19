@@ -29,7 +29,8 @@ gho_download(
   max_stale = 30,
   check_freshness = FALSE,
   checkpoint = NULL,
-  resume = FALSE
+  resume = FALSE,
+  release = NULL
 )
 ```
 
@@ -88,7 +89,10 @@ gho_download(
   Character scalar. `"auto"`, `"xmart"` or `"legacy"`. Default `NULL`
   uses the `DSIR.who_backend` option, or `"auto"` when that option is
   unset. An explicit argument overrides the option for this call without
-  changing it. Use the same backend for discovery and retrieval.
+  changing it. The experimental `"release"` backend is available
+  explicitly in
+  [`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md)
+  and `gho_download()` only.
 
 - progress:
 
@@ -136,6 +140,12 @@ gho_download(
   Reopen a checkpoint using the original ordered inventory, filters,
   backend and cache settings. Only use trusted local checkpoints.
 
+- release:
+
+  Required with `backend = "release"`. Use `"gtb-2026"` or
+  `"gtb-latest"` for TB incidence, `"wuenic-2025"` or `"wuenic-latest"`
+  for MCV2 and DTP3. Use a fixed edition for checkpoints.
+
 ## Value
 
 A `gho_batch` list. `data` is a combined table, `status` has one row per
@@ -180,12 +190,12 @@ checkpoint.
 ## Examples
 
 ``` r
-# \donttest{
+if (FALSE) { # interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 batch <- gho_download(c("MH_6", "SDGSUICIDE"), area = "PHL", backend = "legacy")
 batch$status
 summary(batch$items[["MH_6"]])
 batch <- gho_download(batch)
-# }
+}
 if (FALSE) { # \dontrun{
 job <- file.path(tools::R_user_dir("DSIR", "data"), "coverage-run")
 codes <- c("MCV2", "NCDMORT3070")

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Enregistrer et comparer des instantanés vérifiables • DSIR</title>
+<title>Mettre en cache, reprendre et comparer les extractions de données • DSIR</title>
 <!-- favicons --><link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -14,13 +14,18 @@
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<meta property="og:title" content="Enregistrer et comparer des instantanés vérifiables">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/fr/articles/data-snapshots.html">
 <link rel="alternate" hreflang="en" href="https://shanlong-who.github.io/DSIR/articles/data-snapshots.html">
 <link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/articles/data-snapshots.html">
 <link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/articles/data-snapshots.html">
 <link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/articles/data-snapshots.html">
+<meta name="description" content="Reprenez un téléchargement du GHO, citez la source et comparez deux extractions enregistrées.">
+<meta property="og:title" content="Mettre en cache, reprendre et comparer les extractions de données • DSIR">
+<meta property="og:description" content="Reprenez un téléchargement du GHO, citez la source et comparez deux extractions enregistrées.">
+<meta property="og:image" content="https://shanlong-who.github.io/DSIR/reference/figures/logo.png">
+<meta property="og:url" content="https://shanlong-who.github.io/DSIR/fr/articles/data-snapshots.html">
+<meta property="og:type" content="website">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Passer au contenu</a>
@@ -39,21 +44,28 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="../index.html">Accueil</a></li>
-<li class="nav-item"><a class="nav-link" href="../articles/technical-overview.html">Présentation technique</a></li>
-<li class="nav-item"><a class="nav-link" href="../reference/index.html">Fonctions</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#getting-started">Commencer</a></li>
 <li class="active nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutoriels" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutoriels</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-tutoriels">
-<li><a class="dropdown-item" href="../articles/function-guide.html">Guide des fonctions pour débuter</a></li>
-    <li><a class="dropdown-item" href="../articles/DSIR.html">Premiers pas avec DSIR</a></li>
-    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart et estimations sanitaires mondiales</a></li>
-    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Visualiser les indicateurs</a></li>
-    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, reprise et citation des données GHO</a></li>
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutorials" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutoriels</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-tutorials">
+<li><h6 class="dropdown-header" data-toc-skip>Premiers pas</h6></li>
+    <li><a class="dropdown-item" href="../articles/function-guide.html">Premier graphique</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Accès et gestion des données</h6></li>
+    <li><a class="dropdown-item" href="../articles/DSIR.html">GHO et ODD</a></li>
+    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">Estimations de mortalité de l’OMS</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, reprise et citation</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Analyse et rapports</h6></li>
+    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Tendances et incertitude</a></li>
+    <li><a class="dropdown-item" href="../articles/country-trend-matrix.html">Matrice des tendances par pays</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Documentation technique</h6></li>
+    <li><a class="dropdown-item" href="../articles/technical-overview.html">Présentation technique</a></li>
+    <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">Tous les tutoriels</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="nav-link" href="../reference/index.html">Fonctions</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Actualités</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#support">Aide</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item dropdown">
@@ -80,10 +92,10 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>Enregistrer et comparer des instantanés vérifiables</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Mettre en cache, reprendre et comparer les extractions de données</h1>
             
       
-      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/v1.0.0/vignettes/data-snapshots.Rmd" class="external-link"><code>vignettes/data-snapshots.Rmd</code></a></small>
+      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/main/pkgdown/i18n/fr/data-snapshots.md" class="external-link"><code>pkgdown/i18n/fr/data-snapshots.md</code></a></small>
       <div class="d-none name"><code>data-snapshots.Rmd</code></div>
     </div>
 
@@ -97,13 +109,17 @@ mettre le résultat d’une expression R en cache.</p>
 <div class="section level2">
 <h2 id="partir-dune-sélection-complète">Partir d’une sélection complète<a class="anchor" aria-label="anchor" href="#partir-dune-s%C3%A9lection-compl%C3%A8te"></a>
 </h2>
+<p>Cette étape nécessite une connexion Internet. Pour travailler hors
+ligne, passez à la section suivante.</p>
 <p>Téléchargez un indicateur pour des pays et des années précis. Répétez
 ensuite la même requête auprès de la même source. Pour GHO et ODD,
 utilisez <code>clean = FALSE</code> pour conserver les colonnes
 d’origine. Attribuez un nom de fichier différent à chaque
 instantané.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">old_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"WHS4_100"</span>, spatial_type <span class="op">=</span> <span class="st">"country"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>,</span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">old_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"WHS4_100"</span>, spatial_type <span class="op">=</span> <span class="st">"country"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>,</span>
 <span>                     year_from <span class="op">=</span> <span class="fl">2020</span>, backend <span class="op">=</span> <span class="st">"xmart"</span>, clean <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/data_snapshot.html">data_snapshot</a></span><span class="op">(</span><span class="va">old_data</span>, file <span class="op">=</span> <span class="st">"snapshots/gho_old.rds"</span><span class="op">)</span></span>
 <span></span>
@@ -115,6 +131,13 @@ instantané.</p>
 <span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/compare_snapshots.html">compare_snapshots</a></span><span class="op">(</span><span class="st">"snapshots/gho_old.rds"</span>, <span class="st">"snapshots/gho_new.rds"</span><span class="op">)</span></span>
 <span><span class="va">result</span><span class="op">$</span><span class="va">summary</span></span>
 <span><span class="va">result</span><span class="op">$</span><span class="va">modified</span></span></code></pre></div>
+<p>Pour une <a href="ghe-xmart.html">publication officielle</a>,
+conservez le relevé d’origine du téléchargement. Deux éditions de la
+même série du programme sont comparables si la sélection et les clés
+concordent. Vérifiez <code>old_release</code> et
+<code>new_release</code> dans <code>result$summary</code>. Même si vous
+avez demandé la dernière édition, <code><a href="../reference/dsir_citation.html">dsir_citation()</a></code> cite
+l’édition et le fichier obtenus.</p>
 </div>
 <div class="section level2">
 <h2 id="faire-lexercice-hors-ligne">Faire l’exercice hors ligne<a class="anchor" aria-label="anchor" href="#faire-lexercice-hors-ligne"></a>
@@ -122,7 +145,9 @@ instantané.</p>
 <p>Créez d’abord des données fictives et enregistrez-les. Le code
 précise la source et la sélection.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">old_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">old_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  IndicatorCode <span class="op">=</span> <span class="st">"EXAMPLE"</span>, SpatialDimType <span class="op">=</span> <span class="st">"COUNTRY"</span>,</span>
 <span>  SpatialDim <span class="op">=</span> <span class="st">"PHL"</span>, TimeDimType <span class="op">=</span> <span class="st">"YEAR"</span>,</span>
 <span>  TimeDim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2020L</span>, <span class="fl">2020L</span>, <span class="fl">2021L</span>, <span class="fl">2021L</span><span class="op">)</span>,</span>
@@ -293,9 +318,11 @@ puis tenter une mise à jour.</td>
 </tr>
 <tr class="even">
 <td><code>"only"</code></td>
-<td>Travailler hors ligne. Précisez <code>backend = "xmart"</code> ou
-<code>"legacy"</code>. En l’absence de copie utilisable, DSIR renvoie un
-avertissement et un état d’échec.</td>
+<td>Travailler hors ligne. Choisissez <code>"xmart"</code>,
+<code>"legacy"</code> ou <code>"release"</code> comme source. Pour une
+publication officielle, reprenez la même valeur de <code>release</code>.
+En l’absence de copie utilisable, DSIR renvoie un avertissement et un
+état d’échec.</td>
 </tr>
 </tbody>
 </table>

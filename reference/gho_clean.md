@@ -42,8 +42,8 @@ gho_clean(
 - keep_metadata:
 
   Logical. Retain source context? Default `FALSE`. With `TRUE`, appends
-  `provider` (`"legacy"` or `"xmart"`) from recorded retrieval
-  provenance; unknown origins remain `NA`, never the current session
+  `provider` (`"legacy"`, `"xmart"` or `"release"`) from recorded
+  provenance. Unknown origins remain `NA`, never the current session
   setting. Also appends character columns `observation_id`,
   `spatial_type`, `time_type`, `data_source_type`, `data_source`,
   `updated`, `parent_location`, `parent_location_name`, `time_detail`,
@@ -52,10 +52,11 @@ gho_clean(
   vectors. Missing scalar fields are `NA`; missing list fields are empty
   character vectors. This option is independent of `keep_dimensions`.
   Unit and dimension labels are not inferred. xMart output also retains
-  `unit`, `measure_field`, and `spatial_type_source`. Both backends
-  preserve acquisition provenance in the object metadata, including with
-  the default 15-column output. Plain tibble output also keeps
-  `who_provenance`. Retaining these fields makes no extra network
+  `unit`, `measure_field`, and `spatial_type_source`. Programme releases
+  retain `unit`, `measure_field` and the acquired `release_id`. All
+  backends preserve acquisition provenance in the object metadata,
+  including with the default 15-column output. Plain tibble output also
+  keeps `who_provenance`. Retaining these fields makes no extra network
   requests beyond the usual indicator-name lookup.
 
 - output:
@@ -112,6 +113,8 @@ dataset and a set of WHO regional names; other locations use a published
 Source columns absent from `df` (e.g. `Low` / `High` for indicators
 without confidence intervals) are filled with typed `NA`, so the default
 output always has the same 15 columns with the same column types.
+Cleaning warns when omitted dimensions would make distinct observations
+share a key or an integer year cannot represent the source period.
 
 xMart supplies indicator labels through its official directory. Legacy
 observations without an `IndicatorName` use
@@ -188,8 +191,10 @@ field status remain separate.
 ## Examples
 
 ``` r
-# \donttest{
-gho_data("NCDMORT3070", spatial_type = "country") |>
-  gho_clean()
-# }
+# A synthetic record with its own label needs no catalog request.
+raw <- data.frame(
+  IndicatorCode = "A", IndicatorName = "Example A", SpatialDim = "PHL",
+  TimeDim = 2020L, NumericValue = 42, Value = "42", Low = 38, High = 46
+)
+gho_clean(raw)[c("iso3", "year", "value_num", "low", "high")]
 ```

@@ -77,7 +77,12 @@ gho_has_data(
   Character scalar. `"auto"`, `"xmart"` or `"legacy"`. Default `NULL`
   uses the `DSIR.who_backend` option, or `"auto"` when that option is
   unset. An explicit argument overrides the option for this call without
-  changing it. Use the same backend for discovery and retrieval.
+  changing it. The experimental `"release"` backend is available
+  explicitly in
+  [`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md)
+  and
+  [`gho_download()`](https://shanlong-who.github.io/DSIR/reference/gho_download.md)
+  only.
 
 ## Value
 
@@ -103,12 +108,12 @@ A logical scalar:
 ## Examples
 
 ``` r
-# \donttest{
+if (FALSE) { # interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 # Does WHO have life-expectancy data for France?
 gho_has_data("WHOSIS_000001", area = "FRA")
 
 # Quickly screen a list of indicators before downloading any data
 inds <- c("WHOSIS_000001", "NCDMORT3070")
 vapply(inds, gho_has_data, logical(1), area = "FRA")
-# }
+}
 ```

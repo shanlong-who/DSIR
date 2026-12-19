@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Premiers pas avec DSIR • DSIR</title>
+<title>Accéder aux indicateurs du GHO et des ODD avec R • DSIR</title>
 <!-- favicons --><link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -14,13 +14,18 @@
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<meta property="og:title" content="Premiers pas avec DSIR">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/fr/articles/DSIR.html">
 <link rel="alternate" hreflang="en" href="https://shanlong-who.github.io/DSIR/articles/DSIR.html">
 <link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/articles/DSIR.html">
 <link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/articles/DSIR.html">
 <link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/articles/DSIR.html">
+<meta name="description" content="Trouvez un code, choisissez les pays et les années et conservez les ventilations utiles.">
+<meta property="og:title" content="Accéder aux indicateurs du GHO et des ODD avec R • DSIR">
+<meta property="og:description" content="Trouvez un code, choisissez les pays et les années et conservez les ventilations utiles.">
+<meta property="og:image" content="https://shanlong-who.github.io/DSIR/reference/figures/logo.png">
+<meta property="og:url" content="https://shanlong-who.github.io/DSIR/fr/articles/DSIR.html">
+<meta property="og:type" content="website">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Passer au contenu</a>
@@ -39,21 +44,28 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="../index.html">Accueil</a></li>
-<li class="nav-item"><a class="nav-link" href="../articles/technical-overview.html">Présentation technique</a></li>
-<li class="nav-item"><a class="nav-link" href="../reference/index.html">Fonctions</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#getting-started">Commencer</a></li>
 <li class="active nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutoriels" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutoriels</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-tutoriels">
-<li><a class="dropdown-item" href="../articles/function-guide.html">Guide des fonctions pour débuter</a></li>
-    <li><a class="dropdown-item" href="../articles/DSIR.html">Premiers pas avec DSIR</a></li>
-    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart et estimations sanitaires mondiales</a></li>
-    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Visualiser les indicateurs</a></li>
-    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, reprise et citation des données GHO</a></li>
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutorials" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutoriels</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-tutorials">
+<li><h6 class="dropdown-header" data-toc-skip>Premiers pas</h6></li>
+    <li><a class="dropdown-item" href="../articles/function-guide.html">Premier graphique</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Accès et gestion des données</h6></li>
+    <li><a class="dropdown-item" href="../articles/DSIR.html">GHO et ODD</a></li>
+    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">Estimations de mortalité de l’OMS</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, reprise et citation</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Analyse et rapports</h6></li>
+    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Tendances et incertitude</a></li>
+    <li><a class="dropdown-item" href="../articles/country-trend-matrix.html">Matrice des tendances par pays</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Documentation technique</h6></li>
+    <li><a class="dropdown-item" href="../articles/technical-overview.html">Présentation technique</a></li>
+    <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">Tous les tutoriels</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="nav-link" href="../reference/index.html">Fonctions</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Actualités</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#support">Aide</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item dropdown">
@@ -80,10 +92,10 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>Premiers pas avec DSIR</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Accéder aux indicateurs du GHO et des ODD avec R</h1>
             
       
-      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/v1.0.0/vignettes/DSIR.Rmd" class="external-link"><code>vignettes/DSIR.Rmd</code></a></small>
+      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/main/pkgdown/i18n/fr/DSIR.md" class="external-link"><code>pkgdown/i18n/fr/DSIR.md</code></a></small>
       <div class="d-none name"><code>DSIR.Rmd</code></div>
     </div>
 
@@ -103,13 +115,14 @@ GHE.</p>
 <div class="section level2">
 <h2 id="installation-et-préparation">Installation et préparation<a class="anchor" aria-label="anchor" href="#installation-et-pr%C3%A9paration"></a>
 </h2>
-<p>Dans R, installez le package depuis CRAN :</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span></code></pre></div>
+<p>Pour exécuter tous les exemples, installez la révision GitHub
+indiquée dans le <a href="function-guide.html">tutoriel du premier
+graphique</a>. La version 0.15.0 du CRAN permet aussi de rechercher des
+pays.</p>
 <p>Ce tutoriel utilise aussi <code>dplyr</code> et <code>ggplot2</code>.
 Si nécessaire, installez-les avec
 <code>install.packages(c("dplyr", "ggplot2"))</code>.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -135,7 +148,7 @@ l’OMS, avec leurs codes ISO3, ISO2 et M49, leurs noms officiels et
 courts et leur région OMS. La colonne <code>is_pic</code> identifie les
 14 pays insulaires du Pacifique au sein de la Région du Pacifique
 occidental.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">who_countries</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 194 × 8</span></span></span>
 <span><span class="co">#&gt;    iso3  iso2  m49_code name_official       name_short         who_region is_pic</span></span>
@@ -152,19 +165,24 @@ occidental.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> AUT   AT    040      Austria             Austria            EUR        FALSE </span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 184 more rows</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 1 more variable: wb_income_group &lt;chr&gt;</span></span></span></code></pre></div>
-<p>DSIR fournit aussi des vecteurs prédéfinis de codes ISO3 pour chaque
-région OMS.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<p>DSIR fournit les codes ISO3 des États Membres de chaque région de
+l’OMS. Pour le Pacifique occidental, <code>wpro_cty</code> regroupe 28
+États Membres. Avec <code>who_areas</code>, la sélection régionale
+inclut 10 autres territoires, soit 38 pays et territoires en tout.</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">wpro_cty</span></span>
 <span><span class="co">#&gt;  [1] "AUS" "BRN" "CHN" "COK" "FJI" "FSM" "IDN" "JPN" "KHM" "KIR" "KOR" "LAO"</span></span>
 <span><span class="co">#&gt; [13] "MHL" "MNG" "MYS" "NIU" "NRU" "NZL" "PHL" "PLW" "PNG" "SGP" "SLB" "TON"</span></span>
 <span><span class="co">#&gt; [25] "TUV" "VNM" "VUT" "WSM"</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">wpro_cty</span><span class="op">)</span>   <span class="co"># 28 Member States in WPR (since May 2025)</span></span>
-<span><span class="co">#&gt; [1] 28</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">wpro_cty</span><span class="op">)</span>   <span class="co"># 28 Member States</span></span>
+<span><span class="co">#&gt; [1] 28</span></span>
+<span><span class="va">wpr.areas</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">who_areas</span>, <span class="va">who_region</span> <span class="op">==</span> <span class="st">"WPR"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">wpr.areas</span><span class="op">)</span>    <span class="co"># 38 countries and areas</span></span>
+<span><span class="co">#&gt; [1] 38</span></span></code></pre></div>
 <p>L’indicateur <code>is_pic</code> facilite l’analyse collective des
 pays insulaires du Pacifique, dont les caractéristiques démographiques
 et géographiques sont particulières.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">who_countries</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">is_pic</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">iso3</span>, <span class="va">name_short</span><span class="op">)</span></span>
@@ -188,7 +206,7 @@ et géographiques sont particulières.</p>
 <p><code><a href="../reference/iso3_to_region.html">iso3_to_region()</a></code> associe un vecteur de codes ISO3 aux
 régions OMS. La fonction est vectorisée et renvoie <code>NA</code> pour
 les codes qui ne correspondent pas à un État Membre.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/iso3_to_region.html">iso3_to_region</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"FRA"</span>, <span class="st">"ZAF"</span>, <span class="st">"USA"</span>, <span class="st">"XYZ"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "WPR" "EUR" "AFR" "AMR" NA</span></span>
 <span><span class="co"># "WPR" "EUR" "AFR" "AMR" NA</span></span></code></pre></div>
@@ -199,7 +217,7 @@ numériques M49 des Nations Unies. Par exemple, le GHO utilise
 <code>"PHL"</code>, tandis que l’API ODD utilise <code>"608"</code>. Les
 résultats sont des chaînes de trois caractères, complétées par des zéros
 à gauche, comme dans <code>who_countries$m49_code</code>.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/iso3_to_m49.html">iso3_to_m49</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PHL"</span>, <span class="st">"FRA"</span>, <span class="st">"JPN"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "608" "250" "392"</span></span>
 <span><span class="co"># "608" "250" "392"</span></span>
@@ -228,7 +246,7 @@ télécharger toutes les observations.</p>
 <p><code><a href="../reference/gho_has_data.html">gho_has_data()</a></code> vérifie si des données existent pour un
 indicateur et des filtres donnés. Elle est utile pour examiner une liste
 d’indicateurs candidats.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Does WHO have life-expectancy data for France?</span></span>
 <span><span class="fu"><a href="../reference/gho_has_data.html">gho_has_data</a></span><span class="op">(</span><span class="st">"WHOSIS_000001"</span>, area <span class="op">=</span> <span class="st">"FRA"</span><span class="op">)</span></span>
 <span><span class="co"># TRUE</span></span>
@@ -242,12 +260,16 @@ répertoire public actuel, produisent <code>NA</code>.</p>
 <p><code><a href="../reference/gho_count.html">gho_count()</a></code> renvoie le nombre de lignes correspondant
 aux mêmes filtres, ce qui aide à estimer la taille du
 téléchargement.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gho_count.html">gho_count</a></span><span class="op">(</span><span class="st">"WHOSIS_000001"</span>, area <span class="op">=</span> <span class="va">wpro_cty</span><span class="op">)</span></span></code></pre></div>
-<p><code><a href="../reference/gho_coverage.html">gho_coverage()</a></code> résume les années couvertes et le nombre
-d’observations par pays. Elle ne demande que <code>SpatialDim</code> et
-<code>TimeDim</code>, ce qui réduit le volume transféré.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<p><code><a href="../reference/gho_coverage.html">gho_coverage()</a></code> résume les années et le nombre
+d’observations par pays. Avec legacy, la requête porte sur
+<code>SpatialDim</code> et <code>TimeDim</code>. Avec xMart, elle porte
+sur <code>Sys_PK</code>, <code>DIM_GEO_CODE_M49</code>,
+<code>DIM_TIME</code> et, si disponible,
+<code>DIM_PUBLISH_STATE_CODE</code>. Une année peut comporter plusieurs
+sous-groupes.</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gho_coverage.html">gho_coverage</a></span><span class="op">(</span><span class="st">"WHOSIS_000001"</span>, area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"FRA"</span>, <span class="st">"DEU"</span>, <span class="st">"JPN"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
@@ -258,11 +280,15 @@ l’horodatage non manquant le plus récent parmi les observations
 actuelles d’un indicateur, pour tous les lieux, années et dimensions. Un
 argument <code>backend</code> explicite prime sur
 <code>DSIR.who_backend</code>. Si aucun des deux n’est défini, la
-fonction utilise <code>auto</code>. Ce mode privilégie xMart et essaie
+fonction utilise <code>auto</code>. L’horodatage porte sur tout
+l’indicateur. Le mode auto consulte donc xMart en premier et essaie
 legacy uniquement pour un indicateur confirmé absent ou entièrement
-vide. Un horodatage manquant ne déclenche pas de basculement. Le
-résultat indique le backend utilisé.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+vide. La <a href="ghe-xmart.html">sélection par pays</a> peut utiliser
+une autre source par défaut. Indiquez la même source pour les deux
+appels afin de vérifier la date du téléchargement. Un horodatage
+manquant ne déclenche pas de basculement. Le résultat indique le backend
+utilisé.</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gho_last_updated.html">gho_last_updated</a></span><span class="op">(</span><span class="st">"WHS4_100"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/gho_last_updated.html">gho_last_updated</a></span><span class="op">(</span><span class="st">"WHS4_100"</span>, backend <span class="op">=</span> <span class="st">"xmart"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/gho_last_updated.html">gho_last_updated</a></span><span class="op">(</span><span class="st">"WHS4_100"</span>, backend <span class="op">=</span> <span class="st">"xmart"</span>, diagnostics <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
@@ -299,7 +325,7 @@ système identiques ne prouvent pas que les valeurs ont changé ensemble ;
 utilisez les instantanés pour comparer les valeurs récupérées.</p>
 <p>L’API ODD des Nations Unies fournit un horodatage pour toute la base,
 sans champ équivalent pour les données de chaque indicateur :</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/sdg_last_updated.html">sdg_last_updated</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>Les deux fonctions renvoient une ligne avec <code>source</code>,
 <code>backend</code>, <code>scope</code>, <code>indicator</code>,
@@ -329,7 +355,7 @@ entière.</p>
 <div class="section level3">
 <h3 id="étape-1-rechercher-un-indicateur">Étape 1 : rechercher un indicateur<a class="anchor" aria-label="anchor" href="#%C3%A9tape-1-rechercher-un-indicateur"></a>
 </h3>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gho_indicators.html">gho_indicators</a></span><span class="op">(</span><span class="st">"UHC"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>Choisissez un <code>IndicatorCode</code> dans le résultat et
 transmettez-le à <code><a href="../reference/gho_data.html">gho_data()</a></code> à l’étape suivante.</p>
@@ -341,7 +367,7 @@ la source de la ligne choisie.</p>
 <div class="section level3">
 <h3 id="étape-2-obtenir-les-données">Étape 2 : obtenir les données<a class="anchor" aria-label="anchor" href="#%C3%A9tape-2-obtenir-les-donn%C3%A9es"></a>
 </h3>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">uhc</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span></span>
 <span>  indicator    <span class="op">=</span> <span class="st">"UHC_INDEX_REPORTED"</span>,</span>
 <span>  spatial_type <span class="op">=</span> <span class="st">"country"</span>,</span>
@@ -370,10 +396,12 @@ observation, précisez <code>keep_dimensions = TRUE</code> ou
 <code>location</code>, <code>iso3</code>, <code>location_name</code>,
 <code>year</code>, <code>value</code>, <code>value_num</code>,
 <code>low</code>, <code>high</code>, <code>series</code> et les trois
-dimensions GHO <code>dim1</code>–<code>dim3</code>. Les lieux connus
-reçoivent leur libellé ; les colonnes absentes de la réponse sont
-remplies avec des <code>NA</code> du type approprié.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+dimensions GHO <code>dim1</code>–<code>dim3</code>.
+<code>location_name</code> contient le libellé des lieux connus. Pour le
+GHO, <code>series</code> vaut toujours <code>NA</code>. Les colonnes
+absentes de la réponse sont remplies avec des <code>NA</code> du type
+approprié.</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">uhc_clean</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_clean.html">gho_clean</a></span><span class="op">(</span><span class="va">uhc</span><span class="op">)</span></span>
 <span><span class="va">uhc_clean</span></span></code></pre></div>
 </div>
@@ -386,7 +414,7 @@ géométrique de leurs composantes, plutôt que de leur moyenne
 arithmétique. Par exemple, l’indice de couverture des services de santé
 universelle (UHC) agrège 14 indicateurs traceurs par des moyennes
 géométriques imbriquées. DSIR fournit <code><a href="../reference/geomean.html">geomean()</a></code> :</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Unweighted geometric mean</span></span>
 <span><span class="fu"><a href="../reference/geomean.html">geomean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.6</span>, <span class="fl">0.8</span>, <span class="fl">0.95</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0.7697002</span></span>
@@ -421,7 +449,7 @@ bandeaux et davantage d’espace entre les panneaux.</p>
 légères et des axes dans le bleu de l’OMS. Les grilles sont présentes
 dans les deux directions par défaut ; <code>grid = "y"</code> conserve
 uniquement les lignes horizontales.</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">uhc_clean</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">iso3</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"AUS"</span>, <span class="st">"CHN"</span>, <span class="st">"PHL"</span>, <span class="st">"FJI"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="va">who_countries</span>, by <span class="op">=</span> <span class="st">"iso3"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -439,7 +467,7 @@ uniquement les lignes horizontales.</p>
 lorsque les valeurs sont associées à <code>x</code>. Ces fonctions
 encapsulent <code>scale_*_continuous()</code> et retirent l’espace
 ajouté à la base de l’axe, afin que les colonnes touchent celui-ci.</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">uhc_clean</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">year</span> <span class="op">==</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="va">who_countries</span>, by <span class="op">=</span> <span class="st">"iso3"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -463,7 +491,7 @@ ajouté à la base de l’axe, afin que les colonnes touchent celui-ci.</p>
 plusieurs panneaux. <code><a href="../reference/theme_dsi_facet.html">theme_dsi_facet()</a></code> utilise des bordures
 complètes, des bandeaux gris clair et un espacement entre les panneaux
 pour mieux distinguer les groupes.</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">uhc_clean</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="va">who_countries</span>, by <span class="op">=</span> <span class="st">"iso3"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">is_pic</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -479,7 +507,7 @@ pour mieux distinguer les groupes.</p>
 <span>  <span class="op">)</span></span></code></pre></div>
 <p><code>strip_fill</code> permet de modifier le fond des bandeaux, par
 exemple avec un bleu clair dérivé de la couleur d’accent de l’OMS.</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">uhc_clean</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="va">who_countries</span>, by <span class="op">=</span> <span class="st">"iso3"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">is_pic</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -502,9 +530,9 @@ réglages.</p>
 <p><code>flextable</code> (&gt;= 0.9.0) est une dépendance facultative.
 Installez-le avec <code>install.packages("flextable")</code> avant
 d’exécuter les exemples de tableaux.</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ardata-fr.github.io/flextable-book/" class="external-link">flextable</a></span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/dsi_flextable_defaults.html">dsi_flextable_defaults</a></span><span class="op">(</span>font_family <span class="op">=</span> <span class="st">"Geogria"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/dsi_flextable_defaults.html">dsi_flextable_defaults</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">uhc_clean</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">year</span> <span class="op">==</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -512,7 +540,7 @@ d’exécuter les exemples de tableaux.</p>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">name_short</span>, <span class="va">value_num</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/desc.html" class="external-link">desc</a></span><span class="op">(</span><span class="va">value_num</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/flextable.html" class="external-link">flextable</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/set_table_properties.html" class="external-link">set_table_properties</a></span><span class="op">(</span><span class="st">"autofit"</span>, width <span class="op">=</span> <span class="fl">.6</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/set_table_properties.html" class="external-link">set_table_properties</a></span><span class="op">(</span>layout <span class="op">=</span> <span class="st">"autofit"</span>, width <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/set_caption.html" class="external-link">set_caption</a></span><span class="op">(</span><span class="st">"UHC SCI in WPR, latest year"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
@@ -532,7 +560,7 @@ d’agrégation. Les colonnes nettoyées <code>value_num</code>,
 recherchés dans la description sans distinction de casse. Le filtrage
 s’effectue côté client, car la liste est courte, environ 250 lignes, et
 le service n’utilise pas OData.</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># All indicators that mention both mortality and cancer</span></span>
 <span><span class="fu"><a href="../reference/sdg_indicators.html">sdg_indicators</a></span><span class="op">(</span><span class="st">"mortality cancer"</span><span class="op">)</span></span>
 <span></span>
@@ -544,7 +572,7 @@ interne avec <code>who_areas</code>, soit des codes M49. Les vecteurs
 régionaux tels que <code>wpro_cty</code> et <code>afro_cty</code> sont
 donc utilisables directement. Ne mélangez pas les deux formats dans un
 même appel.</p>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ISO3 — regional vector passed straight through</span></span>
 <span><span class="va">sdg</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_data.html">sdg_data</a></span><span class="op">(</span></span>
 <span>  indicator <span class="op">=</span> <span class="st">"3.4.1"</span>,</span>
@@ -555,7 +583,7 @@ même appel.</p>
 <span></span>
 <span><span class="co"># M49 also works (e.g. when copy-pasting codes from sdg_areas())</span></span>
 <span><span class="fu"><a href="../reference/sdg_data.html">sdg_data</a></span><span class="op">(</span><span class="st">"3.4.1"</span>, area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"608"</span>, <span class="st">"250"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/sdg_clean.html">sdg_clean</a></span><span class="op">(</span><span class="va">sdg</span><span class="op">)</span></span></code></pre></div>
 <p>Par défaut, <code><a href="../reference/sdg_clean.html">sdg_clean()</a></code> et <code><a href="../reference/gho_clean.html">gho_clean()</a></code>
 produisent la même structure à 15 colonnes, combinable avec
@@ -563,6 +591,12 @@ produisent la même structure à 15 colonnes, combinable avec
 <code>series</code> et, pour les pays et territoires reconnus,
 <code>iso3</code> via <code>who_areas</code>. Les colonnes GHO
 <code>dim1</code>–<code>dim3</code> restent à <code>NA</code>.</p>
+<p>Une série peut relever de plusieurs indicateurs des ODD. Chaque
+observation conserve une seule ligne. Le champ <code>id</code> reprend
+le premier code lié qui correspond à la requête, dans l’ordre de la
+source. Sans requête enregistrée ou sans correspondance, DSIR prend le
+premier code lié. Utilisez <code>keep_metadata = TRUE</code> pour
+consulter tous les codes dans <code>indicator_codes</code>.</p>
 <div class="section level3">
 <h3 id="conserver-les-dimensions-nommées-des-odd">Conserver les dimensions nommées des ODD<a class="anchor" aria-label="anchor" href="#conserver-les-dimensions-nomm%C3%A9es-des-odd"></a>
 </h3>
@@ -570,7 +604,7 @@ produisent la même structure à 15 colonnes, combinable avec
 <code>sdg$dimensions</code>, distincts des dimensions positionnelles du
 GHO. La sortie compacte à 15 colonnes les omet. Conservez-les
 explicitement pour une analyse désagrégée :</p>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">raw</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_data.html">sdg_data</a></span><span class="op">(</span><span class="st">"3.8.2"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, clean <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">raw</span><span class="op">$</span><span class="va">dimensions</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/sdg_clean.html">sdg_clean</a></span><span class="op">(</span><span class="va">raw</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
@@ -584,7 +618,7 @@ absente n’est pas remplacée par un code de population totale.
 autres attributs.</p>
 <p>Sélectionnez la série et les strates avec les noms et codes exacts de
 la source :</p>
-<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/sdg_data.html">sdg_data</a></span><span class="op">(</span></span>
 <span>  <span class="st">"3.8.2"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>,</span>
 <span>  series <span class="op">=</span> <span class="st">"SH_OOP_XPD_EARNNET40"</span>,</span>
@@ -616,7 +650,7 @@ et les composantes de l’OMS</a>.</p>
 officiels de chaque série, sans télécharger les observations. Les
 catégories répertoriées ne sont pas forcément observées dans chaque
 pays.</p>
-<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/sdg_dimensions.html">sdg_dimensions</a></span><span class="op">(</span><span class="st">"3.8.2"</span>, include_attributes <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p><code>code</code> contient les codes de l’API JSON utilisés pour
 filtrer ; <code>sdmx</code> est une autre représentation.
@@ -624,7 +658,7 @@ filtrer ; <code>sdmx</code> est une autre représentation.
 unités et la nature des données.</p>
 <p>Pour conserver à la fois le contexte et les dimensions de population
 :</p>
-<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">detailed</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_clean.html">sdg_clean</a></span><span class="op">(</span><span class="va">raw</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">detailed</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/all_of.html" class="external-link">any_of</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"iso3"</span>, <span class="st">"year"</span>, <span class="st">"value_num"</span>, <span class="st">"attr_units"</span>, <span class="st">"attr_nature"</span>, <span class="st">"data_source"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
@@ -639,7 +673,7 @@ et de cibles sont des colonnes de listes qui préservent plusieurs
 positionnelle. Le code de difficultés financières ci-dessous était
 absent du répertoire public xMart au 6 octobre 2026 ; l’exemple choisit
 donc explicitement le service <code>legacy</code>.</p>
-<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">gho_detailed</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"FINANCIALHARDSHIP_PROPORTIONOFPOP"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>,</span>
 <span>                         backend <span class="op">=</span> <span class="st">"legacy"</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">gho_detailed</span> <span class="op">|&gt;</span></span>
@@ -670,7 +704,7 @@ l’origine.</p>
 sont conservées. Les entrées qui ne les possèdent pas reçoivent des
 valeurs manquantes du type approprié. L’empilement n’harmonise pas les
 codes ni les définitions entre sources.</p>
-<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Two indicators on the same topic from different APIs:</span></span>
 <span><span class="co">#   GHO NCDMORT3070 (probability of premature NCD mortality)</span></span>
 <span><span class="co">#   SDG 3.4.1       (mortality rate from NCDs)</span></span>
@@ -691,7 +725,7 @@ courte que DTP3.</p>
 observations par <code>(location, series)</code>. Seuls les
 téléchargements complets produisent un résumé. Consultez le statut
 affiché ou les métadonnées.</p>
-<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">coverage</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_coverage.html">sdg_coverage</a></span><span class="op">(</span><span class="st">"3.b.1"</span>, area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"156"</span>, <span class="st">"608"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">coverage</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">coverage</span><span class="op">)</span><span class="op">$</span><span class="va">result</span></span></code></pre></div>

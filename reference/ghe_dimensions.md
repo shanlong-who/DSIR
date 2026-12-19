@@ -86,9 +86,9 @@ field status remain separate.
 ## Examples
 
 ``` r
-# \donttest{
+if (FALSE) { # interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 ghe_dimensions('sex')
 ghe_dimensions('age')
 ghe_dimensions('measure')
-# }
+}
 ```

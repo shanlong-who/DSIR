@@ -31,7 +31,12 @@ gho_dimensions(indicator, dimension = "SpatialDimType", backend = NULL)
   Character scalar. `"auto"`, `"xmart"` or `"legacy"`. Default `NULL`
   uses the `DSIR.who_backend` option, or `"auto"` when that option is
   unset. An explicit argument overrides the option for this call without
-  changing it. Use the same backend for discovery and retrieval.
+  changing it. The experimental `"release"` backend is available
+  explicitly in
+  [`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md)
+  and
+  [`gho_download()`](https://shanlong-who.github.io/DSIR/reference/gho_download.md)
+  only.
 
 ## Value
 
@@ -111,8 +116,8 @@ field status remain separate.
 ## Examples
 
 ``` r
-# \donttest{
+if (FALSE) { # interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 gho_dimensions("NCDMORT3070")
 gho_dimensions("NCDMORT3070", dimension = "Dim1")
-# }
+}
 ```

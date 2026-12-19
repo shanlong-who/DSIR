@@ -81,11 +81,14 @@ observations for reproducible source snapshots.
 
 [`summary()`](https://rdrr.io/r/base/summary.html) returns a structured
 list with current coverage, indicator identities, dimension values,
-per-column missing counts and provenance. Numeric diagnostics count
-missing and non-finite `value_num` entries. This first version does not
-pool numerical statistics across indicators, countries, units or
-demographic groups. Empty list entries and entries containing only
-missing values count as missing in list columns.
+per-column missing counts and provenance. The printed data and summary
+show the requested release when recorded and flag empty, failed,
+incomplete or unverified retrievals. These refer to the original query,
+independently of later row selection. Numeric diagnostics count missing
+and non-finite `value_num` entries. This first version does not pool
+numerical statistics across indicators, countries, units or demographic
+groups. Empty list entries and entries containing only missing values
+count as missing in list columns.
 
 ## See also
 

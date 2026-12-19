@@ -97,7 +97,8 @@ field status remain separate.
 ## Examples
 
 ``` r
-# \donttest{
+head(sdg_catalog[sdg_catalog$goal == "3", c("code", "description")])
+if (FALSE) { # interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 # Full list
 sdg_indicators()
 
@@ -107,5 +108,5 @@ sdg_indicators("mortality")
 # Multi-keyword — AND semantics
 sdg_indicators("mortality cancer")
 sdg_indicators(c("maternal", "mortality"))
-# }
+}
 ```

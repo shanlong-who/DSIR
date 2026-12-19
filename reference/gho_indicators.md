@@ -139,7 +139,10 @@ for offline discovery.
 ## Examples
 
 ``` r
-# \donttest{
+# Search the bundled directory without a connection.
+head(gho_catalog[grepl("mortality", gho_catalog$IndicatorName,
+                       ignore.case = TRUE), ])
+if (FALSE) { # interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 # All indicators
 inds <- gho_indicators()
 
@@ -156,5 +159,5 @@ gho_indicators("child mortality")
 
 # Or pass terms as a vector
 gho_indicators(c("child", "mortality"))
-# }
+}
 ```

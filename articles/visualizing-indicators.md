@@ -1,4 +1,4 @@
-# Visualizing indicators
+# Visualize health indicators and uncertainty in R
 
 ``` r
 
@@ -147,9 +147,9 @@ one year. Neither method aggregates or converts units. Select one
 indicator, series/measure and unit; filter other strata or specify
 column names with `group` and `facet`. For example, sex trends can use
 `group = "dim1"` and `facet = "iso3"`. Varying dimensions omitted during
-cleaning require recleaning with the retention flags. Changes to
-plot-relevant fields marked `needs_review` require explicit ggplot
-mappings after review.
+cleaning require cleaning the raw data again with the retention flags.
+Changes to plot-relevant fields marked `needs_review` require explicit
+ggplot mappings after review.
 
 Use `repel = TRUE` to add value labels that move away from nearby labels
 and points. This option uses the suggested ggrepel package. For a trend,
@@ -332,11 +332,22 @@ latest |>
 
 Add `repel = TRUE` to spread out nearby value labels. It works on both
 point and polygon maps and requires the optional ggrepel package.
-Mapping also requires sf. Run this example when you can connect to WHO.
+Mapping also requires sf. This online example checks MCV2 for the 28
+Western Pacific Member States in 2024. Inspect the countries without an
+observed estimate before using the map. An omitted country or a missing
+value does not mean zero vaccination coverage.
 
 ``` r
 
-mcv2 <- gho_data("MCV2", spatial_type = "country", area = wpro_cty)
+mcv2 <- gho_data("MCV2", spatial_type = "country", area = wpro_cty,
+                 backend = "xmart", year_from = 2024, year_to = 2024,
+                 keep_dimensions = TRUE, keep_metadata = TRUE)
+coverage <- dsir_check_coverage(mcv2, wpro_cty, 2024)
+print(filter(coverage, status != "observed"))
+if (!any(coverage$status == "observed") ||
+    any(coverage$status %in% c("request_failed", "needs_review"))) {
+  stop("Review the coverage table before mapping.")
+}
 dsir_map(mcv2, year = 2024, type = "point", download = "allow", repel = TRUE)
 ```
 

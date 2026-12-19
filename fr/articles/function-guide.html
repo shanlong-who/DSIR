@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Premiers pas et guide des fonctions DSIR • DSIR</title>
+<title>Votre premier graphique d’indicateurs de santé avec R • DSIR</title>
 <!-- favicons --><link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -14,13 +14,18 @@
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<meta property="og:title" content="Premiers pas et guide des fonctions DSIR">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/fr/articles/function-guide.html">
 <link rel="alternate" hreflang="en" href="https://shanlong-who.github.io/DSIR/articles/function-guide.html">
 <link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/articles/function-guide.html">
 <link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/articles/function-guide.html">
 <link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/articles/function-guide.html">
+<meta name="description" content="Commencez hors ligne, puis tracez la couverture vaccinale contre la rougeole à partir des données de l’OMS.">
+<meta property="og:title" content="Votre premier graphique d’indicateurs de santé avec R • DSIR">
+<meta property="og:description" content="Commencez hors ligne, puis tracez la couverture vaccinale contre la rougeole à partir des données de l’OMS.">
+<meta property="og:image" content="https://shanlong-who.github.io/DSIR/reference/figures/logo.png">
+<meta property="og:url" content="https://shanlong-who.github.io/DSIR/fr/articles/function-guide.html">
+<meta property="og:type" content="website">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Passer au contenu</a>
@@ -39,21 +44,28 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="../index.html">Accueil</a></li>
-<li class="nav-item"><a class="nav-link" href="../articles/technical-overview.html">Présentation technique</a></li>
-<li class="nav-item"><a class="nav-link" href="../reference/index.html">Fonctions</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#getting-started">Commencer</a></li>
 <li class="active nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutoriels" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutoriels</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-tutoriels">
-<li><a class="dropdown-item" href="../articles/function-guide.html">Guide des fonctions pour débuter</a></li>
-    <li><a class="dropdown-item" href="../articles/DSIR.html">Premiers pas avec DSIR</a></li>
-    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart et estimations sanitaires mondiales</a></li>
-    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Visualiser les indicateurs</a></li>
-    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, reprise et citation des données GHO</a></li>
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutorials" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutoriels</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-tutorials">
+<li><h6 class="dropdown-header" data-toc-skip>Premiers pas</h6></li>
+    <li><a class="dropdown-item" href="../articles/function-guide.html">Premier graphique</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Accès et gestion des données</h6></li>
+    <li><a class="dropdown-item" href="../articles/DSIR.html">GHO et ODD</a></li>
+    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">Estimations de mortalité de l’OMS</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, reprise et citation</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Analyse et rapports</h6></li>
+    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Tendances et incertitude</a></li>
+    <li><a class="dropdown-item" href="../articles/country-trend-matrix.html">Matrice des tendances par pays</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Documentation technique</h6></li>
+    <li><a class="dropdown-item" href="../articles/technical-overview.html">Présentation technique</a></li>
+    <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">Tous les tutoriels</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="nav-link" href="../reference/index.html">Fonctions</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Actualités</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#support">Aide</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item dropdown">
@@ -80,10 +92,10 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>Premiers pas et guide des fonctions DSIR</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Votre premier graphique d’indicateurs de santé avec R</h1>
             
       
-      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/v1.0.0/vignettes/function-guide.Rmd" class="external-link"><code>vignettes/function-guide.Rmd</code></a></small>
+      <small class="dont-index">Source : <a href="https://github.com/shanlong-who/DSIR/blob/main/pkgdown/i18n/fr/function-guide.md" class="external-link"><code>pkgdown/i18n/fr/function-guide.md</code></a></small>
       <div class="d-none name"><code>function-guide.Rmd</code></div>
     </div>
 
@@ -98,15 +110,22 @@ sélectionne les Philippines. Les guillemets indiquent à R que
 <h2 id="votre-premier-graphique">Votre premier graphique<a class="anchor" aria-label="anchor" href="#votre-premier-graphique"></a>
 </h2>
 <ol style="list-style-type: decimal">
-<li>Ouvrez R ou l’onglet Console de RStudio. Exécutez les lignes
-d’installation une seule fois. Exécutez <code><a href="https://github.com/shanlong-who/DSIR" class="external-link">library(DSIR)</a></code> au
-début de chaque nouvelle session R. Une ligne qui commence par
-<code>#</code> est un commentaire.</li>
+<li>Pour suivre tout le tutoriel, installez une fois la révision GitHub
+ci-dessous dans une nouvelle session R. La version 0.15.0 du CRAN permet
+de rechercher des pays, mais le contrôle de l’étape 4 en est absent.
+Cette révision et la version GitHub <code>v1.0.0</code> affichent toutes
+deux 1.0.0. Vérifiez <code>RemoteSha</code> pour les distinguer. Lancez
+<code><a href="https://github.com/shanlong-who/DSIR" class="external-link">library(DSIR)</a></code> à chaque démarrage de R.</li>
 </ol>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"shanlong-who/DSIR"</span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span></span>
+<span>  <span class="st">"shanlong-who/DSIR"</span>, ref <span class="op">=</span> <span class="st">"a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39"</span>,</span>
+<span>  upgrade <span class="op">=</span> <span class="st">"never"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html" class="external-link">packageVersion</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html" class="external-link">packageDescription</a></span><span class="op">(</span><span class="st">"DSIR"</span>, fields <span class="op">=</span> <span class="st">"RemoteSha"</span><span class="op">)</span></span></code></pre></div>
 <ol start="2" style="list-style-type: decimal">
 <li>Copiez tout le bloc suivant dans la console. Les chiffres sont
 fictifs. Après l’installation, vous pouvez faire cet exercice sans
@@ -172,7 +191,7 @@ nom indiqué à gauche.</li>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">chart</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">clean</span>, type <span class="op">=</span> <span class="st">"trend"</span><span class="op">)</span></span>
 <span><span class="va">chart</span></span></code></pre></div>
-<p><img src="function-guide_files/figure-html/first-chart-1.png" class="r-plt" alt="" width="624"></p>
+<p><img src="function-guide_files/figure-html/first-chart-1.png" class="r-plt" alt="Dans cet exemple fictif aux Philippines, la couverture vaccinale passe de 72 % en 2022 à 77 % en 2023 et à 81 % en 2024." width="624"></p>
 <p>Le tableau contient une ligne par année. <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code>
 indique les années disponibles et les valeurs manquantes. Dans RStudio,
 le graphique s’affiche dans l’onglet Plots.</p>
@@ -188,18 +207,29 @@ dossier où R a enregistré le fichier.</li>
 Internet. <code>MCV2</code> est le code GHO de la couverture de la
 deuxième dose de vaccin contre la rougeole. <code>area</code>
 sélectionne les pays et <code>year_from</code> et <code>year_to</code>
-définissent les années à télécharger.</li>
+définissent les années à télécharger. Cet exemple utilise xMart pour les
+Philippines. Vérifiez que chacune des trois années a une seule
+estimation utilisable. Si le code s’arrête, consultez le motif dans
+<code>coverage</code>. Citez les données avec
+<code><a href="../reference/dsir_citation.html">dsir_citation()</a></code>.</li>
 </ol>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">mcv2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year_from <span class="op">=</span> <span class="fl">2022</span>, year_to <span class="op">=</span> <span class="fl">2024</span>,</span>
-<span>  keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">mcv2</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">mcv2</span>, type <span class="op">=</span> <span class="st">"trend"</span>, label_last <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">mcv2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year_from <span class="op">=</span> <span class="fl">2022</span>, year_to <span class="op">=</span> <span class="fl">2024</span>,</span>
+<span>  backend <span class="op">=</span> <span class="st">"xmart"</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">coverage</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_check_coverage.html">dsir_check_coverage</a></span><span class="op">(</span><span class="va">mcv2</span>, <span class="st">"PHL"</span>, <span class="fl">2022</span><span class="op">:</span><span class="fl">2024</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">coverage</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"iso3"</span>, <span class="st">"year"</span>, <span class="st">"status"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">coverage</span><span class="op">)</span> <span class="op">!=</span> <span class="fl">3L</span> <span class="op">||</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/all.html" class="external-link">all</a></span><span class="op">(</span><span class="va">coverage</span><span class="op">$</span><span class="va">status</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="st">"observed"</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="kw"><a href="https://rdrr.io/r/base/stop.html" class="external-link">stop</a></span><span class="op">(</span><span class="st">"Review the coverage table before plotting."</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">mcv2</span>, type <span class="op">=</span> <span class="st">"trend"</span>, label_last <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>     title <span class="op">=</span> <span class="st">"MCV2"</span>, ylab <span class="op">=</span> <span class="st">"Coverage (%)"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/dsir_citation.html">dsir_citation</a></span><span class="op">(</span><span class="va">mcv2</span><span class="op">)</span></span></code></pre></div>
 <p>Tapez <code><a href="../reference/gho_data.html">?gho_data</a></code> dans la console pour ouvrir l’aide
 complète. Si R ne trouve pas une fonction DSIR, lancez
-<code><a href="https://github.com/shanlong-who/DSIR" class="external-link">library(DSIR)</a></code> et vérifiez la version avec
-<code>packageVersion("DSIR")</code>. Les exemples utilisent la version
-1.0.0. Pour préparer un rapport, consultez le <a href="country-trend-matrix.html">tutoriel sur la matrice des tendances
+<code><a href="https://github.com/shanlong-who/DSIR" class="external-link">library(DSIR)</a></code> et vérifiez la version et la révision comme à
+l’étape 1. Pour préparer un rapport, consultez le <a href="country-trend-matrix.html">tutoriel sur la matrice des tendances
 par pays</a>.</p>
 </div>
 <div class="section level2">
@@ -254,10 +284,11 @@ requête avec <code>resume = TRUE</code>.</td>
 <td><code><a href="../reference/gho_data.html">gho_data()</a></code></td>
 <td>Précisez le code, <code>area</code> et les années. Utilisez
 <code>clean = FALSE</code> pour les champs d’origine. Fixez la source et
-utilisez <code>cache = "prefer"</code> pour enregistrer et réutiliser
-les observations ou <code>"only"</code> pour les relire hors ligne.
-Comparez l’incidence de la tuberculose, le MCV2 ou le DTP3 aux <a href="ghe-xmart.html">publications officielles</a> avec
-<code>check_freshness = TRUE</code>.</td>
+utilisez <code>cache = "prefer"</code> pour réutiliser les observations
+ou <code>"only"</code> pour les relire hors ligne. Pour l’incidence de
+la tuberculose, le MCV2 et le DTP3, comparez les données avec
+<code>check_freshness = TRUE</code> ou consultez les <a href="ghe-xmart.html">publications officielles</a> directement avec
+<code>backend = "release"</code> et <code>release</code>.</td>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/gho_clean.html">gho_clean()</a></code></td>

@@ -36,7 +36,12 @@ bind_indicators(...)
 A single [tibble](https://tibble.tidyverse.org/reference/tibble.html)
 with the unified cleaned- indicator schema (15 core columns), followed
 by any additional columns in first-seen order. Row order is
-`c(input_1, input_2, ...)`, preserving within-input order.
+`c(input_1, input_2, ...)`, preserving within-input order. When a
+retrieval warning is raised, `attr(out, "dsir_input_status")` records
+each non-`NULL` argument's original position, source, requested
+indicator and release, retrieval status, completeness and supplied row
+count. Unknown fields are `NA`. This describes the inputs and does not
+assign provenance to output rows.
 
 ## Details
 
@@ -50,9 +55,14 @@ Additional columns, including named dimensions from
 an input are filled with typed missing values. Binding rows does not
 harmonise dimension codes or indicator definitions across sources.
 `gho_clean(keep_metadata = TRUE)` retains a row-level `provider` column
-so legacy and xMart GHO observations remain distinguishable after
-binding. Binding does not merge the input `who_provenance` attributes;
-preserve raw pulls or snapshots when request-level provenance is needed.
+so GHO providers remain distinguishable after binding. Binding does not
+merge the input `who_provenance` attributes; preserve raw pulls or
+snapshots when request-level provenance is needed.
+
+An input with a failed, invalid, incomplete or partial retrieval, or
+explicit `complete = FALSE`, raises a `dsir_bind_incomplete` warning.
+Available rows are retained. A valid empty result or unknown
+completeness alone does not trigger the warning.
 
 ## See also
 
@@ -63,9 +73,14 @@ preserve raw pulls or snapshots when request-level provenance is needed.
 ## Examples
 
 ``` r
-# \donttest{
-gho <- gho_data("NCDMORT3070", area = wpro_cty)
-sdg <- sdg_data("3.4.1",        area = wpro_cty)
-bind_indicators(gho, sdg)
-# }
+# Two illustrative records in different source formats
+gho <- gho_clean(data.frame(
+  IndicatorCode = "A", IndicatorName = "Example A", SpatialDim = "PHL",
+  TimeDim = 2020L, NumericValue = 42, Value = "42"
+))
+sdg <- sdg_clean(data.frame(
+  indicator = "B", seriesDescription = "Example B", geoAreaCode = "608",
+  timePeriodStart = 2020L, value = "27"
+))
+bind_indicators(gho, sdg)[c("source", "id", "iso3", "year", "value_num")]
 ```

@@ -66,7 +66,7 @@ Missing estimates still count as observations.
 ## Examples
 
 ``` r
-# \donttest{
+if (FALSE) { # interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 ghe_coverage(area = 'PHL', age = 'TOTAL', sex = 'TOTAL', cause = 0)
-# }
+}
 ```

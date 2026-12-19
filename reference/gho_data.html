@@ -14,20 +14,18 @@
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<meta property="og:title" content="Fetch GHO Data — gho_data">
-<meta name="description" content="Retrieves observations for a specific indicator from the WHO GHO
-OData API, with optional filters by spatial level, country /
-region and year range.">
-<meta property="og:description" content="Retrieves observations for a specific indicator from the WHO GHO
-OData API, with optional filters by spatial level, country /
-region and year range.">
-<meta property="og:image" content="https://shanlong-who.github.io/DSIR/logo.png">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/reference/gho_data.html">
 <link rel="alternate" hreflang="en" href="https://shanlong-who.github.io/DSIR/reference/gho_data.html">
 <link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/reference/gho_data.html">
 <link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/reference/gho_data.html">
 <link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/reference/gho_data.html">
+<meta name="description" content="Retrieve one indicator from a WHO GHO API or a supported programme release, with optional geography and year filters.">
+<meta property="og:title" content="Fetch GHO Data — gho_data • DSIR">
+<meta property="og:description" content="Retrieve one indicator from a WHO GHO API or a supported programme release, with optional geography and year filters.">
+<meta property="og:image" content="https://shanlong-who.github.io/DSIR/reference/figures/logo.png">
+<meta property="og:url" content="https://shanlong-who.github.io/DSIR/reference/gho_data.html">
+<meta property="og:type" content="website">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -46,21 +44,28 @@ region and year range.">
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
-<li class="nav-item"><a class="nav-link" href="../articles/technical-overview.html">Technical Overview</a></li>
-<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Function Reference</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#getting-started">Get Started</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutorials" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutorials</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-tutorials">
-<li><a class="dropdown-item" href="../articles/function-guide.html">Beginner function guide</a></li>
-    <li><a class="dropdown-item" href="../articles/DSIR.html">Getting started with DSIR</a></li>
-    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart and Global Health Estimates</a></li>
-    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Visualizing indicators</a></li>
-    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, resume and cite GHO data</a></li>
+<li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
+    <li><a class="dropdown-item" href="../articles/function-guide.html">Your first chart</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Access and manage data</h6></li>
+    <li><a class="dropdown-item" href="../articles/DSIR.html">WHO GHO and UN SDG</a></li>
+    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO mortality estimates</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, resume and cite</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Analysis and reporting</h6></li>
+    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Trends and uncertainty</a></li>
+    <li><a class="dropdown-item" href="../articles/country-trend-matrix.html">Country trend matrix</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Technical reference</h6></li>
+    <li><a class="dropdown-item" href="../articles/technical-overview.html">Technical overview</a></li>
+    <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">All tutorials</a></li>
   </ul>
 </li>
+<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Updates</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#support">Support</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item dropdown">
@@ -84,14 +89,13 @@ region and year range.">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Fetch GHO Data</h1>
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v1.0.0/R/gho.R" class="external-link"><code>R/gho.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/R/gho.R" class="external-link"><code>R/gho.R</code></a></small>
       <div class="d-none name"><code>gho_data.Rd</code></div>
     </div>
 
     <div class="ref-description section level2">
-    <p>Retrieves observations for a specific indicator from the WHO GHO
-OData API, with optional filters by spatial level, country /
-region and year range.</p>
+    <p>Retrieve one indicator from a WHO GHO API or a supported programme
+release, with optional geography and year filters.</p>
     </div>
 
     <div class="section level2">
@@ -116,7 +120,8 @@ region and year range.</p>
 <span>  cache_dir <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  max_age <span class="op">=</span> <span class="fl">7</span>,</span>
 <span>  on_failure <span class="op">=</span> <span class="st">"fail"</span>,</span>
-<span>  max_stale <span class="op">=</span> <span class="fl">30</span></span>
+<span>  max_stale <span class="op">=</span> <span class="fl">30</span>,</span>
+<span>  release <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -186,7 +191,8 @@ selection never translates these filters to legacy.</p></dd>
 <dd><p>Character scalar. <code>"auto"</code>, <code>"xmart"</code> or <code>"legacy"</code>. Default <code>NULL</code>
 uses the <code>DSIR.who_backend</code> option, or <code>"auto"</code> when that option is
 unset. An explicit argument overrides the option for this call without
-changing it. Use the same backend for discovery and retrieval.</p></dd>
+changing it. The experimental <code>"release"</code> backend is available explicitly
+in <code>gho_data()</code> and <code><a href="gho_download.html">gho_download()</a></code> only.</p></dd>
 
 
 <dt id="arg-clean">clean<a class="anchor" aria-label="anchor" href="#arg-clean"></a>
@@ -208,8 +214,8 @@ retains all named source dimensions as <code>dim_*</code> character columns.</p>
 <dt id="arg-keep-metadata">keep_metadata<a class="anchor" aria-label="anchor" href="#arg-keep-metadata"></a>
 </dt>
 <dd><p>Logical. Retain source context? Default <code>FALSE</code>.
-With <code>TRUE</code>, appends <code>provider</code> (<code>"legacy"</code> or <code>"xmart"</code>) from recorded
-retrieval provenance; unknown origins remain <code>NA</code>, never the current
+With <code>TRUE</code>, appends <code>provider</code> (<code>"legacy"</code>, <code>"xmart"</code> or <code>"release"</code>) from
+recorded provenance. Unknown origins remain <code>NA</code>, never the current
 session setting. Also appends character columns <code>observation_id</code>, <code>spatial_type</code>,
 <code>time_type</code>, <code>data_source_type</code>, <code>data_source</code>, <code>updated</code>,
 <code>parent_location</code>, <code>parent_location_name</code>, <code>time_detail</code>, <code>time_start</code>,
@@ -218,7 +224,8 @@ as <code>footnotes</code>, a list-column of character vectors. Missing scalar
 fields are <code>NA</code>; missing list fields are empty character vectors.
 This option is independent of <code>keep_dimensions</code>. Unit and dimension
 labels are not inferred. xMart output also retains <code>unit</code>,
-<code>measure_field</code>, and <code>spatial_type_source</code>. Both backends preserve
+<code>measure_field</code>, and <code>spatial_type_source</code>. Programme releases retain
+<code>unit</code>, <code>measure_field</code> and the acquired <code>release_id</code>. All backends preserve
 acquisition provenance in the object metadata, including with the default
 15-column output. Plain tibble output also keeps <code>who_provenance</code>.
 Retaining these fields makes no extra
@@ -262,6 +269,13 @@ explicitly permits expired offline reads. Requires caching.</p></dd>
 <dd><p>Absolute maximum age in days for recovery (default 30).
 This includes <code>max_age</code>. Reading an entry does not extend its life.</p></dd>
 
+
+<dt id="arg-release">release<a class="anchor" aria-label="anchor" href="#arg-release"></a>
+</dt>
+<dd><p>Required with <code>backend = "release"</code>. Use <code>"gtb-2026"</code> or
+<code>"gtb-latest"</code> for TB incidence, <code>"wuenic-2025"</code> or <code>"wuenic-latest"</code>
+for MCV2 and DTP3. Use a fixed edition for checkpoints.</p></dd>
+
 </dl>
 </div>
     <div class="section level2">
@@ -269,7 +283,7 @@ This includes <code>max_age</code>. Reading an entry does not extend its life.</
 </h2>
     <p>A cleaned <a href="as_dsir_data.html">dsir_data</a> table, or the raw observation
 tibble with <code>clean = FALSE</code>. Empty cleaned results have the same core schema.
-The raw <code>Provider</code> column records <code>"legacy"</code> or <code>"xmart"</code> per row.
+The raw <code>Provider</code> column records <code>"legacy"</code>, <code>"xmart"</code> or <code>"release"</code>.
 Raw output stores the selected backend in <code>who_provenance</code>. For cleaned
 output, use <code>dsir_metadata(x)$provenance$retrieval</code>. Successful downloads
 also record the request context and retrieval time.
@@ -282,15 +296,24 @@ scalar results. Failed selection records the attempted xMart backend.</p>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a>
 </h2>
-    <p>Since 0.13.0, automatic selection prefers the public WHO xMart service.
-It first checks the directory and, for a listed code, requests at most one
+    <p>With the public WHO origin, automatic selection prefers legacy for
+unstratified country queries for TB incidence (<code>MDG_0000000020</code>), MCV2
+(<code>MCV2</code>), DTP3 (<code>WHS4_100</code>), infant (<code>MDG_0000000001</code>), under-five
+(<code>MDG_0000000007</code>) and neonatal mortality (<code>WHOSIS_000003</code>). Specify
+country level or known member ISO3 codes. This dated choice records
+<code>policy_id</code> and <code>policy_reason</code> and does not verify the returned rows.
+A failed legacy request stays failed. Explicit choices take precedence.</p>
+<p>Other automatic queries start with xMart. DSIR checks the directory and,
+for a listed code, requests at most one
 observation with a row count for the entire indicator, before applying user
 filters. Only a code absent from a successfully read, non-empty directory
 or a verified zero-row indicator can trigger legacy fallback. This adds a
-small availability request to each automatic indicator query; that decision
+small availability request to the xMart path. That decision
 is not cached. An HTTP/transport/parsing failure, unsupported schema/route,
 or a valid empty filtered result never triggers fallback. Partial xMart
-coverage is not filled from legacy. Each call uses a single provider.</p>
+coverage is not filled from legacy. Each call uses a single provider.
+When xMart exposes a publication state, DSIR requests published records
+only. A warning about missing areas does not establish the reason for a gap.</p>
 <p>Fallback warns and preserves country/region and year filters. It requires
 known WHO ISO3 or region codes. M49/native area codes, named dimensions and
 positional <code>dim1</code>-<code>dim3</code> filters block automatic fallback because equivalent
@@ -325,6 +348,22 @@ A valid empty response replaces earlier observations. Invalid selections,
 identity or schema failures never trigger automatic recovery. Inspect
 <code>dsir_metadata(x)$delivery</code> and <code>dsir_metadata(x)$refresh</code> before use.
 Only read trusted local files. Use <code><a href="data_snapshot.html">data_snapshot()</a></code> for a permanent copy.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="programme-releases">Programme releases<a class="anchor" aria-label="anchor" href="#programme-releases"></a>
+</h2>
+
+
+<p>The release backend returns annual country estimates in the GHO column
+layout. It accepts ISO3 and year filters only. TB includes uncertainty
+bounds. The WHO/UNICEF estimates use each national target age for MCV2
+and ages 12 to 23 months for DTP3. Fixed editions require a matching file
+SHA-256. The UNICEF endpoint changes over time, so an older edition may
+become unavailable. Save a <code><a href="data_snapshot.html">data_snapshot()</a></code> for reproducibility.
+A latest request follows the official source at download time. Cache
+hits retain their original edition. Inspect <code>dsir_metadata(x)$release</code>
+for the edition, series, URL and digest. A release cannot check itself
+with <code>check_freshness = TRUE</code>. Automatic selection never uses this backend.</p>
     </div>
     <div class="section level2">
     <h2 id="checking-freshness">Checking freshness<a class="anchor" aria-label="anchor" href="#checking-freshness"></a>
@@ -407,24 +446,29 @@ input; current coverage and subsequent field status remain separate.</p>
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a>
 </h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="co"># \donttest{</span></span>
-<span><span class="co"># Country-level data for one indicator</span></span>
-<span><span class="fu">gho_data</span><span class="op">(</span><span class="st">"NCDMORT3070"</span>, spatial_type <span class="op">=</span> <span class="st">"country"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Specific countries and years</span></span>
-<span><span class="fu">gho_data</span><span class="op">(</span><span class="st">"WHOSIS_000001"</span>, area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"FRA"</span>, <span class="st">"DEU"</span><span class="op">)</span>, year_from <span class="op">=</span> <span class="fl">2015</span><span class="op">)</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="co"># Find the provider names for a code offline.</span></span>
+<span><span class="va">gho_catalog</span><span class="op">[</span><span class="va">gho_catalog</span><span class="op">$</span><span class="va">IndicatorCode</span> <span class="op">==</span> <span class="st">"NCDMORT3070"</span>,</span>
+<span>            <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"backend"</span>, <span class="st">"IndicatorName"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")</span></span>
+<span><span class="co"># Compare two countries over three years.</span></span>
+<span><span class="fu">gho_data</span><span class="op">(</span><span class="st">"WHOSIS_000001"</span>, area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"FRA"</span>, <span class="st">"DEU"</span><span class="op">)</span>,</span>
+<span>         year_from <span class="op">=</span> <span class="fl">2018</span>, year_to <span class="op">=</span> <span class="fl">2020</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Keep only the both-sexes breakdown, filtered server-side</span></span>
-<span><span class="fu">gho_data</span><span class="op">(</span><span class="st">"NCDMORT3070"</span>, spatial_type <span class="op">=</span> <span class="st">"country"</span>, dim1 <span class="op">=</span> <span class="st">"SEX_BTSX"</span><span class="op">)</span></span>
+<span><span class="fu">gho_data</span><span class="op">(</span><span class="st">"NCDMORT3070"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year_from <span class="op">=</span> <span class="fl">2020</span>, year_to <span class="op">=</span> <span class="fl">2021</span>,</span>
+<span>         dim1 <span class="op">=</span> <span class="st">"SEX_BTSX"</span>, backend <span class="op">=</span> <span class="st">"legacy"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Select xMart for one call without changing the session default</span></span>
 <span><span class="fu">gho_data</span><span class="op">(</span><span class="st">"NCDMORT3070"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year_from <span class="op">=</span> <span class="fl">2020</span>, year_to <span class="op">=</span> <span class="fl">2021</span>,</span>
 <span>         dimensions <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>DIM_SEX <span class="op">=</span> <span class="st">"TOTAL"</span><span class="op">)</span>, backend <span class="op">=</span> <span class="st">"xmart"</span><span class="op">)</span></span>
-<span><span class="co"># }</span></span>
+<span><span class="op">}</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span>
 <span><span class="va">tb</span> <span class="op">&lt;-</span> <span class="fu">gho_data</span><span class="op">(</span><span class="st">"MDG_0000000020"</span>, spatial_type <span class="op">=</span> <span class="st">"country"</span>, area <span class="op">=</span> <span class="st">"MNG"</span>,</span>
 <span>               year_from <span class="op">=</span> <span class="fl">2023</span>, backend <span class="op">=</span> <span class="st">"legacy"</span>, check_freshness <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">tb</span><span class="op">)</span><span class="op">$</span><span class="va">freshness</span></span>
+<span><span class="va">vaccine</span> <span class="op">&lt;-</span> <span class="fu">gho_data</span><span class="op">(</span><span class="st">"MCV2"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, backend <span class="op">=</span> <span class="st">"release"</span>,</span>
+<span>                    release <span class="op">=</span> <span class="st">"wuenic-2025"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="dsir_metadata.html">dsir_metadata</a></span><span class="op">(</span><span class="va">vaccine</span><span class="op">)</span><span class="op">$</span><span class="va">release</span></span>
 <span><span class="op">}</span> <span class="co"># }</span></span></code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

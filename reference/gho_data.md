@@ -1,8 +1,7 @@
 # Fetch GHO Data
 
-Retrieves observations for a specific indicator from the WHO GHO OData
-API, with optional filters by spatial level, country / region and year
-range.
+Retrieve one indicator from a WHO GHO API or a supported programme
+release, with optional geography and year filters.
 
 ## Usage
 
@@ -26,7 +25,8 @@ gho_data(
   cache_dir = NULL,
   max_age = 7,
   on_failure = "fail",
-  max_stale = 30
+  max_stale = 30,
+  release = NULL
 )
 ```
 
@@ -84,7 +84,10 @@ gho_data(
   Character scalar. `"auto"`, `"xmart"` or `"legacy"`. Default `NULL`
   uses the `DSIR.who_backend` option, or `"auto"` when that option is
   unset. An explicit argument overrides the option for this call without
-  changing it. Use the same backend for discovery and retrieval.
+  changing it. The experimental `"release"` backend is available
+  explicitly in `gho_data()` and
+  [`gho_download()`](https://shanlong-who.github.io/DSIR/reference/gho_download.md)
+  only.
 
 - clean:
 
@@ -103,8 +106,8 @@ gho_data(
 - keep_metadata:
 
   Logical. Retain source context? Default `FALSE`. With `TRUE`, appends
-  `provider` (`"legacy"` or `"xmart"`) from recorded retrieval
-  provenance; unknown origins remain `NA`, never the current session
+  `provider` (`"legacy"`, `"xmart"` or `"release"`) from recorded
+  provenance. Unknown origins remain `NA`, never the current session
   setting. Also appends character columns `observation_id`,
   `spatial_type`, `time_type`, `data_source_type`, `data_source`,
   `updated`, `parent_location`, `parent_location_name`, `time_detail`,
@@ -113,10 +116,11 @@ gho_data(
   vectors. Missing scalar fields are `NA`; missing list fields are empty
   character vectors. This option is independent of `keep_dimensions`.
   Unit and dimension labels are not inferred. xMart output also retains
-  `unit`, `measure_field`, and `spatial_type_source`. Both backends
-  preserve acquisition provenance in the object metadata, including with
-  the default 15-column output. Plain tibble output also keeps
-  `who_provenance`. Retaining these fields makes no extra network
+  `unit`, `measure_field`, and `spatial_type_source`. Programme releases
+  retain `unit`, `measure_field` and the acquired `release_id`. All
+  backends preserve acquisition provenance in the object metadata,
+  including with the default 15-column output. Plain tibble output also
+  keeps `who_provenance`. Retaining these fields makes no extra network
   requests beyond the usual indicator-name lookup.
 
 - check_freshness:
@@ -151,14 +155,20 @@ gho_data(
   Absolute maximum age in days for recovery (default 30). This includes
   `max_age`. Reading an entry does not extend its life.
 
+- release:
+
+  Required with `backend = "release"`. Use `"gtb-2026"` or
+  `"gtb-latest"` for TB incidence, `"wuenic-2025"` or `"wuenic-latest"`
+  for MCV2 and DTP3. Use a fixed edition for checkpoints.
+
 ## Value
 
 A cleaned
 [dsir_data](https://shanlong-who.github.io/DSIR/reference/as_dsir_data.md)
 table, or the raw observation tibble with `clean = FALSE`. Empty cleaned
 results have the same core schema. The raw `Provider` column records
-`"legacy"` or `"xmart"` per row. Raw output stores the selected backend
-in `who_provenance`. For cleaned output, use
+`"legacy"`, `"xmart"` or `"release"`. Raw output stores the selected
+backend in `who_provenance`. For cleaned output, use
 `dsir_metadata(x)$provenance$retrieval`. Successful downloads also
 record the request context and retrieval time. Automatic queries also
 record `requested_backend = "auto"` and, when fallback is attempted,
@@ -169,16 +179,25 @@ Failed selection records the attempted xMart backend.
 
 ## Details
 
-Since 0.13.0, automatic selection prefers the public WHO xMart service.
-It first checks the directory and, for a listed code, requests at most
-one observation with a row count for the entire indicator, before
-applying user filters. Only a code absent from a successfully read,
-non-empty directory or a verified zero-row indicator can trigger legacy
-fallback. This adds a small availability request to each automatic
-indicator query; that decision is not cached. An HTTP/transport/parsing
-failure, unsupported schema/route, or a valid empty filtered result
-never triggers fallback. Partial xMart coverage is not filled from
-legacy. Each call uses a single provider.
+With the public WHO origin, automatic selection prefers legacy for
+unstratified country queries for TB incidence (`MDG_0000000020`), MCV2
+(`MCV2`), DTP3 (`WHS4_100`), infant (`MDG_0000000001`), under-five
+(`MDG_0000000007`) and neonatal mortality (`WHOSIS_000003`). Specify
+country level or known member ISO3 codes. This dated choice records
+`policy_id` and `policy_reason` and does not verify the returned rows. A
+failed legacy request stays failed. Explicit choices take precedence.
+
+Other automatic queries start with xMart. DSIR checks the directory and,
+for a listed code, requests at most one observation with a row count for
+the entire indicator, before applying user filters. Only a code absent
+from a successfully read, non-empty directory or a verified zero-row
+indicator can trigger legacy fallback. This adds a small availability
+request to the xMart path. That decision is not cached. An
+HTTP/transport/parsing failure, unsupported schema/route, or a valid
+empty filtered result never triggers fallback. Partial xMart coverage is
+not filled from legacy. Each call uses a single provider. When xMart
+exposes a publication state, DSIR requests published records only. A
+warning about missing areas does not establish the reason for a gap.
 
 Fallback warns and preserves country/region and year filters. It
 requires known WHO ISO3 or region codes. M49/native area codes, named
@@ -215,6 +234,21 @@ recovery. Inspect `dsir_metadata(x)$delivery` and
 Use
 [`data_snapshot()`](https://shanlong-who.github.io/DSIR/reference/data_snapshot.md)
 for a permanent copy.
+
+## Programme releases
+
+The release backend returns annual country estimates in the GHO column
+layout. It accepts ISO3 and year filters only. TB includes uncertainty
+bounds. The WHO/UNICEF estimates use each national target age for MCV2
+and ages 12 to 23 months for DTP3. Fixed editions require a matching
+file SHA-256. The UNICEF endpoint changes over time, so an older edition
+may become unavailable. Save a
+[`data_snapshot()`](https://shanlong-who.github.io/DSIR/reference/data_snapshot.md)
+for reproducibility. A latest request follows the official source at
+download time. Cache hits retain their original edition. Inspect
+`dsir_metadata(x)$release` for the edition, series, URL and digest. A
+release cannot check itself with `check_freshness = TRUE`. Automatic
+selection never uses this backend.
 
 ## Checking freshness
 
@@ -303,23 +337,28 @@ field status remain separate.
 ## Examples
 
 ``` r
-# \donttest{
-# Country-level data for one indicator
-gho_data("NCDMORT3070", spatial_type = "country")
-
-# Specific countries and years
-gho_data("WHOSIS_000001", area = c("FRA", "DEU"), year_from = 2015)
+# Find the provider names for a code offline.
+gho_catalog[gho_catalog$IndicatorCode == "NCDMORT3070",
+            c("backend", "IndicatorName")]
+if (FALSE) { # interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
+# Compare two countries over three years.
+gho_data("WHOSIS_000001", area = c("FRA", "DEU"),
+         year_from = 2018, year_to = 2020)
 
 # Keep only the both-sexes breakdown, filtered server-side
-gho_data("NCDMORT3070", spatial_type = "country", dim1 = "SEX_BTSX")
+gho_data("NCDMORT3070", area = "PHL", year_from = 2020, year_to = 2021,
+         dim1 = "SEX_BTSX", backend = "legacy")
 
 # Select xMart for one call without changing the session default
 gho_data("NCDMORT3070", area = "PHL", year_from = 2020, year_to = 2021,
          dimensions = list(DIM_SEX = "TOTAL"), backend = "xmart")
-# }
+}
 if (FALSE) { # \dontrun{
 tb <- gho_data("MDG_0000000020", spatial_type = "country", area = "MNG",
                year_from = 2023, backend = "legacy", check_freshness = TRUE)
 dsir_metadata(tb)$freshness
+vaccine <- gho_data("MCV2", area = "PHL", backend = "release",
+                    release = "wuenic-2025")
+dsir_metadata(vaccine)$release
 } # }
 ```

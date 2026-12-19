@@ -6,9 +6,9 @@ DSIR
 
 Data Science Infrastructure for Global Health
 
-DSIR is an open-source R package that simplifies access to global health
-data, supports consistent data processing, and provides reusable tools
-for analysis and visualization.
+DSIR is an open-source R package for working with WHO GHO, WHO GHE and
+UN SDG data. Check which countries and years have data, compare trends
+and cite the sources behind your charts.
 
 [![CRAN
 version](https://www.r-pkg.org/badges/version/DSIR)](https://CRAN.R-project.org/package=DSIR)
@@ -19,13 +19,16 @@ status](https://github.com/shanlong-who/DSIR/actions/workflows/R-CMD-check.yaml/
 [![Lifecycle:
 stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 
-[Explore Features](#core-capabilities) [Get Started](#getting-started)
+[Get Started](#getting-started) [Explore
+Tutorials](https://shanlong-who.github.io/DSIR/articles/index.md)
 
 [Technical Overview
 →](https://shanlong-who.github.io/DSIR/articles/technical-overview.md)
-[GitHub →](https://github.com/shanlong-who/DSIR)
+[GitHub →](https://github.com/shanlong-who/DSIR) [Cite DSIR
+→](https://shanlong-who.github.io/DSIR/authors.html#citation)
 
-Open source · Available on CRAN · MIT licence
+Use the GitHub revision below for the chart. The offline lookup also
+works with CRAN 0.15.0.
 
 1.  01
     **Access**WHO GHO · WHO GHE · UN SDG
@@ -40,7 +43,53 @@ Reusable tools for each stage of your analysis.
 
 A consistent R workflow
 
-Try a real example
+01 / Installation
+
+## Install DSIR
+
+For the WHO chart, install this revision of DSIR 1.0.0 once using R 4.1
+or later. It includes fixes made after the v1.0.0 tag.
+
+``` r
+
+install.packages("remotes")
+remotes::install_github(
+  "shanlong-who/DSIR", ref = "a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39",
+  upgrade = "never"
+)
+```
+
+Prefer CRAN for the offline example?
+
+Choose one installation. DSIR 0.15.0 supports the lookup but lacks the
+coverage check used in step 3.
+
+``` r
+
+install.packages("DSIR")
+```
+
+02 / Offline
+
+## Your first result in R
+
+Restart R after installation. Look up the WHO region for Lao PDR, the
+Philippines and Viet Nam.
+
+``` r
+
+library(DSIR)
+packageVersion("DSIR")
+iso3_to_region(c("LAO", "PHL", "VNM"))
+# [1] "WPR" "WPR" "WPR"
+```
+
+All three return WPR, the Western Pacific Region.
+
+[Practise with an offline chart
+→](https://shanlong-who.github.io/DSIR/articles/function-guide.md)
+
+03 / WHO data · Online
 
 ## Second-dose measles vaccination coverage
 
@@ -51,14 +100,25 @@ the years and breakdowns before plotting.
 
 library(DSIR)
 areas <- c("LAO", "PHL", "VNM")
-x <- gho_data("MCV2", area = areas,
+x <- gho_data(
+  "MCV2", area = areas, backend = "xmart",
   year_from = 2022, year_to = 2024,
-  backend = "xmart", keep_dimensions = TRUE)
-dsir_profile(x, area = areas)
+  keep_dimensions = TRUE, keep_metadata = TRUE
+)
+coverage <- dsir_check_coverage(x, areas, 2022:2024)
+print(coverage[, c("iso3", "year", "status")])
+if (nrow(coverage) != 9L ||
+    !all(coverage$status %in% "observed")) {
+  stop("Review the coverage table before plotting.")
+}
 plot(x, type = "trend", label_last = TRUE,
-  title = "MCV2", subtitle = "", ylab = "%",
-  caption = "WHO GHO / xMart")
+     title = "MCV2", ylab = "Coverage (%)")
+dsir_citation(x)
 ```
+
+Check all nine country-years before plotting. If the check stops,
+inspect the warnings and population groups. Never replace a missing
+value with zero.
 
 WHO GHO, xMart · 2026-12-12. Live values may change.
 
@@ -71,8 +131,8 @@ sources](https://shanlong-who.github.io/DSIR/reference/gho_info.md)
 indicators](https://shanlong-who.github.io/DSIR/reference/gho_download.md)
 [Check usable
 years](https://shanlong-who.github.io/DSIR/reference/dsir_profile.md)
-[Prepare a country
-report](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.md)
+[Country trend
+matrix](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.md)
 
 The everyday challenge
 
@@ -194,36 +254,25 @@ WHO Regional Office for the Western Pacific
 DSIR is a personally maintained open-source project. It is not an
 official WHO software product and is not endorsed or published by WHO.
 
-Start with the package
+Community
 
-## Getting started
+## Support and citation
 
-Choose one version. Use GitHub for the examples on this page.
+Ask a question, report a problem or suggest a feature on GitHub. Include
+your DSIR version and a small example using public or simulated data.
 
-**GitHub · 1.0.0**
+Using DSIR in research, teaching or reporting? You can voluntarily share
+a link to public work. GitHub issues are public.
 
-``` r
+Cite the software with citation(“DSIR”) and the data with
+dsir_citation(x).
 
-install.packages("remotes")
-remotes::install_github("shanlong-who/DSIR", upgrade = "never")
-library(DSIR)
-```
-
-**CRAN**
-
-``` r
-
-install.packages("DSIR")
-library(DSIR)
-```
-
-[Beginner function guide
-→](https://shanlong-who.github.io/DSIR/articles/function-guide.md) [CRAN
-Package →](https://CRAN.R-project.org/package=DSIR) [Function Reference
-→](https://shanlong-who.github.io/DSIR/reference/index.md) [Tutorials /
-Articles →](https://shanlong-who.github.io/DSIR/articles/index.md) [Full
-Technical Overview
+[Cite DSIR →](https://shanlong-who.github.io/DSIR/authors.html#citation)
+[Cite the data
+→](https://shanlong-who.github.io/DSIR/reference/dsir_citation.md)
+[GitHub Issues →](https://github.com/shanlong-who/DSIR/issues)
+[Technical overview
 →](https://shanlong-who.github.io/DSIR/articles/technical-overview.md)
-[GitHub Repository & Technical README
-→](https://github.com/shanlong-who/DSIR#readme) [Release Notes
-→](https://shanlong-who.github.io/DSIR/news/index.md)
+[Updates →](https://shanlong-who.github.io/DSIR/news/index.md) [CRAN
+→](https://cran.r-project.org/package=DSIR) [How to contribute
+→](https://github.com/shanlong-who/DSIR/blob/main/.github/CONTRIBUTING.md)

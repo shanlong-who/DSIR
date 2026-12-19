@@ -64,8 +64,11 @@ Matching codes may use different definitions.
 ## Examples
 
 ``` r
-# \donttest{
+# Compare bundled directory entries before checking live coverage.
+gho_catalog[gho_catalog$IndicatorCode == "MH_6", c("backend", "IndicatorName")]
+if (FALSE) { # interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 gho_info("MH_6")
-gho_info("SDGSUICIDE", area = c("PHL", "VNM"), details = TRUE)
-# }
+gho_info("SDGSUICIDE", area = c("PHL", "VNM"),
+         year_from = 2019, year_to = 2020, details = TRUE)
+}
 ```

@@ -99,8 +99,8 @@ field status remain separate.
 ## Examples
 
 ``` r
-# \donttest{
+if (FALSE) { # interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 sdg_dimensions("3.8.2")
 sdg_dimensions("3.8.2", include_attributes = TRUE)
-# }
+}
 ```

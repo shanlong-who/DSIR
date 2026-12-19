@@ -80,8 +80,10 @@ field status remain separate.
 ## Examples
 
 ``` r
-# \donttest{
+# List the goals represented in the bundled indicator catalog.
+sort(unique(as.integer(sdg_catalog$goal)))
+if (FALSE) { # interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 sdg_goals()
 sdg_goals(include_children = TRUE)
-# }
+}
 ```

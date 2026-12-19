@@ -1,4 +1,10 @@
-# DSIR
+# Access WHO GHO and UN SDG indicators in R
+
+For the full set of examples, use the GitHub revision in the [first
+chart
+tutorial](https://shanlong-who.github.io/DSIR/articles/function-guide.md).
+Install `dplyr` and `ggplot2` if needed. The country lookup also works
+with DSIR 0.15.0 from CRAN.
 
 ``` r
 
@@ -54,8 +60,10 @@ who_countries
 #> # ℹ 1 more variable: wb_income_group <chr>
 ```
 
-For convenience, DSIR offers pre-defined vectors of ISO3 codes for each
-WHO region.
+DSIR provides a predefined vector of ISO3 codes for the Member States of
+each WHO region. In the Western Pacific, `wpro_cty` covers 28 Member
+States. The regional selection in `who_areas` also includes 10 other
+areas.
 
 ``` r
 
@@ -63,8 +71,11 @@ wpro_cty
 #>  [1] "AUS" "BRN" "CHN" "COK" "FJI" "FSM" "IDN" "JPN" "KHM" "KIR" "KOR" "LAO"
 #> [13] "MHL" "MNG" "MYS" "NIU" "NRU" "NZL" "PHL" "PLW" "PNG" "SGP" "SLB" "TON"
 #> [25] "TUV" "VNM" "VUT" "WSM"
-length(wpro_cty)   # 28 Member States in WPR (since May 2025)
+length(wpro_cty)   # 28 Member States
 #> [1] 28
+wpr.areas <- subset(who_areas, who_region == "WPR")
+nrow(wpr.areas)    # 38 countries and areas
+#> [1] 38
 ```
 
 The `is_pic` flag is useful because Pacific Island Countries are often
@@ -148,7 +159,7 @@ indicator may not cover the countries or years you need. Before issuing
 a full download with
 [`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md),
 three lightweight helpers let you ask the server what is available
-without transferring any observations.
+without downloading all the observation fields.
 
 [`gho_has_data()`](https://shanlong-who.github.io/DSIR/reference/gho_has_data.md)
 is a quick yes / no for a given indicator and filter — useful when
@@ -165,7 +176,7 @@ inds <- c("WHOSIS_000001", "NCDMORT3070", "MDG_0000000026")
 vapply(inds, gho_has_data, logical(1), area = "PHL")
 ```
 
-It returns `TRUE`, `FALSE`, or `NA` (for request failures, including a a
+It returns `TRUE`, `FALSE`, or `NA` (for request failures, including a
 code absent from the current public directory).
 
 [`gho_count()`](https://shanlong-who.github.io/DSIR/reference/gho_count.md)
@@ -178,9 +189,10 @@ gho_count("WHOSIS_000001", area = wpro_cty)
 ```
 
 [`gho_coverage()`](https://shanlong-who.github.io/DSIR/reference/gho_coverage.md)
-summarises year coverage and observation counts per country. The payload
-is small because only `SpatialDim` and `TimeDim` are requested from the
-server.
+summarises years and observation counts by country. Legacy requests
+`SpatialDim` and `TimeDim`. xMart requests `Sys_PK`, `DIM_GEO_CODE_M49`
+and `DIM_TIME`, plus `DIM_PUBLISH_STATE_CODE` when available. Counts can
+include several population groups for one year.
 
 ``` r
 
@@ -194,10 +206,14 @@ The experimental
 asks for the latest non-missing timestamp among one indicator’s current
 observations across all locations, years and dimensions. It follows the
 existing backend rules: an explicit argument overrides
-`DSIR.who_backend`, and the default is `"auto"` when neither is set.
-Auto prefers xMart and only tries legacy for a verified absent or
-completely empty indicator. Missing timestamps do not trigger fallback.
-The result records its actual backend.
+`DSIR.who_backend`, and the default is `"auto"` when neither is set. A
+timestamp query covers the whole indicator, so auto starts with xMart
+and tries legacy only for a verified absent or completely empty
+indicator. A country download may use a [different
+default](https://shanlong-who.github.io/DSIR/articles/ghe-xmart.md).
+Specify the same backend for both calls when checking the date of a
+download. Missing timestamps do not trigger fallback. The result records
+its actual backend.
 
 ``` r
 
@@ -306,9 +322,9 @@ produces the **unified DSIR cleaned-indicator schema** — the same
 [`sdg_clean()`](https://shanlong-who.github.io/DSIR/reference/sdg_clean.md).
 Columns include `source` (`"gho"`), `id`, `indicator`, `location`,
 `iso3`, `location_name` (resolved for known locations), `year`, `value`,
-`value_num`, `low`, `high`, `series` (resolved for known locations), and
-the three optional GHO dimensions `dim1`–`dim3`. Columns absent from the
-raw response are filled with typed `NA`.
+`value_num`, `low`, `high`, `series` (always `NA` for GHO) and the three
+GHO dimensions `dim1`–`dim3`. Columns absent from the raw response are
+filled with typed `NA`.
 
 ``` r
 
@@ -316,7 +332,7 @@ uhc_clean <- gho_clean(uhc)
 uhc_clean
 ```
 
-## Aggregating indicators with geomean()
+## Aggregating indicators with `geomean()`
 
 Some health indicators are constructed as the geometric mean of
 component values rather than the arithmetic mean. The UHC Service
@@ -344,7 +360,7 @@ handles missing values, zeros, and negative values sensibly — see
 for details. It is a small helper, but it removes a common source of
 bugs when re-implementing index calculations from indicator components.
 
-## Plotting with theme_dsi() and theme_dsi_facet()
+## Plotting with `theme_dsi()` and `theme_dsi_facet()`
 
 DSIR provides two paired `ggplot2` themes tuned for WHO-style charts —
 clean panels, modest grids, and a consistent accent colour. Use them as
@@ -459,7 +475,7 @@ uhc_clean |>
        x = NULL, y = "SCI")
 ```
 
-## Tables with dsi_flextable_defaults()
+## Tables with `dsi_flextable_defaults()`
 
 [`dsi_flextable_defaults()`](https://shanlong-who.github.io/DSIR/reference/dsi_flextable_defaults.md)
 sets WHO-style defaults for `flextable` globally — booktabs theme, bold
@@ -474,7 +490,7 @@ picks up the formatting.
 ``` r
 
 library(flextable)
-dsi_flextable_defaults(font_family = "Geogria")
+dsi_flextable_defaults()
 
 uhc_clean |>
   filter(year == max(year)) |>
@@ -482,7 +498,7 @@ uhc_clean |>
   select(name_short, value_num) |>
   arrange(desc(value_num)) |>
   flextable() |>
-  set_table_properties("autofit", width = .6) %>%
+  set_table_properties(layout = "autofit", width = 1) %>%
   set_caption("UHC SCI in WPR, latest year")
 ```
 
@@ -551,6 +567,12 @@ so the two outputs can be combined directly with
 SDG rows populate the `series` column (and the `iso3` column via
 `who_areas` for matched countries and areas), while leaving the GHO-only
 `dim1`–`dim3` columns as `NA`.
+
+One series can link to several SDG indicators. Each observation appears
+once. The cleaned `id` uses the first linked code in source order that
+matches the recorded request. Without a recorded match DSIR uses the
+first link. Set `keep_metadata = TRUE` to inspect all links in
+`indicator_codes`.
 
 ### Keeping named SDG dimensions
 
@@ -661,7 +683,7 @@ retains such warnings and accepts `series` and `dimensions` filters;
 without filters, its observation counts combine all strata in each
 location and series.
 
-### Combining GHO and SDG with bind_indicators()
+### Combining GHO and SDG with `bind_indicators()`
 
 When an analysis pulls indicators from both sources,
 [`bind_indicators()`](https://shanlong-who.github.io/DSIR/reference/bind_indicators.md)
@@ -683,7 +705,7 @@ sdg_ncd <- sdg_data("3.4.1",        area = wpro_cty)
 bind_indicators(gho_ncd, sdg_ncd) |> glimpse()
 ```
 
-### Exploring series with sdg_coverage()
+### Exploring series with `sdg_coverage()`
 
 A single SDG indicator often contains several **series** — for example
 different vaccines, sex strata, or causes of death — each with its own
@@ -710,7 +732,7 @@ Note that DSIR intentionally does *not* provide SDG analogues of
 and
 [`gho_count()`](https://shanlong-who.github.io/DSIR/reference/gho_count.md).
 SDG data is generally complete enough that those screening helpers add
-little value — the more useful pre-analysis question for SDG is “which
+little value — the more useful question before an SDG analysis is “which
 series are available?”, which is what
 [`sdg_coverage()`](https://shanlong-who.github.io/DSIR/reference/sdg_coverage.md)
 answers.

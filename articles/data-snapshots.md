@@ -1,4 +1,4 @@
-# Auditable global health data snapshots
+# Cache, resume and compare health data downloads
 
 [`data_snapshot()`](https://shanlong-who.github.io/DSIR/reference/data_snapshot.md)
 records an extract that you already have.
@@ -19,9 +19,12 @@ Use raw
 [`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md)
 output so every returned dimension and metadata column is retained.
 Repeat the same query with the same backend later. These network
-examples are displayed without execution:
+examples are displayed without execution. To practise offline, skip to
+**A reproducible offline comparison**.
 
 ``` r
+
+library(DSIR)
 
 old_data <- gho_data("WHS4_100", spatial_type = "country", area = "PHL",
                      year_from = 2020, backend = "xmart", clean = FALSE)
@@ -42,6 +45,15 @@ queries. Explicit backends do not switch providers. A failed or
 incomplete retrieval cannot silently replace a good file. Existing paths
 cause an error unless `overwrite = TRUE` is explicitly requested.
 
+For an [official programme
+release](https://shanlong-who.github.io/DSIR/articles/ghe-xmart.md),
+keep the original acquisition record. You can compare two editions of
+the same programme series with the same selection and observation keys.
+Check `old_release` and `new_release` in `result$summary`. Use
+[`dsir_citation()`](https://shanlong-who.github.io/DSIR/reference/dsir_citation.md)
+to cite the edition and file actually retrieved, even when you requested
+the latest.
+
 For cleaned data, use
 `gho_clean(data, keep_dimensions = TRUE, keep_metadata = TRUE)`. The
 default 15-column cleaned schema does not retain all identity
@@ -57,6 +69,8 @@ same country and year. Matching only country and year would be
 ambiguous.
 
 ``` r
+
+library(DSIR)
 
 old_data <- data.frame(
   IndicatorCode = "EXAMPLE", SpatialDimType = "COUNTRY",
@@ -293,7 +307,7 @@ if (nrow(coverage) != 9L || any(coverage$status != "observed")) {
 | `"off"` | Default online request. No GHO observations are written to disk. |
 | `"refresh"` | Try to update the local entry now. |
 | `"prefer"` | Reuse the entry for `max_age` days (default 7), then try to refresh it. |
-| `"only"` | Work offline. Pin `backend` to `"xmart"` or `"legacy"`. An unusable entry produces a failed result with a warning. |
+| `"only"` | Work offline. Specify `"xmart"`, `"legacy"` or `"release"` as the backend. Repeat the same `release` for an official edition. An unusable entry produces a failed result with a warning. |
 
 By default, DSIR uses
 `file.path(tools::R_user_dir("DSIR", "cache"), "gho", "v1")`. Set

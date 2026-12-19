@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>DSIR • DSIR</title>
+<title>Access WHO GHO and UN SDG indicators in R • DSIR</title>
 <!-- favicons --><link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -14,13 +14,18 @@
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<meta property="og:title" content="DSIR">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="canonical" href="https://shanlong-who.github.io/DSIR/articles/DSIR.html">
 <link rel="alternate" hreflang="en" href="https://shanlong-who.github.io/DSIR/articles/DSIR.html">
 <link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/articles/DSIR.html">
 <link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/articles/DSIR.html">
 <link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/articles/DSIR.html">
+<meta name="description" content="Find an indicator code, select countries and years, and keep the population breakdowns you need.">
+<meta property="og:title" content="Access WHO GHO and UN SDG indicators in R • DSIR">
+<meta property="og:description" content="Find an indicator code, select countries and years, and keep the population breakdowns you need.">
+<meta property="og:image" content="https://shanlong-who.github.io/DSIR/reference/figures/logo.png">
+<meta property="og:url" content="https://shanlong-who.github.io/DSIR/articles/DSIR.html">
+<meta property="og:type" content="website">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -39,21 +44,28 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
-<li class="nav-item"><a class="nav-link" href="../articles/technical-overview.html">Technical Overview</a></li>
-<li class="nav-item"><a class="nav-link" href="../reference/index.html">Function Reference</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#getting-started">Get Started</a></li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutorials" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutorials</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-tutorials">
-<li><a class="dropdown-item" href="../articles/function-guide.html">Beginner function guide</a></li>
-    <li><a class="dropdown-item" href="../articles/DSIR.html">Getting started with DSIR</a></li>
-    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO xMart and Global Health Estimates</a></li>
-    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Visualizing indicators</a></li>
-    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, resume and cite GHO data</a></li>
+<li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
+    <li><a class="dropdown-item" href="../articles/function-guide.html">Your first chart</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Access and manage data</h6></li>
+    <li><a class="dropdown-item" href="../articles/DSIR.html">WHO GHO and UN SDG</a></li>
+    <li><a class="dropdown-item" href="../articles/ghe-xmart.html">WHO mortality estimates</a></li>
+    <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, resume and cite</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Analysis and reporting</h6></li>
+    <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Trends and uncertainty</a></li>
+    <li><a class="dropdown-item" href="../articles/country-trend-matrix.html">Country trend matrix</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Technical reference</h6></li>
+    <li><a class="dropdown-item" href="../articles/technical-overview.html">Technical overview</a></li>
+    <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">All tutorials</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Updates</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#support">Support</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item dropdown">
@@ -80,15 +92,18 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>DSIR</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Access WHO GHO and UN SDG indicators in R</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/v1.0.0/vignettes/DSIR.Rmd" class="external-link"><code>vignettes/DSIR.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/vignettes/DSIR.Rmd" class="external-link"><code>vignettes/DSIR.Rmd</code></a></small>
       <div class="d-none name"><code>DSIR.Rmd</code></div>
     </div>
 
     
     
+<p>For the full set of examples, use the GitHub revision in the <a href="function-guide.html">first chart tutorial</a>. Install
+<code>dplyr</code> and <code>ggplot2</code> if needed. The country
+lookup also works with DSIR 0.15.0 from CRAN.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
@@ -135,15 +150,20 @@ WHO region. For Western Pacific countries, an extra column
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> AUT   AT    040      Austria             Austria            EUR        FALSE </span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 184 more rows</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 1 more variable: wb_income_group &lt;chr&gt;</span></span></span></code></pre></div>
-<p>For convenience, DSIR offers pre-defined vectors of ISO3 codes for
-each WHO region.</p>
+<p>DSIR provides a predefined vector of ISO3 codes for the Member States
+of each WHO region. In the Western Pacific, <code>wpro_cty</code> covers
+28 Member States. The regional selection in <code>who_areas</code> also
+includes 10 other areas.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">wpro_cty</span></span>
 <span><span class="co">#&gt;  [1] "AUS" "BRN" "CHN" "COK" "FJI" "FSM" "IDN" "JPN" "KHM" "KIR" "KOR" "LAO"</span></span>
 <span><span class="co">#&gt; [13] "MHL" "MNG" "MYS" "NIU" "NRU" "NZL" "PHL" "PLW" "PNG" "SGP" "SLB" "TON"</span></span>
 <span><span class="co">#&gt; [25] "TUV" "VNM" "VUT" "WSM"</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">wpro_cty</span><span class="op">)</span>   <span class="co"># 28 Member States in WPR (since May 2025)</span></span>
-<span><span class="co">#&gt; [1] 28</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">wpro_cty</span><span class="op">)</span>   <span class="co"># 28 Member States</span></span>
+<span><span class="co">#&gt; [1] 28</span></span>
+<span><span class="va">wpr.areas</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">who_areas</span>, <span class="va">who_region</span> <span class="op">==</span> <span class="st">"WPR"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">wpr.areas</span><span class="op">)</span>    <span class="co"># 38 countries and areas</span></span>
+<span><span class="co">#&gt; [1] 38</span></span></code></pre></div>
 <p>The <code>is_pic</code> flag is useful because Pacific Island
 Countries are often analysed as a group, given their distinct
 demographic and geographic profiles.</p>
@@ -208,8 +228,8 @@ rendering session.</p>
 <p>The public GHO directory contains many indicators, but any single
 indicator may not cover the countries or years you need. Before issuing
 a full download with <code><a href="../reference/gho_data.html">gho_data()</a></code>, three lightweight helpers
-let you ask the server what is available without transferring any
-observations.</p>
+let you ask the server what is available without downloading all the
+observation fields.</p>
 <p><code><a href="../reference/gho_has_data.html">gho_has_data()</a></code> is a quick yes / no for a given indicator
 and filter — useful when screening a list of candidate indicators.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
@@ -221,16 +241,18 @@ and filter — useful when screening a list of candidate indicators.</p>
 <span><span class="va">inds</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"WHOSIS_000001"</span>, <span class="st">"NCDMORT3070"</span>, <span class="st">"MDG_0000000026"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="va">inds</span>, <span class="va">gho_has_data</span>, <span class="fu"><a href="https://rdrr.io/r/base/logical.html" class="external-link">logical</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>, area <span class="op">=</span> <span class="st">"PHL"</span><span class="op">)</span></span></code></pre></div>
 <p>It returns <code>TRUE</code>, <code>FALSE</code>, or <code>NA</code>
-(for request failures, including a a code absent from the current public
+(for request failures, including a code absent from the current public
 directory).</p>
 <p><code><a href="../reference/gho_count.html">gho_count()</a></code> returns the number of rows the same filter
 would produce, which is useful for sizing a download.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gho_count.html">gho_count</a></span><span class="op">(</span><span class="st">"WHOSIS_000001"</span>, area <span class="op">=</span> <span class="va">wpro_cty</span><span class="op">)</span></span></code></pre></div>
-<p><code><a href="../reference/gho_coverage.html">gho_coverage()</a></code> summarises year coverage and observation
-counts per country. The payload is small because only
-<code>SpatialDim</code> and <code>TimeDim</code> are requested from the
-server.</p>
+<p><code><a href="../reference/gho_coverage.html">gho_coverage()</a></code> summarises years and observation counts
+by country. Legacy requests <code>SpatialDim</code> and
+<code>TimeDim</code>. xMart requests <code>Sys_PK</code>,
+<code>DIM_GEO_CODE_M49</code> and <code>DIM_TIME</code>, plus
+<code>DIM_PUBLISH_STATE_CODE</code> when available. Counts can include
+several population groups for one year.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gho_coverage.html">gho_coverage</a></span><span class="op">(</span><span class="st">"WHOSIS_000001"</span>, area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"FRA"</span>, <span class="st">"DEU"</span>, <span class="st">"JPN"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -241,10 +263,13 @@ server.</p>
 non-missing timestamp among one indicator’s current observations across
 all locations, years and dimensions. It follows the existing backend
 rules: an explicit argument overrides <code>DSIR.who_backend</code>, and
-the default is <code>"auto"</code> when neither is set. Auto prefers
-xMart and only tries legacy for a verified absent or completely empty
-indicator. Missing timestamps do not trigger fallback. The result
-records its actual backend.</p>
+the default is <code>"auto"</code> when neither is set. A timestamp
+query covers the whole indicator, so auto starts with xMart and tries
+legacy only for a verified absent or completely empty indicator. A
+country download may use a <a href="ghe-xmart.html">different
+default</a>. Specify the same backend for both calls when checking the
+date of a download. Missing timestamps do not trigger fallback. The
+result records its actual backend.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gho_last_updated.html">gho_last_updated</a></span><span class="op">(</span><span class="st">"WHS4_100"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/gho_last_updated.html">gho_last_updated</a></span><span class="op">(</span><span class="st">"WHS4_100"</span>, backend <span class="op">=</span> <span class="st">"xmart"</span><span class="op">)</span></span>
@@ -345,16 +370,16 @@ cleaned-indicator schema</strong> — the same 15-column shape as
 <code>location</code>, <code>iso3</code>, <code>location_name</code>
 (resolved for known locations), <code>year</code>, <code>value</code>,
 <code>value_num</code>, <code>low</code>, <code>high</code>,
-<code>series</code> (resolved for known locations), and the three
-optional GHO dimensions <code>dim1</code>–<code>dim3</code>. Columns
-absent from the raw response are filled with typed <code>NA</code>.</p>
+<code>series</code> (always <code>NA</code> for GHO) and the three GHO
+dimensions <code>dim1</code>–<code>dim3</code>. Columns absent from the
+raw response are filled with typed <code>NA</code>.</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">uhc_clean</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_clean.html">gho_clean</a></span><span class="op">(</span><span class="va">uhc</span><span class="op">)</span></span>
 <span><span class="va">uhc_clean</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">
-<h2 id="aggregating-indicators-with-geomean">Aggregating indicators with geomean()<a class="anchor" aria-label="anchor" href="#aggregating-indicators-with-geomean"></a>
+<h2 id="aggregating-indicators-with-geomean">Aggregating indicators with <code>geomean()</code><a class="anchor" aria-label="anchor" href="#aggregating-indicators-with-geomean"></a>
 </h2>
 <p>Some health indicators are constructed as the geometric mean of
 component values rather than the arithmetic mean. The UHC Service
@@ -377,7 +402,8 @@ helper, but it removes a common source of bugs when re-implementing
 index calculations from indicator components.</p>
 </div>
 <div class="section level2">
-<h2 id="plotting-with-theme_dsi-and-theme_dsi_facet">Plotting with theme_dsi() and theme_dsi_facet()<a class="anchor" aria-label="anchor" href="#plotting-with-theme_dsi-and-theme_dsi_facet"></a>
+<h2 id="plotting-with-theme_dsi-and-theme_dsi_facet">Plotting with <code>theme_dsi()</code> and
+<code>theme_dsi_facet()</code><a class="anchor" aria-label="anchor" href="#plotting-with-theme_dsi-and-theme_dsi_facet"></a>
 </h2>
 <p>DSIR provides two paired <code>ggplot2</code> themes tuned for
 WHO-style charts — clean panels, modest grids, and a consistent accent
@@ -474,7 +500,7 @@ meaning:</p>
 </div>
 </div>
 <div class="section level2">
-<h2 id="tables-with-dsi_flextable_defaults">Tables with dsi_flextable_defaults()<a class="anchor" aria-label="anchor" href="#tables-with-dsi_flextable_defaults"></a>
+<h2 id="tables-with-dsi_flextable_defaults">Tables with <code>dsi_flextable_defaults()</code><a class="anchor" aria-label="anchor" href="#tables-with-dsi_flextable_defaults"></a>
 </h2>
 <p><code><a href="../reference/dsi_flextable_defaults.html">dsi_flextable_defaults()</a></code> sets WHO-style defaults for
 <code>flextable</code> globally — booktabs theme, bold headers, modest
@@ -485,7 +511,7 @@ it with <code>install.packages("flextable")</code> before running the
 table examples.</p>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ardata-fr.github.io/flextable-book/" class="external-link">flextable</a></span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/dsi_flextable_defaults.html">dsi_flextable_defaults</a></span><span class="op">(</span>font_family <span class="op">=</span> <span class="st">"Geogria"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/dsi_flextable_defaults.html">dsi_flextable_defaults</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">uhc_clean</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">year</span> <span class="op">==</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -493,7 +519,7 @@ table examples.</p>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">name_short</span>, <span class="va">value_num</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/desc.html" class="external-link">desc</a></span><span class="op">(</span><span class="va">value_num</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/flextable.html" class="external-link">flextable</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/set_table_properties.html" class="external-link">set_table_properties</a></span><span class="op">(</span><span class="st">"autofit"</span>, width <span class="op">=</span> <span class="fl">.6</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/set_table_properties.html" class="external-link">set_table_properties</a></span><span class="op">(</span>layout <span class="op">=</span> <span class="st">"autofit"</span>, width <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/set_caption.html" class="external-link">set_caption</a></span><span class="op">(</span><span class="st">"UHC SCI in WPR, latest year"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
@@ -545,6 +571,11 @@ directly with <code><a href="../reference/bind_indicators.html">bind_indicators(
 <code>who_areas</code> for matched countries and areas), while leaving
 the GHO-only <code>dim1</code>–<code>dim3</code> columns as
 <code>NA</code>.</p>
+<p>One series can link to several SDG indicators. Each observation
+appears once. The cleaned <code>id</code> uses the first linked code in
+source order that matches the recorded request. Without a recorded match
+DSIR uses the first link. Set <code>keep_metadata = TRUE</code> to
+inspect all links in <code>indicator_codes</code>.</p>
 <div class="section level3">
 <h3 id="keeping-named-sdg-dimensions">Keeping named SDG dimensions<a class="anchor" aria-label="anchor" href="#keeping-named-sdg-dimensions"></a>
 </h3>
@@ -635,7 +666,7 @@ filters, its observation counts combine all strata in each location and
 series.</p>
 </div>
 <div class="section level3">
-<h3 id="combining-gho-and-sdg-with-bind_indicators">Combining GHO and SDG with bind_indicators()<a class="anchor" aria-label="anchor" href="#combining-gho-and-sdg-with-bind_indicators"></a>
+<h3 id="combining-gho-and-sdg-with-bind_indicators">Combining GHO and SDG with <code>bind_indicators()</code><a class="anchor" aria-label="anchor" href="#combining-gho-and-sdg-with-bind_indicators"></a>
 </h3>
 <p>When an analysis pulls indicators from both sources,
 <code><a href="../reference/bind_indicators.html">bind_indicators()</a></code> stacks any number of cleaned tibbles into
@@ -654,7 +685,7 @@ does not harmonise codes or definitions across the sources.</p>
 <span><span class="fu"><a href="../reference/bind_indicators.html">bind_indicators</a></span><span class="op">(</span><span class="va">gho_ncd</span>, <span class="va">sdg_ncd</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html" class="external-link">glimpse</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
-<h3 id="exploring-series-with-sdg_coverage">Exploring series with sdg_coverage()<a class="anchor" aria-label="anchor" href="#exploring-series-with-sdg_coverage"></a>
+<h3 id="exploring-series-with-sdg_coverage">Exploring series with <code>sdg_coverage()</code><a class="anchor" aria-label="anchor" href="#exploring-series-with-sdg_coverage"></a>
 </h3>
 <p>A single SDG indicator often contains several <strong>series</strong>
 — for example different vaccines, sex strata, or causes of death — each
@@ -673,7 +704,7 @@ retrieval metadata before interpreting an empty table.</p>
 <p>Note that DSIR intentionally does <em>not</em> provide SDG analogues
 of <code><a href="../reference/gho_has_data.html">gho_has_data()</a></code> and <code><a href="../reference/gho_count.html">gho_count()</a></code>. SDG data is
 generally complete enough that those screening helpers add little value
-— the more useful pre-analysis question for SDG is “which series are
+— the more useful question before an SDG analysis is “which series are
 available?”, which is what <code><a href="../reference/sdg_coverage.html">sdg_coverage()</a></code> answers.</p>
 </div>
 </div>
