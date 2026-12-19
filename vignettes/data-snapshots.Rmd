@@ -1,8 +1,9 @@
 ---
-title: "Auditable global health data snapshots"
+title: "Cache, resume and compare health data downloads"
+description: "Resume a GHO download, cite the original source and compare two saved extracts."
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Auditable global health data snapshots}
+  %\VignetteIndexEntry{Cache, resume and compare health data downloads}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -25,9 +26,12 @@ extract rather than fetching another view of the source.
 
 Use raw `gho_data()` output so every returned dimension and metadata column
 is retained. Repeat the same query with the same backend later. These network
-examples are displayed without execution:
+examples are displayed without execution. To practise offline, skip to
+**A reproducible offline comparison**.
 
 ```{r live-workflow, eval=FALSE}
+library(DSIR)
+
 old_data <- gho_data("WHS4_100", spatial_type = "country", area = "PHL",
                      year_from = 2020, backend = "xmart", clean = FALSE)
 data_snapshot(old_data, file = "snapshots/gho_old.rds")
@@ -66,6 +70,8 @@ This synthetic example includes male and female observations for the same
 country and year. Matching only country and year would be ambiguous.
 
 ```{r synthetic-old}
+library(DSIR)
+
 old_data <- data.frame(
   IndicatorCode = "EXAMPLE", SpatialDimType = "COUNTRY",
   SpatialDim = "PHL", TimeDimType = "YEAR",

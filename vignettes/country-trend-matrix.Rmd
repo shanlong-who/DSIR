@@ -1,8 +1,9 @@
 ---
-title: "Reviewing a country indicator trend matrix"
+title: "Compare country health indicator trends"
+description: "Check missing years and actual endpoints before summarising changes in a country table."
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Reviewing a country indicator trend matrix}
+  %\VignetteIndexEntry{Compare country health indicator trends}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -26,25 +27,33 @@ plan <- tribble(
 )
 plan$dimensions <- list(NULL, NULL)
 areas <- c("PHL", "FJI", "KIR")
+use.live <- identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 ```
 
 ## Confirm the requested observations
 
-The live example below is opt-in. For a report, verify source definitions and
-population codes before downloading. Pin the provider and retain the available
-dimensions and metadata. The MCV2 check shows how to review one common year
-for every country in the bundled Western Pacific vector.
+The default is an offline exercise. For a live report, check the indicator
+definitions and population codes, then set `use.live <- TRUE` after the
+plan and run all remaining blocks in order. When rendering, setting
+`DSIR_RUN_LIVE_TESTS=true` also enables live queries.
 
-```{r live-mcv2, eval=identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")}
-mcv2 <- gho_data("MCV2", "country", wpro_cty, year_from = 2024, year_to = 2024,
-  backend = "xmart", keep_dimensions = TRUE, keep_metadata = TRUE)
-mcv2.check <- dsir_check_coverage(mcv2, wpro_cty, 2024)
-count(mcv2.check, status)
+This separate live check uses `wpro_cty` for the 28 Western Pacific
+Member States in 2024. The 38 countries and areas in
+`subset(who_areas, who_region == "WPR")` include 10 other areas.
+The matrix below uses only the three countries in `areas`.
+
+```{r live-mcv2}
+if (use.live) {
+  mcv2 <- gho_data("MCV2", "country", wpro_cty, year_from = 2024, year_to = 2024,
+    backend = "xmart", keep_dimensions = TRUE, keep_metadata = TRUE)
+  mcv2.check <- dsir_check_coverage(mcv2, wpro_cty, 2024)
+  print(count(mcv2.check, status))
+}
 ```
 
-For this offline walkthrough, screen a small fixed table against the same
-kind of requested grid. The illustrative table has no retrieval record, so
-an absent row stays unverified.
+Both modes use the same screening function. The illustrative table is
+used only offline. It has no retrieval record, so an absent row stays
+unverified.
 
 ```{r coverage}
 observations <- tribble(
@@ -85,25 +94,26 @@ screen_indicator <- function(selection, areas, observations = NULL) {
   dsir_check_coverage(values, areas, seq.int(selection$first.year, selection$last.year)) %>%
     mutate(label = selection$label, planned.population = selection$population, .before = 1)
 }
-
-audit <- bind_rows(lapply(seq_len(nrow(plan)), function(i) {
-  screen_indicator(plan[i, ], areas, observations)
-}))
-audit %>%
-  select(label, iso3, year, indicator, unit, status, value_num, reason)
 ```
 
-For a live report, omit the illustrative observations to run the plan.
-The population note describes the intended definition, while the optional
-`dimensions` list applies exact published codes when needed. The audit
-shows the actual backend when recorded. Review failed requests and
-ambiguous strata before interpreting a country cell.
+## Choose the input for the matrix
 
-```{r live-plan, eval=identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")}
-live.audit <- bind_rows(lapply(seq_len(nrow(plan)), function(i) {
-  screen_indicator(plan[i, ], areas)
-}))
-count(live.audit, label, status)
+With `use.live` enabled, the function downloads each indicator from xMart.
+The population note describes the intended definition. Use `dimensions`
+for exact published subgroup codes when needed. Check the actual backend
+and resolve failures or ambiguous strata before interpreting results.
+All subsequent tables use the same `audit`. A failed download never
+substitutes practice data.
+
+```{r live-plan}
+data.input <- if (use.live) NULL else observations
+audit <- bind_rows(lapply(seq_len(nrow(plan)), function(i) {
+  screen_indicator(plan[i, ], areas, data.input)
+})) %>%
+  mutate(dataset = if (use.live) "Live" else "Illustrative", .before = 1)
+audit %>%
+  select(dataset, label, iso3, year, backend, indicator, unit, status, value_num, reason)
+count(audit, dataset, label, status)
 ```
 
 ## Calculate at full precision
@@ -133,7 +143,7 @@ compare_cell <- function(data) {
 }
 
 cells <- audit %>%
-  reframe(compare_cell(pick(year, status, value_num)), .by = c(label, iso3))
+  reframe(compare_cell(pick(year, status, value_num)), .by = c(dataset, label, iso3))
 cells
 ```
 
@@ -146,6 +156,7 @@ annual audit and the full-precision cell table with the formatted matrix.
 ```{r matrix}
 display <- cells %>%
   mutate(direction = case_when(
+    is.na(change) ~ NA_character_,
     change > 0 ~ "Increased",
     change < 0 ~ "Decreased",
     TRUE ~ "Unchanged"
@@ -157,8 +168,8 @@ display <- cells %>%
       last.value, direction, if_else(tied.display, ", unrounded", "")),
     status))
 
-management <- reshape(as.data.frame(select(display, label, iso3, cell)),
-  idvar = "label", timevar = "iso3", direction = "wide")
+management <- reshape(as.data.frame(select(display, dataset, label, iso3, cell)),
+  idvar = c("dataset", "label"), timevar = "iso3", direction = "wide")
 names(management) <- sub("^cell\\.", "", names(management))
 management
 ```

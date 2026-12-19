@@ -1,5 +1,6 @@
 ---
-title: "Premiers pas et guide des fonctions DSIR"
+title: "Votre premier graphique d’indicateurs de santé avec R"
+description: "Commencez hors ligne, puis tracez la couverture vaccinale contre la rougeole à partir des données de l’OMS."
 output: rmarkdown::html_vignette
 ---
 
@@ -10,9 +11,12 @@ les Philippines. Les guillemets indiquent à R que `"PHL"` est du texte.
 
 ## Votre premier graphique
 
-1. Ouvrez R ou l’onglet Console de RStudio. Exécutez les lignes
-   d’installation une seule fois. Exécutez `library(DSIR)` au début de
-   chaque nouvelle session R. Une ligne qui commence par `#` est un commentaire.
+1. Pour suivre tout le tutoriel, installez une fois la révision GitHub
+   ci-dessous dans une nouvelle session R. La version 0.15.0 du CRAN permet
+   de rechercher des pays, mais le contrôle de l’étape 4 en est absent.
+   Cette révision et la version GitHub `v1.0.0` affichent toutes deux 1.0.0.
+   Vérifiez `RemoteSha` pour les distinguer. Lancez `library(DSIR)` à
+   chaque démarrage de R.
 
 <!-- chunk:1 -->
 
@@ -34,14 +38,16 @@ enregistré le fichier.
 4. Essayez ensuite avec des données réelles. Cette étape utilise Internet.
    `MCV2` est le code GHO de la couverture de la deuxième dose de vaccin
    contre la rougeole. `area` sélectionne les pays et `year_from` et
-   `year_to` définissent les années à télécharger.
+   `year_to` définissent les années à télécharger. Cet exemple utilise xMart
+   pour les Philippines. Vérifiez que chacune des trois années a une seule
+   estimation utilisable. Si le code s’arrête, consultez le motif dans
+   `coverage`. Citez les données avec `dsir_citation()`.
 
 <!-- chunk:4 -->
 
 Tapez `?gho_data` dans la console pour ouvrir l’aide complète. Si R ne
 trouve pas une fonction DSIR, lancez `library(DSIR)` et vérifiez la
-version avec `packageVersion("DSIR")`. Les exemples utilisent la version
-1.0.0. Pour préparer un rapport, consultez le
+version et la révision comme à l’étape 1. Pour préparer un rapport, consultez le
 [tutoriel sur la matrice des tendances par pays](country-trend-matrix.html).
 
 ## Rechercher et télécharger les données GHO de l’OMS

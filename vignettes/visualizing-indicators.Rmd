@@ -1,8 +1,9 @@
 ---
-title: "Visualizing indicators"
+title: "Visualize health indicators and uncertainty in R"
+description: "Choose a trend chart, a country comparison or a plot with reported uncertainty intervals."
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Visualizing indicators}
+  %\VignetteIndexEntry{Visualize health indicators and uncertainty in R}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -277,11 +278,21 @@ latest |>
 
 Add `repel = TRUE` to spread out nearby value labels. It works on both
 point and polygon maps and requires the optional ggrepel package.
-Mapping also requires sf. Run this example when you can connect to WHO.
+Mapping also requires sf. This online example checks MCV2 for the 28
+Western Pacific Member States in 2024. Inspect the countries without
+an observed estimate before using the map. An omitted country or a
+missing value does not mean zero vaccination coverage.
 
 ```{r map-labels, eval = FALSE}
 mcv2 <- gho_data("MCV2", spatial_type = "country", area = wpro_cty,
-                 backend = "xmart")
+                 backend = "xmart", year_from = 2024, year_to = 2024,
+                 keep_dimensions = TRUE, keep_metadata = TRUE)
+coverage <- dsir_check_coverage(mcv2, wpro_cty, 2024)
+print(filter(coverage, status != "observed"))
+if (!any(coverage$status == "observed") ||
+    any(coverage$status %in% c("request_failed", "needs_review"))) {
+  stop("Review the coverage table before mapping.")
+}
 dsir_map(mcv2, year = 2024, type = "point", download = "allow", repel = TRUE)
 ```
 

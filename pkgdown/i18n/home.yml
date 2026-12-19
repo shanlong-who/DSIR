@@ -7,9 +7,6 @@
 - en: From Global Health Data to Clear Insights
   zh: 从全球卫生数据到清晰的分析结果
   fr: Des données de santé mondiale aux résultats clairs
-- en: DSIR is an open-source R package that simplifies access to global health data, supports consistent data processing, and provides reusable tools for analysis and visualization.
-  zh: DSIR 是一个开源 R 包，帮助你获取全球卫生数据、规范数据处理流程，并复用分析和可视化工具。
-  fr: DSIR est un package R libre qui facilite l'accès aux données de santé mondiale, leur traitement cohérent, ainsi que leur analyse et leur visualisation.
 - en: Package status
   zh: R 包状态
   fr: État du package
@@ -25,21 +22,12 @@
 - en: 'Lifecycle: stable'
   zh: 生命周期：稳定
   fr: 'Cycle de vie : stable'
-- en: Explore Features
-  zh: 了解主要功能
-  fr: Découvrir les fonctions
 - en: Get Started
   zh: 开始使用
   fr: Commencer
-- en: Full Technical Overview
-  zh: 完整技术概览
-  fr: Présentation technique complète
 - en: Technical Overview
   zh: 技术概览
   fr: Présentation technique
-- en: Open source &middot; Available on CRAN &middot; MIT licence
-  zh: 开源 &middot; 已发布于 CRAN &middot; MIT 许可证
-  fr: Code ouvert &middot; Disponible sur CRAN &middot; Licence MIT
 - en: A consistent R workflow
   zh: 一套连贯的 R 工作流程
   fr: Un flux de travail cohérent avec R
@@ -196,39 +184,9 @@
 - en: DSIR is a personally maintained open-source project. It is not an official WHO software product and is not endorsed or published by WHO.
   zh: DSIR 是由个人维护的开源项目，并非 WHO 官方软件产品，也未经 WHO 认可或由 WHO 发布。
   fr: DSIR est un projet libre maintenu à titre personnel. Ce n'est pas un logiciel officiel de l'OMS ; il n'est ni approuvé ni publié par l'OMS.
-- en: Start with the package
-  zh: 开始使用 R 包
-  fr: Prendre le package en main
-- en: Getting started
-  zh: 快速入门
-  fr: Premiers pas
-- en: Choose one version. Use GitHub for the examples on this page.
-  zh: 选择一个版本即可。本页示例请用 GitHub 版。
-  fr: Choisissez une version. Utilisez celle de GitHub pour les exemples de cette page.
-- en: R installation commands
-  zh: R 安装命令
-  fr: Commandes d'installation dans R
 - en: Documentation and package resources
   zh: 文档与 R 包资源
   fr: Documentation et ressources du package
-- en: Beginner function guide
-  zh: R 初学者的函数指南
-  fr: Guide des fonctions pour débuter
-- en: CRAN Package
-  zh: CRAN 页面
-  fr: Package sur CRAN
-- en: Function Reference
-  zh: 函数参考
-  fr: Référence des fonctions
-- en: Tutorials / Articles
-  zh: 教程与文章
-  fr: Tutoriels et articles
-- en: GitHub Repository &amp; Technical README
-  zh: GitHub 仓库与技术 README
-  fr: Dépôt GitHub et README technique
-- en: Release Notes
-  zh: 版本更新记录
-  fr: Notes de version
 - en: <strong>Access</strong>
   zh: <strong>获取</strong>
   fr: <strong>Accéder</strong>
@@ -241,9 +199,6 @@
 - en: <strong>Present</strong>
   zh: <strong>呈现</strong>
   fr: <strong>Présenter</strong>
-- en: Try a real example
-  zh: 试一试真实数据
-  fr: Un exemple avec des données réelles
 - en: Second-dose measles vaccination coverage
   zh: 麻疹疫苗第二剂接种覆盖率
   fr: Couverture de la deuxième dose de vaccin contre la rougeole
@@ -262,6 +217,106 @@
 - en: Check usable years
   zh: 查看可用年份
   fr: Vérifier les années utilisables
-- en: Prepare a country report
-  zh: 制作国家报告
-  fr: Préparer un rapport par pays
+- en: DSIR is an open-source R package for working with WHO GHO, WHO GHE and UN SDG
+    data. Check which countries and years have data, compare trends and cite the sources
+    behind your charts.
+  zh: DSIR 是一个开源 R 包。你可以用它获取 WHO 全球卫生观察站（GHO）、全球卫生估计（GHE）和联合国可持续发展目标（SDG）数据，查看各国有数据的年份、比较趋势，并为图表注明来源。
+  fr: DSIR est un package R libre pour exploiter les données de l’OMS (GHO et GHE)
+    et les indicateurs des ODD des Nations Unies. Vérifiez les années disponibles
+    par pays, comparez les tendances et citez les sources de vos graphiques.
+- en: Explore Tutorials
+  zh: 浏览教程
+  fr: Voir les tutoriels
+- en: Use the GitHub revision below for the chart. The offline lookup also works with
+    CRAN 0.15.0.
+  zh: 本页图表示例使用下方指定的 GitHub 版本。CRAN 0.15.0 也可运行离线查询。
+  fr: Pour le graphique, utilisez la révision GitHub ci-dessous. La recherche hors
+    ligne fonctionne aussi avec la version 0.15.0 du CRAN.
+- en: Cite DSIR →
+  zh: 引用 DSIR →
+  fr: Citer DSIR →
+- en: 01 / Installation
+  zh: 01 / 安装
+  fr: 01 / Installation
+- en: Install DSIR
+  zh: 安装 DSIR
+  fr: Installer DSIR
+- en: For the WHO chart, install this revision of DSIR 1.0.0 once using R 4.1 or later.
+    It includes fixes made after the v1.0.0 tag.
+  zh: 要绘制 WHO 数据图，请在 R 4.1 或更高版本中安装以下 DSIR 1.0.0 修订版。它包含 v1.0.0 标签发布后的修复，只需安装一次。
+  fr: Pour le graphique de l’OMS, installez une fois cette révision de DSIR 1.0.0
+    avec R 4.1 ou plus. Elle inclut les correctifs publiés après la version étiquetée
+    v1.0.0.
+- en: Prefer CRAN for the offline example?
+  zh: 只想先用 CRAN 版试试？
+  fr: Utiliser le CRAN pour l’exercice hors ligne ?
+- en: Choose one installation. DSIR 0.15.0 supports the lookup but lacks the coverage
+    check used in step 3.
+  zh: 两种安装方式选一种即可。0.15.0 支持查询地区，但没有第 3 步使用的覆盖检查函数。
+  fr: Choisissez une seule installation. La version 0.15.0 permet de trouver la région,
+    mais ne propose pas le contrôle de couverture de l’étape 3.
+- en: 02 / Offline
+  zh: 02 / 离线练习
+  fr: 02 / Hors ligne
+- en: Your first result in R
+  zh: 在 R 中查看第一个结果
+  fr: Votre premier résultat avec R
+- en: Restart R after installation. Look up the WHO region for Lao PDR, the Philippines
+    and Viet Nam.
+  zh: 安装后重启 R，查询老挝、菲律宾和越南所属的 WHO 区域。
+  fr: Après l’installation, redémarrez R et cherchez la région de l’OMS pour la RDP
+    lao, les Philippines et le Viet Nam.
+- en: All three return WPR, the Western Pacific Region.
+  zh: 三国的结果都是 WPR，代表西太平洋区域。
+  fr: Le code WPR désigne la Région du Pacifique occidental pour les trois pays.
+- en: Practise with an offline chart →
+  zh: 用练习数据离线作图 →
+  fr: Créer un graphique hors ligne →
+- en: 03 / WHO data · Online
+  zh: 03 / WHO 数据 · 需要联网
+  fr: 03 / Données de l’OMS · En ligne
+- en: Check all nine country-years before plotting. If the check stops, inspect the
+    warnings and population groups. Never replace a missing value with zero.
+  zh: 作图前核对三个国家、三个年份的九个国家与年份组合。若检查未通过，请查看警告和人群分组。不要把缺失值填成零。
+  fr: Vérifiez les neuf combinaisons pays-année. En cas d’arrêt, examinez les avertissements
+    et les groupes de population. Ne remplacez jamais une valeur manquante par zéro.
+- en: Country trend matrix
+  zh: 国家趋势矩阵
+  fr: Matrice des tendances par pays
+- en: Community
+  zh: 社区
+  fr: Communauté
+- en: Support and citation
+  zh: 支持与引用
+  fr: Aide et citation
+- en: Ask a question, report a problem or suggest a feature on GitHub. Include your
+    DSIR version and a small example using public or simulated data.
+  zh: 你可以在 GitHub 提问、报告问题或建议新功能。请注明 DSIR 版本，示例只使用公开或模拟数据。
+  fr: Posez une question, signalez un problème ou proposez une amélioration sur GitHub.
+    Précisez votre version de DSIR et utilisez des données publiques ou simulées.
+- en: Using DSIR in research, teaching or reporting? You can voluntarily share a link
+    to public work. GitHub issues are public.
+  zh: 如果你在研究、教学或报告中使用 DSIR，欢迎自愿分享已公开的成果链接。GitHub 议题对所有人公开。
+  fr: Vous utilisez DSIR pour la recherche, l’enseignement ou des rapports ? Vous
+    pouvez partager un lien vers un travail publié. Les tickets GitHub sont publics.
+- en: Cite the software with citation("DSIR") and the data with dsir_citation(x).
+  zh: 使用 citation("DSIR") 引用软件，使用 dsir_citation(x) 引用数据。
+  fr: Citez le logiciel avec citation("DSIR") et les données avec dsir_citation(x).
+- en: Cite the data →
+  zh: 引用数据 →
+  fr: Citer les données →
+- en: GitHub Issues →
+  zh: GitHub 问题与反馈 →
+  fr: Tickets GitHub →
+- en: Technical overview →
+  zh: 技术概览 →
+  fr: Présentation technique →
+- en: Updates →
+  zh: 更新记录 →
+  fr: Actualités →
+- en: How to contribute →
+  zh: 参与贡献 →
+  fr: Comment contribuer →
+- en: MCV2, 2024 (%) — LAO 66, PHL 71, VNM 95
+  zh: 2024 年麻疹疫苗第二剂接种覆盖率，老挝 66%，菲律宾 71%，越南 95%
+  fr: Couverture de la deuxième dose de vaccin contre la rougeole en 2024, RDP lao 66 %, Philippines 71 %, Viet Nam 95 %

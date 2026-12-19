@@ -1,8 +1,9 @@
 ---
-title: "DSIR function guide for beginners"
+title: "Your first health indicator chart in R"
+description: "Practise with an offline example, then plot measles vaccination coverage using WHO data."
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{DSIR function guide for beginners}
+  %\VignetteIndexEntry{Your first health indicator chart in R}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -14,14 +15,21 @@ Philippines. Quotation marks tell R that `"PHL"` is text.
 
 ## Your first chart
 
-1. Open R or the Console tab in RStudio. Run the installation lines once
-   to install the GitHub version. Run `library(DSIR)` each time you start
-   a new R session. A line beginning with `#` is a comment.
+1. For the full tutorial, install the GitHub revision below once in a
+   fresh R session. The CRAN release 0.15.0 supports country lookups but
+   lacks the coverage check in step 4. The GitHub tag `v1.0.0` and this
+   revision both report version 1.0.0. Check `RemoteSha` to tell them apart.
+   Run `library(DSIR)` each time you start R.
 
 ```{r install-dsir, eval=FALSE}
 install.packages("remotes")
-remotes::install_github("shanlong-who/DSIR")
+remotes::install_github(
+  "shanlong-who/DSIR", ref = "247109b7211bb7cf01d816dec76665fb616e98b1",
+  upgrade = "never"
+)
 library(DSIR)
+packageVersion("DSIR")
+packageDescription("DSIR", fields = "RemoteSha")
 ```
 
 2. Copy the whole block below into the Console. The numbers are made up
@@ -62,18 +70,29 @@ getwd()
 4. When you are ready, try real data. This step needs an internet
    connection. `MCV2` is the GHO code for second-dose measles vaccine
    coverage. The argument `area` takes country codes, and
-   `year_from` and `year_to` set the year range.
+   `year_from` and `year_to` set the year range. The example uses xMart
+   for the Philippines. Check that each of the three years has a single
+   usable estimate before plotting. If the check stops, inspect `coverage`
+   for the reason. Cite the downloaded data with `dsir_citation()`.
 
 ```{r first-download, eval=FALSE}
+library(DSIR)
+
 mcv2 <- gho_data("MCV2", area = "PHL", year_from = 2022, year_to = 2024,
   backend = "xmart", keep_dimensions = TRUE, keep_metadata = TRUE)
-summary(mcv2)
-plot(mcv2, type = "trend", label_last = TRUE)
+coverage <- dsir_check_coverage(mcv2, "PHL", 2022:2024)
+print(coverage[, c("iso3", "year", "status")])
+if (nrow(coverage) != 3L || !all(coverage$status %in% "observed")) {
+  stop("Review the coverage table before plotting.")
+}
+plot(mcv2, type = "trend", label_last = TRUE,
+     title = "MCV2", ylab = "Coverage (%)")
+dsir_citation(mcv2)
 ```
 
 Use `?gho_data` in the Console to see the full help for that function.
 If R cannot find a DSIR function, run `library(DSIR)` and check
-`packageVersion("DSIR")`. The examples below use version 1.0.0.
+`packageVersion("DSIR")` and `packageDescription("DSIR", fields = "RemoteSha")`.
 For a full reporting workflow, see the
 [country trend matrix tutorial](country-trend-matrix.html).
 

@@ -1,45 +1,71 @@
 en:
   html_lang: en
   skip: Skip to contents
+  introduction: Start with a chart, choose a data source or compare countries in R.
+  tutorials: Tutorials
 zh:
   html_lang: zh-CN
   pkgdown_lang: zh_CN
   locale: zh_CN.UTF-8
   skip: 跳到正文
-  title: DSIR — 全球卫生数据科学工具
-  description: 使用 R 获取全球卫生数据、整理指标、开展分析，并制作可复用的图表。
-  home: 首页
-  overview: 技术概览
+  title: DSIR — 用 R 分析 WHO 与联合国全球卫生数据
+  description: DSIR 是一个开源 R 包。你可以用它获取 WHO 全球卫生观察站（GHO）、全球卫生估计（GHE）和联合国可持续发展目标（SDG）数据，查看各国有数据的年份、比较趋势，并为图表注明来源。
+  overview: DSIR 技术概览
   reference: 函数参考
   news: 更新记录
   language: 语言
   tutorials: 教程
   english: 英文
   articles:
-  - 入门与函数指南
-  - DSIR 入门
-  - WHO xMart 与全球卫生估计
-  - 卫生指标可视化
-  - 缓存、续传及引用 GHO 数据
-  - 全部教程
+    function-guide: 绘制第一张图
+    DSIR: WHO GHO 与联合国 SDG
+    ghe-xmart: WHO 死亡估计
+    data-snapshots: 缓存、续传与引用
+    visualizing-indicators: 趋势与不确定性
+    country-trend-matrix: 国家趋势矩阵
+    technical-overview: 技术概览
+    index: 全部教程
+  introduction: 从第一张图开始，选择数据源，或直接学习如何比较各国趋势。
+  start: 开始使用
+  support: 支持与引用
+  summary: 了解数据结构、来源元数据、覆盖检查和完整示例。
+  groups:
+    Getting started: 快速入门
+    Access and manage data: 获取与管理数据
+    Analysis and reporting: 分析与报告
+    Technical reference: 技术参考
 fr:
   html_lang: fr
   pkgdown_lang: fr
   locale: fr_FR.UTF-8
   skip: Passer au contenu
-  title: DSIR — Outils de science des données pour la santé mondiale
-  description: Accéder aux données de santé mondiale, préparer les indicateurs, les analyser et créer des graphiques réutilisables avec R.
-  home: Accueil
-  overview: Présentation technique
+  title: DSIR — Analyser les données de santé de l’OMS et de l’ONU avec R
+  description: DSIR est un package R libre pour exploiter les données de l’OMS (GHO
+    et GHE) et les indicateurs des ODD des Nations Unies. Vérifiez les années disponibles
+    par pays, comparez les tendances et citez les sources de vos graphiques.
+  overview: Présentation technique de DSIR
   reference: Fonctions
   news: Actualités
   language: Langue
   tutorials: Tutoriels
   english: anglais
   articles:
-  - Guide des fonctions pour débuter
-  - Premiers pas avec DSIR
-  - WHO xMart et estimations sanitaires mondiales
-  - Visualiser les indicateurs
-  - Cache, reprise et citation des données GHO
-  - Tous les tutoriels
+    function-guide: Premier graphique
+    DSIR: GHO et ODD
+    ghe-xmart: Estimations de mortalité de l’OMS
+    data-snapshots: Cache, reprise et citation
+    visualizing-indicators: Tendances et incertitude
+    country-trend-matrix: Matrice des tendances par pays
+    technical-overview: Présentation technique
+    index: Tous les tutoriels
+  introduction: Créez un graphique, choisissez une source ou comparez les pays avec
+    R.
+  start: Commencer
+  support: Aide
+  summary: Consultez la structure des données, les métadonnées, les contrôles de couverture
+    et les exemples.
+  groups:
+    Getting started: Premiers pas
+    Access and manage data: Accès et gestion des données
+    Analysis and reporting: Analyse et rapports
+    Technical reference: Documentation technique

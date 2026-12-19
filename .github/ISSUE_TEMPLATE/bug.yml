@@ -1,0 +1,33 @@
+name: Report a bug
+description: Show how to reproduce a problem in DSIR or its documentation.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Use public or synthetic data only.
+        Remove personal or confidential information, credentials and local paths.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include a short R example or a link to the affected documentation.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What happened and what did you expect?
+      description: Include relevant warnings or errors after removing private details.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Data source and query
+      description: For data issues, include the source, indicator code, filters, retrieval date and backend if known.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Versions and platform
+      description: Share your R and DSIR versions and operating system. Review sessionInfo() for private details first.

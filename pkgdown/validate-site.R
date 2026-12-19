@@ -7,7 +7,7 @@ validate_multilingual_site <- function(destination = "docs") {
   destination <- path_abs(destination)
   validate_site_sources(destination)
   labels <- read_yaml("pkgdown/i18n/navigation.yml")
-  version <- read.dcf("DESCRIPTION", fields = "Version")[1L, "Version"]
+  version <- unname(read.dcf("DESCRIPTION", fields = "Version")[1L, "Version"])
   expected.functions <- paste0(guide_functions(), "()")
   failures <- character()
   check <- function(condition, message) {
@@ -17,6 +17,18 @@ validate_multilingual_site <- function(destination = "docs") {
   base.url <- read_yaml("_pkgdown.yml")$url
   sitemap <- read_xml(path(destination, "sitemap.xml"))
   urls <- xml_text(xml_find_all(sitemap, "//*[local-name()='loc']"))
+  check(!anyDuplicated(urls) && length(urls) == 3L * (length(translated_pages) - 1L),
+        "Unexpected sitemap size or duplicate URLs")
+  inventory <- jsonlite::read_json(path(destination, "functions.json"), simplifyVector = TRUE)
+  exports <- setdiff(guide_functions(), c("plot", "print", "summary"))
+  check(identical(sort(inventory$functions$name), exports), "Function inventory differs from NAMESPACE")
+  check(identical(inventory$version, version) && grepl("^[a-f0-9]{40}$", inventory$revision),
+        "Missing package version or revision")
+  check(all(inventory$functions$url %in% urls) && all(nzchar(inventory$functions$signature)),
+        "Missing function signature or invalid reference URL")
+  check(any(grepl(paste0(base.url, "functions.json"), read_utf8(path(destination, "llms.txt")),
+                  fixed = TRUE)), "Documentation index lacks the inventory link")
+  articles <- unlist(lapply(read_yaml("_pkgdown.yml")$articles, function(x) basename(x$contents)))
   topics <- translations(".", "topics")
   for (language in c("en", "zh", "fr")) {
     prefix <- if (language == "en") "" else paste0(language, "/")
@@ -57,7 +69,34 @@ validate_multilingual_site <- function(destination = "docs") {
         for (term in required) check(grepl(term, content, fixed = TRUE),
           paste("Missing map guidance:", term, relative))
       }
-      check(paste0(base.url, relative) %in% urls, paste("Missing sitemap entry:", relative))
+      check((paste0(base.url, relative) %in% urls) == (page != "404.html"),
+            paste("Incorrect sitemap membership:", relative))
+      if (page == "404.html") {
+        check(length(xml_find_all(document, "//meta[@name='robots' and contains(@content,'noindex')]")) == 1L,
+              paste("Indexable error page:", relative))
+      }
+      for (key in c("@name='description'", "@property='og:title'", "@property='og:description'",
+                    "@property='og:image'", "@property='og:url'")) {
+        value <- xml_attr(xml_find_all(document, paste0("//head/meta[", key, "]")), "content")
+        check(length(value) == 1L && nzchar(trimws(value)), paste("Invalid metadata:", key, relative))
+      }
+      check(!length(xml_find_all(document, "//img[not(@alt)] | //img[contains(@class,'r-plt') and @alt='']")),
+            paste("Missing image description:", relative))
+      badges <- xml_find_all(document, "//small//a[code and contains(@href, '/DSIR/blob/')]")
+      for (badge in badges) {
+        source.path <- sub("^.*/DSIR/blob/HEAD/", "", xml_attr(badge, "href"))
+        check(file_exists(source.path), paste("Missing source file:", relative, source.path))
+      }
+      menu.links <- xml_attr(xml_find_all(document, "//ul[@aria-labelledby='dropdown-tutorials']//a"), "href")
+      check(identical(basename(menu.links), paste0(c(articles, "index"), ".html")),
+            paste("Incorrect tutorial menu:", relative))
+      if (page == "articles/index.html") {
+        entries <- xml_find_all(document, "//main//dl/dt/a")
+        summaries <- trimws(xml_text(xml_find_all(document, "//main//dl/dd")))
+        check(identical(basename(xml_attr(entries, "href")), paste0(articles, ".html")) &&
+                length(summaries) == length(articles) && all(nzchar(summaries)),
+              paste("Incomplete tutorial index:", relative))
+      }
       if (language != "en" && startsWith(page, "reference/") && page != "reference/index.html") {
         id <- tools::file_path_sans_ext(basename(page))
         title <- topics[[language]][match(id, topics$id)]
@@ -72,6 +111,11 @@ validate_multilingual_site <- function(destination = "docs") {
         check(identical(examples(document), examples(original)), paste("Changed usage or examples:", relative))
       }
       if (page == "index.html") {
+        schema <- xml_text(xml_find_first(document, "//script[@type='application/ld+json']"))
+        check(jsonlite::validate(schema) && jsonlite::fromJSON(schema)[["@type"]] == "SoftwareSourceCode",
+              paste("Invalid homepage structured data:", relative))
+        check(grepl(inventory$revision, xml_text(xml_find_first(document, "//main")), fixed = TRUE),
+              paste("Installation revision mismatch:", relative))
         release <- xml_text(xml_find_first(document, "//*[@id='development-roadmap']"))
         check(grepl(version, release, fixed = TRUE), paste("Incorrect release on homepage:", relative))
       }

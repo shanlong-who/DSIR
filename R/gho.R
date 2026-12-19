@@ -405,11 +405,10 @@ gho_count <- function(indicator, spatial_type = NULL, area = NULL, year_from = N
 
 #' Summarise Per-Location Data Coverage of a GHO Indicator
 #'
-#' Fetches only the `SpatialDim` and `TimeDim` columns for a GHO
-#' indicator (much lighter than [gho_data()]) and summarises the
-#' year range and observation count per location. Useful for
-#' answering "which countries have data, and for what years?"
-#' before committing to a full download.
+#' Summarises years and observation counts by location before a full
+#' [gho_data()] download. The legacy query selects `SpatialDim` and
+#' `TimeDim`. The xMart query also requests row identifiers and, where
+#' available, publication status to validate the response.
 #'
 #' @param indicator Character scalar. The indicator code
 #'   (e.g. `"WHOSIS_000001"`).

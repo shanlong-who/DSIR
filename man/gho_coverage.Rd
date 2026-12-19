@@ -75,11 +75,10 @@ an empty tibble with the same five columns.
 }
 }
 \description{
-Fetches only the \code{SpatialDim} and \code{TimeDim} columns for a GHO
-indicator (much lighter than \code{\link[=gho_data]{gho_data()}}) and summarises the
-year range and observation count per location. Useful for
-answering "which countries have data, and for what years?"
-before committing to a full download.
+Summarises years and observation counts by location before a full
+\code{\link[=gho_data]{gho_data()}} download. The legacy query selects \code{SpatialDim} and
+\code{TimeDim}. The xMart query also requests row identifiers and, where
+available, publication status to validate the response.
 }
 \section{Coverage status}{
 

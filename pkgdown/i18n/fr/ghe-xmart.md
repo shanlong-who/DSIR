@@ -1,9 +1,12 @@
 ---
-title: "WHO xMart et estimations sanitaires mondiales"
+title: "Télécharger les estimations sanitaires mondiales de l’OMS avec R"
+description: "Sélectionnez une cause de décès, une tranche d’âge, le sexe et une mesure. Vérifiez les estimations disponibles."
 output: rmarkdown::html_document
 ---
 
 <!-- chunk:1 -->
+
+Pour les estimations de mortalité, commencez par **Explorer les choix disponibles dans les GHE**. Choisissez la cause et la population, puis vérifiez les données disponibles avant de comparer les nombres de décès et les taux de mortalité. Les deux premières sections expliquent comment choisir la source des indicateurs du GHO.
 
 ## Choisir une source pour le GHO
 

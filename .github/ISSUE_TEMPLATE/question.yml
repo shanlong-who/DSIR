@@ -1,0 +1,21 @@
+name: Ask a question
+description: Get help using DSIR or understanding an example.
+title: "[Question] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Use public or synthetic examples only.
+        Omit personal information, credentials and confidential material.
+  - type: textarea
+    id: question
+    attributes:
+      label: What are you trying to do?
+      description: Explain your question and what result would help.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What have you tried?
+      description: A short R example, DSIR version, public indicator code or tutorial link can help.

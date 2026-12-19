@@ -1,8 +1,8 @@
 citHeader("To cite the DSIR package in publications, use:")
 
-## `meta` is DSIR's DESCRIPTION as a named list. Version is always present;
-## fall back gracefully so citation() never errors on an older field set.
-version <- if (!is.null(meta$Version)) meta$Version else "0.11.0"
+version <- meta$Version
+published <- meta[["Date/Publication"]]
+year <- if (length(published)) substr(published, 1L, 4L) else "2026"
 
 bibentry(
   bibtype  = "Manual",
@@ -11,8 +11,9 @@ bibentry(
     given = "Shanlong", family = "Ding",
     comment = c(ORCID = "0000-0001-9048-6670")
   ),
-  year     = "2026",
+  year     = year,
   note     = sprintf("R package version %s", version),
+  doi      = "10.32614/CRAN.package.DSIR",
   url      = "https://CRAN.R-project.org/package=DSIR",
   key      = "DSIR-package"
 )

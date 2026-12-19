@@ -1,5 +1,6 @@
 ---
-title: "DSIR 入门"
+title: "用 R 获取 WHO GHO 与联合国 SDG 指标"
+description: "查找指标代码，选择国家和年份，保留分析所需的人群分组。"
 output: rmarkdown::html_document
 ---
 
@@ -11,11 +12,7 @@ DSIR 是面向全球卫生数据工作的轻量级 R 包，提供 WHO 会员国�
 
 ## 安装与准备
 
-在 R 中运行以下命令，从 CRAN 安装：
-
-```r
-install.packages("DSIR")
-```
+要运行全部示例，请按[第一张图教程](function-guide.html)安装指定的 GitHub 版本。CRAN 版 0.15.0 也可用于查询国家信息。
 
 本教程还使用 `dplyr` 和 `ggplot2`；如未安装，请先运行 `install.packages(c("dplyr", "ggplot2"))`。
 
@@ -29,7 +26,7 @@ install.packages("DSIR")
 
 <!-- chunk:3 -->
 
-DSIR 还为每个 WHO 区域提供预定义的 ISO3 代码向量。
+DSIR 为每个 WHO 区域提供会员国的 ISO3 代码向量。西太平洋区域的 `wpro_cty` 包含 28 个会员国。从 `who_areas` 中筛选该区域还会包括 10 个其他地区，共 38 个国家和地区。
 
 <!-- chunk:4 -->
 
@@ -65,7 +62,7 @@ GHO 公共目录有许多指标，但单个指标未必覆盖需要的国家或�
 
 <!-- chunk:9 -->
 
-`gho_coverage()` 按国家汇总年份范围和观测数，只请求 `SpatialDim` 和 `TimeDim` 字段，因此传输量较小。
+`gho_coverage()` 按国家汇总年份和观测数。legacy 请求 `SpatialDim` 和 `TimeDim`。xMart 请求 `Sys_PK`、`DIM_GEO_CODE_M49` 和 `DIM_TIME`，如有 `DIM_PUBLISH_STATE_CODE` 也会一并请求。同一年可能包含多个人群分组的记录。
 
 <!-- chunk:10 -->
 
@@ -109,7 +106,7 @@ legacy 使用 `Date` 字段，xMart 使用 `Sys_CommitDateUtc`。DSIR 尚未确�
 
 这里用 `clean = FALSE` 展示原始列。0.15.0 起，`gho_data()` 和 `sdg_data()` 默认直接返回清洗后的表。需要逐行保留维度或来源字段时，在下载调用中指定 `keep_dimensions = TRUE` 或 `keep_metadata = TRUE`。
 
-`gho_clean()` 生成 **DSIR 统一的 15 列指标数据结构**，与 `sdg_clean()` 的默认结果一致。字段为 `source`（`"gho"`）、`id`、`indicator`、`location`、`iso3`、`location_name`、`year`、`value`、`value_num`、`low`、`high`、`series` 以及三个 GHO 维度字段 `dim1`–`dim3`。已知地理位置会补充相应名称；原始响应中缺少的字段用相应类型的 `NA` 填充。
+`gho_clean()` 生成 **DSIR 统一的 15 列指标数据结构**，与 `sdg_clean()` 的默认结果一致。字段为 `source`（`"gho"`）、`id`、`indicator`、`location`、`iso3`、`location_name`、`year`、`value`、`value_num`、`low`、`high`、`series` 以及三个 GHO 维度字段 `dim1`–`dim3`。`location_name` 会填入已知地理位置的名称。GHO 的 `series` 始终为 `NA`。原始响应中缺少的字段用相应类型的 `NA` 填充。
 
 <!-- chunk:15 -->
 

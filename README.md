@@ -17,14 +17,17 @@ This chart shows an earlier xMart extract. The example below queries the live se
 
 ## Choose one installation
 
-The examples use DSIR 1.0.0. Install the GitHub version for the latest features.
+For these examples, install the revision of DSIR 1.0.0 below. It includes fixes made after the `v1.0.0` tag. Record the commit as well as the package version when sharing your analysis.
 
 ```r
 install.packages("remotes")
-remotes::install_github("shanlong-who/DSIR", upgrade = "never")
+remotes::install_github(
+  "shanlong-who/DSIR", ref = "247109b7211bb7cf01d816dec76665fb616e98b1",
+  upgrade = "never"
+)
 ```
 
-For the [CRAN version](https://cran.r-project.org/package=DSIR), use the command below. Check `packageVersion("DSIR")` before running the 1.0.0 examples.
+Alternatively, install the [CRAN version](https://cran.r-project.org/package=DSIR). DSIR 0.15.0 supports the offline lookup below, but lacks `dsir_check_coverage()` for the chart.
 
 ```r
 install.packages("DSIR")
@@ -32,11 +35,14 @@ install.packages("DSIR")
 
 ### First result without internet access
 
-Start a fresh R session after installation. Look up the Philippines, Lao PDR and Viet Nam.
+Start a fresh R session after installation. Look up Lao PDR, the Philippines and Viet Nam.
 
-    library(DSIR)
-    iso3_to_region(c("PHL", "LAO", "VNM"))
-    # [1] "WPR" "WPR" "WPR"
+```r
+library(DSIR)
+packageVersion("DSIR")
+iso3_to_region(c("LAO", "PHL", "VNM"))
+# [1] "WPR" "WPR" "WPR"
+```
 
 Use `wpro_cty` for the **28 Western Pacific Member States**. Use `subset(who_areas, who_region == "WPR")` for the **38 countries and areas**. Choose the roster before checking coverage.
 
@@ -52,12 +58,13 @@ x <- gho_data("MCV2", area = countries, backend = "xmart",
               keep_dimensions = TRUE, keep_metadata = TRUE)
 coverage <- dsir_check_coverage(x, countries, 2022:2024)
 print(coverage[, c("iso3", "year", "status")])
-if (nrow(coverage) != length(countries) * 3L || any(coverage$status != "observed")) {
+if (nrow(coverage) != length(countries) * 3L || !all(coverage$status %in% "observed")) {
   stop("Review missing or unexpected country-years before plotting.")
 }
 p <- plot(x, type = "trend", label_last = TRUE,
           title = "Second dose of measles vaccine (MCV2)", ylab = "Coverage (%)")
 p
+dsir_citation(x)
 ```
 
 On 13 December 2026 the query returned nine observed country-years. Live data can change. If the check stops, review the request warnings, dimensions and coverage table. A failed request or a missing observation should never become a zero. Check `dsir_metadata(x)$sources` before citing a result.
@@ -671,9 +678,17 @@ batch$status
 dsir_citation(batch, format = "table")
 ```
 
+## Using DSIR with an AI assistant
+
+Use the [function index](https://shanlong-who.github.io/DSIR/functions.json) to check names and arguments against the documented revision. The [documentation index](https://shanlong-who.github.io/DSIR/llms.txt) links to the guides. Share only public or simulated examples.
+
+For example, ask the assistant to keep the source, units and population breakdowns, check each requested country and year, and flag failed requests separately from missing data. Verify the result against the original source before reporting it.
+
 ## Citation and support
 
-Use `citation("DSIR")` for the package and `dsir_citation(x)` for the data. Review the source, units, filters and any missing citation fields. [Report an issue](https://github.com/shanlong-who/DSIR/issues) with a reproducible example and `sessionInfo()`.
+Use `citation("DSIR")` for the [software](https://doi.org/10.32614/CRAN.package.DSIR) and `dsir_citation(x)` for the data. Review the source, units, filters and any missing citation fields.
+
+[Ask a question, report a problem or share public work](https://github.com/shanlong-who/DSIR/issues/new/choose). For a bug report, include a reproducible example and review `sessionInfo()` for private details before posting. See [how to contribute](https://github.com/shanlong-who/DSIR/blob/main/.github/CONTRIBUTING.md).
 
 [Earlier detailed examples](https://github.com/shanlong-who/DSIR/blob/9b585c90f495ff33f8a92b66cce1706dfee8790d/README.md) · [Repository maintenance guide](https://github.com/shanlong-who/DSIR/blob/main/.github/maintenance/repository-hygiene.md)
 

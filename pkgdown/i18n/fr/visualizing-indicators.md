@@ -1,5 +1,6 @@
 ---
-title: "Visualiser les indicateurs"
+title: "Visualiser les indicateurs de santé et leur incertitude avec R"
+description: "Tracez une tendance, comparez les pays ou représentez les intervalles d’incertitude publiés."
 output: rmarkdown::html_document
 ---
 
@@ -77,7 +78,7 @@ Une projection simple prolonge la dernière valeur selon l'AARR observé. C'est 
 
 ## Espacer les étiquettes sur une carte
 
-Ajoutez `repel = TRUE` pour espacer les étiquettes de valeur trop proches. Cette option fonctionne sur les cartes de points et de polygones. Les cartes nécessitent le package sf et l’espacement nécessite le package facultatif ggrepel. Exécutez cet exemple lorsque vous avez accès aux services de l’OMS.
+Ajoutez `repel = TRUE` pour espacer les étiquettes de valeur trop proches. Cette option fonctionne sur les cartes de points et de polygones. Les cartes nécessitent le package sf et l’espacement nécessite le package facultatif ggrepel. Cet exemple en ligne vérifie les données MCV2 de 2024 pour les 28 États Membres du Pacifique occidental. Examinez les pays sans estimation utilisable avant de présenter la carte. Un pays absent ou une valeur manquante ne signifie pas que la couverture est nulle.
 
 <!-- chunk:13 -->
 

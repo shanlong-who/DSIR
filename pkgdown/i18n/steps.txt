@@ -1,42 +1,43 @@
 id|zh|fr
-1|二选一。本页新功能请使用 GitHub 版。|Choisissez une seule version. Pour les nouveautés de cette page, utilisez GitHub.
-2|如只需要已收录到 CRAN 的功能，可改用以下命令。|Pour les seules fonctions publiées sur le CRAN, utilisez cette commande.
-3|先找代码，核实数据来源，再对照三国的年份和分组。只有覆盖检查通过后才宜比较数值。|Trouvez le code et vérifiez la source, les années et les ventilations dans les trois pays avant de comparer les valeurs.
-4|安装 readxl，选择含 indicator_code 的工作簿。西太区 38 个国家和地区来自 who_areas。检查 status，重试失败项。文字回答在 value 列。|Installez readxl et sélectionnez un classeur contenant indicator_code. Les 38 pays et territoires proviennent de who_areas. Vérifiez status, relancez les échecs et lisez les réponses textuelles dans value.
-5|一个系列可关联多个 SDG 指标。id 优先选取与请求相符的代码。用 indicator_codes 查看全部关联代码，核对原始取数状态和分层。|Une série peut relever de plusieurs indicateurs des ODD. Le champ id privilégie un code demandé. Consultez tous les liens dans indicator_codes, puis vérifiez l’état de la requête et les ventilations.
-6|离线检查当前记录和元数据。筛选后的表可能无法说明原查询的完整性。|Examinez les lignes et métadonnées hors ligne. Un sous-ensemble ne permet pas toujours de vérifier la requête initiale.
-7|先按实际分组选择口径。不要将不同性别或年龄组相加得到率。|Sélectionnez les modalités observées. N’additionnez pas des taux par sexe ou par âge.
-8|趋势图需要多年的观测。横向比较使用同一年。|Une tendance demande plusieurs années. Pour comparer les pays, retenez une année commune.
-9|随包目录可离线搜索。实际可用年份须向数据源核实。|Les catalogues locaux se consultent hors ligne. Vérifiez les années disponibles auprès de la source.
-10|安装 sf，每个地区保留同一年一条观测。download = "allow" 默认在绘图时每隔七天检查更新。用 dsir_map_cache() 离线查看文件，用 dsir_map_status("PHL") 在线检查菲律宾国界。要保存新文件，直接用 dsir_map_update("PHL")。|Installez sf et gardez une observation par territoire pour une même année. Avec download = "allow", le tracé déclenche un contrôle tous les sept jours. Consultez le cache avec dsir_map_cache(). Vérifiez les limites des Philippines en ligne avec dsir_map_status("PHL"). Pour les enregistrer, lancez directement dsir_map_update("PHL").
-11|提供自备多边形时，检查地区键能否一一匹配。只有在获准修改时才设置 repair = TRUE。使用 dsir_metadata(map)$boundaries$repair 核对原图和校验结果。|Vérifiez la correspondance des clés. Activez repair = TRUE uniquement pour les polygones que vous avez le droit de modifier. Consultez les originaux et les contrôles dans dsir_metadata(map)$boundaries$repair.
-12|用 WHO 中心坐标绘制点图。绘图本身不会下载详细边界。|Tracez les centres de l’OMS. Le tracé des points ne télécharge pas les polygones.
-13|检查西太区全部 38 个国家和地区。outside_extent 表示坐标超出范围，unverified 表示无法核对。|Vérifiez les 38 pays et territoires du Pacifique occidental. outside_extent signale un centre hors emprise et unverified un contrôle impossible.
-14|从 who_countries 筛选西太区会员国。要纳入其他地区，请用 who_areas。|Sélectionnez les États Membres du Pacifique occidental dans who_countries. Utilisez who_areas pour inclure les autres territoires.
-15|区域代码向量只包含会员国。例如 wpro_cty 包含 28 个会员国。|Les vecteurs régionaux comprennent uniquement les États Membres. Par exemple, wpro_cty en compte 28.
-16|按三字母代码查询 WHO 区域。|Recherchez la région OMS par code à trois lettres.
-17|会员国代码转换函数保持原范围，SDG 内部使用范围更大的 who_areas。|Les conversions publiques concernent les États Membres. Les ODD utilisent le répertoire élargi who_areas.
-18|用同一主题绘制单图和分面图。|Harmonisez graphiques simples et à facettes.
-19|根据柱形方向调整数值轴。|Choisissez l’axe numérique selon l’orientation des barres.
-20|在创建 flextable 表格之前设置默认样式。|Définissez le style avant de créer les tableaux flextable.
-21|饼图适合展示互斥类别的构成。|Réservez les diagrammes circulaires aux catégories qui ne se chevauchent pas.
-22|保持来源和筛选条件相同，区分修订、增加和删除。|Gardez les mêmes sources et filtres pour distinguer révisions, ajouts et suppressions.
-23|计算几何平均数时核对权重。|Vérifiez les poids avant de calculer la moyenne géométrique.
-24|每年使用一个正值。将结果乘以 100 得到百分比。|Retenez une valeur positive par an. Multipliez le résultat par 100 pour obtenir un pourcentage.
-25|记录条数可能包含多个分组，查询失败也需要单独处理。|Le décompte peut inclure plusieurs groupes. Traitez les échecs séparément.
-26|指定和下载时相同的来源。系统时间戳无法确定数据发布版本。|Choisissez la même source que pour le téléchargement. L’horodatage du système ne précise pas l’édition.
-27|同码保留两个目录的结果。下载时只指定一个后端。|Conservez les deux lignes pour un code commun. Choisissez une seule source lors du téléchargement.
-28|清洗原始表时保留必要的维度和来源属性。|Préservez les dimensions et attributs nécessaires au nettoyage.
-29|数据库时间戳只能说明总体更新。|La date de mise à jour concerne la base entière.
-30|按目标、具体目标、指标和地理范围逐级查找。|Explorez objectifs, cibles, indicateurs et territoires.
-31|先查看原始系列和人口分组。|Examinez d’abord les séries et les ventilations brutes.
-32|查代码表确认单位和维度定义。|Consultez le dictionnaire pour les unités et dimensions.
-33|保留复核所需的字段。|Conservez les colonnes utiles aux vérifications.
-34|相同的表结构便于合并，仍需要核对定义和估计方法。|Un schéma commun facilite l’empilement. Vérifiez ensuite les définitions et les méthodes d’estimation.
-35|一个指标可含多个系列。先选定要研究的系列。|Un indicateur peut contenir plusieurs séries. Choisissez celle à analyser.
-36|查询年度国家估计且不设置分层筛选时，结核病发病率、MCV2、DTP3、新生儿、婴儿和五岁以下儿童死亡率自动优先 legacy。其他查询先查 xMart。直接读取项目发布时，用 backend = "release" 和 release 指定版本。|Pour les estimations nationales annuelles sans filtre de dimension, le mode automatique privilégie legacy pour l’incidence de la tuberculose, le MCV2, le DTP3 et la mortalité néonatale, infantile et des moins de cinq ans. Les autres requêtes commencent par xMart. Pour lire une publication directement, utilisez backend = "release" et précisez l’édition avec release.
-37|记录实际使用的数据源和筛选条件。|Consignez la source effective et les critères de sélection.
-38|选择死因、年龄、性别和度量。报告时区分 WHO 估计与登记死亡。|Choisissez cause, âge, sexe et mesure. Distinguez estimations OMS et décès enregistrés.
-39|年龄组须与标准人口对齐，跨版本比较请确认所用权重。|Alignez les classes d’âge sur la population type et vérifiez les poids entre versions.
-40|固定来源并保存查询。离线用 cache = "only" 重放，核对覆盖情况后引用原始来源。cache = "prefer" 默认七天内复用。只有明确设置 on_failure = "cache" 才允许在临时故障后读取旧数据，默认最多 30 天。|Fixez la source et enregistrez la requête. Relisez-la avec cache = "only", contrôlez la couverture et citez la source d’origine. Le mode "prefer" réutilise les données pendant sept jours. Seul on_failure = "cache" autorise le recours à une copie en cas de panne temporaire, dans la limite de 30 jours par défaut.
-41|每项任务选一个新的本地目录。中断后用相同的参数加 resume = TRUE 继续。检查 batch$status，再生成来源表。|Choisissez un nouveau dossier local par lot. Après une interruption, reprenez avec les mêmes paramètres et resume = TRUE. Vérifiez batch$status avant de produire la table des sources.
+1|两种安装方式选一种。本页示例使用指定的 GitHub 修订版，包含 v1.0.0 标签发布后的修复。请同时记录版本号和提交编号。|Choisissez une installation. Ces exemples utilisent la révision GitHub indiquée qui inclut les correctifs apportés après la version étiquetée v1.0.0. Notez la version et le numéro du commit.
+2|也可从 CRAN 安装。0.15.0 支持离线查询，但缺少下方图表示例所需的 dsir_check_coverage()。|Vous pouvez aussi installer DSIR depuis le CRAN. La version 0.15.0 permet la recherche hors ligne, mais ne propose pas dsir_check_coverage() pour le graphique.
+3|安装后重启 R，离线查询老挝、菲律宾和越南所属的 WHO 区域。三国均属西太平洋区域。|Redémarrez R et cherchez hors ligne la région de l’OMS pour la RDP lao, les Philippines et le Viet Nam. Les trois pays se trouvent dans la Région du Pacifique occidental.
+4|先找代码，核实数据来源，再对照三国的年份和分组。只有覆盖检查通过后才宜比较数值。|Trouvez le code et vérifiez la source, les années et les ventilations dans les trois pays avant de comparer les valeurs.
+5|安装 readxl，选择含 indicator_code 的工作簿。西太区 38 个国家和地区来自 who_areas。检查 status，重试失败项。文字回答在 value 列。|Installez readxl et sélectionnez un classeur contenant indicator_code. Les 38 pays et territoires proviennent de who_areas. Vérifiez status, relancez les échecs et lisez les réponses textuelles dans value.
+6|一个系列可关联多个 SDG 指标。id 优先选取与请求相符的代码。用 indicator_codes 查看全部关联代码，核对原始取数状态和分层。|Une série peut relever de plusieurs indicateurs des ODD. Le champ id privilégie un code demandé. Consultez tous les liens dans indicator_codes, puis vérifiez l’état de la requête et les ventilations.
+7|离线检查当前记录和元数据。筛选后的表可能无法说明原查询的完整性。|Examinez les lignes et métadonnées hors ligne. Un sous-ensemble ne permet pas toujours de vérifier la requête initiale.
+8|先按实际分组选择口径。不要将不同性别或年龄组相加得到率。|Sélectionnez les modalités observées. N’additionnez pas des taux par sexe ou par âge.
+9|趋势图需要多年的观测。横向比较使用同一年。|Une tendance demande plusieurs années. Pour comparer les pays, retenez une année commune.
+10|随包目录可离线搜索。实际可用年份须向数据源核实。|Les catalogues locaux se consultent hors ligne. Vérifiez les années disponibles auprès de la source.
+11|安装 sf，每个地区保留同一年一条观测。download = "allow" 默认在绘图时每隔七天检查更新。用 dsir_map_cache() 离线查看文件，用 dsir_map_status("PHL") 在线检查菲律宾国界。要保存新文件，直接用 dsir_map_update("PHL")。|Installez sf et gardez une observation par territoire pour une même année. Avec download = "allow", le tracé déclenche un contrôle tous les sept jours. Consultez le cache avec dsir_map_cache(). Vérifiez les limites des Philippines en ligne avec dsir_map_status("PHL"). Pour les enregistrer, lancez directement dsir_map_update("PHL").
+12|提供自备多边形时，检查地区键能否一一匹配。只有在获准修改时才设置 repair = TRUE。使用 dsir_metadata(map)$boundaries$repair 核对原图和校验结果。|Vérifiez la correspondance des clés. Activez repair = TRUE uniquement pour les polygones que vous avez le droit de modifier. Consultez les originaux et les contrôles dans dsir_metadata(map)$boundaries$repair.
+13|用 WHO 中心坐标绘制点图。绘图本身不会下载详细边界。|Tracez les centres de l’OMS. Le tracé des points ne télécharge pas les polygones.
+14|检查西太区全部 38 个国家和地区。outside_extent 表示坐标超出范围，unverified 表示无法核对。|Vérifiez les 38 pays et territoires du Pacifique occidental. outside_extent signale un centre hors emprise et unverified un contrôle impossible.
+15|从 who_countries 筛选西太区会员国。要纳入其他地区，请用 who_areas。|Sélectionnez les États Membres du Pacifique occidental dans who_countries. Utilisez who_areas pour inclure les autres territoires.
+16|区域代码向量只包含会员国。例如 wpro_cty 包含 28 个会员国。|Les vecteurs régionaux comprennent uniquement les États Membres. Par exemple, wpro_cty en compte 28.
+17|按三字母代码查询 WHO 区域。|Recherchez la région OMS par code à trois lettres.
+18|会员国代码转换函数保持原范围，SDG 内部使用范围更大的 who_areas。|Les conversions publiques concernent les États Membres. Les ODD utilisent le répertoire élargi who_areas.
+19|用同一主题绘制单图和分面图。|Harmonisez graphiques simples et à facettes.
+20|根据柱形方向调整数值轴。|Choisissez l’axe numérique selon l’orientation des barres.
+21|在创建 flextable 表格之前设置默认样式。|Définissez le style avant de créer les tableaux flextable.
+22|饼图适合展示互斥类别的构成。|Réservez les diagrammes circulaires aux catégories qui ne se chevauchent pas.
+23|保持来源和筛选条件相同，区分修订、增加和删除。|Gardez les mêmes sources et filtres pour distinguer révisions, ajouts et suppressions.
+24|计算几何平均数时核对权重。|Vérifiez les poids avant de calculer la moyenne géométrique.
+25|每年使用一个正值。将结果乘以 100 得到百分比。|Retenez une valeur positive par an. Multipliez le résultat par 100 pour obtenir un pourcentage.
+26|记录条数可能包含多个分组，查询失败也需要单独处理。|Le décompte peut inclure plusieurs groupes. Traitez les échecs séparément.
+27|指定和下载时相同的来源。系统时间戳无法确定数据发布版本。|Choisissez la même source que pour le téléchargement. L’horodatage du système ne précise pas l’édition.
+28|同码保留两个目录的结果。下载时只指定一个后端。|Conservez les deux lignes pour un code commun. Choisissez une seule source lors du téléchargement.
+29|清洗原始表时保留必要的维度和来源属性。|Préservez les dimensions et attributs nécessaires au nettoyage.
+30|数据库时间戳只能说明总体更新。|La date de mise à jour concerne la base entière.
+31|按目标、具体目标、指标和地理范围逐级查找。|Explorez objectifs, cibles, indicateurs et territoires.
+32|先查看原始系列和人口分组。|Examinez d’abord les séries et les ventilations brutes.
+33|查代码表确认单位和维度定义。|Consultez le dictionnaire pour les unités et dimensions.
+34|保留复核所需的字段。|Conservez les colonnes utiles aux vérifications.
+35|相同的表结构便于合并，仍需要核对定义和估计方法。|Un schéma commun facilite l’empilement. Vérifiez ensuite les définitions et les méthodes d’estimation.
+36|一个指标可含多个系列。先选定要研究的系列。|Un indicateur peut contenir plusieurs séries. Choisissez celle à analyser.
+37|查询年度国家估计且不设置分层筛选时，结核病发病率、MCV2、DTP3、新生儿、婴儿和五岁以下儿童死亡率自动优先 legacy。其他查询先查 xMart。直接读取项目发布时，用 backend = "release" 和 release 指定版本。|Pour les estimations nationales annuelles sans filtre de dimension, le mode automatique privilégie legacy pour l’incidence de la tuberculose, le MCV2, le DTP3 et la mortalité néonatale, infantile et des moins de cinq ans. Les autres requêtes commencent par xMart. Pour lire une publication directement, utilisez backend = "release" et précisez l’édition avec release.
+38|记录实际使用的数据源和筛选条件。|Consignez la source effective et les critères de sélection.
+39|选择死因、年龄、性别和度量。报告时区分 WHO 估计与登记死亡。|Choisissez cause, âge, sexe et mesure. Distinguez estimations OMS et décès enregistrés.
+40|年龄组须与标准人口对齐，跨版本比较请确认所用权重。|Alignez les classes d’âge sur la population type et vérifiez les poids entre versions.
+41|固定来源并保存查询。离线用 cache = "only" 重放，核对覆盖情况后引用原始来源。cache = "prefer" 默认七天内复用。只有明确设置 on_failure = "cache" 才允许在临时故障后读取旧数据，默认最多 30 天。|Fixez la source et enregistrez la requête. Relisez-la avec cache = "only", contrôlez la couverture et citez la source d’origine. Le mode "prefer" réutilise les données pendant sept jours. Seul on_failure = "cache" autorise le recours à une copie en cas de panne temporaire, dans la limite de 30 jours par défaut.
+42|每项任务选一个新的本地目录。中断后用相同的参数加 resume = TRUE 继续。检查 batch$status，再生成来源表。|Choisissez un nouveau dossier local par lot. Après une interruption, reprenez avec les mêmes paramètres et resume = TRUE. Vérifiez batch$status avant de produire la table des sources.

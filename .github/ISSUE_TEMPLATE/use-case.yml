@@ -1,0 +1,50 @@
+name: Share a use case
+description: Voluntarily describe how you used DSIR or encountered it in training.
+title: "[Use case] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This submission is voluntary and public**, including your GitHub username.
+        Leave out personal details, patient data, private links, credentials and confidential material.
+        Share only information you are authorized to make public.
+  - type: textarea
+    id: application
+    attributes:
+      label: What was the application area and how was DSIR involved?
+      description: Describe the task, functions or training activity in a few sentences.
+    validations:
+      required: true
+  - type: dropdown
+    id: context
+    attributes:
+      label: Type of use
+      multiple: true
+      options:
+        - Training attendance
+        - Research
+        - Teaching
+        - Routine reporting
+        - Other
+  - type: input
+    id: setting
+    attributes:
+      label: Country or institution (optional)
+      description: Include only public details you have permission to share.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Public evidence (optional)
+      description: Link to a public report, article, course, code or formal statement that mentions DSIR. Include dates for repeated use.
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Feedback or feature requests (optional)
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: Permission for further use (optional)
+      description: Leaving this unchecked keeps the case out of the register and project summaries. The issue itself remains public.
+      options:
+        - label: I give DSIR maintainers permission to record this case in the adoption register and publicly acknowledge it with a summary and links to the public evidence.
+          required: false

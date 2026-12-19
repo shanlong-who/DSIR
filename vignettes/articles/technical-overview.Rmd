@@ -1,6 +1,6 @@
 ---
-title: "Technical Overview"
-description: "The complete DSIR technical README, including installation, features and examples."
+title: DSIR technical overview
+description: Explore data structures, source metadata, coverage checks and worked examples.
 output: rmarkdown::html_document
 ---
 

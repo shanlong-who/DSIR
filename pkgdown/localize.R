@@ -66,17 +66,20 @@ local_news <- function(root, stage, language) {
              path(stage, "NEWS.md"), useBytes = TRUE)
 }
 
-local_overview <- function(root, stage, language, title) {
+local_overview <- function(root, stage, language, labels) {
   steps <- translations(root, "steps")
   sections <- translations(root, "overview")
   chunks <- extract_chunks(path(root, "README.md"))
   stopifnot(identical(steps$id, as.character(seq_along(chunks))))
-  text <- c("---", paste0("title: ", title), "output: rmarkdown::html_document", "---", "")
+  text <- c("---", paste0("title: ", labels$overview), paste0("description: ", labels$summary),
+            "output: rmarkdown::html_document", "---", "")
   for (i in seq_along(chunks)) {
     j <- match(steps$id[i], sections$id)
     if (!is.na(j)) text <- c(text, paste0("## ", sections[[language]][j]), "")
     text <- c(text, steps[[language]][i], "", chunks[[i]], "")
   }
+  notes <- translations(root, "overview-notes")
+  text <- c(text, unlist(lapply(notes[[language]], function(line) c(line, ""))))
   writeLines(text, path(stage, "vignettes/technical-overview.Rmd"), useBytes = TRUE)
 }
 

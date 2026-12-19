@@ -1,8 +1,9 @@
 ---
-title: "DSIR"
+title: "Access WHO GHO and UN SDG indicators in R"
+description: "Find an indicator code, select countries and years, and keep the population breakdowns you need."
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{DSIR}
+  %\VignetteIndexEntry{Access WHO GHO and UN SDG indicators in R}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -17,6 +18,11 @@ knitr::opts_chunk$set(
   eval     = TRUE
 )
 ```
+
+For the full set of examples, use the GitHub revision in the
+[first chart tutorial](function-guide.html). Install `dplyr` and
+`ggplot2` if needed. The country lookup also works with DSIR 0.15.0
+from CRAN.
 
 ```{r setup}
 library(DSIR)
@@ -47,12 +53,15 @@ For Western Pacific countries, an extra column `is_pic` identifies the
 who_countries
 ```
 
-For convenience, DSIR offers predefined vectors of ISO3 codes for
-each WHO region.
+DSIR provides a predefined vector of ISO3 codes for the Member States of each WHO
+region. In the Western Pacific, `wpro_cty` covers 28 Member States.
+The regional selection in `who_areas` also includes 10 other areas.
 
 ```{r}
 wpro_cty
-length(wpro_cty)   # 28 Member States in WPR (since May 2025)
+length(wpro_cty)   # 28 Member States
+wpr.areas <- subset(who_areas, who_region == "WPR")
+nrow(wpr.areas)    # 38 countries and areas
 ```
 
 The `is_pic` flag is useful because Pacific Island Countries are often 
@@ -106,7 +115,7 @@ set `DSIR_BUILD_LIVE_VIGNETTE=true` in the rendering session.
 The public GHO directory contains many indicators, but any single indicator may not cover
 the countries or years you need. Before issuing a full download with
 `gho_data()`, three lightweight helpers let you ask the server what is
-available without transferring any observations.
+available without downloading all the observation fields.
 
 `gho_has_data()` is a quick yes / no for a given indicator and filter —
 useful when screening a list of candidate indicators.
@@ -122,7 +131,7 @@ vapply(inds, gho_has_data, logical(1), area = "PHL")
 ```
 
 It returns `TRUE`, `FALSE`, or `NA` (for request failures, including a
-a code absent from the current public directory).
+code absent from the current public directory).
 
 `gho_count()` returns the number of rows the same filter would produce,
 which is useful for sizing a download.
@@ -131,9 +140,10 @@ which is useful for sizing a download.
 gho_count("WHOSIS_000001", area = wpro_cty)
 ```
 
-`gho_coverage()` summarises year coverage and observation counts per
-country. The payload is small because only `SpatialDim` and `TimeDim`
-are requested from the server.
+`gho_coverage()` summarises years and observation counts by country.
+Legacy requests `SpatialDim` and `TimeDim`. xMart requests `Sys_PK`,
+`DIM_GEO_CODE_M49` and `DIM_TIME`, plus `DIM_PUBLISH_STATE_CODE` when
+available. Counts can include several population groups for one year.
 
 ```{r, eval = run_live}
 gho_coverage("WHOSIS_000001", area = c("FRA", "DEU", "JPN"))
@@ -245,9 +255,8 @@ default `clean = TRUE`, `gho_data()` performs this cleaning step directly.
 the same 15-column shape as `sdg_clean()`. Columns include `source`
 (`"gho"`), `id`, `indicator`, `location`, `iso3`, `location_name`
 (resolved for known locations), `year`, `value`, `value_num`, `low`, `high`, `series`
-(resolved for known locations), and the three optional GHO dimensions
-`dim1`–`dim3`. Columns absent from the raw response are filled with
-typed `NA`.
+(always `NA` for GHO) and the three GHO dimensions `dim1`–`dim3`.
+Columns absent from the raw response are filled with typed `NA`.
 
 ```{r, eval = run_live}
 uhc_clean <- gho_clean(uhc)
@@ -381,7 +390,7 @@ up the formatting.
 
 ```{r, eval = run_tables}
 library(flextable)
-dsi_flextable_defaults(font_family = "Geogria")
+dsi_flextable_defaults()
 
 uhc_clean |>
   filter(year == max(year)) |>
@@ -389,7 +398,7 @@ uhc_clean |>
   select(name_short, value_num) |>
   arrange(desc(value_num)) |>
   flextable() |>
-  set_table_properties("autofit", width = .6) %>%
+  set_table_properties(layout = "autofit", width = 1) %>%
   set_caption("UHC SCI in WPR, latest year")
 ```
 

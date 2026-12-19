@@ -9,6 +9,7 @@ library(fs)
 library(withr)
 source("pkgdown/site-sources.R")
 source("pkgdown/localize.R")
+source("pkgdown/discovery.R")
 
 translated_articles <- c("DSIR", "ghe-xmart", "visualizing-indicators",
   "function-guide", "country-trend-matrix", "data-snapshots")
@@ -116,6 +117,9 @@ finish_language_pages <- function(destination, language, labels, base.url) {
     document <- read_html(file, encoding = "UTF-8")
     # pkgdown also emits minimal redirect documents without a page template.
     if (length(xml_find_all(document, "//meta[translate(@http-equiv, 'REFSH', 'refsh')='refresh']"))) next
+    # The documentation may be newer than the tag with the same package version.
+    sources <- xml_find_all(document, "//a[starts-with(@href, 'https://github.com/shanlong-who/DSIR/blob/v') and code]")
+    xml_set_attr(sources, "href", sub("/blob/v[0-9.]+/", "/blob/HEAD/", xml_attr(sources, "href")))
     # The source badge is a link label, separate from the code users copy.
     code.text <- function() xml_text(xml_find_all(document,
       "//pre | //code[not(ancestor::pre) and not(ancestor::a[contains(@href, '/blob/HEAD/')])]"))
@@ -128,6 +132,15 @@ finish_language_pages <- function(destination, language, labels, base.url) {
     # Chinese labels. Give the language selector a stable, unique accessible ID.
     xml_set_attr(menu, "aria-labelledby", "dropdown-language")
     xml_set_attr(xml_find_first(menu, "../button"), "id", "dropdown-language")
+    guides <- xml_find_first(document, "//div[@id='navbar']//ul[li/a[contains(@href, 'articles/function-guide.html') or @href='function-guide.html']]")
+    xml_set_attr(guides, "aria-labelledby", "dropdown-tutorials")
+    xml_set_attr(xml_find_first(guides, "../button"), "id", "dropdown-tutorials")
+    if (page == "articles/index.html") {
+      xml_set_text(xml_find_first(document, "//main//h1"), labels$tutorials)
+      xml_set_text(xml_find_first(document, "//head/title"), paste0(labels$tutorials, " • DSIR"))
+      xml_add_sibling(xml_find_first(document, "//main/div[@class='page-header']"),
+                      "p", labels$introduction, .where = "after")
+    }
     if (language == "zh") {
       names <- xml_find_all(document, "//text()[contains(., 'Shanlong Ding') and not(ancestor::pre or ancestor::code or ancestor::script)]")
       for (name in names) xml_set_text(name, gsub("Shanlong Ding", "丁善龙", xml_text(name), fixed = TRUE))
@@ -218,6 +231,7 @@ finish_language_pages <- function(destination, language, labels, base.url) {
       xml_set_attr(xml_find_first(head, "link[@rel='icon']"), "href",
                    paste0(base.url, prefix, "favicon-96x96.png"))
     }
+    finish_metadata(document, language, page, relative, base.url)
     code.after <- code.text()
     stopifnot(identical(code.before, code.after))
     write_html(document, file, options = "format")
@@ -232,6 +246,8 @@ build_multilingual_site <- function(root = ".", destination = "docs", build.engl
   # Build from the maintained sources without moving or editing the originals.
   root <- stage_site_source(root)
   file_copy(path(root, "pkgdown/mcv2-preview.png"), path(root, "man/figures/mcv2-preview.png"))
+  # Only the temporary website tree needs the smaller display copy.
+  file_copy(path(root, "pkgdown/logo-web.png"), path(root, "man/figures/logo.png"), overwrite = TRUE)
   labels <- read_yaml(path(root, "pkgdown/i18n/navigation.yml"))
   config <- read_yaml(path(root, "_pkgdown.yml"))
   base.url <- config$url
@@ -265,24 +281,32 @@ build_multilingual_site <- function(root = ".", destination = "docs", build.engl
     local.labels <- labels[[language]]
     local_reference(root, stage, language)
     local_news(root, stage, language)
-    local_overview(root, stage, language, local.labels$overview)
+    local_overview(root, stage, language, local.labels)
     local.config$lang <- local.labels$pkgdown_lang
     local.config$url <- paste0(base.url, language, "/")
     local.config$destination <- path(destination, language)
     local.config$home$title <- local.labels$title
     local.config$home$description <- local.labels$description
-    local.config$navbar$components$home$text <- local.labels$home
-    local.config$navbar$components$intro$text <- local.labels$overview
-    local.config$navbar$components$reference$text <- local.labels$reference
-    local.config$navbar$components$news$text <- local.labels$news
-    local.config$navbar$components$language$text <- local.labels$language
-    local.config$navbar$components$articles$text <- local.labels$tutorials
-    for (i in seq_along(local.labels$articles)) {
-      local.config$navbar$components$articles$menu[[i]]$text <- local.labels$articles[[i]]
+    for (key in c("start", "reference", "news", "language", "support")) {
+      local.config$navbar$components[[key]]$text <- local.labels[[key]]
     }
-    local.config$articles <- list(list(title = local.labels$tutorials,
-                                      navbar = NULL,
-                                      contents = c(translated_articles, "technical-overview")))
+    local.config$navbar$components$articles$text <- local.labels$tutorials
+    local.config$navbar$components$articles$menu <- lapply(
+      config$navbar$components$articles$menu, function(item) {
+        if (identical(item$text, "---")) return(item)
+        item$text <- if (is.null(item$href)) {
+          local.labels$groups[[item$text]]
+        } else {
+          local.labels$articles[[tools::file_path_sans_ext(basename(item$href))]]
+        }
+        stopifnot(length(item$text) == 1L)
+        item
+      })
+    local.config$articles <- lapply(config$articles, function(group) {
+      group$title <- local.labels$groups[[group$title]]
+      group$contents <- basename(group$contents)
+      group
+    })
     write_yaml(local.config, path(stage, "_pkgdown.yml"))
     render_locale <- function() {
       init_site(stage)
@@ -307,11 +331,10 @@ build_multilingual_site <- function(root = ".", destination = "docs", build.engl
     }
     finish_language_pages(destination, language, local.labels, base.url)
   }
-  sitemap <- read_xml(path(destination, "sitemap.xml"))
-  urls <- xml_text(xml_find_all(sitemap, "//*[local-name()='loc']"))
-  urls <- unique(c(urls, unlist(lapply(c("", "zh/", "fr/"), function(prefix) {
-    paste0(base.url, prefix, translated_pages)
-  }))))
+  build_inventory(root, destination, base.url)
+  urls <- unlist(lapply(c("", "zh/", "fr/"), function(prefix) {
+    paste0(base.url, prefix, setdiff(translated_pages, "404.html"))
+  }))
   map <- xml_new_root("urlset", xmlns = "http://www.sitemaps.org/schemas/sitemap/0.9")
   for (url in urls) xml_add_child(xml_add_child(map, "url"), "loc", url)
   write_xml(map, path(destination, "sitemap.xml"))

@@ -1,8 +1,9 @@
 ---
-title: "WHO xMart and Global Health Estimates"
+title: "Download WHO Global Health Estimates in R"
+description: "Select a cause of death, age group, sex and measure. Check which estimates the source provides."
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{WHO xMart and Global Health Estimates}
+  %\VignetteIndexEntry{Download WHO Global Health Estimates in R}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -11,6 +12,11 @@ vignette: >
 knitr::opts_chunk$set(collapse = TRUE, comment = '#>')
 library(DSIR)
 ```
+
+For mortality estimates, start with **Discover GHE selections** below.
+Choose the cause and population, then check availability before comparing
+deaths and rates. The opening sections explain how provider selection
+works for related GHO indicators.
 
 ## Choose a GHO provider
 
@@ -61,6 +67,8 @@ does not imply zero mortality.
 ## Discover GHO codes and preserve named dimensions
 
 ```{r, eval=FALSE}
+library(DSIR)
+
 gho_indicators('mortality', backend = 'xmart')
 gho_dimensions('NCDMORT3070', 'DIM_SEX', backend = 'xmart')
 ncd <- gho_data('NCDMORT3070', area = 'PHL', year_from = 2020,
@@ -120,6 +128,8 @@ trigger automatic fallback.
 ## Discover GHE selections
 
 ```{r, eval=FALSE}
+library(DSIR)
+
 ghe_dimensions('year')
 ghe_dimensions('area')
 ghe_dimensions('sex')

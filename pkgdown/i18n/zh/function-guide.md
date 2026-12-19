@@ -1,5 +1,6 @@
 ---
-title: "DSIR 入门与函数指南"
+title: "用 R 绘制第一张卫生指标图"
+description: "先用练习数据离线作图，再用 WHO 数据绘制麻疹疫苗接种覆盖率趋势图。"
 output: rmarkdown::html_vignette
 ---
 
@@ -7,7 +8,7 @@ output: rmarkdown::html_vignette
 
 ## 先画出第一张图
 
-1. 打开 R，或打开 RStudio 的 Console（控制台）。安装命令只需运行一次。以后每次打开新的 R 会话，先运行 `library(DSIR)`。以 `#` 开头的行是注释。
+1. 要运行完整教程，请在新的 R 会话中安装下面指定的 GitHub 版本，只需安装一次。CRAN 版 0.15.0 可查询国家信息，但缺少第 4 步使用的覆盖检查函数。此版本与 GitHub 标签 `v1.0.0` 都显示为 1.0.0，可通过 `RemoteSha` 核对具体提交。每次启动 R 时运行 `library(DSIR)`。
 
 <!-- chunk:1 -->
 
@@ -21,11 +22,11 @@ output: rmarkdown::html_vignette
 
 <!-- chunk:3 -->
 
-4. 接着试试真实数据。这一步需要联网。`MCV2` 是 WHO GHO 的麻疹疫苗第二剂覆盖率指标代码。`area` 填国家代码，`year_from` 和 `year_to` 指定从哪年到哪年。
+4. 接着试试真实数据。这一步需要联网。`MCV2` 是 WHO GHO 的麻疹疫苗第二剂覆盖率指标代码。`area` 填国家代码，`year_from` 和 `year_to` 指定从哪年到哪年。这里使用 xMart 的菲律宾数据。画图前先确认三年各有一个可用估计值。如果代码停止，请查看 `coverage` 中的原因。用 `dsir_citation()` 生成数据引用。
 
 <!-- chunk:4 -->
 
-想查函数的完整用法，可以在控制台输入 `?gho_data`。如果 R 提示找不到 DSIR 的函数，先运行 `library(DSIR)`，再用 `packageVersion("DSIR")` 查看版本。下文以 1.0.0 为例。要把多个国家和指标整理成报告，可接着读[国家趋势矩阵教程](country-trend-matrix.html)。
+想查函数的完整用法，可以在控制台输入 `?gho_data`。如果 R 提示找不到 DSIR 的函数，先运行 `library(DSIR)`，再核对第 1 步中的版本号和提交编号。要把多个国家和指标整理成报告，可接着读[国家趋势矩阵教程](country-trend-matrix.html)。
 
 ## 查询 WHO 全球卫生观察站数据
 

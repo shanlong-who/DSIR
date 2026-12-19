@@ -10,7 +10,7 @@
 </div>
 </div>
 <h1 id="dsi-title">From Global Health Data to Clear Insights</h1>
-<p class="dsi-lead">DSIR is an open-source R package that simplifies access to global health data, supports consistent data processing, and provides reusable tools for analysis and visualization.</p>
+<p class="dsi-lead">DSIR is an open-source R package for working with WHO GHO, WHO GHE and UN SDG data. Check which countries and years have data, compare trends and cite the sources behind your charts.</p>
 <div class="dsi-status-badges" role="group" aria-label="Package status">
 <a href="https://CRAN.R-project.org/package=DSIR"><img src="https://www.r-pkg.org/badges/version/DSIR" alt="CRAN version" height="20"></a>
 <a href="https://cran.r-project.org/package=DSIR"><img src="https://cranlogs.r-pkg.org/badges/grand-total/DSIR" alt="Total CRAN downloads" height="20"></a>
@@ -18,14 +18,15 @@
 <a href="https://lifecycle.r-lib.org/articles/stages.html#stable"><img src="https://img.shields.io/badge/lifecycle-stable-brightgreen.svg" alt="Lifecycle: stable" height="20"></a>
 </div>
 <div class="dsi-actions">
-<a class="dsi-button dsi-button-primary" href="#core-capabilities">Explore Features</a>
-<a class="dsi-button dsi-button-secondary" href="#getting-started">Get Started</a>
+<a class="dsi-button dsi-button-primary" href="#getting-started">Get Started</a>
+<a class="dsi-button dsi-button-secondary" href="articles/index.html">Explore Tutorials</a>
 </div>
 <div class="dsi-hero-links">
 <a href="articles/technical-overview.html">Technical Overview <span aria-hidden="true">&rarr;</span></a>
 <a href="https://github.com/shanlong-who/DSIR">GitHub <span aria-hidden="true">&rarr;</span></a>
+<a href="authors.html#citation">Cite DSIR →</a>
 </div>
-<p class="dsi-project-note">Open source &middot; Available on CRAN &middot; MIT licence</p>
+<p class="dsi-project-note">Use the GitHub revision below for the chart. The offline lookup also works with CRAN 0.15.0.</p>
 </div>
 
 <figure class="dsi-workflow" aria-labelledby="workflow-title">
@@ -40,24 +41,73 @@
 </figure>
 </section>
 
+<section class="dsi-section dsi-getting-started" aria-labelledby="getting-started">
+<div class="dsi-install">
+<p class="dsi-eyebrow">01 / Installation</p>
+<h2 id="getting-started">Install DSIR</h2>
+<p>For the WHO chart, install this revision of DSIR 1.0.0 once using R 4.1 or later. It includes fixes made after the v1.0.0 tag.</p>
+
+```r
+install.packages("remotes")
+remotes::install_github(
+  "shanlong-who/DSIR", ref = "247109b7211bb7cf01d816dec76665fb616e98b1",
+  upgrade = "never"
+)
+```
+
+<details>
+<summary>Prefer CRAN for the offline example?</summary>
+<p>Choose one installation. DSIR 0.15.0 supports the lookup but lacks the coverage check used in step 3.</p>
+
+```r
+install.packages("DSIR")
+```
+
+</details>
+</div>
+<div class="dsi-install">
+<p class="dsi-eyebrow">02 / Offline</p>
+<h2>Your first result in R</h2>
+<p>Restart R after installation. Look up the WHO region for Lao PDR, the Philippines and Viet Nam.</p>
+
+```r
+library(DSIR)
+packageVersion("DSIR")
+iso3_to_region(c("LAO", "PHL", "VNM"))
+# [1] "WPR" "WPR" "WPR"
+```
+
+<p>All three return WPR, the Western Pacific Region.</p>
+<a href="articles/function-guide.html">Practise with an offline chart →</a>
+</div>
+</section>
+
 <section class="dsi-section dsi-example" aria-labelledby="chart-example">
 <div>
-<p class="dsi-eyebrow">Try a real example</p>
+<p class="dsi-eyebrow">03 / WHO data · Online</p>
 <h2 id="chart-example">Second-dose measles vaccination coverage</h2>
 <p>Compare Lao PDR, the Philippines and Viet Nam from 2022 to 2024. Check the years and breakdowns before plotting.</p>
 
 ```r
 library(DSIR)
 areas <- c("LAO", "PHL", "VNM")
-x <- gho_data("MCV2", area = areas,
+x <- gho_data(
+  "MCV2", area = areas, backend = "xmart",
   year_from = 2022, year_to = 2024,
-  backend = "xmart", keep_dimensions = TRUE)
-dsir_profile(x, area = areas)
+  keep_dimensions = TRUE, keep_metadata = TRUE
+)
+coverage <- dsir_check_coverage(x, areas, 2022:2024)
+print(coverage[, c("iso3", "year", "status")])
+if (nrow(coverage) != 9L ||
+    !all(coverage$status %in% "observed")) {
+  stop("Review the coverage table before plotting.")
+}
 plot(x, type = "trend", label_last = TRUE,
-  title = "MCV2", subtitle = "", ylab = "%",
-  caption = "WHO GHO / xMart")
+     title = "MCV2", ylab = "Coverage (%)")
+dsir_citation(x)
 ```
 
+<p class="dsi-context-note">Check all nine country-years before plotting. If the check stops, inspect the warnings and population groups. Never replace a missing value with zero.</p>
 <p class="dsi-small">WHO GHO, xMart · 2026-12-12. Live values may change.</p>
 </div>
 <figure><img src="man/figures/mcv2-preview.png" width="975" height="600" alt="MCV2, 2024 (%) — LAO 66, PHL 71, VNM 95"></figure>
@@ -67,7 +117,7 @@ plot(x, type = "trend", label_last = TRUE,
 <a href="reference/gho_info.html">Compare data sources</a>
 <a href="reference/gho_download.html">Download a list of indicators</a>
 <a href="reference/dsir_profile.html">Check usable years</a>
-<a href="articles/country-trend-matrix.html">Prepare a country report</a>
+<a href="articles/country-trend-matrix.html">Country trend matrix</a>
 </nav>
 
 <section class="dsi-section dsi-why" aria-labelledby="why-dsir">
@@ -148,37 +198,22 @@ plot(x, type = "trend", label_last = TRUE,
 </section>
 </div>
 
-<section class="dsi-section dsi-getting-started" aria-labelledby="getting-started">
+<section class="dsi-section dsi-getting-started" aria-labelledby="support">
 <div>
-<p class="dsi-eyebrow">Start with the package</p>
-<h2 id="getting-started">Getting started</h2>
-<p>Choose one version. Use GitHub for the examples on this page.</p>
-<div class="dsi-install" aria-label="R installation commands">
-<strong>GitHub · 1.0.0</strong>
-
-```r
-install.packages("remotes")
-remotes::install_github("shanlong-who/DSIR", upgrade = "never")
-library(DSIR)
-```
-
-<strong>CRAN</strong>
-
-```r
-install.packages("DSIR")
-library(DSIR)
-```
-
-</div>
+<p class="dsi-eyebrow">Community</p>
+<h2 id="support">Support and citation</h2>
+<p>Ask a question, report a problem or suggest a feature on GitHub. Include your DSIR version and a small example using public or simulated data.</p>
+<p>Using DSIR in research, teaching or reporting? You can voluntarily share a link to public work. GitHub issues are public.</p>
+<p class="dsi-small">Cite the software with citation("DSIR") and the data with dsir_citation(x).</p>
 </div>
 <nav class="dsi-resource-links" aria-label="Documentation and package resources">
-<a href="articles/function-guide.html">Beginner function guide <span aria-hidden="true">&rarr;</span></a>
-<a href="https://CRAN.R-project.org/package=DSIR">CRAN Package <span aria-hidden="true">&rarr;</span></a>
-<a href="reference/index.html">Function Reference <span aria-hidden="true">&rarr;</span></a>
-<a href="articles/index.html">Tutorials / Articles <span aria-hidden="true">&rarr;</span></a>
-<a href="articles/technical-overview.html">Full Technical Overview <span aria-hidden="true">&rarr;</span></a>
-<a href="https://github.com/shanlong-who/DSIR#readme">GitHub Repository &amp; Technical README <span aria-hidden="true">&rarr;</span></a>
-<a href="news/index.html">Release Notes <span aria-hidden="true">&rarr;</span></a>
+<a href="authors.html#citation">Cite DSIR →</a>
+<a href="reference/dsir_citation.html">Cite the data →</a>
+<a href="https://github.com/shanlong-who/DSIR/issues">GitHub Issues →</a>
+<a href="articles/technical-overview.html">Technical overview →</a>
+<a href="news/index.html">Updates →</a>
+<a href="https://cran.r-project.org/package=DSIR">CRAN →</a>
+<a href="https://github.com/shanlong-who/DSIR/blob/main/.github/CONTRIBUTING.md">How to contribute →</a>
 </nav>
 </section>
 

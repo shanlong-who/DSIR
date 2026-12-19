@@ -1,0 +1,7 @@
+id|zh|fr
+ai|## 用 AI 助手辅助分析|## Utiliser DSIR avec un assistant IA
+index|用[函数索引](https://shanlong-who.github.io/DSIR/functions.json)核对本版函数名和参数，在[文档索引](https://shanlong-who.github.io/DSIR/llms.txt)中查找教程。仅分享公开或模拟数据。|Vérifiez les noms et les arguments de cette révision dans l’[index des fonctions](https://shanlong-who.github.io/DSIR/functions.json). Retrouvez les guides dans l’[index de la documentation](https://shanlong-who.github.io/DSIR/llms.txt). Partagez uniquement des exemples publics ou simulés.
+check|请助手保留来源、单位和人群分组，逐一核对各国各年份，并区分请求失败与观测缺失。发布结果前请对照原始来源复核。|Demandez à l’assistant de conserver la source, les unités et les groupes de population, de vérifier chaque pays et chaque année et de distinguer une requête échouée d’une valeur manquante. Comparez les résultats à la source avant publication.
+support|## 引用与支持|## Citation et aide
+cite|用 `citation("DSIR")` 引用[软件](https://doi.org/10.32614/CRAN.package.DSIR)，用 `dsir_citation(x)` 引用数据。核对来源、单位、筛选条件和缺失字段。|Utilisez `citation("DSIR")` pour le [logiciel](https://doi.org/10.32614/CRAN.package.DSIR) et `dsir_citation(x)` pour les données. Vérifiez la source, les unités, les filtres et les champs manquants.
+issues|[提问、报告问题或分享公开成果](https://github.com/shanlong-who/DSIR/issues/new/choose)。提交可复现示例和 `sessionInfo()` 前，请先移除隐私信息。|[Posez une question, signalez un problème ou partagez un travail public](https://github.com/shanlong-who/DSIR/issues/new/choose). Retirez les informations privées avant de publier un exemple reproductible et `sessionInfo()`.

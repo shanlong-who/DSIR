@@ -1,5 +1,6 @@
 ---
-title: "Créer une matrice des tendances par pays avec R"
+title: "Comparer les tendances des indicateurs de santé par pays"
+description: "Vérifiez les années manquantes et les années de début et de fin avant de comparer les évolutions."
 output: rmarkdown::html_vignette
 ---
 
@@ -13,15 +14,19 @@ Inscrivez un indicateur par ligne dans le plan. `code` indique son identifiant, 
 
 ## Vérifier chaque combinaison de pays et d’année
 
-L’exemple en ligne vérifie la couverture de la deuxième dose de vaccin contre la rougeole en 2024 pour les 28 pays et zones du Pacifique occidental. Pour l’exécuter, utilisez d’abord `Sys.setenv(DSIR_RUN_LIVE_TESTS = "true")`. Vérifiez au préalable la définition et la population de l’indicateur.
+Par défaut, l’exercice se déroule hors ligne. Pour un rapport réel, vérifiez la définition des indicateurs et les codes de population, puis exécutez `use.live <- TRUE` après le plan. Exécutez ensuite tous les blocs dans l’ordre. Lors du rendu, `DSIR_RUN_LIVE_TESTS=true` active également les requêtes en ligne.
+
+Le contrôle ci-dessous utilise `wpro_cty` pour vérifier la deuxième dose de vaccin contre la rougeole en 2024 dans les 28 États Membres du Pacifique occidental. Avec `subset(who_areas, who_region == "WPR")`, on obtient 10 autres territoires, soit 38 pays et territoires en tout. Seuls les trois pays de `areas` figurent dans la matrice.
 
 <!-- chunk:3 -->
 
-L’exercice hors ligne suit la même méthode. `dsir_check_coverage()` donne un statut par pays et par année. La table d’exercice ne contient pas d’historique de téléchargement. L’absence d’une ligne reste donc à vérifier.
+Les deux modes utilisent la même fonction. `dsir_check_coverage()` donne un statut par pays et par année. Seul l’exercice hors ligne utilise le tableau fictif. Faute d’historique de téléchargement, l’absence d’une ligne reste à vérifier.
 
 <!-- chunk:4 -->
 
-Pour utiliser les vraies données, appelez `screen_indicator()` sans fournir la table d’exercice. Ajoutez les codes de sous-groupes publiés dans `dimensions` si nécessaire. Traitez les requêtes échouées et les sous-groupes ambigus avant d’interpréter les changements.
+## Choisir les données de la matrice
+
+Lorsque `use.live` est activé, la fonction télécharge chaque indicateur depuis xMart. La description de la population indique la définition attendue. Ajoutez au besoin les codes de sous-groupes publiés dans `dimensions`. Vérifiez la source effective et traitez les requêtes échouées et les sous-groupes ambigus avant d’interpréter les résultats. Tous les tableaux suivants utilisent le même `audit` et indiquent le mode retenu, `Live` ou `Illustrative`. Si le téléchargement échoue, les données fictives ne sont jamais utilisées.
 
 <!-- chunk:5 -->
 

@@ -1,5 +1,6 @@
 ---
-title: "保存和比较可核查的数据快照"
+title: "缓存卫生数据、续传并比较不同版本"
+description: "继续未完成的 GHO 下载，引用原始数据来源，比较两次保存的数据。"
 output: rmarkdown::html_vignette
 ---
 
@@ -8,6 +9,8 @@ output: rmarkdown::html_vignette
 <!-- chunk:1 -->
 
 ## 从一次完整查询开始
+
+这一步需要联网。要离线练习，请跳到下一节。
 
 先按明确的指标、国家和年份下载数据。以后用同一来源、同一查询条件重新下载。GHO 和 SDG 下载时用 `clean = FALSE`，以便保留原始字段。保存时为两次快照使用不同的文件名。
 

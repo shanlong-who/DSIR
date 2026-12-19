@@ -1,5 +1,6 @@
 ---
-title: "Premiers pas avec DSIR"
+title: "Accéder aux indicateurs du GHO et des ODD avec R"
+description: "Trouvez un code, choisissez les pays et les années et conservez les ventilations utiles."
 output: rmarkdown::html_document
 ---
 
@@ -11,11 +12,7 @@ Ce tutoriel présente le parcours habituel : rechercher des pays, obtenir les do
 
 ## Installation et préparation
 
-Dans R, installez le package depuis CRAN :
-
-```r
-install.packages("DSIR")
-```
+Pour exécuter tous les exemples, installez la révision GitHub indiquée dans le [tutoriel du premier graphique](function-guide.html). La version 0.15.0 du CRAN permet aussi de rechercher des pays.
 
 Ce tutoriel utilise aussi `dplyr` et `ggplot2`. Si nécessaire, installez-les avec `install.packages(c("dplyr", "ggplot2"))`.
 
@@ -29,7 +26,7 @@ La table `who_countries` contient les 194 États Membres de l'OMS, avec leurs co
 
 <!-- chunk:3 -->
 
-DSIR fournit aussi des vecteurs prédéfinis de codes ISO3 pour chaque région OMS.
+DSIR fournit les codes ISO3 des États Membres de chaque région de l’OMS. Pour le Pacifique occidental, `wpro_cty` regroupe 28 États Membres. Avec `who_areas`, la sélection régionale inclut 10 autres territoires, soit 38 pays et territoires en tout.
 
 <!-- chunk:4 -->
 
@@ -65,7 +62,7 @@ Elle renvoie `TRUE`, `FALSE` ou `NA`. Les échecs de requête, y compris un code
 
 <!-- chunk:9 -->
 
-`gho_coverage()` résume les années couvertes et le nombre d'observations par pays. Elle ne demande que `SpatialDim` et `TimeDim`, ce qui réduit le volume transféré.
+`gho_coverage()` résume les années et le nombre d’observations par pays. Avec legacy, la requête porte sur `SpatialDim` et `TimeDim`. Avec xMart, elle porte sur `Sys_PK`, `DIM_GEO_CODE_M49`, `DIM_TIME` et, si disponible, `DIM_PUBLISH_STATE_CODE`. Une année peut comporter plusieurs sous-groupes.
 
 <!-- chunk:10 -->
 
@@ -109,7 +106,7 @@ Cet exemple demande les données des 28 États Membres de la Région du Pacifiqu
 
 Cet exemple utilise `clean = FALSE` pour afficher les colonnes brutes. Depuis la version 0.15.0, `gho_data()` et `sdg_data()` renvoient directement la table nettoyée par défaut. Pour conserver les dimensions ou les métadonnées de chaque observation, précisez `keep_dimensions = TRUE` ou `keep_metadata = TRUE` lors du téléchargement.
 
-`gho_clean()` produit la **structure commune de DSIR à 15 colonnes**, également utilisée par défaut par `sdg_clean()`. Les colonnes sont `source` (`"gho"`), `id`, `indicator`, `location`, `iso3`, `location_name`, `year`, `value`, `value_num`, `low`, `high`, `series` et les trois dimensions GHO `dim1`–`dim3`. Les lieux connus reçoivent leur libellé ; les colonnes absentes de la réponse sont remplies avec des `NA` du type approprié.
+`gho_clean()` produit la **structure commune de DSIR à 15 colonnes**, également utilisée par défaut par `sdg_clean()`. Les colonnes sont `source` (`"gho"`), `id`, `indicator`, `location`, `iso3`, `location_name`, `year`, `value`, `value_num`, `low`, `high`, `series` et les trois dimensions GHO `dim1`–`dim3`. `location_name` contient le libellé des lieux connus. Pour le GHO, `series` vaut toujours `NA`. Les colonnes absentes de la réponse sont remplies avec des `NA` du type approprié.
 
 <!-- chunk:15 -->
 

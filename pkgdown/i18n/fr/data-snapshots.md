@@ -1,5 +1,6 @@
 ---
-title: "Enregistrer et comparer des instantanés vérifiables"
+title: "Mettre en cache, reprendre et comparer les extractions de données"
+description: "Reprenez un téléchargement du GHO, citez la source et comparez deux extractions enregistrées."
 output: rmarkdown::html_vignette
 ---
 
@@ -8,6 +9,8 @@ output: rmarkdown::html_vignette
 <!-- chunk:1 -->
 
 ## Partir d’une sélection complète
+
+Cette étape nécessite une connexion Internet. Pour travailler hors ligne, passez à la section suivante.
 
 Téléchargez un indicateur pour des pays et des années précis. Répétez ensuite la même requête auprès de la même source. Pour GHO et ODD, utilisez `clean = FALSE` pour conserver les colonnes d’origine. Attribuez un nom de fichier différent à chaque instantané.
 

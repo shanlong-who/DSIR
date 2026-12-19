@@ -3,6 +3,12 @@
 library(magick)
 library(jsonlite)
 
+build_web_logo <- function(root = ".") {
+  logo <- image_read(file.path(root, "man", "figures", "logo.png"))
+  image_write(image_strip(image_resize(logo, "256x256")),
+              file.path(root, "pkgdown", "logo-web.png"), format = "png", depth = 8)
+}
+
 build_icons <- function(root = ".") {
   brand.dir <- file.path(root, "pkgdown", "brand")
   favicon.dir <- file.path(root, "pkgdown", "favicon")
@@ -13,6 +19,7 @@ build_icons <- function(root = ".") {
   # The complete badge remains the README, homepage and social-sharing logo.
   logo <- image_strip(image_resize(hex, "768x768"))
   image_write(logo, file.path(figure.dir, "logo.png"), format = "png", depth = 8)
+  build_web_logo(root)
 
   icon_frame <- function(size, fill = 0.94, background = "none") {
     edge <- round(size * fill)

@@ -10,20 +10,12 @@ template:
     code_font:
       google: JetBrains Mono
 home:
-  title: DSIR — Data Science Infrastructure for Global Health
-  description: |
-    DSIR is an open-source R package for accessing global health data,
-    preparing consistent tables, analysing health indicators, and producing
-    reusable charts and tables for public health reporting.
+  title: DSIR — WHO and UN global health data in R
+  description: DSIR is an open-source R package for working with WHO GHO, WHO GHE and UN SDG data. Check which countries and years have data, compare trends and cite the sources behind your charts.
   sidebar: false
 navbar:
   structure:
-    left:
-    - home
-    - intro
-    - reference
-    - articles
-    - news
+    left: [start, articles, reference, news, support]
     right:
     - language
     - search
@@ -38,33 +30,51 @@ navbar:
         href: zh/index.html
       - text: Français
         href: fr/index.html
-    home:
-      text: Home
-      href: index.html
-    intro:
-      text: Technical Overview
-      href: articles/technical-overview.html
+    start:
+      text: Get Started
+      href: index.html#getting-started
     reference:
-      text: Function Reference
+      text: Reference
       href: reference/index.html
     articles:
       text: Tutorials
       menu:
-      - text: Beginner function guide
+      - text: Getting started
+      - text: Your first chart
         href: articles/function-guide.html
-      - text: Getting started with DSIR
+      - text: Access and manage data
+      - text: WHO GHO and UN SDG
         href: articles/DSIR.html
-      - text: WHO xMart and Global Health Estimates
+      - text: WHO mortality estimates
         href: articles/ghe-xmart.html
-      - text: Visualizing indicators
-        href: articles/visualizing-indicators.html
-      - text: Cache, resume and cite GHO data
+      - text: Cache, resume and cite
         href: articles/data-snapshots.html
+      - text: Analysis and reporting
+      - text: Trends and uncertainty
+        href: articles/visualizing-indicators.html
+      - text: Country trend matrix
+        href: articles/country-trend-matrix.html
+      - text: Technical reference
+      - text: Technical overview
+        href: articles/technical-overview.html
+      - text: '---'
       - text: All tutorials
         href: articles/index.html
     news:
       text: Updates
       href: news/index.html
+    support:
+      text: Support
+      href: index.html#support
+articles:
+- title: Getting started
+  contents: [function-guide]
+- title: Access and manage data
+  contents: [DSIR, ghe-xmart, data-snapshots]
+- title: Analysis and reporting
+  contents: [visualizing-indicators, country-trend-matrix]
+- title: Technical reference
+  contents: [articles/technical-overview]
 reference:
 - title: Data objects and discovery catalogs
   desc: Cleaned observations, dimension summaries, automatic plots with optional value labels and offline discovery catalogs.

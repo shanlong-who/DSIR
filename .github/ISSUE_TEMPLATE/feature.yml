@@ -1,0 +1,27 @@
+name: Suggest a change
+description: Request a feature or an improvement to the documentation.
+title: "[Suggestion] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Use public or synthetic examples only.
+        Omit personal information, credentials and confidential material.
+  - type: textarea
+    id: task
+    attributes:
+      label: What task is difficult today?
+      description: Describe your workflow and where you get stuck.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What would help?
+      description: Describe a useful result, example or documentation change.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What have you tried so far?
