@@ -118,11 +118,12 @@ finish_language_pages <- function(destination, language, labels, base.url) {
     # pkgdown also emits minimal redirect documents without a page template.
     if (length(xml_find_all(document, "//meta[translate(@http-equiv, 'REFSH', 'refsh')='refresh']"))) next
     # The documentation may be newer than the tag with the same package version.
-    sources <- xml_find_all(document, "//a[starts-with(@href, 'https://github.com/shanlong-who/DSIR/blob/v') and code]")
-    xml_set_attr(sources, "href", sub("/blob/v[0-9.]+/", "/blob/HEAD/", xml_attr(sources, "href")))
+    sources <- xml_find_all(document,
+      "//small//a[code and starts-with(@href, 'https://github.com/shanlong-who/DSIR/blob/')]")
+    xml_set_attr(sources, "href", sub("/blob/[^/]+/", "/blob/main/", xml_attr(sources, "href")))
     # The source badge is a link label, separate from the code users copy.
     code.text <- function() xml_text(xml_find_all(document,
-      "//pre | //code[not(ancestor::pre) and not(ancestor::a[contains(@href, '/blob/HEAD/')])]"))
+      "//pre | //code[not(ancestor::pre) and not(ancestor::a[contains(@href, '/blob/main/')])]"))
     code.before <- code.text()
     xml_set_attr(xml_find_first(document, "//html"), "lang", labels$html_lang)
 
@@ -148,8 +149,8 @@ finish_language_pages <- function(destination, language, labels, base.url) {
 
     if (language != "en") {
       # Point to maintained translations, not temporary build inputs.
-      for (link in xml_find_all(document, "//a[contains(@href, '/blob/HEAD/')]")) {
-        target <- sub("^.*/blob/HEAD/", "", xml_attr(link, "href"))
+      for (link in sources) {
+        target <- sub("^.*/blob/main/", "", xml_attr(link, "href"))
         translated <- if (target == "vignettes/technical-overview.Rmd") {
           "pkgdown/i18n/steps.txt"
         } else if (target == "NEWS.md") {

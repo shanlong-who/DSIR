@@ -22,7 +22,7 @@ For these examples, install the revision of DSIR 1.0.0 below. It includes fixes 
 ```r
 install.packages("remotes")
 remotes::install_github(
-  "shanlong-who/DSIR", ref = "247109b7211bb7cf01d816dec76665fb616e98b1",
+  "shanlong-who/DSIR", ref = "a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39",
   upgrade = "never"
 )
 ```

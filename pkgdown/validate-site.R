@@ -84,7 +84,7 @@ validate_multilingual_site <- function(destination = "docs") {
             paste("Missing image description:", relative))
       badges <- xml_find_all(document, "//small//a[code and contains(@href, '/DSIR/blob/')]")
       for (badge in badges) {
-        source.path <- sub("^.*/DSIR/blob/HEAD/", "", xml_attr(badge, "href"))
+        source.path <- sub("^.*/DSIR/blob/main/", "", xml_attr(badge, "href"))
         check(file_exists(source.path), paste("Missing source file:", relative, source.path))
       }
       menu.links <- xml_attr(xml_find_all(document, "//ul[@aria-labelledby='dropdown-tutorials']//a"), "href")
