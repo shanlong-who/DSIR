@@ -205,9 +205,12 @@
 - en: Compare Lao PDR, the Philippines and Viet Nam from 2022 to 2024. Check the years and breakdowns before plotting.
   zh: 比较老挝、菲律宾和越南 2022 至 2024 年的接种覆盖率。画图前先核对年份和分组。
   fr: Comparez la RDP lao, les Philippines et le Viet Nam de 2022 à 2024. Vérifiez les années et les ventilations avant de tracer le graphique.
-- en: WHO GHO, xMart · 2026-12-12. Live values may change.
-  zh: WHO GHO，xMart · 2026-12-12。在线数据可能修订。
-  fr: OMS, GHO, xMart · 12 décembre 2026. Les données en ligne peuvent évoluer.
+- en: The code queries WHO GHO via xMart. The illustration uses a separate UNICEF extract, so your results may differ.
+  zh: 这段代码通过 xMart 查询 WHO GHO。示意图使用的是从联合国儿童基金会（UNICEF）另行获取的数据，结果可能有所不同。
+  fr: Le code interroge le GHO de l’OMS via xMart. Le graphique utilise des données extraites séparément auprès de l’UNICEF. Vos résultats peuvent donc différer.
+- en: Chart adapted from WHO/UNICEF WUENIC, 2025 revision
+  zh: 根据 WHO 与 UNICEF 联合估计的国家免疫接种覆盖率（WUENIC，2025 年修订版）绘制
+  fr: Graphique adapté des estimations OMS/UNICEF (WUENIC), révision de 2025
 - en: Compare data sources
   zh: 比较数据来源
   fr: Comparer les sources
@@ -317,6 +320,45 @@
 - en: How to contribute →
   zh: 参与贡献 →
   fr: Comment contribuer →
-- en: MCV2, 2024 (%) — LAO 66, PHL 71, VNM 95
-  zh: 2024 年麻疹疫苗第二剂接种覆盖率，老挝 66%，菲律宾 71%，越南 95%
-  fr: Couverture de la deuxième dose de vaccin contre la rougeole en 2024, RDP lao 66 %, Philippines 71 %, Viet Nam 95 %
+- en: MCV2, 2024 (%) — LAO 54, PHL 71, VNM 95
+  zh: 2024 年麻疹疫苗第二剂接种覆盖率，老挝 54%，菲律宾 71%，越南 95%
+  fr: Couverture de la deuxième dose de vaccin contre la rougeole en 2024, RDP lao 54 %, Philippines 71 %, Viet Nam 95 %
+- en: "Featured project · Quarto"
+  zh: "精选项目 · Quarto"
+  fr: "Projet à découvrir · Quarto"
+- en: "Create a country health profile"
+  zh: "生成国家卫生概况报告"
+  fr: "Créer un profil sanitaire national"
+- en: "Change the country code to explore vaccination, child survival and tuberculosis in one HTML report. Start with four offline examples or use DSIR to retrieve data from WHO."
+  zh: "更换国家代码，即可在一份 HTML 报告中查看疫苗接种、儿童生存和结核病指标。先试用四个国家的离线示例，也可以通过 DSIR 联网获取 WHO 数据。"
+  fr: "Changez le code du pays pour étudier la vaccination, la survie de l’enfant et la tuberculose dans un rapport HTML. Explorez quatre exemples hors ligne ou utilisez DSIR pour obtenir des données de l’OMS."
+- en: "Preview reports"
+  zh: "在线预览"
+  fr: "Voir les exemples"
+- en: "Download template"
+  zh: "下载模板"
+  fr: "Télécharger le modèle"
+- en: "Follow the tutorial →"
+  zh: "查看使用教程 →"
+  fr: "Suivre le tutoriel →"
+- en: "Project on GitHub ↗"
+  zh: "在 GitHub 查看项目 ↗"
+  fr: "Projet sur GitHub ↗"
+- en: "Open the Philippines report in English"
+  zh: "打开菲律宾卫生概况报告（英文）"
+  fr: "Ouvrir le rapport des Philippines en anglais"
+- en: "href=\"https://shanlong-who.github.io/dsir-country-profile/\""
+  zh: "href=\"https://shanlong-who.github.io/dsir-country-profile/zh/\""
+  fr: "href=\"https://shanlong-who.github.io/dsir-country-profile/fr/\""
+- en: "The examples use UNICEF and World Bank data. Live reports use the WHO GHO legacy API."
+  zh: "示例采用 UNICEF 和世界银行的数据。联网生成报告时，项目通过 WHO GHO 旧版接口获取数据。"
+  fr: "Les exemples utilisent les données de l’UNICEF et de la Banque mondiale. En ligne, le projet interroge l’ancienne API du GHO de l’OMS."
+- en: Data sources and licences ↗
+  zh: 数据来源与许可 ↗
+  fr: Sources et licences ↗
+- en: Philippines report adapted from UNICEF Data Warehouse (WHO/UNICEF WUENIC, UN IGME)
+  zh: 菲律宾报告采用联合国儿童基金会数据仓库的疫苗接种与儿童死亡率数据（WHO/UNICEF WUENIC、UN IGME）
+  fr: Rapport sur les Philippines adapté des données de l’UNICEF (OMS/UNICEF WUENIC, UN IGME)
+- en: World Bank dataset terms
+  zh: 世界银行数据集使用条款
+  fr: Conditions de la Banque mondiale

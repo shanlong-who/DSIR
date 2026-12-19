@@ -23,6 +23,7 @@ zh:
     data-snapshots: 缓存、续传与引用
     visualizing-indicators: 趋势与不确定性
     country-trend-matrix: 国家趋势矩阵
+    country-profile: 国家卫生概况报告
     technical-overview: 技术概览
     index: 全部教程
   introduction: 从第一张图开始，选择数据源，或直接学习如何比较各国趋势。
@@ -56,6 +57,7 @@ fr:
     data-snapshots: Cache, reprise et citation
     visualizing-indicators: Tendances et incertitude
     country-trend-matrix: Matrice des tendances par pays
+    country-profile: Profil sanitaire national
     technical-overview: Présentation technique
     index: Tous les tutoriels
   introduction: Créez un graphique, choisissez une source ou comparez les pays avec

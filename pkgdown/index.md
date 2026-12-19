@@ -108,9 +108,12 @@ dsir_citation(x)
 ```
 
 <p class="dsi-context-note">Check all nine country-years before plotting. If the check stops, inspect the warnings and population groups. Never replace a missing value with zero.</p>
-<p class="dsi-small">WHO GHO, xMart · 2026-12-12. Live values may change.</p>
+<p class="dsi-small">The code queries WHO GHO via xMart. The illustration uses a separate UNICEF extract, so your results may differ.</p>
 </div>
-<figure><img src="man/figures/mcv2-preview.png" width="975" height="600" alt="MCV2, 2024 (%) — LAO 66, PHL 71, VNM 95"></figure>
+<figure>
+<img src="man/figures/mcv2-preview.png" width="975" height="600" alt="MCV2, 2024 (%) — LAO 54, PHL 71, VNM 95">
+<figcaption class="dsi-small">Chart adapted from WHO/UNICEF WUENIC, 2025 revision · <a href="https://data.unicef.org/resources/dataset/immunization/">UNICEF Data Warehouse</a> · 2026-12-19 · <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a></figcaption>
+</figure>
 </section>
 
 <nav class="dsi-tasks">
@@ -179,6 +182,27 @@ dsir_citation(x)
 <li><h3>Prepare reproducible reports</h3><p>Reuse data preparation steps, charts and table styles across analytical outputs.</p></li>
 </ul>
 <p class="dsi-small">These are potential uses of the package, not claims of official adoption by WHO.</p>
+</section>
+
+<section class="dsi-section dsi-example dsi-profile" aria-labelledby="country-health-profile">
+<div>
+<p class="dsi-eyebrow">Featured project · Quarto</p>
+<h2 id="country-health-profile">Create a country health profile</h2>
+<p>Change the country code to explore vaccination, child survival and tuberculosis in one HTML report. Start with four offline examples or use DSIR to retrieve data from WHO.</p>
+<p class="dsi-small">The examples use UNICEF and World Bank data. Live reports use the WHO GHO legacy API. <a href="https://shanlong-who.github.io/dsir-country-profile/data.html">Data sources and licences ↗</a></p>
+<div class="dsi-actions">
+<a class="dsi-button dsi-button-primary" href="https://shanlong-who.github.io/dsir-country-profile/">Preview reports</a>
+<a class="dsi-button dsi-button-secondary" href="https://github.com/shanlong-who/dsir-country-profile/releases/latest/download/dsir-country-profile.zip">Download template</a>
+</div>
+<div class="dsi-hero-links">
+<a href="articles/country-profile.html">Follow the tutorial →</a>
+<a href="https://github.com/shanlong-who/dsir-country-profile">Project on GitHub ↗</a>
+</div>
+</div>
+<figure>
+<a href="https://shanlong-who.github.io/dsir-country-profile/reports/PHL.html"><img src="man/figures/profile-preview.png" width="1280" height="1070" loading="lazy" alt="Open the Philippines report in English"></a>
+<figcaption class="dsi-small">Philippines report adapted from UNICEF Data Warehouse (WHO/UNICEF WUENIC, UN IGME) · <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a><br>The World Bank: World Development Indicators: Global Tuberculosis Report, World Health Organization (WHO) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://www.worldbank.org/ext/en/legal/terms-conditions/datasets">World Bank dataset terms</a></figcaption>
+</figure>
 </section>
 
 <div class="dsi-section dsi-about-grid">

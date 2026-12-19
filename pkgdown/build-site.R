@@ -12,7 +12,12 @@ source("pkgdown/localize.R")
 source("pkgdown/discovery.R")
 
 translated_articles <- c("DSIR", "ghe-xmart", "visualizing-indicators",
-  "function-guide", "country-trend-matrix", "data-snapshots")
+  "function-guide", "country-trend-matrix", "data-snapshots", "country-profile")
+
+article_source <- function(root, article) {
+  folder <- if (article == "country-profile") "vignettes/articles" else "vignettes"
+  file.path(root, folder, paste0(article, ".Rmd"))
+}
 
 read_utf8 <- function(path) {
   readLines(path, warn = FALSE, encoding = "UTF-8")
@@ -63,7 +68,7 @@ check_translations <- function(root = ".") {
     for (article in translated_articles) {
       assemble_article(file.path(root, "pkgdown/i18n", language,
                                  paste0(article, ".md")),
-                       file.path(root, "vignettes", paste0(article, ".Rmd")))
+                       article_source(root, article))
     }
   }
   guides <- c(file.path(root, "vignettes/function-guide.Rmd"),
@@ -145,6 +150,13 @@ finish_language_pages <- function(destination, language, labels, base.url) {
     if (language == "zh") {
       names <- xml_find_all(document, "//text()[contains(., 'Shanlong Ding') and not(ancestor::pre or ancestor::code or ancestor::script)]")
       for (name in names) xml_set_text(name, gsub("Shanlong Ding", "丁善龙", xml_text(name), fixed = TRUE))
+      # A Chinese footer credit is a label followed by the linked name.
+      credit <- xml_find_first(document, "//footer/div[@class='pkgdown-footer-left']/p[a[.='丁善龙']]")
+      if (!inherits(credit, "xml_missing")) {
+        label <- xml_find_first(credit, "./text()[1]")
+        xml_set_text(label, sub("：\\s+$", "：", xml_text(label)))
+        xml_remove(xml_find_all(credit, "./a/following-sibling::text()[normalize-space(.)='.']"))
+      }
     }
 
     if (language != "en") {
@@ -246,6 +258,7 @@ build_multilingual_site <- function(root = ".", destination = "docs", build.engl
   # pkgdown renders extra root Markdown files, including ignored local files.
   # Build from the maintained sources without moving or editing the originals.
   root <- stage_site_source(root)
+  file_copy(path(root, "pkgdown/profile-preview.png"), path(root, "man/figures/profile-preview.png"))
   file_copy(path(root, "pkgdown/mcv2-preview.png"), path(root, "man/figures/mcv2-preview.png"))
   # Only the temporary website tree needs the smaller display copy.
   file_copy(path(root, "pkgdown/logo-web.png"), path(root, "man/figures/logo.png"), overwrite = TRUE)
@@ -275,7 +288,7 @@ build_multilingual_site <- function(root = ".", destination = "docs", build.engl
     writeLines(translate_home(root, language), path(stage, "pkgdown/index.md"), useBytes = TRUE)
     for (article in translated_articles) {
       content <- assemble_article(path(root, "pkgdown/i18n", language, paste0(article, ".md")),
-                                  path(root, "vignettes", paste0(article, ".Rmd")))
+                                  article_source(root, article))
       writeLines(content, path(stage, "vignettes", paste0(article, ".Rmd")), useBytes = TRUE)
     }
     local.config <- local_sections(config, root, language)

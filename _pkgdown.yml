@@ -54,6 +54,8 @@ navbar:
         href: articles/visualizing-indicators.html
       - text: Country trend matrix
         href: articles/country-trend-matrix.html
+      - text: Country health profile
+        href: articles/country-profile.html
       - text: Technical reference
       - text: Technical overview
         href: articles/technical-overview.html
@@ -72,7 +74,7 @@ articles:
 - title: Access and manage data
   contents: [DSIR, ghe-xmart, data-snapshots]
 - title: Analysis and reporting
-  contents: [visualizing-indicators, country-trend-matrix]
+  contents: [visualizing-indicators, country-trend-matrix, articles/country-profile]
 - title: Technical reference
   contents: [articles/technical-overview]
 reference:

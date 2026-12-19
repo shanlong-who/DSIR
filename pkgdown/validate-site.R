@@ -44,6 +44,12 @@ validate_multilingual_site <- function(destination = "docs") {
       check(file_exists(file), paste("Missing page:", relative))
       if (!file_exists(file)) next
       document <- read_html(file, encoding = "UTF-8")
+      if (language == "zh") {
+        credit <- xml_find_first(document, "//footer/div[@class='pkgdown-footer-left']/p")
+        check(identical(xml_text(credit), "开发者：丁善龙") &&
+              identical(xml_attr(xml_find_first(credit, "a"), "href"), "https://github.com/shanlong-who"),
+              paste("Incorrect Chinese developer credit:", relative))
+      }
       terms <- switch(page,
         "articles/data-snapshots.html" = c("max_stale", "on_failure", "checkpoint",
           "resume", "dsir_citation", "check_freshness"),
@@ -123,6 +129,32 @@ validate_multilingual_site <- function(destination = "docs") {
         functions <- xml_text(xml_find_all(document, "//tbody/tr/td[1]//code"))
         check(identical(sort(functions), sort(expected.functions)), paste("Incomplete function guide:", relative))
       }
+      if (page %in% c("index.html", "articles/country-profile.html")) {
+        links <- xml_attr(xml_find_all(document, "//main//a[@href]"), "href")
+        project <- "https://shanlong-who.github.io/dsir-country-profile/"
+        download <- "https://github.com/shanlong-who/dsir-country-profile/releases/latest/download/dsir-country-profile.zip"
+        credits <- c(paste0(project, "data.html"),
+          "https://creativecommons.org/licenses/by/3.0/igo/",
+          "https://creativecommons.org/licenses/by/4.0/",
+          "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets")
+        check(all(c(paste0(project, prefix), download, credits) %in% links),
+              paste("Missing localized project, ZIP or data attribution link:", relative))
+        if (page == "index.html") {
+          check("articles/country-profile.html" %in% links, paste("Missing project tutorial:", relative))
+          check(all(c("https://data.unicef.org/resources/dataset/immunization/",
+                      paste0(project, "reports/PHL.html")) %in% links),
+                paste("Missing chart source or example report:", relative))
+          chart <- xml_find_first(document, "//main//img[contains(@src,'mcv2-preview.png')]")
+          check(isTRUE(grepl("54.*71.*95", xml_attr(chart, "alt"))),
+                paste("Check MCV2 labels against the UNICEF illustration:", relative))
+        } else {
+          check(grepl("save-snapshot.R THA", xml_text(document), fixed = TRUE),
+                paste("Missing snapshot example:", relative))
+          check(all(c("outputs/live/", "data/local/") %in%
+                      xml_text(xml_find_all(document, "//main//code"))),
+                paste("Missing local GHO data or report path:", relative))
+        }
+      }
       check(length(xml_find_all(document, "//pre//span[@class='dsi-english-label'] | //code//span[@class='dsi-english-label']")) == 0L,
             paste("Language label changes copied code:", relative))
       expected.lang <- c(en = "en", zh = "zh-CN", fr = "fr")[[language]]
@@ -188,10 +220,14 @@ validate_multilingual_site <- function(destination = "docs") {
   for (language in c("zh", "fr")) {
     for (article in translated_articles) {
       template <- path("pkgdown/i18n", language, paste0(article, ".md"))
-      source <- path("vignettes", paste0(article, ".Rmd"))
+      source <- article_source(".", article)
       generated <- tempfile(fileext = ".Rmd")
       writeLines(assemble_article(template, source), generated, useBytes = TRUE)
-      actual <- Filter(function(chunk) grepl("^```\\{r", chunk[[1L]]), extract_chunks(generated))
+      actual <- extract_chunks(generated)
+      # The website-only guide also shares its YAML and terminal examples.
+      if (article != "country-profile") {
+        actual <- Filter(function(chunk) grepl("^```\\{r", chunk[[1L]]), actual)
+      }
       check(identical(actual, extract_chunks(source)), paste("Example code differs:", template))
     }
   }
