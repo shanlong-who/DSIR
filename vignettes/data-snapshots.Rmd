@@ -47,6 +47,12 @@ Explicit backends do not switch providers. A failed or incomplete retrieval cann
 silently replace a good file. Existing paths cause an error unless
 `overwrite = TRUE` is explicitly requested.
 
+For an [official programme release](ghe-xmart.html), keep the original
+acquisition record. You can compare two editions of the same programme
+series with the same selection and observation keys. Check `old_release`
+and `new_release` in `result$summary`. Use `dsir_citation()` to cite the
+edition and file actually retrieved, even when you requested the latest.
+
 For cleaned data, use
 `gho_clean(data, keep_dimensions = TRUE, keep_metadata = TRUE)`.
 The default 15-column cleaned schema does not retain all identity information
@@ -262,7 +268,7 @@ if (nrow(coverage) != 9L || any(coverage$status != "observed")) {
 | `"off"` | Default online request. No GHO observations are written to disk. |
 | `"refresh"` | Try to update the local entry now. |
 | `"prefer"` | Reuse the entry for `max_age` days (default 7), then try to refresh it. |
-| `"only"` | Work offline. Pin `backend` to `"xmart"` or `"legacy"`. An unusable entry produces a failed result with a warning. |
+| `"only"` | Work offline. Specify `"xmart"`, `"legacy"` or `"release"` as the backend. Repeat the same `release` for an official edition. An unusable entry produces a failed result with a warning. |
 
 By default, DSIR uses `file.path(tools::R_user_dir("DSIR", "cache"), "gho", "v1")`.
 Set `cache_dir` to use another trusted local directory. Keep it separate

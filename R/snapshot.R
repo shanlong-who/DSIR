@@ -52,24 +52,18 @@
 #' path <- tempfile(fileext = ".rds")
 #'
 #' # First call evaluates the expression and writes the snapshot
-#' x <- snapshot(data.frame(a = 1:3), path)
+#' x <- snapshot(gho_catalog[gho_catalog$IndicatorCode == "MCV2", ], path)
 #'
 #' # Second call reads the snapshot; the expression is not evaluated
 #' y <- snapshot(stop("not evaluated"), path)
 #' identical(x, y)
 #'
 #' # Force a refresh
-#' z <- snapshot(data.frame(a = 1:5), path, refresh = TRUE)
-#' nrow(z)
+#' z <- snapshot(gho_catalog[gho_catalog$IndicatorCode == "MCV2", ],
+#'               path, refresh = TRUE)
+#' unique(z$IndicatorCode)
 #'
 #' unlink(path)
-#' \donttest{
-#' # Typical use: pin an API pull for a reproducible report
-#' ncd <- snapshot(
-#'   gho_clean(gho_data("NCDMORT3070", "country", wpro_cty)),
-#'   file.path(tempdir(), "ncdmort3070.rds")
-#' )
-#' }
 snapshot <- function(expr, file, refresh = FALSE, max_age = Inf) {
   # ── Input validation ──────────────────────────────────────────
   if (!is.character(file) || length(file) != 1L || is.na(file) ||

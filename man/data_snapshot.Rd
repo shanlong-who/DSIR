@@ -32,7 +32,7 @@ needed. With \code{NULL}, return an in-memory snapshot without writing a file.}
 \item{indicator}{Optional indicator or GHE cause code, normally read from the data.
 Supply it for an explicitly declared, empty selection.}
 
-\item{backend}{Optional backend identifier: \code{"legacy"} or \code{"xmart"} for
+\item{backend}{Optional backend identifier: \code{"legacy"}, \code{"xmart"} or \code{"release"} for
 GHO, \code{"xmart"} for GHE and \code{"unsdg"} for SDG. Session options are
 never used to guess an imported table's origin.}
 
@@ -79,6 +79,11 @@ is identity; xMart's free-text source provenance is metadata. Row numbers,
 service record IDs and modification timestamps are not matching keys.
 Duplicate keys, untyped active dimensions and missing core identifiers
 are errors. An inactive dimension may have both type and code missing.
+
+Programme releases require the original acquisition record. The programme
+and series identify the source across editions. The requested and actual
+releases are retained in the acquisition record and excluded from the
+automatically recorded selection so editions can be compared.
 
 GHE identity includes country, year, sex, age, cause and measure, with the
 unit required. SDG identity includes indicator, series, M49 area, native

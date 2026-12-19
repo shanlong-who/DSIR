@@ -83,7 +83,8 @@ input; current coverage and subsequent field status remain separate.
 }
 
 \examples{
-\donttest{
+head(sdg_catalog[sdg_catalog$goal == "3", c("code", "description")])
+\dontshow{if (interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")) withAutoprint(\{ # examplesIf}
 # Full list
 sdg_indicators()
 
@@ -93,7 +94,7 @@ sdg_indicators("mortality")
 # Multi-keyword — AND semantics
 sdg_indicators("mortality cancer")
 sdg_indicators(c("maternal", "mortality"))
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=sdg_targets]{sdg_targets()}}, \code{\link[=sdg_data]{sdg_data()}}.

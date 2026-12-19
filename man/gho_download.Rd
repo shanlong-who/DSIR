@@ -23,7 +23,8 @@ gho_download(
   max_stale = 30,
   check_freshness = FALSE,
   checkpoint = NULL,
-  resume = FALSE
+  resume = FALSE,
+  release = NULL
 )
 }
 \arguments{
@@ -66,7 +67,8 @@ selection never translates these filters to legacy.}
 \item{backend}{Character scalar. \code{"auto"}, \code{"xmart"} or \code{"legacy"}. Default \code{NULL}
 uses the \code{DSIR.who_backend} option, or \code{"auto"} when that option is
 unset. An explicit argument overrides the option for this call without
-changing it. Use the same backend for discovery and retrieval.}
+changing it. The experimental \code{"release"} backend is available explicitly
+in \code{\link[=gho_data]{gho_data()}} and \code{\link[=gho_download]{gho_download()}} only.}
 
 \item{progress}{Show one progress message per request.}
 
@@ -95,6 +97,10 @@ empty local directory. Save one self-contained record per indicator.}
 
 \item{resume}{Reopen a checkpoint using the original ordered inventory,
 filters, backend and cache settings. Only use trusted local checkpoints.}
+
+\item{release}{Required with \code{backend = "release"}. Use \code{"gtb-2026"} or
+\code{"gtb-latest"} for TB incidence, \code{"wuenic-2025"} or \code{"wuenic-latest"}
+for MCV2 and DTP3. Use a fixed edition for checkpoints.}
 }
 \value{
 A \code{gho_batch} list. \code{data} is a combined table, \code{status} has one
@@ -133,12 +139,12 @@ Use the same call with \code{resume = TRUE} to continue from disk. Passing a
 previous batch alone retries in memory without updating the checkpoint.
 }
 \examples{
-\donttest{
+\dontshow{if (interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")) withAutoprint(\{ # examplesIf}
 batch <- gho_download(c("MH_6", "SDGSUICIDE"), area = "PHL", backend = "legacy")
 batch$status
 summary(batch$items[["MH_6"]])
 batch <- gho_download(batch)
-}
+\dontshow{\}) # examplesIf}
 \dontrun{
 job <- file.path(tools::R_user_dir("DSIR", "data"), "coverage-run")
 codes <- c("MCV2", "NCDMORT3070")

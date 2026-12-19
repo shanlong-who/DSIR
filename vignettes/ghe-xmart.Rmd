@@ -12,14 +12,51 @@ knitr::opts_chunk$set(collapse = TRUE, comment = '#>')
 library(DSIR)
 ```
 
-DSIR defaults to `backend = 'auto'`, preferring WHO's public xMart service.
-It tries legacy only for an exact code absent from a successfully read directory
-or a verified whole-indicator zero count. A bounded query checks indicator
-availability before applying country, year or dimension filters. Filtered empty
-results and partial coverage do not trigger fallback or combine releases.
-Explicit `backend = 'xmart'` and `backend = 'legacy'` always fix the provider.
-GHE always uses xMart. Downloads never switch providers after a failure.
-Network examples below are shown without running during vignette builds.
+## Choose a GHO provider
+
+Use `backend = "xmart"` or `backend = "legacy"` for a reproducible choice
+of service. Both can revise historical estimates. A later xMart system
+commit or legacy timestamp cannot tell you which edition you received.
+GHE always uses xMart. Network examples below are shown without running
+during vignette builds.
+
+For annual country estimates, the default `backend = "auto"` selects legacy
+for the six indicators below. Use `spatial_type = "country"` or supply ISO3
+country codes. All supplied areas must belong to `who_countries` and there
+must be no dimension filters. This rule for the public service reflects
+comparisons on 19 December 2026. A selection message describes the evidence.
+It does not establish that a later download matches a release.
+Inspect `dsir_metadata(x)$query` for `actual_backend`, `policy_id` and the
+reason for a legacy preference (`policy_reason`).
+
+| Indicator | GHO code | Reference used for selection |
+| --- | --- | --- |
+| TB incidence | `MDG_0000000020` | WHO Global tuberculosis report 2026 |
+| Second measles dose, third DTP dose | `MCV2`, `WHS4_100` | WHO/UNICEF WUENIC 2025 revision |
+| Infant, under-five and neonatal mortality | `MDG_0000000001`, `MDG_0000000007`, `WHOSIS_000003` | UN IGME via UNICEF SDMX |
+
+Other automatic queries start with xMart. A switch to legacy requires a
+verified absence from the directory or a zero count for the whole indicator
+and compatible filters. A failed request, empty filtered result or partial
+coverage never triggers a switch. DSIR never fills gaps from another provider.
+
+An unfiltered country request can still return multiple rows per year.
+Use `keep_dimensions = TRUE` to inspect sex, age and other breakdowns before
+selecting totals. On xMart tables with `DIM_PUBLISH_STATE_CODE`, DSIR accepts
+only `PUBLISHED` rows. This field cannot identify the edition either.
+Inspect `dsir_metadata(x)$result` to distinguish retrieval failure from a
+successful empty selection, even after filtering a downloaded table.
+
+If DSIR warns that omitted dimensions distinguish otherwise identical
+keys, repeat the cleaning step on the original observations with
+`keep_dimensions = TRUE`. When a year alone cannot describe the period,
+use `keep_metadata = TRUE` to inspect `time_detail` before comparing years.
+
+Check area coverage even after a successful request. On 19 December 2026,
+the published xMart series for `NCDMORT3070` had no observations for
+`COK`, `MHL`, `NIU`, `NRU`, `PLW` or `TUV`, even with no geography filter.
+Keep these gaps visible when comparing countries. A missing estimate
+does not imply zero mortality.
 
 ## Discover GHO codes and preserve named dimensions
 
@@ -206,3 +243,38 @@ This experimental check applies to unstratified annual country series.
 A missing estimate is never a zero. Review the reference edition, the date
 of the check and any differences before reporting. When working offline,
 see [cache and checkpoint guidance](data-snapshots.html#offline-gho).
+
+## Read an official release directly
+
+Use the experimental `backend = "release"` in `gho_data()` or `gho_download()`
+when you need the programme's estimates. Automatic selection never uses it.
+Only annual country estimates without dimension filters are supported.
+Choose one programme per batch. Indicator search and dimension discovery
+still use the GHO directories. Omit `check_freshness = TRUE` here. That
+option compares GHO downloads with a reference and cannot be combined
+with a direct release request.
+
+```{r official-editions, eval = FALSE}
+tb <- gho_data("MDG_0000000020", area = "PHL", year_from = 2023,
+               year_to = 2025, backend = "release", release = "gtb-2026")
+dsir_metadata(tb)$result
+dsir_metadata(tb)$release
+
+vaccines <- gho_download(
+  c("MCV2", "WHS4_100"), area = c("PHL", "LAO", "VNM"),
+  year_from = 2022, year_to = 2024, backend = "release",
+  release = "wuenic-2025"
+)
+vaccines$status
+vaccines$metadata[["MCV2"]]$release
+```
+
+The edition year and observation year serve different purposes. For fixed
+editions, DSIR checks the source file against a recorded SHA-256 digest.
+The UNICEF SDMX endpoint may change when a new revision is published.
+If DSIR cannot retrieve the expected file, it reports a failure without
+substituting another edition or a GHO service. Use `"gtb-latest"` or
+`"wuenic-latest"` only when you want the publisher's current series.
+Save the release metadata and observations together. Use a fixed edition
+for a batch with `checkpoint`. An offline cache can replay a previous
+download but cannot detect a new publication.

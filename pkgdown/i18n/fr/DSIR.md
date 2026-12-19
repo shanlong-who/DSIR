@@ -71,7 +71,7 @@ Elle renvoie `TRUE`, `FALSE` ou `NA`. Les échecs de requête, y compris un code
 
 ## Consulter les dates de mise à jour des sources
 
-La fonction expérimentale `gho_last_updated()` recherche l'horodatage non manquant le plus récent parmi les observations actuelles d'un indicateur, pour tous les lieux, années et dimensions. Un argument `backend` explicite prime sur `DSIR.who_backend`. Si aucun des deux n'est défini, la fonction utilise `auto`. Ce mode privilégie xMart et essaie legacy uniquement pour un indicateur confirmé absent ou entièrement vide. Un horodatage manquant ne déclenche pas de basculement. Le résultat indique le backend utilisé.
+La fonction expérimentale `gho_last_updated()` recherche l'horodatage non manquant le plus récent parmi les observations actuelles d'un indicateur, pour tous les lieux, années et dimensions. Un argument `backend` explicite prime sur `DSIR.who_backend`. Si aucun des deux n'est défini, la fonction utilise `auto`. L’horodatage porte sur tout l’indicateur. Le mode auto consulte donc xMart en premier et essaie legacy uniquement pour un indicateur confirmé absent ou entièrement vide. La [sélection par pays](ghe-xmart.html) peut utiliser une autre source par défaut. Indiquez la même source pour les deux appels afin de vérifier la date du téléchargement. Un horodatage manquant ne déclenche pas de basculement. Le résultat indique le backend utilisé.
 
 <!-- chunk:11 -->
 
@@ -170,6 +170,8 @@ Le paramètre `area` de `sdg_data()` et `sdg_coverage()` accepte soit des codes 
 <!-- chunk:24 -->
 
 Par défaut, `sdg_clean()` et `gho_clean()` produisent la même structure à 15 colonnes, combinable avec `bind_indicators()`. Les lignes ODD renseignent `series` et, pour les pays et territoires reconnus, `iso3` via `who_areas`. Les colonnes GHO `dim1`–`dim3` restent à `NA`.
+
+Une série peut relever de plusieurs indicateurs des ODD. Chaque observation conserve une seule ligne. Le champ `id` reprend le premier code lié qui correspond à la requête, dans l’ordre de la source. Sans requête enregistrée ou sans correspondance, DSIR prend le premier code lié. Utilisez `keep_metadata = TRUE` pour consulter tous les codes dans `indicator_codes`.
 
 ### Conserver les dimensions nommées des ODD
 

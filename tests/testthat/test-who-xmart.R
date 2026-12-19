@@ -201,7 +201,8 @@ test_that('nonannual GHO time metadata is retained and coverage does not invent 
   raw <- tibble::tibble(DIM_TIME = '2023-Q1', DIM_TIME_TYPE = 'QUARTER',
     DIM_GEO_CODE_M49 = '608', AMOUNT_N = 1)
   context <- list(code = 'X', name = 'Test', unit = 'years', dimensions = character())
-  clean <- gho_clean(.xmart_gho_normalize(raw, context), keep_metadata = TRUE)
+  expect_warning(clean <- gho_clean(.xmart_gho_normalize(raw, context), keep_metadata = TRUE),
+    class = 'dsir_year_precision_loss')
   expect_true(is.na(clean$year))
   expect_equal(clean$time_detail, '2023-Q1')
   expect_equal(clean$time_type, 'QUARTER')

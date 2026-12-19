@@ -71,7 +71,7 @@
 #' Modeling Population Processes.* Blackwell, Oxford. Chapter 3.
 #'
 #' Coale AJ, Demeny P, Vaughan B (1983). *Regional Model Life Tables and
-#' Stable Populations.* 2nd ed. Academic Press, New York.
+#' Stable Populations.* Second edition. Academic Press, New York.
 #' @seealso [age_standardize()] for age-standardized rates; [aarr()] for
 #'   indicator progress tracking.
 #' @export

@@ -15,7 +15,7 @@
 #'   `"sdg"`. It must agree with the observation layout and recorded origin.
 #' @param indicator Optional indicator or GHE cause code, normally read from the data.
 #'   Supply it for an explicitly declared, empty selection.
-#' @param backend Optional backend identifier: `"legacy"` or `"xmart"` for
+#' @param backend Optional backend identifier: `"legacy"`, `"xmart"` or `"release"` for
 #'   GHO, `"xmart"` for GHE and `"unsdg"` for SDG. Session options are
 #'   never used to guess an imported table's origin.
 #' @param scope Optional, non-empty named list describing the complete query
@@ -50,6 +50,11 @@
 #' service record IDs and modification timestamps are not matching keys.
 #' Duplicate keys, untyped active dimensions and missing core identifiers
 #' are errors. An inactive dimension may have both type and code missing.
+#'
+#' Programme releases require the original acquisition record. The programme
+#' and series identify the source across editions. The requested and actual
+#' releases are retained in the acquisition record and excluded from the
+#' automatically recorded selection so editions can be compared.
 #'
 #' GHE identity includes country, year, sex, age, cause and measure, with the
 #' unit required. SDG identity includes indicator, series, M49 area, native
@@ -190,19 +195,21 @@ data_snapshot <- function(data, file = NULL, source = NULL, indicator = NULL,
   recorded_code <- if (source == "ghe") acquisition$query$cause else acquisition$query$indicator
   indicator <- .dsi_snapshot_identity(indicator,
     comparison[[.dsi_snapshot_code_field(layout)]], "indicator",
-    if (source != "gho" && !nrow(comparison) && length(recorded_code) == 1L) as.character(recorded_code))
-  .dsi_snapshot_check_query(indicator, source, backend, acquisition, provenance)
+    if ((source != "gho" || backend == "release") && !nrow(comparison) &&
+        length(recorded_code) == 1L) as.character(recorded_code))
+  .dsi_snapshot_check_query(indicator, source, backend, acquisition, provenance, data)
   definition <- .dsi_snapshot_definition(comparison, layout, backend, key, value_fields)
   .dsi_snapshot_check_keys(comparison, definition$key, layout, backend)
   if (!is.null(provenance$complete) && !isTRUE(provenance$complete)) {
     cli::cli_abort("The retrieval is marked incomplete; do not snapshot a failed download.")
   }
-  if (is.null(scope) && source != "gho") {
+  if (is.null(scope) && (source != "gho" || backend == "release")) {
     if (!identical(acquisition$kind, "observations") || !isTRUE(acquisition$result$complete) ||
         !isTRUE(acquisition$result$rows == nrow(data)) || !length(acquisition$query)) {
       cli::cli_abort("Query scope cannot be verified; supply the explicit query and local filters in {.arg scope}.")
     }
     query <- acquisition$query
+    if (backend == "release") query[c("release", "release_id")] <- NULL
     if (source == "sdg") {
       query[c("area", "page_size", "local_filters")] <- NULL
       if (!is.null(query$area_codes)) query$area_codes <- as.integer(query$area_codes)
@@ -228,8 +235,13 @@ data_snapshot <- function(data, file = NULL, source = NULL, indicator = NULL,
     scope <- list(kind = "declared", query = .dsi_snapshot_scope(scope))
   }
   origin <- provenance[intersect(c("base_url", "table"), names(provenance))]
-  if (source != "gho" && length(acquisition$sources$endpoint)) {
-    origin$endpoint <- sort(unique(acquisition$sources$endpoint))
+  if ((source != "gho" || backend == "release") && length(acquisition$sources$endpoint)) {
+    if (backend == "release") {
+      # File names and URLs can change with the edition.
+      origin <- acquisition$release[c("programme", "series")]
+    } else {
+      origin$endpoint <- sort(unique(acquisition$sources$endpoint))
+    }
     provenance$retrieved <- .dsi_snapshot_identity(NULL,
       acquisition$sources$retrieved_at, "retrieved_at", NA_character_)
     provenance$acquisition <- acquisition
@@ -249,7 +261,14 @@ data_snapshot <- function(data, file = NULL, source = NULL, indicator = NULL,
   invisible(out)
 }
 
-.dsi_snapshot_check_query <- function(indicator, source, backend, acquisition, provenance) {
+.dsi_snapshot_check_query <- function(indicator, source, backend, acquisition, provenance, data = NULL) {
+  if (backend == "release") {
+    .dsi_check_release_record(acquisition, data)
+    if ((!is.null(provenance$release_id) && !identical(provenance$release_id, acquisition$release$release_id)) ||
+        (!is.null(provenance$source) && !identical(provenance$source, acquisition$release$url))) {
+      cli::cli_abort("Recorded release provenance conflicts with the acquisition.")
+    }
+  }
   query <- acquisition$query
   code <- if (source == "ghe") query$cause else query$indicator
   if (length(code) && (!indicator %in% as.character(code) ||
@@ -326,6 +345,8 @@ data_snapshot <- function(data, file = NULL, source = NULL, indicator = NULL,
 .dsi_snapshot_basic_auth <- function(x) {
   # Ordinary health labels contain phrases such as "basic sanitation".
   # A Basic credential must instead decode to a printable user:password pair.
+  x <- x[grepl("Basic", x, ignore.case = TRUE)]
+  if (!length(x)) return(FALSE)
   tokens <- unlist(regmatches(x, gregexpr(
     "(^|[[:space:]])Basic[[:space:]]+[A-Za-z0-9+/]+={0,2}",
     x, ignore.case = TRUE)), use.names = FALSE)
@@ -376,7 +397,7 @@ data_snapshot <- function(data, file = NULL, source = NULL, indicator = NULL,
 }
 
 .dsi_snapshot_backends <- function(source) {
-  switch(source, gho = c("legacy", "xmart"), ghe = "xmart", sdg = "unsdg", character())
+  switch(source, gho = c("legacy", "xmart", "release"), ghe = "xmart", sdg = "unsdg", character())
 }
 
 .dsi_snapshot_code_field <- function(layout) {
@@ -448,6 +469,10 @@ data_snapshot <- function(data, file = NULL, source = NULL, indicator = NULL,
   } else {
     c("id", "spatial_type", "location", "time_type", "year",
       paste0("dim", rep(1:3, each = 2L), rep(c("_type", ""), 3L)))
+  }
+  # Annual country releases do not require unused positional dimensions.
+  if (backend == "release" && raw && !any(grepl("^Dim[1-3](Type)?$", names(data)))) {
+    required <- .dsi_snapshot_core(layout)
   }
   missing <- setdiff(required, names(data))
   if (length(missing)) {
@@ -609,7 +634,12 @@ data_snapshot <- function(data, file = NULL, source = NULL, indicator = NULL,
     c(sub("_.*$", "", x$layout), x$data[["source"]][x$layout != "sdg_raw"], acquisition$source), "source")
   comparison <- .dsi_snapshot_view(x$data, x$layout)
   .dsi_snapshot_identity(x$indicator, comparison[[.dsi_snapshot_code_field(x$layout)]], "indicator")
-  .dsi_snapshot_check_query(x$indicator, x$source, x$backend, acquisition, x$provenance)
+  .dsi_snapshot_check_query(x$indicator, x$source, x$backend, acquisition, x$provenance, x$data)
+  if (x$backend == "release" &&
+      (!identical(x$origin, acquisition$release[c("programme", "series")]) ||
+       !identical(x$provenance$acquisition, acquisition))) {
+    cli::cli_abort("Snapshot release provenance does not match its acquisition record.")
+  }
   provider <- intersect(c("Provider", "provider"), names(x$data))
   .dsi_snapshot_identity(x$backend, c(unlist(x$data[provider], use.names = FALSE),
     x$provenance$backend, acquisition$sources$backend), "backend")

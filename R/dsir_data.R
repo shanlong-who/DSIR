@@ -222,6 +222,7 @@ print.dsir_metadata <- function(x, ..., full = FALSE) {
   cat("DSIR metadata - ", gsub("_", " ", x$kind %||% x$layout), "\n", sep = "")
   line("Source", toupper(data$source %||% data$current$sources %||% data$provenance$sources))
   line("Backend", sources$backend %||% provenance$backend)
+  line("Release", query[["release_id"]])
   line("Retrieved (UTC)", sources$retrieved_at %||% provenance$retrieved)
   line("Retrieval", sources$retrieval_status)
   line("Delivery", data$delivery$mode)
@@ -379,6 +380,7 @@ print.dsir_data <- function(x, ...) {
   cat("<dsir_data> ", label(utils::head(codes, 3L)), if (length(codes) > 3L) " ...",
       " | ", label(metadata$source %||% metadata$provenance$sources),
       " | ", label(retrieval$backend), "\n", sep = "")
+  .dsi_print_retrieval(metadata)
   years <- metadata$current$years
   locations <- length(metadata$current$locations)
   cat("Coverage: ", locations, if (locations == 1L) " location" else " locations", " | Years: ",
@@ -387,6 +389,23 @@ print.dsir_data <- function(x, ...) {
   if (identical(metadata$processing$semantics, "needs_review")) cat("Modified fields need review.\n")
   print(.dsi_data_plain(x), ...)
   invisible(x)
+}
+
+.dsi_print_retrieval <- function(metadata) {
+  release <- metadata$query[["release_id"]]
+  if (length(release) && !is.na(release) && nzchar(release)) cat("Release:", release, "\n")
+  result <- metadata$result
+  status <- result$status
+  incomplete <- isFALSE(result$complete)
+  if (!incomplete && (is.null(status) || identical(status, "success"))) return(invisible(NULL))
+  if (incomplete && !isTRUE(status %in% c("failed", "invalid", "incomplete", "partial"))) {
+    status <- "incomplete"
+  }
+  indicator <- metadata$query[["indicator"]]
+  cat("Retrieval: ", status,
+      if (length(indicator)) paste0(" (", paste(indicator, collapse = ", "), ")"),
+      "\n", sep = "")
+  if (length(result$reason)) cat("Reason:", result$reason, "\n")
 }
 
 .dsi_print_dimensions <- function(current, cleaning, limit = Inf) {
@@ -428,6 +447,9 @@ print.dsir_data <- function(x, ...) {
 #' @details
 #' `summary()` returns a structured list with current coverage, indicator
 #' identities, dimension values, per-column missing counts and provenance.
+#' The printed data and summary show the requested release when recorded
+#' and flag empty, failed, incomplete or unverified retrievals. These refer
+#' to the original query, independently of later row selection.
 #' Numeric diagnostics count missing and non-finite `value_num` entries.
 #' This first version does not pool numerical statistics across indicators,
 #' countries, units or demographic groups. Empty list entries and entries
@@ -459,6 +481,7 @@ summary.dsir_data <- function(object, ...) {
 #' @export
 print.summary_dsir_data <- function(x, ...) {
   cat("<dsir_data summary> ", x$current$rows, " rows; ", x$current$columns, " columns\n", sep = "")
+  .dsi_print_retrieval(x)
   cat("Current coverage: ", length(x$current$countries), " countries; ",
       length(x$current$locations), " locations; ", length(x$current$years), " years\n", sep = "")
   if (length(x$current$years)) cat("Year range:", paste(range(x$current$years), collapse = "-"), "\n")

@@ -19,6 +19,10 @@
   csv <- .dsi_gho_reference_csv(url)
   # Verify the downloaded bytes against the indexed Git blob when supplied.
   blob <- if ("sha" %in% names(index)) index$sha[index$name == matches] else NULL
+  .dsi_gho_tb_parse(csv, repo, matches, url, blob)
+}
+
+.dsi_gho_tb_parse <- function(csv, repo, matches, url, blob = NULL) {
   if (!is.null(blob)) {
     header <- c(charToRaw(paste("blob", length(csv$bytes))), as.raw(0))
     sha <- digest::digest(c(header, csv$bytes), algo = "sha1", serialize = FALSE)
@@ -56,7 +60,9 @@
   cache <- .dsi_gho_references$batch
   if (!is.null(cache[[programme]])) return(cache[[programme]])
   result <- switch(programme, tb = .dsi_gho_tb_reference(),
+    "gtb-2026" = .gho_release_gtb_2026(),
     wuenic = .dsi_gho_wuenic_reference())
+  result$retrieved_at <- .dsi_timestamp()
   if (!is.null(cache)) cache[[programme]] <- result
   result
 }
@@ -64,7 +70,8 @@
 # Annual country estimates only. MCV2 uses each national schedule's target
 # age, while WHS4_100 is DTP3 coverage in children aged 12 to 23 months.
 .dsi_gho_reference_map <- list(
-  MDG_0000000020 = list(programme = "tb", measures = c("estimate", "low", "high")),
+  MDG_0000000020 = list(programme = "tb", series = "e_inc_100k",
+    measures = c("estimate", "low", "high")),
   MCV2 = list(programme = "wuenic", series = "IM_MCV2", measures = "estimate"),
   WHS4_100 = list(programme = "wuenic", series = "IM_DTP3", measures = "estimate")
 )

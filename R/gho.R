@@ -62,7 +62,10 @@
 #' @export
 #'
 #' @examples
-#' \donttest{
+#' # Search the bundled directory without a connection.
+#' head(gho_catalog[grepl("mortality", gho_catalog$IndicatorName,
+#'                        ignore.case = TRUE), ])
+#' @examplesIf interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 #' # All indicators
 #' inds <- gho_indicators()
 #'
@@ -79,7 +82,6 @@
 #'
 #' # Or pass terms as a vector
 #' gho_indicators(c("child", "mortality"))
-#' }
 #' @inheritSection dsir_metadata Retrieval metadata
 gho_indicators <- function(search = NULL, backend = NULL) {
   if (identical(backend, "both")) return(.gho_both_indicators(search))
@@ -130,9 +132,8 @@ gho_indicators <- function(search = NULL, backend = NULL) {
 
 #' Fetch GHO Data
 #'
-#' Retrieves observations for a specific indicator from the WHO GHO
-#' OData API, with optional filters by spatial level, country /
-#' region and year range.
+#' Retrieve one indicator from a WHO GHO API or a supported programme
+#' release, with optional geography and year filters.
 #'
 #' @param indicator Character scalar. The indicator code
 #'   (e.g. `"NCDMORT3070"`). Use [gho_indicators()] to find codes.
@@ -164,17 +165,31 @@ gho_indicators <- function(search = NULL, backend = NULL) {
 #' @param backend Character scalar. `"auto"`, `"xmart"` or `"legacy"`. Default `NULL`
 #'   uses the `DSIR.who_backend` option, or `"auto"` when that option is
 #'   unset. An explicit argument overrides the option for this call without
-#'   changing it. Use the same backend for discovery and retrieval.
+#'   changing it. The experimental `"release"` backend is available explicitly
+#'   in [gho_data()] and [gho_download()] only.
+#' @param release Required with `backend = "release"`. Use `"gtb-2026"` or
+#'   `"gtb-latest"` for TB incidence, `"wuenic-2025"` or `"wuenic-latest"`
+#'   for MCV2 and DTP3. Use a fixed edition for checkpoints.
 #' @details
-#' Since 0.13.0, automatic selection prefers the public WHO xMart service.
-#' It first checks the directory and, for a listed code, requests at most one
+#' With the public WHO origin, automatic selection prefers legacy for
+#' unstratified country queries for TB incidence (`MDG_0000000020`), MCV2
+#' (`MCV2`), DTP3 (`WHS4_100`), infant (`MDG_0000000001`), under-five
+#' (`MDG_0000000007`) and neonatal mortality (`WHOSIS_000003`). Specify
+#' country level or known member ISO3 codes. This dated choice records
+#' `policy_id` and `policy_reason` and does not verify the returned rows.
+#' A failed legacy request stays failed. Explicit choices take precedence.
+#'
+#' Other automatic queries start with xMart. DSIR checks the directory and,
+#' for a listed code, requests at most one
 #' observation with a row count for the entire indicator, before applying user
 #' filters. Only a code absent from a successfully read, non-empty directory
 #' or a verified zero-row indicator can trigger legacy fallback. This adds a
-#' small availability request to each automatic indicator query; that decision
+#' small availability request to the xMart path. That decision
 #' is not cached. An HTTP/transport/parsing failure, unsupported schema/route,
 #' or a valid empty filtered result never triggers fallback. Partial xMart
 #' coverage is not filled from legacy. Each call uses a single provider.
+#' When xMart exposes a publication state, DSIR requests published records
+#' only. A warning about missing areas does not establish the reason for a gap.
 #'
 #' Fallback warns and preserves country/region and year filters. It requires
 #' known WHO ISO3 or region codes. M49/native area codes, named dimensions and
@@ -226,7 +241,7 @@ gho_indicators <- function(search = NULL, backend = NULL) {
 #' @inheritParams gho_clean
 #' @return A cleaned [dsir_data][as_dsir_data] table, or the raw observation
 #'   tibble with `clean = FALSE`. Empty cleaned results have the same core schema.
-#'   The raw `Provider` column records `"legacy"` or `"xmart"` per row.
+#'   The raw `Provider` column records `"legacy"`, `"xmart"` or `"release"`.
 #'   Raw output stores the selected backend in `who_provenance`. For cleaned
 #'   output, use `dsir_metadata(x)$provenance$retrieval`. Successful downloads
 #'   also record the request context and retrieval time.
@@ -235,6 +250,17 @@ gho_indicators <- function(search = NULL, backend = NULL) {
 #'   `"indicator_empty"`). The same selection metadata is attached to automatic
 #'   counts, availability, coverage, dimension and timestamp results, including
 #'   scalar results. Failed selection records the attempted xMart backend.
+#' @section Programme releases:
+#' The release backend returns annual country estimates in the GHO column
+#' layout. It accepts ISO3 and year filters only. TB includes uncertainty
+#' bounds. The WHO/UNICEF estimates use each national target age for MCV2
+#' and ages 12 to 23 months for DTP3. Fixed editions require a matching file
+#' SHA-256. The UNICEF endpoint changes over time, so an older edition may
+#' become unavailable. Save a [data_snapshot()] for reproducibility.
+#' A latest request follows the official source at download time. Cache
+#' hits retain their original edition. Inspect `dsir_metadata(x)$release`
+#' for the edition, series, URL and digest. A release cannot check itself
+#' with `check_freshness = TRUE`. Automatic selection never uses this backend.
 #' @section Checking freshness:
 #' The experimental check supports annual, unstratified country observations of
 #' MCV2 (`"MCV2"`) and DTP3 (`"WHS4_100"`) against WHO/UNICEF estimates
@@ -262,24 +288,29 @@ gho_indicators <- function(search = NULL, backend = NULL) {
 #' @export
 #'
 #' @examples
-#' \donttest{
-#' # Country-level data for one indicator
-#' gho_data("NCDMORT3070", spatial_type = "country")
-#'
-#' # Specific countries and years
-#' gho_data("WHOSIS_000001", area = c("FRA", "DEU"), year_from = 2015)
+#' # Find the provider names for a code offline.
+#' gho_catalog[gho_catalog$IndicatorCode == "NCDMORT3070",
+#'             c("backend", "IndicatorName")]
+#' @examplesIf interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
+#' # Compare two countries over three years.
+#' gho_data("WHOSIS_000001", area = c("FRA", "DEU"),
+#'          year_from = 2018, year_to = 2020)
 #'
 #' # Keep only the both-sexes breakdown, filtered server-side
-#' gho_data("NCDMORT3070", spatial_type = "country", dim1 = "SEX_BTSX")
+#' gho_data("NCDMORT3070", area = "PHL", year_from = 2020, year_to = 2021,
+#'          dim1 = "SEX_BTSX", backend = "legacy")
 #'
 #' # Select xMart for one call without changing the session default
 #' gho_data("NCDMORT3070", area = "PHL", year_from = 2020, year_to = 2021,
 #'          dimensions = list(DIM_SEX = "TOTAL"), backend = "xmart")
-#' }
+#' @examples
 #' \dontrun{
 #' tb <- gho_data("MDG_0000000020", spatial_type = "country", area = "MNG",
 #'                year_from = 2023, backend = "legacy", check_freshness = TRUE)
 #' dsir_metadata(tb)$freshness
+#' vaccine <- gho_data("MCV2", area = "PHL", backend = "release",
+#'                     release = "wuenic-2025")
+#' dsir_metadata(vaccine)$release
 #' }
 #' @inheritSection dsir_metadata Retrieval metadata
 gho_data <- function(indicator, spatial_type = NULL, area = NULL, year_from = NULL,
@@ -287,15 +318,21 @@ gho_data <- function(indicator, spatial_type = NULL, area = NULL, year_from = NU
                      dimensions = NULL, backend = NULL, clean = TRUE,
                      keep_dimensions = FALSE, keep_metadata = FALSE, check_freshness = FALSE,
                      cache = "off", cache_dir = NULL, max_age = 7,
-                     on_failure = "fail", max_stale = 30) {
+                     on_failure = "fail", max_stale = 30, release = NULL) {
   .dsi_check_clean_options(clean, keep_dimensions, keep_metadata)
   .dsi_check_flag(check_freshness, "check_freshness")
   config <- .gho_cache_config(cache, cache_dir, max_age, on_failure, max_stale, backend)
   args <- list(indicator = indicator, spatial_type = spatial_type,
     area = area, year_from = year_from, year_to = year_to, dim1 = dim1,
     dim2 = dim2, dim3 = dim3, dimensions = dimensions)
+  .gho_release_validate(args, config$backend, release, check_freshness)
+  if (config$backend == "release") {
+    args$release <- release
+    args$spatial_type <- "country"
+  }
   if (cache == "off") {
-    data <- do.call(.who_gho, c(list(operation = "data", backend = backend), args))
+    data <- if (config$backend == "release") .gho_release_fetch(args) else
+      do.call(.who_gho, c(list(operation = "data", backend = backend), args))
     if (check_freshness) data <- .dsi_gho_check_freshness(data)
   } else {
     data <- .gho_cache_fetch(args, config, check_freshness)
@@ -326,15 +363,13 @@ gho_data <- function(indicator, spatial_type = NULL, area = NULL, year_from = NU
 #' @seealso [gho_data()], [gho_count()], [gho_coverage()].
 #' @export
 #'
-#' @examples
-#' \donttest{
+#' @examplesIf interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 #' # Does WHO have life-expectancy data for France?
 #' gho_has_data("WHOSIS_000001", area = "FRA")
 #'
 #' # Quickly screen a list of indicators before downloading any data
 #' inds <- c("WHOSIS_000001", "NCDMORT3070")
 #' vapply(inds, gho_has_data, logical(1), area = "FRA")
-#' }
 gho_has_data <- function(indicator, spatial_type = NULL, area = NULL, year_from = NULL, year_to = NULL, dim1 = NULL, dim2 = NULL, dim3 = NULL, dimensions = NULL, backend = NULL) {
   .who_gho("has_data", indicator = indicator, spatial_type = spatial_type, area = area, year_from = year_from, year_to = year_to, dim1 = dim1, dim2 = dim2, dim3 = dim3, dimensions = dimensions, backend = backend)
 }
@@ -356,15 +391,13 @@ gho_has_data <- function(indicator, spatial_type = NULL, area = NULL, year_from 
 #' @seealso [gho_data()], [gho_has_data()], [gho_coverage()].
 #' @export
 #'
-#' @examples
-#' \donttest{
+#' @examplesIf interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 #' # How many rows would gho_data() pull for France?
 #' gho_count("WHOSIS_000001", area = "FRA")
 #'
 #' # Compare coverage across regions
 #' gho_count("NCDMORT3070", spatial_type = "country")
 #' gho_count("NCDMORT3070", spatial_type = "region")
-#' }
 gho_count <- function(indicator, spatial_type = NULL, area = NULL, year_from = NULL, year_to = NULL, dim1 = NULL, dim2 = NULL, dim3 = NULL, dimensions = NULL, backend = NULL) {
   .who_gho("count", indicator = indicator, spatial_type = spatial_type, area = area, year_from = year_from, year_to = year_to, dim1 = dim1, dim2 = dim2, dim3 = dim3, dimensions = dimensions, backend = backend)
 }
@@ -412,14 +445,10 @@ gho_count <- function(indicator, spatial_type = NULL, area = NULL, year_from = N
 #' @seealso [gho_data()], [gho_has_data()], [gho_count()].
 #' @export
 #'
-#' @examples
-#' \donttest{
-#' # Year coverage of life expectancy for three countries
-#' gho_coverage("WHOSIS_000001", area = c("FRA", "DEU", "JPN"))
-#'
-#' # All countries with any life-expectancy data, since 2010
-#' gho_coverage("WHOSIS_000001", year_from = 2010)
-#' }
+#' @examplesIf interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
+#' # Inspect coverage for three countries before downloading the series.
+#' gho_coverage("WHOSIS_000001", area = c("FRA", "DEU", "JPN"),
+#'              year_from = 2018, year_to = 2020)
 gho_coverage <- function(indicator, spatial_type = "country", area = NULL, year_from = NULL, year_to = NULL, dim1 = NULL, dim2 = NULL, dim3 = NULL, dimensions = NULL, backend = NULL) {
   .who_gho("coverage", indicator = indicator, spatial_type = spatial_type, area = area, year_from = year_from, year_to = year_to, dim1 = dim1, dim2 = dim2, dim3 = dim3, dimensions = dimensions, backend = backend)
 }
@@ -458,11 +487,9 @@ gho_coverage <- function(indicator, spatial_type = "country", area = NULL, year_
 #' @seealso [gho_data()], [gho_indicators()].
 #' @export
 #'
-#' @examples
-#' \donttest{
+#' @examplesIf interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 #' gho_dimensions("NCDMORT3070")
 #' gho_dimensions("NCDMORT3070", dimension = "Dim1")
-#' }
 #' @inheritSection dsir_metadata Retrieval metadata
 gho_dimensions <- function(indicator, dimension = "SpatialDimType", backend = NULL) {
   .who_gho("dimensions", indicator = indicator, dimension = dimension, backend = backend)
@@ -584,6 +611,7 @@ Math.dsir_gho_query <- function(x, ...) {
   # default for label lookup only. Their reported provider remains unknown.
   if (anyNA(provider)) provider[is.na(provider)] <- .who_config()$backend
   for (backend in unique(provider)) {
+    if (backend == "release") next
     keep <- provider == backend
     out[keep] <- .gho_resolve_indicator_name(codes[keep], backend)
   }
@@ -622,6 +650,8 @@ Math.dsir_gho_query <- function(x, ...) {
 #' Source columns absent from `df` (e.g. `Low` / `High` for indicators
 #' without confidence intervals) are filled with typed `NA`, so the
 #' default output always has the same 15 columns with the same column types.
+#' Cleaning warns when omitted dimensions would make distinct observations
+#' share a key or an integer year cannot represent the source period.
 #'
 #' xMart supplies indicator labels through its official directory. Legacy
 #' observations without an `IndicatorName` use [gho_indicators()] with the
@@ -646,8 +676,8 @@ Math.dsir_gho_query <- function(x, ...) {
 #'   code's spelling, and missing types remain `NA`. xMart output also
 #'   retains all named source dimensions as `dim_*` character columns.
 #' @param keep_metadata Logical. Retain source context? Default `FALSE`.
-#'   With `TRUE`, appends `provider` (`"legacy"` or `"xmart"`) from recorded
-#'   retrieval provenance; unknown origins remain `NA`, never the current
+#'   With `TRUE`, appends `provider` (`"legacy"`, `"xmart"` or `"release"`) from
+#'   recorded provenance. Unknown origins remain `NA`, never the current
 #'   session setting. Also appends character columns `observation_id`, `spatial_type`,
 #'   `time_type`, `data_source_type`, `data_source`, `updated`,
 #'   `parent_location`, `parent_location_name`, `time_detail`, `time_start`,
@@ -656,7 +686,8 @@ Math.dsir_gho_query <- function(x, ...) {
 #'   fields are `NA`; missing list fields are empty character vectors.
 #'   This option is independent of `keep_dimensions`. Unit and dimension
 #'   labels are not inferred. xMart output also retains `unit`,
-#'   `measure_field`, and `spatial_type_source`. Both backends preserve
+#'   `measure_field`, and `spatial_type_source`. Programme releases retain
+#'   `unit`, `measure_field` and the acquired `release_id`. All backends preserve
 #'   acquisition provenance in the object metadata, including with the default
 #'   15-column output. Plain tibble output also keeps `who_provenance`.
 #'   Retaining these fields makes no extra
@@ -676,10 +707,12 @@ Math.dsir_gho_query <- function(x, ...) {
 #' @export
 #'
 #' @examples
-#' \donttest{
-#' gho_data("NCDMORT3070", spatial_type = "country") |>
-#'   gho_clean()
-#' }
+#' # A synthetic record with its own label needs no catalog request.
+#' raw <- data.frame(
+#'   IndicatorCode = "A", IndicatorName = "Example A", SpatialDim = "PHL",
+#'   TimeDim = 2020L, NumericValue = 42, Value = "42", Low = 38, High = 46
+#' )
+#' gho_clean(raw)[c("iso3", "year", "value_num", "low", "high")]
 #' @inheritSection dsir_metadata Retrieval metadata
 gho_clean <- function(df, keep_dimensions = FALSE, keep_metadata = FALSE,
                       output = c("dsir_data", "tibble")) {

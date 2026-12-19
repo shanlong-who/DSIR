@@ -1,10 +1,39 @@
-# Select one provider before applying user filters. Never infer absence from
+# Bump the ID whenever the dated evidence or routing rules change. Selection
+# is separate from a freshness check on the rows a user actually receives.
+.gho_policy_id <- function() 'gho-2026-12-19-v1'
+
+.gho_policy_reason <- function(args) {
+  if (!is.character(args$indicator) || length(args$indicator) != 1L) return(NULL)
+  reference <- switch(args$indicator,
+    MDG_0000000020 = 'WHO Global tuberculosis report 2026',
+    MCV2 = , WHS4_100 = 'WHO/UNICEF WUENIC 2025 revision',
+    MDG_0000000001 = , MDG_0000000007 = , WHOSIS_000003 = 'UN IGME via UNICEF SDMX',
+    NULL)
+  if (is.null(reference) ||
+      !identical(.who_config('xmart')$base, 'https://xmart-api-public.who.int')) return(NULL)
+  country <- if (is.null(args$spatial_type)) length(args$area) > 0L else
+    identical(tolower(args$spatial_type), 'country')
+  if (!country || any(!args$area %in% DSIR::who_countries$iso3) ||
+      any(lengths(args[c('dimensions', 'dim1', 'dim2', 'dim3')]) > 0L)) return(NULL)
+  paste0('Legacy matched ', reference, ' for the country estimates compared on 2026-12-19')
+}
+
+# Select one provider before retrieving observations. Never infer absence from
 # a failed request or from an empty selection of countries/years/dimensions.
 .who_auto_select <- function(operation, args) {
-  selection <- list(backend = 'xmart', ready = TRUE, fallback_reason = NULL)
+  selection <- list(backend = 'xmart', ready = TRUE, fallback_reason = NULL,
+                    policy_id = .gho_policy_id())
   # Keyword searches cannot establish that a particular indicator is absent.
   if (operation == 'indicators') return(selection)
   .who_auto_validate(operation, args)
+  preference <- .gho_policy_reason(args)
+  if (!is.null(preference)) {
+    selection$backend <- 'legacy'
+    selection$policy_reason <- preference
+    cli::cli_inform(c('Automatic GHO selection prefers legacy for {.val {args$indicator}}.',
+      'i' = '{preference}. This rule does not verify the current download.'))
+    return(selection)
+  }
   selection$ready <- FALSE
   reason <- NULL
   warned <- FALSE
@@ -51,7 +80,10 @@
   .dsi_update_note(stage = NA_character_, reason = 'lookup_failed',
                    http_status = NA_integer_, provider_route = NA_character_,
                    provider_indicator = NA_character_)
-  list(backend = 'legacy', ready = TRUE, fallback_reason = fallback)
+  selection$backend <- 'legacy'
+  selection$ready <- TRUE
+  selection$fallback_reason <- fallback
+  selection
 }
 
 .who_auto_available <- function(route) {
@@ -61,10 +93,26 @@
     cli::cli_warn('Malformed WHO indicator identifier; no automatic fallback attempted.')
     return(NA)
   }
+  # Directory download fields can omit publication state. Reuse the table
+  # schema cache shared with the adapter and fail closed on lookup failure.
+  .dsi_update_note(stage = 'schema')
+  warned <- FALSE
+  fields <- withCallingHandlers(.xmart_fields(route$path), warning = function(w) warned <<- TRUE)
+  if (!'IND_ID' %in% fields) {
+    if (!warned) {
+      .dsi_update_note(reason = 'invalid_response')
+      cli::cli_warn('WHO indicator schema lacks IND_ID; no automatic fallback attempted.')
+    }
+    return(NA)
+  }
+  .dsi_update_note(stage = 'availability', reason = 'lookup_failed',
+                   http_status = NA_integer_)
+  filter <- .who_and(.who_in('IND_ID', route$id), .xmart_publication_filter(fields))
+  select <- c('IND_ID', intersect('DIM_PUBLISH_STATE_CODE', fields))
   warned <- FALSE
   body <- withCallingHandlers(
-    .who_query(route$path, list('$filter' = .who_in('IND_ID', route$id),
-      '$select' = 'IND_ID', '$top' = 1L, '$count' = 'true')),
+    .who_query(route$path, list('$filter' = filter, '$select' = paste(select, collapse = ','),
+      '$top' = 1L, '$count' = 'true')),
     warning = function(w) warned <<- TRUE)
   if (is.null(body)) {
     # JSON null is not a valid zero-row response. Transport/parsing failures
@@ -84,7 +132,8 @@
   if (valid && count == 0 && n == 0L) return(FALSE)
   if (valid && count > 0 && n == 1L && 'IND_ID' %in% names(value) &&
       is.atomic(value$IND_ID) && length(value$IND_ID) == 1L &&
-      !is.na(value$IND_ID) && as.character(value$IND_ID) == as.character(route$id)) {
+      !is.na(value$IND_ID) && as.character(value$IND_ID) == as.character(route$id) &&
+      .xmart_publication_valid(value, fields)) {
     return(TRUE)
   }
   .dsi_update_note(reason = 'invalid_response')

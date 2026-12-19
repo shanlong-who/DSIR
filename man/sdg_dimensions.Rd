@@ -79,10 +79,10 @@ input; current coverage and subsequent field status remain separate.
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")) withAutoprint(\{ # examplesIf}
 sdg_dimensions("3.8.2")
 sdg_dimensions("3.8.2", include_attributes = TRUE)
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=sdg_data]{sdg_data()}}, \code{\link[=sdg_clean]{sdg_clean()}}, \code{\link[=sdg_indicators]{sdg_indicators()}}.

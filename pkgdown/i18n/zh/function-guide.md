@@ -37,7 +37,7 @@ GHO 是 WHO 全球卫生观察站。一般先找指标代码，再选国家、�
 | `gho_info()` | 按准确代码对照两个目录。指定地区可查覆盖情况，用 `details = TRUE` 下载观测并检查可用年份。 |
 | `gho_download()` | 传入代码或含 `indicator_code` 的表。先看 `batch$status`，再用 `batch$data`。用 `gho_download(batch)` 重试失败项。需跨会话续传时，下载前设好 `checkpoint` 目录，重启后按原条件加 `resume = TRUE` 继续。 |
 | `gho_dimensions()` | 查看某个指标的分组或地区类型有哪些可选值。例如 `gho_dimensions("MCV2", dimension = "SpatialDimType")`。 |
-| `gho_data()` | 填入指标代码、`area` 和年份。用 `clean = FALSE` 保留原始字段。固定来源后用 `cache = "prefer"` 保存和复用数据，`"only"` 离线读取。用 `check_freshness = TRUE` 将结核病发病率、MCV2 或 DTP3 与[官方发布](ghe-xmart.html)核对。 |
+| `gho_data()` | 填入指标代码、`area` 和年份。用 `clean = FALSE` 保留原始字段。固定来源后用 `cache = "prefer"` 复用数据，`"only"` 离线读取。结核病发病率、MCV2 或 DTP3 可用 `check_freshness = TRUE` 核对，也可指定 `backend = "release"` 和 `release` 直接读取[官方发布](ghe-xmart.html)。 |
 | `gho_clean()` | 整理手头已有的 GHO 原始表。用 `gho_clean(raw, keep_dimensions = TRUE, keep_metadata = TRUE)` 保留更多细节。 |
 | `gho_has_data()` | 快速检查筛选条件下有没有记录。例如 `gho_has_data("MCV2", area = "PHL", year_from = 2024)`。请求失败时返回 `NA`。 |
 | `gho_count()` | 统计符合条件的记录数。例如 `gho_count("MCV2", area = "PHL")`。同一年可能有多个人群分组，所以记录数可能多于年份数。 |

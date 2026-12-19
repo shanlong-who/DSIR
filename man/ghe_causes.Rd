@@ -69,10 +69,11 @@ input; current coverage and subsequent field status remain separate.
 }
 
 \examples{
-\donttest{
+head(ghe_catalog[ghe_catalog$kind == "cause", c("code", "label")])
+\dontshow{if (interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")) withAutoprint(\{ # examplesIf}
 ghe_causes('diabetes')
 ghe_causes('stroke')
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=ghe_data]{ghe_data()}}, \code{\link[=ghe_dimensions]{ghe_dimensions()}}

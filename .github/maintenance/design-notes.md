@@ -143,14 +143,23 @@ tests, help pages, and [release notes](../../NEWS.md).
   request or parsing failures. Snapshot results carry `catalog_snapshot`
   metadata and must not be cached as live results. Successful empty searches
   do not trigger fallback. Rebuild through `data-raw/gho_indicators.R`.
-- **Backend selection:** since 0.13.0, GHO defaults to `auto`, preferring xMart.
+- **Backend selection:** GHO defaults to `auto`. Since 1.0.0 the public
+  country path first checks the dated policy in `R/who_auto.R`. The
+  2026-12-19 comparisons covered TB incidence against GTB 2026, MCV2
+  and DTP3 against the 2025 WUENIC revision, and infant, under-five
+  and neonatal mortality against UN IGME (both sexes, total wealth).
+  Legacy matched those comparisons. Retest estimates and comparable
+  strata at each new edition before changing the policy ID. Timestamps
+  alone are insufficient. No general preference extends to HPV or PCV.
+  Custom origins, dimension filters and non-member areas skip this rule.
+  Otherwise, when no rule applies, start with xMart.
   A shared selector checks the directory and whole-indicator availability before
   user filters. Only a missing directory code or a verified zero-row indicator
   permits legacy fallback. Failed/malformed requests, invalid routes/schemas,
   filtered emptiness and partial coverage do not. Geography/year restrictions
   are preserved; native/M49 geography and named/positional dimensions block
   fallback. No cross-provider combination or inferred dimension translation occurs.
-  All indicator queries, including timestamps, share this policy. Auto keyword
+  Standalone timestamps and dimension lookups lack country scope. Auto keyword
   discovery searches xMart only. Since 0.18.0, an explicit `"both"` in
   `gho_indicators()` searches both directories and returns provider-labelled
   rows with xMart first for shared codes. Downloads retain the single-provider
@@ -159,6 +168,11 @@ tests, help pages, and [release notes](../../NEWS.md).
   requested mode and fallback reason. Cleaner lookups follow recorded origins.
   GHE always uses xMart; the bundled catalog stays limited to legacy discovery
   and labels. Snapshot identity records the actual backend, never `auto`.
+- **Programme releases:** explicit observation requests only. Keep each
+  series mapping, edition, source URL and digest together. Fixed files
+  must match their recorded SHA-256, even on rolling endpoints. Review
+  schema, units, keys, coverage and uncertainty bounds before adding pins.
+  Separate moving and fixed cache identities. Require fixed checkpoints.
 - **Paging:** since 0.11.0, the optional WHO xMart adapter validates row counts,
   stable identifiers and page consistency; incomplete downloads are discarded.
   The legacy GHO adapter follows OData next links. SDG validates page

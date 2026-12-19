@@ -5,9 +5,27 @@ output: rmarkdown::html_document
 
 <!-- chunk:1 -->
 
-DSIR utilise `backend = 'auto'` par défaut et privilégie le service public xMart de l'OMS. Il essaie legacy uniquement si le code exact est absent d'un répertoire lu avec succès ou si le nombre d'observations de l'indicateur entier est confirmé comme nul. Une petite requête vérifie cette disponibilité avant les filtres de pays, d'année ou de dimension. Un résultat filtré vide ou une couverture partielle ne déclenche aucun basculement et ne combine pas les versions. Les valeurs explicites `backend = 'xmart'` et `backend = 'legacy'` fixent toujours le service. Les estimations sanitaires mondiales (GHE) utilisent toujours xMart. Un échec de téléchargement ne provoque jamais de changement de service. Les exemples nécessitant le réseau sont affichés sans exécution lors de la construction du tutoriel.
+## Choisir une source pour le GHO
+
+Précisez `backend = "xmart"` ou `backend = "legacy"` pour retrouver le même service. Les deux peuvent réviser les estimations historiques. La date de traitement dans xMart ou l’horodatage de legacy ne permettent pas d’identifier l’édition reçue. Les estimations sanitaires mondiales (GHE) utilisent toujours xMart. Les exemples nécessitant le réseau sont affichés sans exécution lors de la construction du tutoriel.
+
+Pour les estimations nationales annuelles, le mode par défaut `backend = "auto"` sélectionne legacy pour les six indicateurs ci-dessous. Utilisez `spatial_type = "country"` ou fournissez des codes pays ISO3. Tous les territoires indiqués doivent figurer dans `who_countries` et aucun filtre de dimension ne doit être appliqué. Cette règle pour le service public découle des comparaisons du 19 décembre 2026. Le message de sélection en indique la raison. Chaque nouveau téléchargement reste à vérifier. Consultez `dsir_metadata(x)$query` pour connaître la source effective (`actual_backend`), la version de la règle (`policy_id`) et le motif du choix de legacy (`policy_reason`).
+
+| Indicateur | Code GHO | Référence de la comparaison |
+| --- | --- | --- |
+| Incidence de la tuberculose | `MDG_0000000020` | Rapport mondial de l’OMS sur la tuberculose 2026 |
+| Deuxième dose contre la rougeole, troisième dose de DTP | `MCV2`, `WHS4_100` | Révision 2025 des estimations WUENIC de l’OMS et de l’UNICEF |
+| Mortalité infantile, des moins de cinq ans et néonatale | `MDG_0000000001`, `MDG_0000000007`, `WHOSIS_000003` | UN IGME via UNICEF SDMX |
+
+Les autres requêtes automatiques consultent d’abord xMart. Un passage à legacy exige que le code soit absent du répertoire ou que l’indicateur entier soit vide, après vérification et avec des filtres compatibles. Un échec, un résultat filtré vide ou une couverture partielle ne provoquent aucun changement de source. DSIR ne complète jamais les lacunes avec une autre source.
+
+Même sans filtre de dimension, un pays peut avoir plusieurs lignes pour la même année. Utilisez `keep_dimensions = TRUE` pour examiner le sexe, l’âge et les autres ventilations avant de sélectionner les totaux. Quand une table xMart comporte `DIM_PUBLISH_STATE_CODE`, DSIR n’accepte que les lignes `PUBLISHED`. Ce champ ne précise pas l’édition. Même après un filtrage, consultez `dsir_metadata(x)$result` pour distinguer un échec de la requête initiale d’une sélection réussie mais vide.
+
+Si DSIR signale que seules les dimensions omises permettent de distinguer des observations, reprenez les données d’origine avec `keep_dimensions = TRUE`. Si l’année ne suffit pas à décrire la période, utilisez `keep_metadata = TRUE` pour examiner `time_detail` avant de comparer les années.
 
 Le code est commun à la version anglaise. Les codes, les noms de champs et les libellés des sources restent inchangés. Pour commencer, consultez les [premiers pas avec DSIR](DSIR.html).
+
+Vérifiez la couverture géographique même après une requête réussie. Le 19 décembre 2026, la série publiée dans xMart pour `NCDMORT3070` ne contenait aucune observation pour `COK`, `MHL`, `NIU`, `NRU`, `PLW` ou `TUV`, même sans filtre géographique. Signalez ces lacunes dans les comparaisons entre pays. Une estimation manquante ne signifie pas que la mortalité est nulle.
 
 ## Rechercher les codes GHO et conserver les dimensions nommées
 
@@ -72,5 +90,13 @@ Pour la vaccination des enfants, comparez les pourcentages nationaux annuels aux
 <!-- chunk:9 -->
 
 Ce contrôle expérimental concerne les séries nationales annuelles sans ventilation. Une estimation manquante ne vaut pas zéro. Examinez l’édition de référence, la date du contrôle et les écarts avant de publier. Voir aussi [le cache et la reprise des lots](data-snapshots.html#offline-gho).
+
+## Lire directement une publication officielle
+
+La source expérimentale `backend = "release"` de `gho_data()` et de `gho_download()` permet de lire les estimations du programme. Le mode automatique ne la sélectionne jamais. Seules les estimations nationales annuelles sans ventilation sont prises en charge. Choisissez un seul programme par lot. Les recherches d’indicateurs et de dimensions utilisent toujours les répertoires GHO. Omettez `check_freshness = TRUE`. Cette option compare les données GHO à une référence et ne s’applique pas à une publication obtenue directement.
+
+<!-- chunk:10 -->
+
+L’année d’édition peut différer de l’année d’observation. Pour une édition fixe, DSIR vérifie l’empreinte SHA-256 du fichier source. Le contenu du service SDMX de l’UNICEF peut changer à chaque révision. Si le fichier attendu est indisponible, DSIR signale un échec sans lui substituer une autre édition ou un service GHO. Choisissez `"gtb-latest"` ou `"wuenic-latest"` pour obtenir la série actuellement diffusée par le producteur. Conservez les métadonnées de la publication avec les observations. Un lot avec `checkpoint` exige une édition fixe. Hors ligne, le cache restitue les données déjà téléchargées sans pouvoir détecter une nouvelle publication.
 
 Étape suivante : [visualiser les indicateurs](visualizing-indicators.html).

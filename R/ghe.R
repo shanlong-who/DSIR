@@ -64,12 +64,10 @@
 #'   year; use [ghe_coverage()] to verify a specific selection.
 #' @seealso [ghe_data()], [ghe_causes()], [ghe_coverage()]
 #' @export
-#' @examples
-#' \donttest{
+#' @examplesIf interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 #' ghe_dimensions('sex')
 #' ghe_dimensions('age')
 #' ghe_dimensions('measure')
-#' }
 #' @inheritSection dsir_metadata Retrieval metadata
 ghe_dimensions <- function(dimension = 'measure') {
   dimension <- match.arg(dimension, c('area', 'year', 'sex', 'age', 'cause', 'measure'))
@@ -143,10 +141,10 @@ ghe_dimensions <- function(dimension = 'measure') {
 #' @seealso [ghe_data()], [ghe_dimensions()]
 #' @export
 #' @examples
-#' \donttest{
+#' head(ghe_catalog[ghe_catalog$kind == "cause", c("code", "label")])
+#' @examplesIf interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 #' ghe_causes('diabetes')
 #' ghe_causes('stroke')
-#' }
 #' @inheritSection dsir_metadata Retrieval metadata
 ghe_causes <- function(search = NULL) {
   .who_codes(search, 'search')
@@ -266,12 +264,12 @@ ghe_causes <- function(search = NULL) {
 #' @seealso [ghe_causes()], [ghe_dimensions()], [ghe_coverage()], [ghe_clean()], [snapshot()]
 #' @export
 #' @examples
-#' \donttest{
+#' ghe_catalog[ghe_catalog$kind == "measure", c("code", "label", "unit")]
+#' @examplesIf interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 #' ghe_data(area = 'PHL', year = 2023, age = 'TOTAL', sex = 'TOTAL',
 #'          cause = 0, measure = 'deaths')
 #' ghe_data(area = 'PHL', year = 2023, age = 'Y40T44',
 #'          sex = c('FEMALE', 'MALE'), cause = 0, measure = 'death_rate')
-#' }
 #' @inheritSection dsir_metadata Retrieval metadata
 ghe_data <- function(area = NULL, year = NULL, year_from = NULL, year_to = NULL,
                      sex = NULL, age = NULL, cause = NULL, measure = NULL,
@@ -346,10 +344,8 @@ ghe_data <- function(area = NULL, year = NULL, year_from = NULL, year_to = NULL,
 #' @return A tibble with `location`, `year_min`, `year_max`, `n_years`,
 #'   and `n_obs`. Empty selections or failures return the same typed schema.
 #' @export
-#' @examples
-#' \donttest{
+#' @examplesIf interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 #' ghe_coverage(area = 'PHL', age = 'TOTAL', sex = 'TOTAL', cause = 0)
-#' }
 ghe_coverage <- function(area = NULL, year = NULL, year_from = NULL, year_to = NULL,
                          sex = NULL, age = NULL, cause = NULL) {
   query <- list(area = area, year = year, year_from = year_from, year_to = year_to,
@@ -380,10 +376,14 @@ ghe_coverage <- function(area = NULL, year = NULL, year_from = NULL, year_to = N
 #'   `source = "ghe"`, or a plain tibble when `output = "tibble"`.
 #' @export
 #' @examples
-#' \donttest{
-#' ghe_data('PHL', year = 2023, age = 'TOTAL', sex = 'TOTAL', cause = 0,
-#'          measure = 'deaths') |> ghe_clean(keep_dimensions = TRUE)
-#' }
+#' # A synthetic row in the format returned by ghe_data()
+#' raw <- data.frame(
+#'   iso3 = "PHL", location_name = "Philippines", year = 2020L,
+#'   sex = "TOTAL", age = "TOTAL", cause_code = "0", cause_name = "All causes",
+#'   measure = "deaths", value = 100, low = 90, high = 110, population = 10000,
+#'   unit = "deaths", level = 0L, cause_group = "All causes", rankable = FALSE
+#' )
+#' ghe_clean(raw, keep_dimensions = TRUE)[c("iso3", "value_num", "dim_sex")]
 #' @inheritSection dsir_metadata Retrieval metadata
 ghe_clean <- function(df, keep_dimensions = FALSE, output = c("dsir_data", "tibble")) {
   output <- match.arg(output)

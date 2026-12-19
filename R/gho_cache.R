@@ -32,9 +32,9 @@
   valid <- function(x) is.numeric(x) && length(x) == 1L && is.finite(x) && x >= 0
   if (!valid(max_age) || !valid(max_stale) || (on_failure == "cache" && max_stale < max_age))
     cli::cli_abort("Use nonnegative finite days. For recovery {.arg max_stale} must cover {.arg max_age}.")
-  backend <- .who_config(backend)$backend
+  if (!identical(backend, "release")) backend <- .who_config(backend)$backend
   if (cache == "only" && backend == "auto")
-    cli::cli_abort("Offline queries require a fixed {.arg backend} (xmart or legacy).")
+    cli::cli_abort("Offline queries require a fixed {.arg backend} (xmart, legacy or release).")
   if (!is.null(cache_dir) && (!rlang::is_string(cache_dir) || !nzchar(trimws(cache_dir))))
     cli::cli_abort("Provide one non-empty {.arg cache_dir}.")
   if (cache != "off" && is.null(cache_dir))
@@ -49,12 +49,16 @@
   if (length(dims)) dims <- lapply(dims[order(names(dims), method = "radix")], codes)
   type <- args$spatial_type
   if (is.null(type) && !is.null(args$area)) type <- "country"
-  list(version = 1L, source = "gho", backend = backend,
-    origin = if (backend == "legacy") "https://ghoapi.azureedge.net" else .who_config(backend)$base,
+  key <- list(version = if (backend == "xmart") 2L else 1L, source = "gho", backend = backend,
+    origin = switch(backend, legacy = "https://ghoapi.azureedge.net",
+      release = args$release, .who_config(backend)$base),
     indicator = enc2utf8(unname(args$indicator)), spatial_type = tolower(type),
     area = codes(args$area), year_from = as.integer(args$year_from),
     year_to = as.integer(args$year_to), dim1 = codes(args$dim1),
     dim2 = codes(args$dim2), dim3 = codes(args$dim3), dimensions = dims)
+  if (backend == "release" && args$release %in% names(.gho_release_pins))
+    key$sha256 <- .gho_release_pins[[args$release]]
+  key
 }
 
 .gho_cache_valid <- function(x, key) {
@@ -64,6 +68,10 @@
     identical(meta$result$status, if (nrow(x)) "success" else "empty") &&
     isTRUE(meta$result$rows == nrow(x)) &&
     identical(meta$query$actual_backend, key$backend) &&
+    (key$backend != "release" || tryCatch({
+      .dsi_check_release_record(meta, x)
+      TRUE
+    }, error = function(e) FALSE)) &&
     identical(.gho_cache_identity(meta$query, key$backend), key) &&
     identical(meta$sources$backend, key$backend) &&
     isTRUE(length(meta$sources$retrieved_at) == 1L && !is.na(meta$sources$retrieved_at)) &&
@@ -149,6 +157,10 @@
   args$requested_backend <- requested
   args$actual_backend <- backend
   args$fallback_reason <- selection$fallback_reason
+  if (requested == "auto") {
+    args$policy_id <- .gho_policy_id()
+    args$policy_reason <- selection$policy_reason
+  }
   out <- .dsi_record(tibble::tibble(Provider = character()), "gho", backend, NA_character_,
     "observations", args, status = "failed", complete = FALSE, record_count = NA_real_,
     retrieval_status = "not_retrieved")
@@ -166,6 +178,10 @@
     expired = record$age > config$max_age, size_bytes = file.size(path),
     cache_key = basename(path), persisted = TRUE, label = record$label,
     label_origin = record$label_origin)
+  if (config$backend == "auto") {
+    meta$delivery$policy_id <- .gho_policy_id()
+    meta$delivery$policy_reason <- selection$policy_reason
+  }
   meta$refresh <- if (mode == "fallback") {
     list(status = "failed", reason = reason, attempted_at = .dsi_timestamp())
   } else list(status = "not_attempted")
@@ -232,7 +248,8 @@
   started <- Sys.time()
   transport <- NULL
   x <- withCallingHandlers(
-    do.call(.who_gho, c(list(operation = "data", backend = requested, .selection = selection), args)),
+    if (requested == "release") .gho_release_fetch(args) else
+      do.call(.who_gho, c(list(operation = "data", backend = requested, .selection = selection), args)),
     dsir_gho_transport = function(event) {
       if (is.null(transport) || isTRUE(transport$retryable)) transport <<- event
     })
@@ -281,8 +298,8 @@
     origin <- if (is.na(label)) "unknown" else "bundled_catalog"
     if (is.na(label)) cli::cli_warn("The cached observation has no matching bundled indicator name.")
   }
-  meta$validation <- list(count_verified = if (key$backend == "legacy")
-    isTRUE(meta$sources$query[[1L]]$count_verified) else TRUE,
+  meta$validation <- list(count_verified = switch(key$backend, release = NA,
+    legacy = isTRUE(meta$sources$query[[1L]]$count_verified), xmart = TRUE),
     lost_area_periods = lost, identity_checked = TRUE)
   attr(x, "dsir_metadata") <- meta
   record <- list(key = key, data = x, started = started, label = label, label_origin = origin)

@@ -70,7 +70,9 @@ The legacy backend orders observations by \code{Date}; xMart uses
 \code{Sys_CommitDateUtc} in the same indicator route selected by \code{\link[=gho_data]{gho_data()}}.
 Each date query requests only the latest non-missing value. xMart also
 consults the existing, session-cached indicator directory and table fields.
-Automatic selection follows \code{\link[=gho_data]{gho_data()}}: a verified absent or completely
+This query has no country filter. Automatic selection starts with xMart
+even if a country query would prefer legacy. Specify the actual backend
+used for the download to inspect its timestamp. A verified absent or completely
 empty xMart indicator can fall back to legacy, with a warning. Missing
 timestamps never trigger fallback. Explicit backends never switch.
 The \code{who_provenance} attribute records automatic selection and its reason;

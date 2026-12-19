@@ -18,7 +18,12 @@
 #' @noRd
 .dsi_pick_list <- function(df, src) {
   if (!src %in% names(df)) return(rep(list(character()), nrow(df)))
-  lapply(df[[src]], as.character)
+  values <- df[[src]]
+  # Equal-length JSON arrays may simplify to a matrix. Keep links by row.
+  if (is.matrix(values)) {
+    return(lapply(seq_len(nrow(values)), function(i) as.character(values[i, ])))
+  }
+  lapply(values, as.character)
 }
 
 
@@ -56,14 +61,15 @@
 
 #' @noRd
 .gho_provider <- function(df) {
+  known <- c('legacy', 'xmart', 'release')
   provider <- .dsi_pick_chr(df, 'Provider')
   if ('Provider' %in% names(df)) {
-    provider[!provider %in% c('legacy', 'xmart')] <- NA_character_
+    provider[!provider %in% known] <- NA_character_
     return(provider)
   }
   provenance <- attr(df, 'who_provenance')
   if (is.list(provenance) && length(provenance$backend) == 1L &&
-      is.character(provenance$backend) && provenance$backend %in% c('legacy', 'xmart')) {
+      is.character(provenance$backend) && provenance$backend %in% known) {
     missing <- is.na(provider)
     provider[missing] <- provenance$backend
   }
@@ -75,6 +81,7 @@
 .gho_append_metadata <- function(out, df) {
   # Unknown imported data retain NA: the current option is not its origin.
   out$provider <- .gho_provider(df)
+  if ("ReleaseId" %in% names(df)) out$release_id <- .dsi_pick_chr(df, "ReleaseId")
   mapping <- c(
     observation_id = "Id", spatial_type = "SpatialDimType",
     time_type = "TimeDimType", data_source_type = "DataSourceDimType",

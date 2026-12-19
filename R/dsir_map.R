@@ -113,8 +113,11 @@
 #' `dsir_metadata(map)$boundaries$validation`. Cache reads validate again;
 #' invalid-cache warnings retain geometry diagnostics when available.
 #'
-#' Downloads use the public WHO `Detailed_Boundary_ADM0` Feature Service,
-#' layer 0, item `39663258d2b44dcaa28af952ed40760b`, without authentication.
+#' DSIR reads layer 0 of the public WHO `Detailed_Boundary_ADM0` service
+#' without authentication.
+#'
+#' WHO item ID: `39663258d2b44dcaa28af952ed40760b`.
+#'
 #' Its item terms require use without modification and link to
 #' \url{https://data.who.int/about/data/terms-and-conditions}.
 #' Consult the source terms and appropriate cartographic presentation for

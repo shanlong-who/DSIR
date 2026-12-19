@@ -62,9 +62,9 @@ input; current coverage and subsequent field status remain separate.
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")) withAutoprint(\{ # examplesIf}
 sdg_areas()
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=sdg_data]{sdg_data()}}.

@@ -27,7 +27,7 @@ internally. Pass \code{who_std_pop$std_million} (or \verb{$weight}) for the WHO
 2026 Standard, aggregated to your age groups.}
 
 \item{per}{Numeric. The rate is expressed per this many people. Default
-\code{1e5} (per 100,000). Use \code{1} for a proportion, \code{1000} for per-mille.}
+\code{1e5} (per 100,000). Use \code{1} for a proportion or \code{1000} for a rate per 1,000.}
 
 \item{ci}{Logical. Return a confidence interval (Fay-Feuer gamma
 method)? Default \code{FALSE}.}
@@ -72,8 +72,7 @@ returned using the gamma-distribution method of Fay and Feuer (1997),
 which has good coverage even when rates are based on small numbers of
 events. This is the method used by, for example, \code{epitools}. The
 interval requires the age-specific event counts, so it is only
-available when \code{count} and \code{pop} are supplied (not a pre-computed
-rate).
+available when you supply both \code{count} and \code{pop}.
 }
 \examples{
 # Five aligned age groups with illustrative standard weights.

@@ -57,7 +57,8 @@ selection never translates these filters to legacy.}
 \item{backend}{Character scalar. \code{"auto"}, \code{"xmart"} or \code{"legacy"}. Default \code{NULL}
 uses the \code{DSIR.who_backend} option, or \code{"auto"} when that option is
 unset. An explicit argument overrides the option for this call without
-changing it. Use the same backend for discovery and retrieval.}
+changing it. The experimental \code{"release"} backend is available explicitly
+in \code{\link[=gho_data]{gho_data()}} and \code{\link[=gho_download]{gho_download()}} only.}
 }
 \value{
 A \link[tibble:tibble]{tibble} with one row per location and
@@ -90,13 +91,11 @@ and returns zero summary rows. Missing estimates still count as observations.
 }
 
 \examples{
-\donttest{
-# Year coverage of life expectancy for three countries
-gho_coverage("WHOSIS_000001", area = c("FRA", "DEU", "JPN"))
-
-# All countries with any life-expectancy data, since 2010
-gho_coverage("WHOSIS_000001", year_from = 2010)
-}
+\dontshow{if (interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")) withAutoprint(\{ # examplesIf}
+# Inspect coverage for three countries before downloading the series.
+gho_coverage("WHOSIS_000001", area = c("FRA", "DEU", "JPN"),
+             year_from = 2018, year_to = 2020)
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=gho_data]{gho_data()}}, \code{\link[=gho_has_data]{gho_has_data()}}, \code{\link[=gho_count]{gho_count()}}.

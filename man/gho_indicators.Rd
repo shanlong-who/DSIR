@@ -115,7 +115,10 @@ input; current coverage and subsequent field status remain separate.
 }
 
 \examples{
-\donttest{
+# Search the bundled directory without a connection.
+head(gho_catalog[grepl("mortality", gho_catalog$IndicatorName,
+                       ignore.case = TRUE), ])
+\dontshow{if (interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")) withAutoprint(\{ # examplesIf}
 # All indicators
 inds <- gho_indicators()
 
@@ -132,7 +135,7 @@ gho_indicators("child mortality")
 
 # Or pass terms as a vector
 gho_indicators(c("child", "mortality"))
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=gho_data]{gho_data()}}, \code{\link[=gho_dimensions]{gho_dimensions()}}, \link{gho_catalog} for offline discovery.

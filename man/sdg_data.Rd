@@ -19,7 +19,9 @@ sdg_data(
 }
 \arguments{
 \item{indicator}{Character vector of indicator codes
-(e.g. \code{"1.1.1"}). Use \code{\link[=sdg_indicators]{sdg_indicators()}} to find codes.}
+(e.g. \code{"1.1.1"}). Use \code{\link[=sdg_indicators]{sdg_indicators()}} to find codes.
+For a shared series, the cleaned \code{id} uses the first linked code in
+source order that matches the request. See \code{\link[=sdg_clean]{sdg_clean()}} for details.}
 
 \item{area}{Character vector of country/area codes. Accepts either
 ISO3 codes (e.g. \code{c("PHL", "FRA")}) — converted automatically via
@@ -137,16 +139,19 @@ input; current coverage and subsequent field status remain separate.
 }
 
 \examples{
-\donttest{
+# Look up a code and its linked series before requesting observations.
+sdg_catalog[sdg_catalog$code == "3.2.1", c("description", "series")]
+\dontshow{if (interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")) withAutoprint(\{ # examplesIf}
 # One indicator, one country — the typical entry point
-sdg_data("1.1.1", area = "PHL")
+sdg_data("1.1.1", area = "PHL", year_from = 2018, year_to = 2022)
 
 # Specific area and year range (M49 code)
 sdg_data("3.2.1", area = "156", year_from = 2015, year_to = 2023)
 
 # ISO3 codes work directly — DSIR's regional vectors can be passed in
-sdg_data("3.4.1", area = c("PHL", "FRA", "JPN"))
-}
+sdg_data("3.4.1", area = c("PHL", "FRA", "JPN"),
+         year_from = 2019, year_to = 2020)
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=sdg_indicators]{sdg_indicators()}}, \code{\link[=sdg_areas]{sdg_areas()}}, \code{\link[=sdg_clean]{sdg_clean()}},

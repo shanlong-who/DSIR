@@ -22,11 +22,9 @@
 #' @seealso [sdg_data()], [sdg_clean()], [sdg_indicators()].
 #' @export
 #'
-#' @examples
-#' \donttest{
+#' @examplesIf interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 #' sdg_dimensions("3.8.2")
 #' sdg_dimensions("3.8.2", include_attributes = TRUE)
-#' }
 #' @inheritSection dsir_metadata Retrieval metadata
 sdg_dimensions <- function(indicator, series = NULL, include_attributes = FALSE) {
   if (!is.character(indicator) || length(indicator) != 1L ||

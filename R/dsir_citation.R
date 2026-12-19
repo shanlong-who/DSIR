@@ -21,6 +21,8 @@
 #' date of a cache read as the retrieval date. API timestamps and verification
 #' editions do not establish the source release. The scope describes the
 #' request, which may include years or areas without observations.
+#' For programme releases, citations identify the edition and source file
+#' retrieved, even when the request did not pin an edition.
 #' Review changes made after retrieval, especially edits to plain tables
 #' where DSIR cannot track modifications.
 #'
@@ -30,13 +32,11 @@
 #' Only recognized public endpoints and non-sensitive filter fields are shown.
 #' @seealso [dsir_metadata()], [compare_snapshots()]
 #' @export
-#' @examples
-#' \donttest{
+#' @examplesIf interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 #' x <- gho_data("MCV2", area = "PHL", year_from = 2022, backend = "xmart")
 #' if (isTRUE(dsir_metadata(x)$result$complete)) {
 #'   dsir_citation(x)
 #'   dsir_citation(x, format = "table")
-#' }
 #' }
 dsir_citation <- function(x, format = c("text", "table")) {
   format <- match.arg(format)
@@ -141,6 +141,16 @@ dsir_citation <- function(x, format = c("text", "table")) {
   retrieved <- .dsi_timestamp_utc(when)
   endpoint <- .dsi_cite_url(origin[["endpoint"]] %||% snapshot$origin$endpoint %||%
                               snapshot$provenance$query_url)
+  if (identical(backend, "release")) {
+    .dsi_check_release_record(meta, x)
+    release <- meta$release
+    if (release$programme == "wuenic") provider <- "WHO and UNICEF"
+    dataset <- .dsi_cite_value(c(release$edition, release$dataset))
+    endpoint <- .dsi_cite_url(release$url, reference = TRUE)
+    if (!is.na(endpoint) && identical(release$url, paste0(endpoint, "?format=csv"))) {
+      endpoint <- release$url
+    }
+  }
   state <- meta$processing$state %||% "untracked"
   if (isTRUE(meta$result$rows != nrow(x)) && state == "untracked") state <- "row count changed"
   label <- unit <- NA_character_

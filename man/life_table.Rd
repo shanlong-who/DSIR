@@ -110,7 +110,7 @@ Preston SH, Heuveline P, Guillot M (2001). \emph{Demography: Measuring and
 Modeling Population Processes.} Blackwell, Oxford. Chapter 3.
 
 Coale AJ, Demeny P, Vaughan B (1983). \emph{Regional Model Life Tables and
-Stable Populations.} 2nd ed. Academic Press, New York.
+Stable Populations.} Second edition. Academic Press, New York.
 }
 \seealso{
 \code{\link[=age_standardize]{age_standardize()}} for age-standardized rates; \code{\link[=aarr]{aarr()}} for

@@ -24,8 +24,8 @@ code's spelling, and missing types remain \code{NA}. xMart output also
 retains all named source dimensions as \verb{dim_*} character columns.}
 
 \item{keep_metadata}{Logical. Retain source context? Default \code{FALSE}.
-With \code{TRUE}, appends \code{provider} (\code{"legacy"} or \code{"xmart"}) from recorded
-retrieval provenance; unknown origins remain \code{NA}, never the current
+With \code{TRUE}, appends \code{provider} (\code{"legacy"}, \code{"xmart"} or \code{"release"}) from
+recorded provenance. Unknown origins remain \code{NA}, never the current
 session setting. Also appends character columns \code{observation_id}, \code{spatial_type},
 \code{time_type}, \code{data_source_type}, \code{data_source}, \code{updated},
 \code{parent_location}, \code{parent_location_name}, \code{time_detail}, \code{time_start},
@@ -34,7 +34,8 @@ as \code{footnotes}, a list-column of character vectors. Missing scalar
 fields are \code{NA}; missing list fields are empty character vectors.
 This option is independent of \code{keep_dimensions}. Unit and dimension
 labels are not inferred. xMart output also retains \code{unit},
-\code{measure_field}, and \code{spatial_type_source}. Both backends preserve
+\code{measure_field}, and \code{spatial_type_source}. Programme releases retain
+\code{unit}, \code{measure_field} and the acquired \code{release_id}. All backends preserve
 acquisition provenance in the object metadata, including with the default
 15-column output. Plain tibble output also keeps \code{who_provenance}.
 Retaining these fields makes no extra
@@ -86,6 +87,8 @@ they remain \code{NA}.
 Source columns absent from \code{df} (e.g. \code{Low} / \code{High} for indicators
 without confidence intervals) are filled with typed \code{NA}, so the
 default output always has the same 15 columns with the same column types.
+Cleaning warns when omitted dimensions would make distinct observations
+share a key or an integer year cannot represent the source period.
 
 xMart supplies indicator labels through its official directory. Legacy
 observations without an \code{IndicatorName} use \code{\link[=gho_indicators]{gho_indicators()}} with the
@@ -148,10 +151,12 @@ input; current coverage and subsequent field status remain separate.
 }
 
 \examples{
-\donttest{
-gho_data("NCDMORT3070", spatial_type = "country") |>
-  gho_clean()
-}
+# A synthetic record with its own label needs no catalog request.
+raw <- data.frame(
+  IndicatorCode = "A", IndicatorName = "Example A", SpatialDim = "PHL",
+  TimeDim = 2020L, NumericValue = 42, Value = "42", Low = 38, High = 46
+)
+gho_clean(raw)[c("iso3", "year", "value_num", "low", "high")]
 }
 \seealso{
 \code{\link[=gho_data]{gho_data()}}, \code{\link[=sdg_clean]{sdg_clean()}}, \code{\link[=bind_indicators]{bind_indicators()}}.

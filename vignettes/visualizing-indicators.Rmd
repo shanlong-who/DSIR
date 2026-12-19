@@ -132,7 +132,7 @@ year. Neither method aggregates or converts units. Select one indicator,
 series/measure and unit; filter other strata or specify column names with
 `group` and `facet`. For example, sex trends can use `group = "dim1"` and
 `facet = "iso3"`. Varying dimensions omitted during cleaning require
-recleaning with the retention flags. Changes to plot-relevant fields marked
+cleaning the raw data again with the retention flags. Changes to plot-relevant fields marked
 `needs_review` require explicit ggplot mappings after review.
 
 Use `repel = TRUE` to add value labels that move away from nearby labels
@@ -280,7 +280,8 @@ point and polygon maps and requires the optional ggrepel package.
 Mapping also requires sf. Run this example when you can connect to WHO.
 
 ```{r map-labels, eval = FALSE}
-mcv2 <- gho_data("MCV2", spatial_type = "country", area = wpro_cty)
+mcv2 <- gho_data("MCV2", spatial_type = "country", area = wpro_cty,
+                 backend = "xmart")
 dsir_map(mcv2, year = 2024, type = "point", download = "allow", repel = TRUE)
 ```
 

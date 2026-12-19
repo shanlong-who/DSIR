@@ -62,7 +62,7 @@ directly with \code{\link[=bind_indicators]{bind_indicators()}}.
 \details{
 The mapping (SDG source → unified column) is:
 \itemize{
-\item \code{indicator} (list-column, flattened) → \code{id} (e.g. \code{"3.4.1"})
+\item \code{indicator} (linked codes) → \code{id} (e.g. \code{"3.4.1"})
 \item \code{seriesDescription}                  → \code{indicator} (human-readable
 label; \code{NA} if the API response does not include it)
 \item \code{geoAreaCode}                        → \code{location} (UN M49 numeric,
@@ -79,6 +79,12 @@ and \code{value_num} (numeric; \code{NA} for non-numeric entries like
 \item \code{lowerBound}, \code{upperBound}           → \code{low}, \code{high} (numeric)
 \item \code{series}                             → \code{series}
 }
+
+For a series linked to several indicators, \code{id} is the first code in
+source order that matches the recorded \code{\link[=sdg_data]{sdg_data()}} request. If there
+is no recorded request or no match, the first linked code is used.
+Observations are never duplicated to represent additional links. Set
+\code{keep_metadata = TRUE} to retain every link in \code{indicator_codes}.
 
 Three columns are always present but never populated for SDG
 output: \code{dim1}, \code{dim2}, \code{dim3} (GHO-only positions). SDG uses named
@@ -135,10 +141,12 @@ input; current coverage and subsequent field status remain separate.
 }
 
 \examples{
-\donttest{
-sdg_data("3.2.1", area = "156", year_from = 2015, clean = FALSE) |>
-  sdg_clean(keep_dimensions = TRUE)
-}
+# Synthetic SDG records use M49 area codes and text values.
+raw <- data.frame(
+  indicator = "B", seriesDescription = "Example B", geoAreaCode = "156",
+  timePeriodStart = 2019:2020, value = c("17.4", "16.8")
+)
+sdg_clean(raw)[c("location", "iso3", "year", "value_num")]
 }
 \seealso{
 \code{\link[=sdg_data]{sdg_data()}}, \code{\link[=gho_clean]{gho_clean()}}, \code{\link[=bind_indicators]{bind_indicators()}},

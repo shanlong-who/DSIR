@@ -7,6 +7,21 @@ For full source, see <https://github.com/shanlong-who/DSIR>.
 * The `dsir_data` class, 15 core columns and core retrieval metadata are
   stable. Existing GHO calls remain online by default. Maps, timestamps,
   release checks and method-specific metadata remain experimental.
+* Automatic GHO selection now prefers legacy for unstratified country
+  queries for TB incidence, MCV2, DTP3 and infant, under-five and neonatal
+  mortality on the public WHO services. The recorded policy reflects a
+  dated comparison. Specify a backend to reproduce an earlier choice.
+* Use `backend = "release"` with `release = "gtb-2026"` for TB incidence
+  or `"wuenic-2025"` for MCV2 and DTP3 in `gho_data()` and `gho_download()`.
+  Fixed downloads verify the file digest. Moving editions use `"gtb-latest"`
+  or `"wuenic-latest"`. Metadata, snapshots and citations retain the edition.
+* xMart requests filter on published status where available and flag missing
+  requested areas. Recreate earlier xMart caches and automatic or xMart
+  checkpoints to apply the new checks.
+* Printed results distinguish failed and empty requests. `bind_indicators()`
+  warns about incomplete inputs and records their status. Cleaning warns
+  when omitted dimensions obscure distinct rows or years lose time detail.
+  Shared SDG series use a matching requested indicator code where available.
 * GHO downloads now check observation identity, geography and pagination
   before returning results. Contradictory counts or keys trigger a warning.
   `snapshot()` preserves the previous file when a GHO batch refresh fails,

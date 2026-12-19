@@ -66,7 +66,7 @@ getwd()
 
 ```{r first-download, eval=FALSE}
 mcv2 <- gho_data("MCV2", area = "PHL", year_from = 2022, year_to = 2024,
-  keep_dimensions = TRUE, keep_metadata = TRUE)
+  backend = "xmart", keep_dimensions = TRUE, keep_metadata = TRUE)
 summary(mcv2)
 plot(mcv2, type = "trend", label_last = TRUE)
 ```
@@ -90,7 +90,7 @@ query, see [offline access and batch recovery](data-snapshots.html#offline-gho).
 | `gho_info()` | Compare both providers for one exact code. Add an area to check coverage. Use `details = TRUE` to download observations and inspect usable years. |
 | `gho_download()` | Supply codes or a table with `indicator_code`. Check `batch$status` before using `batch$data`. Retry failures with `gho_download(batch)`. For a restart, set a `checkpoint` directory before downloading and repeat the request with `resume = TRUE`. |
 | `gho_dimensions()` | Lists available values for a dimension of an indicator. Try `gho_dimensions("MCV2", dimension = "SpatialDimType")`. |
-| `gho_data()` | Supply the indicator, `area` and years. Set `clean = FALSE` for provider columns. Pin the backend and use `cache = "prefer"` to save and reuse observations or `"only"` to read offline. Check TB incidence, MCV2 or DTP3 with `check_freshness = TRUE`. See [official releases](ghe-xmart.html). |
+| `gho_data()` | Supply the indicator, `area` and years. Set `clean = FALSE` for provider columns. Pin the backend and use `cache = "prefer"` to reuse observations or `"only"` to read offline. For TB incidence, MCV2 and DTP3, use `check_freshness = TRUE` to compare estimates or `backend = "release"` with a `release` identifier to read [official releases](ghe-xmart.html) directly. |
 | `gho_clean()` | Standardizes a GHO table you already have. Use `gho_clean(raw, keep_dimensions = TRUE, keep_metadata = TRUE)` to retain extra detail. |
 | `gho_has_data()` | Checks whether a selection has records. Try `gho_has_data("MCV2", area = "PHL", year_from = 2024)`. An unsuccessful request returns `NA`. |
 | `gho_count()` | Counts matching records. Try `gho_count("MCV2", area = "PHL")`. Counts can include multiple strata per year. |

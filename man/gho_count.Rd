@@ -55,7 +55,8 @@ selection never translates these filters to legacy.}
 \item{backend}{Character scalar. \code{"auto"}, \code{"xmart"} or \code{"legacy"}. Default \code{NULL}
 uses the \code{DSIR.who_backend} option, or \code{"auto"} when that option is
 unset. An explicit argument overrides the option for this call without
-changing it. Use the same backend for discovery and retrieval.}
+changing it. The experimental \code{"release"} backend is available explicitly
+in \code{\link[=gho_data]{gho_data()}} and \code{\link[=gho_download]{gho_download()}} only.}
 }
 \value{
 An integer scalar — the number of observations the
@@ -70,14 +71,14 @@ which returns the matching row count without transferring any
 observations. Useful for sizing a download before issuing it.
 }
 \examples{
-\donttest{
+\dontshow{if (interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")) withAutoprint(\{ # examplesIf}
 # How many rows would gho_data() pull for France?
 gho_count("WHOSIS_000001", area = "FRA")
 
 # Compare coverage across regions
 gho_count("NCDMORT3070", spatial_type = "country")
 gho_count("NCDMORT3070", spatial_type = "region")
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=gho_data]{gho_data()}}, \code{\link[=gho_has_data]{gho_has_data()}}, \code{\link[=gho_coverage]{gho_coverage()}}.

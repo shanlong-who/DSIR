@@ -22,8 +22,7 @@
 #' which has good coverage even when rates are based on small numbers of
 #' events. This is the method used by, for example, `epitools`. The
 #' interval requires the age-specific event counts, so it is only
-#' available when `count` and `pop` are supplied (not a pre-computed
-#' rate).
+#' available when you supply both `count` and `pop`.
 #'
 #' @param count Numeric vector of event counts (e.g. deaths) per age
 #'   group.
@@ -34,7 +33,7 @@
 #'   internally. Pass `who_std_pop$std_million` (or `$weight`) for the WHO
 #'   2026 Standard, aggregated to your age groups.
 #' @param per Numeric. The rate is expressed per this many people. Default
-#'   `1e5` (per 100,000). Use `1` for a proportion, `1000` for per-mille.
+#'   `1e5` (per 100,000). Use `1` for a proportion or `1000` for a rate per 1,000.
 #' @param ci Logical. Return a confidence interval (Fay-Feuer gamma
 #'   method)? Default `FALSE`.
 #' @param conf_level Numeric in (0, 1). Confidence level for the interval.

@@ -22,10 +22,12 @@
 #' @seealso [gho_download()], [gho_dimensions()]
 #' @export
 #' @examples
-#' \donttest{
+#' # Compare bundled directory entries before checking live coverage.
+#' gho_catalog[gho_catalog$IndicatorCode == "MH_6", c("backend", "IndicatorName")]
+#' @examplesIf interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 #' gho_info("MH_6")
-#' gho_info("SDGSUICIDE", area = c("PHL", "VNM"), details = TRUE)
-#' }
+#' gho_info("SDGSUICIDE", area = c("PHL", "VNM"),
+#'          year_from = 2019, year_to = 2020, details = TRUE)
 gho_info <- function(indicator, area = NULL, year_from = NULL, year_to = NULL,
                      coverage = !is.null(area) || !is.null(year_from) || !is.null(year_to),
                      details = FALSE) {
@@ -146,13 +148,12 @@ gho_info <- function(indicator, area = NULL, year_from = NULL, year_to = NULL,
 #'   write failure `saved_codes` gives the last confirmed manifest position.
 #' @seealso [gho_info()], [bind_indicators()]
 #' @export
-#' @examples
-#' \donttest{
+#' @examplesIf interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 #' batch <- gho_download(c("MH_6", "SDGSUICIDE"), area = "PHL", backend = "legacy")
 #' batch$status
 #' summary(batch$items[["MH_6"]])
 #' batch <- gho_download(batch)
-#' }
+#' @examples
 #' \dontrun{
 #' job <- file.path(tools::R_user_dir("DSIR", "data"), "coverage-run")
 #' codes <- c("MCV2", "NCDMORT3070")
@@ -163,7 +164,8 @@ gho_download <- function(indicator, spatial_type = "country", area = NULL,
                          year_from = NULL, year_to = NULL, dim1 = NULL, dim2 = NULL,
                          dim3 = NULL, dimensions = NULL, backend = NULL, progress = interactive(),
                          cache = "off", cache_dir = NULL, max_age = 7, on_failure = "fail",
-                         max_stale = 30, check_freshness = FALSE, checkpoint = NULL, resume = FALSE) {
+                         max_stale = 30, check_freshness = FALSE, checkpoint = NULL, resume = FALSE,
+                         release = NULL) {
   .dsi_check_flag(progress, "progress")
   .dsi_check_flag(resume, "resume")
   .dsi_check_flag(check_freshness, "check_freshness")
@@ -191,6 +193,14 @@ gho_download <- function(indicator, spatial_type = "country", area = NULL,
       backend = config$backend, keep_dimensions = TRUE, keep_metadata = TRUE,
       cache = cache, cache_dir = cache_dir, max_age = max_age, on_failure = on_failure,
       max_stale = max_stale, check_freshness = check_freshness)
+    if (!is.null(release) || config$backend == "release") {
+      for (code in codes)
+        .gho_release_validate(c(list(indicator = code), selection), config$backend,
+          release, check_freshness)
+      if (!is.null(checkpoint) && endsWith(release, "-latest"))
+        cli::cli_abort("Choose a fixed release for a resumable checkpoint.")
+      selection$release <- release
+    }
     records <- stats::setNames(vector("list", length(codes)), codes)
     if (!is.null(checkpoint)) {
       .who_auto_validate("data", c(list(indicator = codes[1L]), selection))
@@ -211,7 +221,7 @@ gho_download <- function(indicator, spatial_type = "country", area = NULL,
   }
   todo <- which(vapply(records, needs_request, logical(1)))
   if (inherits(indicator, "gho_batch") && !length(todo)) return(indicator)
-  if (isTRUE(selection$check_freshness)) {
+  if (isTRUE(selection$check_freshness) || identical(selection$backend, "release")) {
     cleanup <- .dsi_gho_batch_references()
     on.exit(cleanup(), add = TRUE)
   }
@@ -266,6 +276,10 @@ gho_download <- function(indicator, spatial_type = "country", area = NULL,
   }
   if (length(unique(stats::na.omit(status$release))) > 1L) {
     cli::cli_warn("The batch contains different source releases. Review before comparing.")
+  } else if (identical(selection$backend, "release")) {
+    hashes <- vapply(metadata, function(x) x$release$sha256 %||% NA_character_, character(1))
+    if (length(unique(stats::na.omit(hashes))) > 1L)
+      cli::cli_warn("Different source files were acquired for the same release. Review the file digests.")
   }
   times <- stats::na.omit(status$retrieved_at)
   structure(list(data = data, status = status, items = items, metadata = metadata,

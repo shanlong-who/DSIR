@@ -116,12 +116,13 @@ input; current coverage and subsequent field status remain separate.
 }
 
 \examples{
-\donttest{
+ghe_catalog[ghe_catalog$kind == "measure", c("code", "label", "unit")]
+\dontshow{if (interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")) withAutoprint(\{ # examplesIf}
 ghe_data(area = 'PHL', year = 2023, age = 'TOTAL', sex = 'TOTAL',
          cause = 0, measure = 'deaths')
 ghe_data(area = 'PHL', year = 2023, age = 'Y40T44',
          sex = c('FEMALE', 'MALE'), cause = 0, measure = 'death_rate')
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=ghe_causes]{ghe_causes()}}, \code{\link[=ghe_dimensions]{ghe_dimensions()}}, \code{\link[=ghe_coverage]{ghe_coverage()}}, \code{\link[=ghe_clean]{ghe_clean()}}, \code{\link[=snapshot]{snapshot()}}

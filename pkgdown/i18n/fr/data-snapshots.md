@@ -13,6 +13,8 @@ Téléchargez un indicateur pour des pays et des années précis. Répétez ensu
 
 <!-- chunk:2 -->
 
+Pour une [publication officielle](ghe-xmart.html), conservez le relevé d’origine du téléchargement. Deux éditions de la même série du programme sont comparables si la sélection et les clés concordent. Vérifiez `old_release` et `new_release` dans `result$summary`. Même si vous avez demandé la dernière édition, `dsir_citation()` cite l’édition et le fichier obtenus.
+
 ## Faire l’exercice hors ligne
 
 Créez d’abord des données fictives et enregistrez-les. Le code précise la source et la sélection.
@@ -60,7 +62,7 @@ Même après un téléchargement complet, il peut manquer une année pour un pay
 | `"off"` | Requête en ligne par défaut, sans enregistrer les observations GHO sur disque. |
 | `"refresh"` | Tenter une mise à jour immédiate de la copie locale. |
 | `"prefer"` | Utiliser le cache pendant `max_age` jours (7 par défaut), puis tenter une mise à jour. |
-| `"only"` | Travailler hors ligne. Précisez `backend = "xmart"` ou `"legacy"`. En l’absence de copie utilisable, DSIR renvoie un avertissement et un état d’échec. |
+| `"only"` | Travailler hors ligne. Choisissez `"xmart"`, `"legacy"` ou `"release"` comme source. Pour une publication officielle, reprenez la même valeur de `release`. En l’absence de copie utilisable, DSIR renvoie un avertissement et un état d’échec. |
 
 Le dossier par défaut est `file.path(tools::R_user_dir("DSIR", "cache"), "gho", "v1")`. Utilisez `cache_dir` pour choisir un autre dossier local de confiance. Séparez-le des fichiers de reprise, des instantanés et des projets partagés.
 Dans le dossier par défaut, chaque source dispose de 256 Mio, copie précédente de chaque entrée comprise. Si une écriture dépasse cette limite, DSIR renvoie les données téléchargées avec un avertissement et conserve les entrées existantes. Pour les volumes plus importants, choisissez un autre dossier local.

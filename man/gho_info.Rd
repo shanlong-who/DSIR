@@ -41,10 +41,13 @@ Compare provider names and optional country coverage without combining
 estimates. Each directory is queried separately through \code{\link[=gho_indicators]{gho_indicators()}}.
 }
 \examples{
-\donttest{
+# Compare bundled directory entries before checking live coverage.
+gho_catalog[gho_catalog$IndicatorCode == "MH_6", c("backend", "IndicatorName")]
+\dontshow{if (interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")) withAutoprint(\{ # examplesIf}
 gho_info("MH_6")
-gho_info("SDGSUICIDE", area = c("PHL", "VNM"), details = TRUE)
-}
+gho_info("SDGSUICIDE", area = c("PHL", "VNM"),
+         year_from = 2019, year_to = 2020, details = TRUE)
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=gho_download]{gho_download()}}, \code{\link[=gho_dimensions]{gho_dimensions()}}

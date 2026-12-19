@@ -50,14 +50,12 @@
 #' @seealso [sdg_data()], [sdg_indicators()], [gho_coverage()].
 #' @export
 #'
-#' @examples
-#' \donttest{
+#' @examplesIf interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 #' # Series available for NCD mortality in China and Brazil
 #' sdg_coverage("3.4.1", area = c("156", "076"))
 #'
 #' # Filter to a year range
 #' sdg_coverage("3.4.1", area = "156", year_from = 2015)
-#' }
 sdg_coverage <- function(indicator, area = NULL,
                          year_from = NULL, year_to = NULL,
                          series = NULL, dimensions = NULL) {

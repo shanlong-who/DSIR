@@ -29,7 +29,7 @@
 #' @examples
 #' # Unweighted
 #' geomean(c(1, 4, 16))                # 4
-#' geomean(c(0.6, 0.8, 0.95))          # ~0.772 — typical UHC tracer aggregation
+#' geomean(c(0.6, 0.8, 0.95))          # ~0.770 — typical UHC tracer aggregation
 #' geomean(c(1, NA, 4))                # 2
 #' geomean(c(1, NA, 4), na.rm = FALSE) # NA_real_
 #' geomean(c(1, 0, 4))                 # 0

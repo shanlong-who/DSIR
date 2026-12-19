@@ -65,9 +65,9 @@ input; current coverage and subsequent field status remain separate.
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")) withAutoprint(\{ # examplesIf}
 sdg_targets()
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=sdg_goals]{sdg_goals()}}, \code{\link[=sdg_indicators]{sdg_indicators()}}.

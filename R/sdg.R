@@ -64,10 +64,11 @@
 #' @export
 #'
 #' @examples
-#' \donttest{
+#' # List the goals represented in the bundled indicator catalog.
+#' sort(unique(as.integer(sdg_catalog$goal)))
+#' @examplesIf interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 #' sdg_goals()
 #' sdg_goals(include_children = TRUE)
-#' }
 #' @inheritSection dsir_metadata Retrieval metadata
 sdg_goals <- function(include_children = FALSE) {
   url <- paste0(
@@ -90,10 +91,8 @@ sdg_goals <- function(include_children = FALSE) {
 #' @seealso [sdg_goals()], [sdg_indicators()].
 #' @export
 #'
-#' @examples
-#' \donttest{
+#' @examplesIf interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 #' sdg_targets()
-#' }
 #' @inheritSection dsir_metadata Retrieval metadata
 sdg_targets <- function(include_children = FALSE) {
   url <- paste0(
@@ -133,7 +132,8 @@ sdg_targets <- function(include_children = FALSE) {
 #' @export
 #'
 #' @examples
-#' \donttest{
+#' head(sdg_catalog[sdg_catalog$goal == "3", c("code", "description")])
+#' @examplesIf interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 #' # Full list
 #' sdg_indicators()
 #'
@@ -143,7 +143,6 @@ sdg_targets <- function(include_children = FALSE) {
 #' # Multi-keyword — AND semantics
 #' sdg_indicators("mortality cancer")
 #' sdg_indicators(c("maternal", "mortality"))
-#' }
 #' @inheritSection dsir_metadata Retrieval metadata
 sdg_indicators <- function(search = NULL) {
   terms <- if (is.null(search)) NULL else .sdg_indicators_parse_terms(search)
@@ -195,10 +194,8 @@ sdg_indicators <- function(search = NULL) {
 #' @seealso [sdg_data()].
 #' @export
 #'
-#' @examples
-#' \donttest{
+#' @examplesIf interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 #' sdg_areas()
-#' }
 #' @inheritSection dsir_metadata Retrieval metadata
 sdg_areas <- function() {
   .dsi_result(.sdg_get("https://unstats.un.org/sdgs/UNSDGAPIV5/v1/sdg/GeoArea/List"), "sdg", "areas")
@@ -212,6 +209,8 @@ sdg_areas <- function() {
 #'
 #' @param indicator Character vector of indicator codes
 #'   (e.g. `"1.1.1"`). Use [sdg_indicators()] to find codes.
+#'   For a shared series, the cleaned `id` uses the first linked code in
+#'   source order that matches the request. See [sdg_clean()] for details.
 #' @param area Character vector of country/area codes. Accepts either
 #'   ISO3 codes (e.g. `c("PHL", "FRA")`) — converted automatically via
 #'   [who_areas] — or UN M49 numeric codes (e.g. `c("608", "250")`)
@@ -253,16 +252,18 @@ sdg_areas <- function() {
 #' @export
 #'
 #' @examples
-#' \donttest{
+#' # Look up a code and its linked series before requesting observations.
+#' sdg_catalog[sdg_catalog$code == "3.2.1", c("description", "series")]
+#' @examplesIf interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 #' # One indicator, one country — the typical entry point
-#' sdg_data("1.1.1", area = "PHL")
+#' sdg_data("1.1.1", area = "PHL", year_from = 2018, year_to = 2022)
 #'
 #' # Specific area and year range (M49 code)
 #' sdg_data("3.2.1", area = "156", year_from = 2015, year_to = 2023)
 #'
 #' # ISO3 codes work directly — DSIR's regional vectors can be passed in
-#' sdg_data("3.4.1", area = c("PHL", "FRA", "JPN"))
-#' }
+#' sdg_data("3.4.1", area = c("PHL", "FRA", "JPN"),
+#'          year_from = 2019, year_to = 2020)
 #' @inheritSection dsir_metadata Retrieval metadata
 sdg_data <- function(indicator, area = NULL,
                      year_from = NULL, year_to = NULL,
@@ -358,7 +359,7 @@ sdg_data <- function(indicator, area = NULL,
 #' directly with [bind_indicators()].
 #'
 #' The mapping (SDG source → unified column) is:
-#' * `indicator` (list-column, flattened) → `id` (e.g. `"3.4.1"`)
+#' * `indicator` (linked codes) → `id` (e.g. `"3.4.1"`)
 #' * `seriesDescription`                  → `indicator` (human-readable
 #'   label; `NA` if the API response does not include it)
 #' * `geoAreaCode`                        → `location` (UN M49 numeric,
@@ -374,6 +375,12 @@ sdg_data <- function(indicator, area = NULL,
 #'   `"<0.1"` or aggregate notes)
 #' * `lowerBound`, `upperBound`           → `low`, `high` (numeric)
 #' * `series`                             → `series`
+#'
+#' For a series linked to several indicators, `id` is the first code in
+#' source order that matches the recorded [sdg_data()] request. If there
+#' is no recorded request or no match, the first linked code is used.
+#' Observations are never duplicated to represent additional links. Set
+#' `keep_metadata = TRUE` to retain every link in `indicator_codes`.
 #'
 #' Three columns are always present but never populated for SDG
 #' output: `dim1`, `dim2`, `dim3` (GHO-only positions). SDG uses named
@@ -420,10 +427,12 @@ sdg_data <- function(indicator, area = NULL,
 #' @export
 #'
 #' @examples
-#' \donttest{
-#' sdg_data("3.2.1", area = "156", year_from = 2015, clean = FALSE) |>
-#'   sdg_clean(keep_dimensions = TRUE)
-#' }
+#' # Synthetic SDG records use M49 area codes and text values.
+#' raw <- data.frame(
+#'   indicator = "B", seriesDescription = "Example B", geoAreaCode = "156",
+#'   timePeriodStart = 2019:2020, value = c("17.4", "16.8")
+#' )
+#' sdg_clean(raw)[c("location", "iso3", "year", "value_num")]
 #' @inheritSection dsir_metadata Retrieval metadata
 sdg_clean <- function(df, keep_dimensions = FALSE, keep_metadata = FALSE,
                       output = c("dsir_data", "tibble")) {
@@ -447,17 +456,6 @@ sdg_clean <- function(df, keep_dimensions = FALSE, keep_metadata = FALSE,
       list(keep_dimensions = keep_dimensions, keep_metadata = keep_metadata)))
   }
 
-  flatten_chr <- function(src) {
-    if (!src %in% names(df)) return(.fill_na(n, "chr"))
-    x <- df[[src]]
-    if (is.list(x)) {
-      vapply(x, function(v) {
-        if (length(v) == 0L) NA_character_ else as.character(v[[1]])
-      }, character(1))
-    } else {
-      as.character(x)
-    }
-  }
   pick_chr <- function(src) {
     if (src %in% names(df)) as.character(df[[src]]) else .fill_na(n, "chr")
   }
@@ -482,7 +480,7 @@ sdg_clean <- function(df, keep_dimensions = FALSE, keep_metadata = FALSE,
 
   out <- tibble::tibble(
     source        = rep("sdg", n),
-    id            = flatten_chr("indicator"),
+    id            = .sdg_indicator_id(df),
     indicator     = pick_chr("seriesDescription"),
     location      = location,
     iso3          = iso3,
@@ -505,6 +503,24 @@ sdg_clean <- function(df, keep_dimensions = FALSE, keep_metadata = FALSE,
 
   .dsi_finish_clean(out, df, "sdg", output,
     list(keep_dimensions = keep_dimensions, keep_metadata = keep_metadata))
+}
+
+
+.sdg_indicator_id <- function(df) {
+  codes <- df[["indicator"]]
+  if (is.matrix(codes)) codes <- .dsi_pick_list(df, "indicator")
+  if (!is.list(codes)) return(.dsi_pick_chr(df, "indicator"))
+  requested <- attr(df, "dsir_metadata", exact = TRUE)$query$indicator
+  requested <- requested[!is.na(requested) & nzchar(requested)]
+  vapply(codes, function(links) {
+    if (!length(links)) return(NA_character_)
+    links <- as.character(links)
+    if (length(links) > 1L && length(requested)) {
+      index <- match(TRUE, links %in% requested, nomatch = 1L)
+      return(links[[index]])
+    }
+    links[[1L]]
+  }, character(1), USE.NAMES = FALSE)
 }
 
 

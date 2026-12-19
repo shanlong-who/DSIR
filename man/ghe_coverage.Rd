@@ -47,7 +47,7 @@ and returns zero summary rows. Missing estimates still count as observations.
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")) withAutoprint(\{ # examplesIf}
 ghe_coverage(area = 'PHL', age = 'TOTAL', sex = 'TOTAL', cause = 0)
-}
+\dontshow{\}) # examplesIf}
 }

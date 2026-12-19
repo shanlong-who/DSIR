@@ -66,10 +66,12 @@ input; current coverage and subsequent field status remain separate.
 }
 
 \examples{
-\donttest{
+# List the goals represented in the bundled indicator catalog.
+sort(unique(as.integer(sdg_catalog$goal)))
+\dontshow{if (interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")) withAutoprint(\{ # examplesIf}
 sdg_goals()
 sdg_goals(include_children = TRUE)
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=sdg_targets]{sdg_targets()}}, \code{\link[=sdg_indicators]{sdg_indicators()}}, \code{\link[=sdg_data]{sdg_data()}}.

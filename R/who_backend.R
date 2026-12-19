@@ -190,6 +190,13 @@
       cli::cli_warn('WHO response lacks a valid row count; completeness cannot be verified.')
       return(failure())
     }
+    if (mode != 'data' && 'DIM_PUBLISH_STATE_CODE' %in% c(select, names(body$value))) {
+      n <- if (is.data.frame(body$value)) nrow(body$value) else 0L
+      if (n != min(count, 1) || (n && !.xmart_publication_valid(body$value, select))) {
+        cli::cli_warn('Invalid xMart publication state or count. Availability is unknown.')
+        return(failure())
+      }
+    }
     if (mode == 'count') return(if (count > .Machine$integer.max) as.numeric(count) else as.integer(count))
     if (mode == 'exists') return(count > 0)
     if (is.null(total)) total <- count

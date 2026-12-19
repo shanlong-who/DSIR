@@ -80,13 +80,13 @@ and returns zero summary rows. Missing estimates still count as observations.
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")) withAutoprint(\{ # examplesIf}
 # Series available for NCD mortality in China and Brazil
 sdg_coverage("3.4.1", area = c("156", "076"))
 
 # Filter to a year range
 sdg_coverage("3.4.1", area = "156", year_from = 2015)
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=sdg_data]{sdg_data()}}, \code{\link[=sdg_indicators]{sdg_indicators()}}, \code{\link[=gho_coverage]{gho_coverage()}}.

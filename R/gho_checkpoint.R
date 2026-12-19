@@ -63,7 +63,12 @@
   for (key in c("year_from", "year_to")) {
     if (!is.null(scope[[key]])) scope[[key]] <- as.integer(scope[[key]])
   }
-  if (scope$backend != "legacy") scope$origin <- .who_config(scope$backend)$base
+  if (scope$backend %in% c("xmart", "auto")) {
+    scope$origin <- .who_config(scope$backend)$base
+    scope$published_only <- TRUE
+  }
+  if (scope$backend == "auto") scope$policy_id <- .gho_policy_id()
+  if (scope$backend == "release") scope$sha256 <- .gho_release_pins[[scope$release]]
   request <- list(version = 1L, codes = codes, scope = scope)
   paths <- file.path(path, sprintf("item-%06d.rds", seq_along(codes)))
   records <- stats::setNames(vector("list", length(codes)), codes)

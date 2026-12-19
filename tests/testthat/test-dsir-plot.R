@@ -282,10 +282,12 @@ test_that("mixed definitions units origins and duplicates never get aggregated",
   expect_match(plot(gho_clean(raw), type = "trend")$labels$y, "unit not recorded")
   expect_error(plot(gho_clean(rbind(raw, raw[1, ])), type = "trend"), "Duplicate observations")
   raw$TimeDimType <- "MONTH"
-  expect_error(plot(gho_clean(raw), type = "trend"), "annual")
+  expect_warning(monthly <- gho_clean(raw), class = "dsir_year_precision_loss")
+  expect_error(plot(monthly, type = "trend"), "annual")
   raw$TimeDimType <- "YEAR"
   raw$TimeDim <- as.numeric(raw$TimeDim) + 0.5
-  expect_error(plot(gho_clean(raw), type = "trend"), "time precision")
+  expect_warning(fractional <- gho_clean(raw), class = "dsir_year_precision_loss")
+  expect_error(plot(fractional, type = "trend"), "time precision")
 })
 
 test_that("trends break across absent years and missing estimates without inventing rows", {

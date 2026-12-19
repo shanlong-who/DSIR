@@ -77,8 +77,12 @@ input; current coverage and subsequent field status remain separate.
 }
 
 \examples{
-\donttest{
-ghe_data('PHL', year = 2023, age = 'TOTAL', sex = 'TOTAL', cause = 0,
-         measure = 'deaths') |> ghe_clean(keep_dimensions = TRUE)
-}
+# A synthetic row in the format returned by ghe_data()
+raw <- data.frame(
+  iso3 = "PHL", location_name = "Philippines", year = 2020L,
+  sex = "TOTAL", age = "TOTAL", cause_code = "0", cause_name = "All causes",
+  measure = "deaths", value = 100, low = 90, high = 110, population = 10000,
+  unit = "deaths", level = 0L, cause_group = "All causes", rankable = FALSE
+)
+ghe_clean(raw, keep_dimensions = TRUE)[c("iso3", "value_num", "dim_sex")]
 }

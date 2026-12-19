@@ -24,11 +24,17 @@
     if (config$backend == 'auto') {
       provenance$requested_backend <- 'auto'
       provenance$fallback_reason <- selection$fallback_reason
+      provenance$policy_id <- .gho_policy_id()
+      provenance$policy_reason <- selection$policy_reason
     }
     attr(out, 'who_provenance') <- provenance
   }
   args$requested_backend <- config$backend
   args$actual_backend <- actual
+  if (config$backend == 'auto') {
+    args$policy_id <- .gho_policy_id()
+    args$policy_reason <- selection$policy_reason
+  }
   args$fallback_reason <- selection$fallback_reason
   if (operation %in% c('data', 'indicators', 'dimensions', 'coverage')) {
     endpoint <- if (operation == 'indicators') {
@@ -56,6 +62,18 @@
   cli::cli_inform('No GHO observations match the requested filters on {.val {backend}}.')
 }
 
+.xmart_publication_filter <- function(fields) {
+  if ('DIM_PUBLISH_STATE_CODE' %in% fields) .who_in('DIM_PUBLISH_STATE_CODE', 'PUBLISHED')
+}
+
+# If the schema or the response advertises a state, every row must confirm it.
+.xmart_publication_valid <- function(df, fields) {
+  if (!'DIM_PUBLISH_STATE_CODE' %in% c(fields, names(df))) return(TRUE)
+  state <- df[['DIM_PUBLISH_STATE_CODE']]
+  is.character(state) && is.null(dim(state)) && length(state) == nrow(df) &&
+    all(state %in% 'PUBLISHED')
+}
+
 .xmart_gho_last_updated <- function(indicator) {
   field <- "Sys_CommitDateUtc"
   out <- .dsi_update_result("gho", "xmart", "indicator", indicator, field)
@@ -77,10 +95,18 @@
                    http_status = NA_integer_)
   body <- .who_query(route$path, list(
     "$filter" = .who_and(.who_in("IND_ID", route$id),
+                         .xmart_publication_filter(fields),
                          paste(field, "ne null")),
-    "$select" = field, "$orderby" = paste(field, "desc"), "$top" = 1L
+    "$select" = paste(c(field, intersect("DIM_PUBLISH_STATE_CODE", fields)), collapse = ","),
+    "$orderby" = paste(field, "desc"), "$top" = 1L
   ))
   if (is.null(body)) return(out)
+  if (is.list(body) && is.data.frame(body$value) && nrow(body$value) &&
+      !.xmart_publication_valid(body$value, fields)) {
+    .dsi_update_note(reason = "invalid_response")
+    cli::cli_warn("Invalid xMart publication state. The timestamp is unknown.")
+    return(out)
+  }
   .dsi_update_row(out, body)
 }
 
@@ -244,14 +270,27 @@
   x[x %in% c('DIM_AGE', 'DIM_POP_AGE_GRP')] <- 'AGEGROUP'
   x
 }
+.xmart_gho_distinct <- function(context, fields, filter = context$filter) {
+  group <- union(fields, intersect('DIM_PUBLISH_STATE_CODE', context$fields))
+  df <- .who_distinct(context$path, group, filter)
+  if (is.null(df) || !nrow(df)) return(df)
+  if (!.xmart_publication_valid(df, context$fields)) {
+    cli::cli_warn('Invalid xMart publication state. Dimension values discarded.')
+    return(NULL)
+  }
+  if (!'DIM_PUBLISH_STATE_CODE' %in% fields) df$DIM_PUBLISH_STATE_CODE <- NULL
+  df
+}
 .xmart_long_types <- function(context) {
   .who_cached(paste0('gho_types:', context$path, ':', context$id), function() {
     positions <- grep('^DIM_[0-9]+_CODE$', context$fields, value = TRUE)
     # The production API accepts at most six orderby clauses. Independent
     # type-code lists do not need a joint cross-product across all positions.
-    batches <- split(positions, ceiling(seq_along(positions) / 6L))
+    size <- if ('DIM_PUBLISH_STATE_CODE' %in% context$fields) 5L else 6L
+    batches <- split(positions, ceiling(seq_along(positions) / size))
+    filter <- .who_and(.who_in('IND_ID', context$id), .xmart_publication_filter(context$fields))
     parts <- lapply(batches, function(fields) {
-      .who_distinct(context$path, fields, .who_in('IND_ID', context$id))
+      .xmart_gho_distinct(context, fields, filter)
     })
     if (any(vapply(parts, is.null, logical(1)))) return(NULL)
     tibble::as_tibble(vctrs::vec_rbind(!!!parts))
@@ -299,7 +338,7 @@
     cli::cli_warn('Unsupported WHO observation schema for {.val {route$path}}.')
     return(NULL)
   }
-  filters <- .who_in('IND_ID', route$id)
+  filters <- c(.who_in('IND_ID', route$id), .xmart_publication_filter(fields))
   # Retain the same native values for checking the returned facts. Named
   # and positional filters can target the same field, so keep both checks.
   checks <- list()
@@ -320,6 +359,7 @@
     }
     filters <- c(filters, .who_in('DIM_GEO_CODE_M49', m49))
     checks$DIM_GEO_CODE_M49 <- m49
+    if (spatial_type == 'country') route$country_areas <- area
   }
   if (!is.null(year_from)) filters <- c(filters, paste0("DIM_TIME ge '", year_from, "'"))
   if (!is.null(year_to)) filters <- c(filters, paste0("DIM_TIME le '", year_to, "'"))
@@ -512,12 +552,35 @@
   .dsi_copy_metadata(out, df)
 }
 
+# Compare the requested native codes only after a verified retrieval. The
+# directory's legal status cannot identify a particular table's geography type.
+.xmart_warn_missing_areas <- function(context, observed = character()) {
+  if (is.null(context$country_areas)) return(invisible(NULL))
+  codes <- context$checks$DIM_GEO_CODE_M49
+  missing <- !codes %in% observed
+  if (!length(observed)) {
+    # Ordinary country queries can be empty for any year or dimension. Flag
+    # other areas where the country filter may also exclude the geography.
+    areas <- DSIR::who_areas
+    missing <- missing & codes %in% areas$m49_code[!areas$is_member]
+  }
+  if (!any(missing)) return(invisible(NULL))
+  absent <- unique(context$country_areas[missing])
+  cli::cli_warn(c(
+    'No matching xMart country observations for {.val {absent}}.',
+    'i' = 'The country filter may exclude other geography types. Check {.fn gho_dimensions} for SpatialDimType and review the year and dimension filters.'
+  ), class = 'dsir_gho_area_warning')
+}
+
 .xmart_gho_data <- function(...) {
   context <- .xmart_gho_context(...)
   if (is.null(context)) return(tibble::tibble())
   df <- .who_odata(context$path, filter = context$filter, record_failure = TRUE)
   if (identical(attr(df, 'dsir_metadata')$result$status, 'empty')) .gho_inform_empty('xmart')
-  if (!is.null(df) && nrow(df) && !.xmart_gho_valid(df, context)) {
+  if (!is.null(df) && nrow(df) && !.xmart_publication_valid(df, context$fields)) {
+    cli::cli_warn('Invalid xMart publication state. Observation download discarded.')
+    out <- tibble::tibble()
+  } else if (!is.null(df) && nrow(df) && !.xmart_gho_valid(df, context)) {
     cli::cli_warn('Invalid WHO observation identifiers or filters; xMart download discarded.')
     out <- tibble::tibble()
   } else {
@@ -537,6 +600,9 @@
     }
     metadata$sources$query[[1L]] <- query
     attr(df, 'dsir_metadata') <- metadata
+    if (nrow(out) || identical(metadata$result$status, 'empty')) {
+      .xmart_warn_missing_areas(context, df[['DIM_GEO_CODE_M49']])
+    }
   }
   .dsi_result(out, 'gho', 'observations', origin = df, backend = 'xmart',
     endpoint = paste0(.who_config('xmart')$base, '/', context$path),
@@ -545,24 +611,43 @@
 .xmart_gho_count <- function(...) {
   context <- .xmart_gho_context(...)
   if (is.null(context)) return(NA_integer_)
-  out <- .who_odata(context$path, context$filter, mode = 'count')
-  if (!is.null(out) && out == 0) .gho_inform_empty('xmart')
+  state <- .xmart_publication_filter(context$fields)
+  out <- .who_odata(context$path, context$filter, mode = 'count',
+                    select = if (!is.null(state)) 'DIM_PUBLISH_STATE_CODE')
+  if (!is.null(out) && out == 0) {
+    .gho_inform_empty('xmart')
+    .xmart_warn_missing_areas(context)
+  }
   if (is.null(out)) NA_integer_ else out
 }
 .xmart_gho_has_data <- function(...) {
   context <- .xmart_gho_context(...)
   if (is.null(context)) return(NA)
-  out <- .who_odata(context$path, context$filter, mode = 'exists')
-  if (identical(out, FALSE)) .gho_inform_empty('xmart')
+  state <- .xmart_publication_filter(context$fields)
+  out <- .who_odata(context$path, context$filter, mode = 'exists',
+                    select = if (!is.null(state)) 'DIM_PUBLISH_STATE_CODE')
+  if (identical(out, FALSE)) {
+    .gho_inform_empty('xmart')
+    .xmart_warn_missing_areas(context)
+  }
   if (is.null(out)) NA else out
 }
 .xmart_gho_coverage <- function(...) {
   context <- .xmart_gho_context(...)
   df <- if (!is.null(context)) .who_odata(context$path, context$filter,
-    select = c('Sys_PK', 'DIM_GEO_CODE_M49', 'DIM_TIME'), record_failure = TRUE)
+    select = c('Sys_PK', 'DIM_GEO_CODE_M49', 'DIM_TIME',
+               intersect('DIM_PUBLISH_STATE_CODE', context$fields)), record_failure = TRUE)
   if (identical(attr(df, 'dsir_metadata')$result$status, 'empty')) .gho_inform_empty('xmart')
-  .dsi_coverage(df, 'gho', 'xmart', list(), 'DIM_GEO_CODE_M49', 'DIM_TIME',
-                function(x) .xmart_geo_code(x, inverse = TRUE))
+  if (!is.null(df) && nrow(df) && !.xmart_publication_valid(df, context$fields)) {
+    cli::cli_warn('Invalid xMart publication state. Coverage download discarded.')
+    df <- .dsi_result(tibble::tibble(), 'gho', 'coverage', origin = df, status = 'invalid')
+  }
+  out <- .dsi_coverage(df, 'gho', 'xmart', list(), 'DIM_GEO_CODE_M49', 'DIM_TIME',
+                      function(x) .xmart_geo_code(x, inverse = TRUE))
+  if (isTRUE(attr(out, 'dsir_metadata')$result$complete)) {
+    .xmart_warn_missing_areas(context, df[['DIM_GEO_CODE_M49']])
+  }
+  out
 }
 .xmart_gho_dimensions <- function(indicator, dimension = 'SpatialDimType') {
   context <- .xmart_gho_context(indicator)
@@ -583,7 +668,7 @@
     origins <- list()
     values <- lapply(positions, function(type_field) {
       member <- .xmart_member_field(type_field, context$fields)
-      df <- .who_distinct(context$path, member, .who_and(context$filter, .who_in(type_field, field)))
+      df <- .xmart_gho_distinct(context, member, .who_and(context$filter, .who_in(type_field, field)))
       origins[[length(origins) + 1L]] <<- if (is.null(df)) finish(character()) else df
       if (is.null(df)) return(NULL)
       as.character(df[[member]])
@@ -614,7 +699,7 @@
   if (dimension %in% paste0('Dim', 1:3) && 'DIM_1_CODE' %in% context$fields) {
     type_field <- paste0('DIM_', sub('Dim', '', dimension, fixed = TRUE), '_CODE')
   }
-  df <- .who_distinct(context$path, c(type_field, field), context$filter)
+  df <- .xmart_gho_distinct(context, c(type_field, field))
   if (is.null(df) || !nrow(df)) return(finish(character(), df))
   values <- as.character(df[[field]])
   if (type_requested) {

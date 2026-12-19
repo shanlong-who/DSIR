@@ -13,6 +13,8 @@ Find WHO and UN indicators in R, check which countries and years have comparable
 
 ![Second-dose measles vaccine coverage in Lao PDR, the Philippines and Viet Nam from 2022 through 2024. In 2024 the respective values were 66%, 71% and 95%.](https://raw.githubusercontent.com/shanlong-who/DSIR/f9356320c2ceeee989dfd75bad42ebf1786dea34/man/figures/readme-mcv2.png)
 
+This chart shows an earlier xMart extract. The example below queries the live service, so revised estimates may differ from the chart.
+
 ## Choose one installation
 
 The examples use DSIR 1.0.0. Install the GitHub version for the latest features.
@@ -38,7 +40,7 @@ Start a fresh R session after installation. Look up the Philippines, Lao PDR and
 
 Use `wpro_cty` for the **28 Western Pacific Member States**. Use `subset(who_areas, who_region == "WPR")` for the **38 countries and areas**. Choose the roster before checking coverage.
 
-### Reproduce the chart with WHO data
+### Draw the chart with WHO data
 
 Request second-dose measles vaccine coverage (MCV2) from the WHO Global Health Observatory (GHO). The example checks the requested country-years before it draws the trend.
 
@@ -97,6 +99,10 @@ These hypothetical rates come from `?life_table`. Each point shows survivors at 
 
 Run the blocks within each example in order. The `dsir_data` class, 15 core columns and core retrieval metadata are stable. Maps, provider timestamps, official release checks and method-specific metadata remain experimental. Online examples depend on the source service and may take time.
 
+In the R help pages, examples that contact WHO or the UN run interactively.
+For a scripted run, set `DSIR_RUN_LIVE_TESTS=true` in that process before
+calling `example()`. Local examples work offline.
+
 **Upgrading from 0.15.0.** Existing queries need no new arguments. Check retrieval status before using empty tables. Invalid indicator identities and conflicting page counts now cause the download to fail. For maps, `download = "allow"` can check for updated boundaries. Use `download = "never"` with a complete local map cache for offline work. Keep the GHO observation cache separate from the map cache.
 
 <details>
@@ -115,13 +121,14 @@ batch <- gho_download(batch)  # Retry failed requests only
 names(batch$items)
 ```
 
-**SDG metadata.** Inspect the result of the request directly. Save it with `saveRDS()` to retain the object class and metadata.
+**SDG metadata.** A series may link to several indicators. DSIR keeps each observation once. The cleaned `id` uses the first linked code in source order matching the request, or the first link if no match is available. Keep `indicator_codes` to inspect all links. Save with `saveRDS()` to preserve the object class and metadata.
 
 ```r
 library(DSIR)
-x <- sdg_data("3.2.1", area = "PHL", keep_dimensions = TRUE)
+x <- sdg_data("3.2.1", area = "PHL", keep_dimensions = TRUE, keep_metadata = TRUE)
 print(x)
 summary(x)
+head(x$indicator_codes)
 ```
 
 ```r
@@ -416,7 +423,9 @@ gho_data("NCDMORT3070", area = wpro_cty, dim1 = "SEX_BTSX") %>%
 <details>
 <summary>GHO · Availability, update dates and dimensions</summary>
 
-An empty filtered query differs from a failed request. Pin the backend for reproducibility. Automatic selection tries xMart first. A filtered empty response or a failed request does not trigger a switch to legacy.
+For annual country estimates, `backend = "auto"` prefers legacy for TB incidence, MCV2, DTP3 and neonatal, infant and under-five mortality. This requires country scope or known ISO3 country codes and no dimension filters. Other queries start with xMart. A filtered empty result, incomplete coverage or a failed request never triggers a switch. Pin the backend for comparisons and retain dimensions to check for multiple strata per country-year.
+
+Provider timestamps record activity in a system. They cannot identify a publication edition. To compare supported estimates with an official source, use `check_freshness = TRUE`. To read a supported edition directly, use the experimental `backend = "release"` with `release = "gtb-2026"` for TB incidence or `release = "wuenic-2025"` for MCV2 and DTP3. See [provider selection and release examples](https://shanlong-who.github.io/DSIR/articles/ghe-xmart.html).
 
 ```r
 library(DSIR)

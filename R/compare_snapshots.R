@@ -24,6 +24,8 @@
 #' not sufficient proof of
 #' scientific comparability. Imported data and local subsets require an
 #' explicit, honest scope declaration when making their snapshots.
+#' For `backend = "release"`, different editions of the same programme
+#' series can be compared when the selection and observation keys agree.
 #'
 #' Matching ignores row order, column order and row names. Missing values
 #' match missing values. An entirely missing logical column from JSON can
@@ -62,7 +64,8 @@
 #'     times, source, backend, indicator, query scope, observation counts,
 #'     `n_added`, `n_removed`, `n_modified`, `n_unchanged`,
 #'     `n_value_modified`, `n_metadata_only`, `n_metadata_modified`,
-#'     selected fields and tolerance.}
+#'     selected fields and tolerance. Programme release comparisons also
+#'     report the actual `old_release` and `new_release` identifiers.}
 #'   \item{added,removed}{Complete new-only and old-only observation rows.}
 #'   \item{modified}{Key columns, primary `old_value` and `new_value`,
 #'     absolute/relative changes, change flags, `change_type`,
@@ -160,6 +163,10 @@ compare_snapshots <- function(old, new, fields = NULL, tolerance = 0) {
     n_metadata_only = sum(!value_changed),
     n_metadata_modified = sum(metadata_changed), fields = list(fields),
     tolerance = tolerance)
+  if (old$backend == "release") {
+    summary$old_release <- old$provenance$acquisition$release$release_id
+    summary$new_release <- new$provenance$acquisition$release$release_id
+  }
   structure(list(summary = summary, added = added, removed = removed,
     modified = modified, unchanged = unchanged,
     schema_changes = .dsi_snapshot_schema_changes(old$data, new$data, key),

@@ -15,3 +15,4 @@ inst/doc
 docs
 # Local development artifacts are not public documentation.
 /scratch/
+/audit/

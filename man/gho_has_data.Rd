@@ -55,7 +55,8 @@ selection never translates these filters to legacy.}
 \item{backend}{Character scalar. \code{"auto"}, \code{"xmart"} or \code{"legacy"}. Default \code{NULL}
 uses the \code{DSIR.who_backend} option, or \code{"auto"} when that option is
 unset. An explicit argument overrides the option for this call without
-changing it. Use the same backend for discovery and retrieval.}
+changing it. The experimental \code{"release"} backend is available explicitly
+in \code{\link[=gho_data]{gho_data()}} and \code{\link[=gho_download]{gho_download()}} only.}
 }
 \value{
 A logical scalar:
@@ -76,14 +77,14 @@ indicator and filter combination, without downloading the full
 result set. Useful as a quick precheck before \code{\link[=gho_data]{gho_data()}}.
 }
 \examples{
-\donttest{
+\dontshow{if (interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")) withAutoprint(\{ # examplesIf}
 # Does WHO have life-expectancy data for France?
 gho_has_data("WHOSIS_000001", area = "FRA")
 
 # Quickly screen a list of indicators before downloading any data
 inds <- c("WHOSIS_000001", "NCDMORT3070")
 vapply(inds, gho_has_data, logical(1), area = "FRA")
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=gho_data]{gho_data()}}, \code{\link[=gho_count]{gho_count()}}, \code{\link[=gho_coverage]{gho_coverage()}}.

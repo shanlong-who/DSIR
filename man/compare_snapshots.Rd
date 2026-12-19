@@ -30,7 +30,8 @@ change counts. The underlying list contains:
 times, source, backend, indicator, query scope, observation counts,
 \code{n_added}, \code{n_removed}, \code{n_modified}, \code{n_unchanged},
 \code{n_value_modified}, \code{n_metadata_only}, \code{n_metadata_modified},
-selected fields and tolerance.}
+selected fields and tolerance. Programme release comparisons also
+report the actual \code{old_release} and \code{new_release} identifiers.}
 \item{added,removed}{Complete new-only and old-only observation rows.}
 \item{modified}{Key columns, primary \code{old_value} and \code{new_value},
 absolute/relative changes, change flags, \code{change_type},
@@ -55,6 +56,8 @@ observed unit and measure code sets must also agree. Equal scope is necessary,
 not sufficient proof of
 scientific comparability. Imported data and local subsets require an
 explicit, honest scope declaration when making their snapshots.
+For \code{backend = "release"}, different editions of the same programme
+series can be compared when the selection and observation keys agree.
 
 Matching ignores row order, column order and row names. Missing values
 match missing values. An entirely missing logical column from JSON can

@@ -33,6 +33,8 @@ This function never refreshes a cache, resolves labels online or uses the
 date of a cache read as the retrieval date. API timestamps and verification
 editions do not establish the source release. The scope describes the
 request, which may include years or areas without observations.
+For programme releases, citations identify the edition and source file
+retrieved, even when the request did not pin an edition.
 Review changes made after retrieval, especially edits to plain tables
 where DSIR cannot track modifications.
 
@@ -42,13 +44,13 @@ request or a table without acquisition records cannot be cited on its own.
 Only recognized public endpoints and non-sensitive filter fields are shown.
 }
 \examples{
-\donttest{
+\dontshow{if (interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")) withAutoprint(\{ # examplesIf}
 x <- gho_data("MCV2", area = "PHL", year_from = 2022, backend = "xmart")
 if (isTRUE(dsir_metadata(x)$result$complete)) {
   dsir_citation(x)
   dsir_citation(x, format = "table")
 }
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=dsir_metadata]{dsir_metadata()}}, \code{\link[=compare_snapshots]{compare_snapshots()}}

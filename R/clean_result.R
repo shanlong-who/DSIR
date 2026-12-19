@@ -97,6 +97,28 @@
   list(data = context, aliases = aliases)
 }
 
+# Compare rows in source order, while each omitted field still aligns with out.
+.gho_warn_dimension_loss <- function(out, fields, profile) {
+  omitted <- profile$column[is.na(profile$retained_as) & profile$distinct > 1L &
+    grepl("^dim_|^dim[123]_type$", profile$column)]
+  if (!length(omitted)) return(invisible(NULL))
+
+  key <- c("id", "location", "year", "dim1", "dim2", "dim3")
+  groups <- vctrs::vec_group_id(out[key])
+  if (!anyDuplicated(groups)) return(invisible(NULL))
+  first <- match(groups, groups)
+  differs <- vapply(fields[omitted], function(x) {
+    !all(vctrs::vec_equal(x, x[first], na_equal = TRUE))
+  }, logical(1))
+  if (any(differs)) {
+    lost <- omitted[differs]
+    cli::cli_warn(c(
+      "GHO rows share the same compact key but differ in omitted dimensions {.field {lost}}.",
+      "i" = "Use {.code keep_dimensions = TRUE} on the original data to distinguish these rows before aggregation."
+    ), class = "dsir_dimension_loss")
+  }
+}
+
 .dsi_finish_clean <- function(out, df, source, output, options) {
   context <- .dsi_clean_context(df, source)
   fields <- context$data
@@ -117,12 +139,26 @@
   # A compact integer year must not silently legitimize fractional periods.
   number <- suppressWarnings(as.numeric(time))
   lost <- !is.na(time) & (is.na(number) | !is.finite(number) | number != trunc(number))
-  if (source == "gho" && "TimeDimensionValue" %in% names(df)) {
+  if (source == "gho") {
+    .gho_warn_dimension_loss(out, fields, profile)
     detail <- .dsi_pick_chr(df, "TimeDimensionValue")
     numeric.detail <- suppressWarnings(as.numeric(detail))
     known <- !is.na(detail) & nzchar(trimws(detail))
+    time.type <- toupper(trimws(fields$time_type))
+    nonannual <- !is.na(time.type) & nzchar(time.type) & time.type != "YEAR"
     lost <- lost | (known & (is.na(numeric.detail) | !is.finite(numeric.detail) |
-      numeric.detail != trunc(numeric.detail) | (!is.na(number) & numeric.detail != number)))
+      numeric.detail != trunc(numeric.detail) | is.na(number) | numeric.detail != number)) |
+      nonannual
+    if (any(lost)) {
+      if ("time_detail" %in% names(out)) {
+        fallback <- lost & !known
+        out$time_detail[fallback] <- time[fallback]
+      }
+      cli::cli_warn(c(
+        "The integer {.field year} cannot represent the full GHO time period in {sum(lost)} row{?s}.",
+        "i" = "Inspect {.field TimeDim} and {.field TimeDimensionValue} in the raw data or retain time details with {.code keep_metadata = TRUE}."
+      ), class = "dsir_year_precision_loss")
+    }
   }
   if (source %in% c("gho", "sdg")) out <- out[order(out$location, out$year), , drop = FALSE]
   out <- .dsi_copy_metadata(out, df)

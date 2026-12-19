@@ -68,11 +68,11 @@ input; current coverage and subsequent field status remain separate.
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")) withAutoprint(\{ # examplesIf}
 ghe_dimensions('sex')
 ghe_dimensions('age')
 ghe_dimensions('measure')
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=ghe_data]{ghe_data()}}, \code{\link[=ghe_causes]{ghe_causes()}}, \code{\link[=ghe_coverage]{ghe_coverage()}}

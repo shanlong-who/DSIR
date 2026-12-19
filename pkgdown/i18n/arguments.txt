@@ -22,7 +22,8 @@ data_snapshot.data|原始 GHO 或 SDG 表，或 GHE 结果。|Table brute GHO ou
 file|本地 RDS 文件路径。|Chemin local du fichier RDS.
 source|数据来源。|Source des données.
 indicator|指标代码。|Code d’indicateur.
-backend|数据后端。GHO 可选择 auto、xmart 或 legacy。|Source des données. Pour GHO, choisissez auto, xmart ou legacy.
+backend|GHO 可选 auto、xmart、legacy。直接下载项目数据时还可在 gho_data() 和 gho_download() 中指定 release 并选择版本。|Pour GHO, choisissez auto, xmart ou legacy. Pour lire une publication directement avec gho_data() ou gho_download(), choisissez release et indiquez l’édition.
+release|指定 gtb-2026（结核病发病率）或 wuenic-2025（MCV2、DTP3）。如需发布方当前版本，选 gtb-latest 或 wuenic-latest。续传时必须固定版本。|Choisissez gtb-2026 (incidence de la tuberculose) ou wuenic-2025 (MCV2 et DTP3). Pour la série actuelle, utilisez gtb-latest ou wuenic-latest. La reprise exige une édition fixe.
 gho_indicators.backend|用 both 查双目录，或指定单一后端。|Utilisez both pour consulter les deux répertoires ou choisissez une seule source.
 scope|描述本次筛选范围的查询条件。|Critères définissant le périmètre de la requête.
 key|用于区分记录的额外键列。|Colonnes de clé supplémentaires.
@@ -80,13 +81,13 @@ cause|死因代码，0 表示全死因。|Code de cause, 0 pour toutes les cause
 measure|度量代码，使用 ghe_dimensions("measure") 查询。|Code de mesure à rechercher avec ghe_dimensions("measure").
 clean|TRUE 返回清洗表，FALSE 保留数据源格式。|TRUE pour une table nettoyée, FALSE pour le format source.
 dimension|需要列出取值的维度名。|Nom de la dimension à explorer.
-keep_metadata|是否保留更多来源和观测属性。|Conserver les attributs supplémentaires de provenance et d’observation.
+keep_metadata|是否保留更多来源和观测属性。直接下载官方发布数据时，release_id 标明每行的实际版本。|Conserver les attributs supplémentaires de provenance et d’observation. Pour une publication téléchargée directement, release_id indique l’édition obtenue pour chaque ligne.
 spatial_type|空间层级，country、region、global 或 NULL。|Niveau géographique, country, region, global ou NULL.
 year_from|起始年份，含当年。|Première année incluse.
 year_to|结束年份，含当年。|Dernière année incluse.
 dim1, dim2, dim3|按顺序设置分组筛选代码。|Codes de filtrage des ventilations par position.
 dimensions|指定维度名称和取值的列表。|Liste nommée de dimensions et de modalités.
-check_freshness|是否将支持的年度国家估计值与官方发布核对。离线时不会发起新的核验。|Comparer les estimations nationales annuelles prises en charge à la publication officielle. Aucun nouveau contrôle en ligne en mode hors ligne.
+check_freshness|是否将支持的年度国家估计值与官方发布核对。直接读取官方发布时不能启用。离线时不会发起新的核验。|Comparer les estimations nationales annuelles prises en charge à la publication officielle. Option incompatible avec la lecture directe d’une publication. Aucun nouveau contrôle en ligne en mode hors ligne.
 cache|GHO 观测磁盘缓存默认 off。prefer 优先使用有效缓存，refresh 要求更新，only 固定来源后全程离线。|Cache disque GHO désactivé par défaut (off). Utilisez prefer pour consulter le cache en priorité, refresh pour actualiser ou only avec une source fixe pour rester hors ligne.
 gho_data.cache_dir|GHO 缓存目录。默认使用 DSIR 的用户缓存目录。|Dossier du cache GHO. Par défaut, le cache utilisateur de DSIR.
 gho_download.cache_dir|各指标共用的 GHO 缓存目录，与续传目录分开。|Dossier du cache GHO commun aux indicateurs, distinct du dossier de reprise.
