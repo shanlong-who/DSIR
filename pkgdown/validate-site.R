@@ -121,7 +121,7 @@ validate_multilingual_site <- function(destination = "docs") {
         main <- xml_text(xml_find_first(document, "//main"))
         check(grepl('install.packages("DSIR")', main, fixed = TRUE) &&
               grepl("CRAN", main, fixed = TRUE) && grepl(version, main, fixed = TRUE) &&
-              !grepl("install_github", main, fixed = TRUE),
+              (page == "index.html" || !grepl("install_github", main, fixed = TRUE)),
               paste("Check CRAN installation guidance:", relative))
       }
       if (page == "index.html") {
@@ -131,9 +131,13 @@ validate_multilingual_site <- function(destination = "docs") {
         source.url <- paste0("https://github.com/shanlong-who/DSIR/tree/", inventory$revision, "/R")
         check(source.url %in% xml_attr(xml_find_all(document, "//main//a[@href]"), "href"),
               paste("R function source mismatch:", relative))
-        install.code <- xml_text(xml_find_first(document, "//main//div[@class='dsi-install']//pre"))
-        check(identical(trimws(install.code), 'install.packages("DSIR")'),
-              paste("Unexpected first installation command:", relative))
+        install.code <- trimws(xml_text(xml_find_all(document,
+          "(//main//div[@class='dsi-install'])[1]//pre")))
+        check(length(install.code) == 2L &&
+              identical(install.code[1L], 'install.packages("DSIR")') &&
+              grepl("remotes::install_github", install.code[2L], fixed = TRUE) &&
+              grepl("shanlong-who/DSIR@main", install.code[2L], fixed = TRUE),
+              paste("Expected CRAN first and GitHub second:", relative))
         note <- xml_find_first(document, "//main//p[@class='dsi-project-note']")
         check(grepl(version, xml_text(note), fixed = TRUE) &&
               length(xml_find_all(note, "./a[@href='news/index.html']")) == 1L,

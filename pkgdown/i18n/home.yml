@@ -248,6 +248,12 @@
 - en: Use R 4.1 or later to install or update DSIR from CRAN.
   zh: 使用 R 4.1 或更高版本，运行以下命令即可从 CRAN 安装或更新 DSIR。
   fr: Avec R 4.1 ou une version ultérieure, installez ou mettez à jour DSIR depuis le CRAN.
+- en: Latest development version from GitHub (optional)
+  zh: GitHub 最新开发版（可选）
+  fr: Dernière version de développement sur GitHub (facultatif)
+- en: To try the latest changes, run this block instead of the CRAN command.
+  zh: 如需试用最新改动，请运行下方代码，跳过上面的 CRAN 安装命令。
+  fr: Pour essayer les dernières modifications, exécutez ce bloc à la place de la commande CRAN.
 - en: Check your version in step 2. The chart in step 3 requires DSIR 1.0.0 or later.
   zh: 第 3 步的绘图示例需要 DSIR 1.0.0 或更高版本。请在第 2 步查看版本号。
   fr: Vérifiez votre version à l’étape 2. Le graphique de l’étape 3 nécessite DSIR 1.0.0 ou une version ultérieure.

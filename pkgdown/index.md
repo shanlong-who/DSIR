@@ -51,6 +51,21 @@
 install.packages("DSIR")
 ```
 
+<details>
+<summary>Latest development version from GitHub (optional)</summary>
+<p>To try the latest changes, run this block instead of the CRAN command.</p>
+
+```r
+if (!requireNamespace("remotes", quietly = TRUE)) {
+  install.packages("remotes")
+}
+remotes::install_github(
+  "shanlong-who/DSIR@main",
+  upgrade = "never"
+)
+```
+
+</details>
 <p>Check your version in step 2. The chart in step 3 requires DSIR 1.0.0 or later.</p>
 </div>
 <div class="dsi-install">
