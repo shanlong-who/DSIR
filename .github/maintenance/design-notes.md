@@ -28,7 +28,7 @@ tests, help pages, and [release notes](../../NEWS.md).
 | `get_latest()`, `ggdot()` | Declined in the 2026-05-13 development record. Straightforward data selection and chart recipes belong in analysis code. Do not reopen without a user request. |
 | `ggbar()`, `ggcol()` | Deferred as thin wrappers around explicit ggplot code; no export is planned. |
 | `ggforest()`, `ggdumbbell()` | The 0.8.0 development record chose vignette recipes rather than new exports. |
-| `project_indicator()` | A separate export was not adopted. AARR-based projection is documented in examples and the vignette; model choice and assumptions belong in the analysis. |
+| `project_indicator()` | The original one-line wrapper remains out of scope. The [1.1.0 design](projection-and-target-assessment.md) adds explicit scenarios, assessments and comparisons across editions. |
 | `aggregate_regions()` | Not adopted in the 0.8.0 review: aggregation rules depend on the indicator and population weights require continuing maintenance. `who_countries` provides identifiers and regions, not an annual population-weight series. Supply suitable weights and document the aggregation method in each analysis. |
 | `gho_indicators(force_refresh = ...)` | Not adopted in the 0.8.0 review. The actual cache defect was fixed: failed/empty catalog fetches are not cached, so the next cleaner call can retry. A successful catalog remains session-cached; refreshing that cache is a separate, unimplemented capability. |
 | `who_iso3()`, `standardize_country_names()`, WHO name override vectors | Deferred. Existing `countrycode()` custom matches cover typical needs. Consider a small override vector only if repeated WHO-specific naming needs justify maintenance; no new export is planned. |

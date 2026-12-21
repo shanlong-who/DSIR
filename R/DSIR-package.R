@@ -24,6 +24,12 @@
 #' compared offline with [compare_snapshots()], preserving their full
 #' observation keys and query context.
 #'
+#' For annual series use [dsir_trend()] and [dsir_project()] to describe
+#' historical changes and extend a deterministic scenario. Define a goal
+#' with [dsir_target()], check progress with [dsir_assess()] and compare
+#' conclusions across editions with [dsir_compare()]. [required_aarr()]
+#' gives the annual reduction needed to reach a positive threshold.
+#'
 #' @keywords internal
 "_PACKAGE"
 

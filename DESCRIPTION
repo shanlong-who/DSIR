@@ -1,6 +1,6 @@
 Package: DSIR
 Title: Data Science Infrastructure for Global Health
-Version: 1.0.0
+Version: 1.1.0
 Authors@R: person(given = "Shanlong",
                   family = "Ding",
                   role = c("aut", "cre"),
@@ -11,7 +11,9 @@ Description: Supports global health data analysis, including a
     a thin pie chart wrapper, built-in regional country-code datasets
     with a WHO region lookup helper, a geometric mean function for
     indicator aggregation, an average annual rate of reduction function
-    for indicator progress tracking, direct age standardization against
+    for indicator progress tracking, deterministic projections, health
+    target assessment and comparisons across data editions, direct age
+    standardization against
     the bundled WHO 2026 Standard Population, period life-table
     construction, offline caching, restartable downloads, data source
     citations, snapshots for reproducible comparisons, and

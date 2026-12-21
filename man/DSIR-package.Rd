@@ -30,6 +30,13 @@ Auditable local GHO extracts can be saved with \code{\link[=data_snapshot]{data_
 compared offline with \code{\link[=compare_snapshots]{compare_snapshots()}}, preserving their full
 observation keys and query context.
 }
+\details{
+For annual series use \code{\link[=dsir_trend]{dsir_trend()}} and \code{\link[=dsir_project]{dsir_project()}} to describe
+historical changes and extend a deterministic scenario. Define a goal
+with \code{\link[=dsir_target]{dsir_target()}}, check progress with \code{\link[=dsir_assess]{dsir_assess()}} and compare
+conclusions across editions with \code{\link[=dsir_compare]{dsir_compare()}}. \code{\link[=required_aarr]{required_aarr()}}
+gives the annual reduction needed to reach a positive threshold.
+}
 \seealso{
 Useful links:
 \itemize{
