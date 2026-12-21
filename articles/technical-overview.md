@@ -23,16 +23,19 @@ comparable data, and turn the results into charts and tables.
 · [Changelog](https://shanlong-who.github.io/DSIR/news/index.html)
 
 ![Second-dose measles vaccine coverage in Lao PDR, the Philippines and
-Viet Nam from 2022 through 2024. In 2024 the respective values were 66%,
+Viet Nam from 2022 through 2024. In 2024 the respective values were 54%,
 71% and
-95%.](https://raw.githubusercontent.com/shanlong-who/DSIR/f9356320c2ceeee989dfd75bad42ebf1786dea34/man/figures/readme-mcv2.png)
+95%.](https://raw.githubusercontent.com/shanlong-who/DSIR/465ae414042dc98334699148341324ea8b15a48e/pkgdown/mcv2-preview.png)
 
 Second-dose measles vaccine coverage in Lao PDR, the Philippines and
-Viet Nam from 2022 through 2024. In 2024 the respective values were 66%,
+Viet Nam from 2022 through 2024. In 2024 the respective values were 54%,
 71% and 95%.
 
-This chart shows an earlier xMart extract. The example below queries the
-live service, so revised estimates may differ from the chart.
+Chart adapted from WHO/UNICEF WUENIC, 2025 revision, via the [UNICEF
+Data Warehouse](https://data.unicef.org/resources/dataset/immunization/)
+on 19 December 2026 ([CC BY 3.0
+IGO](https://creativecommons.org/licenses/by/3.0/igo/)). The example
+below queries WHO GHO via xMart. Its estimates may differ.
 
 ## Install DSIR
 
@@ -878,12 +881,18 @@ Use `citation("DSIR")` for the
 `dsir_citation(x)` for the data. Review the source, units, filters and
 any missing citation fields.
 
-[Ask a question, report a problem or share public
-work](https://github.com/shanlong-who/DSIR/issues/new/choose). For a bug
-report, include a reproducible example and review
+[Ask a question or report a
+problem](https://github.com/shanlong-who/DSIR/issues/new/choose). For a
+bug report, include a reproducible example and review
 [`sessionInfo()`](https://rdrr.io/r/utils/sessionInfo.html) for private
 details before posting. See [how to
 contribute](https://github.com/shanlong-who/DSIR/blob/main/.github/CONTRIBUTING.md).
+
+[Share your
+experience](https://github.com/shanlong-who/DSIR/issues/new?template=use-case.yml)
+with DSIR in research, teaching or reporting. Sharing is voluntary. Your
+GitHub issue and username are public. We ask for separate permission to
+list a case.
 
 [Earlier detailed
 examples](https://github.com/shanlong-who/DSIR/blob/9b585c90f495ff33f8a92b66cce1706dfee8790d/README.md)

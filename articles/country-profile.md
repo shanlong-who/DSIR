@@ -117,3 +117,12 @@ dates. Cite the software separately.
 The example licences cover only the data supplied with the template.
 Keep local GHO snapshots and reports generated from them out of public
 downloads. Check the terms for those data separately before sharing.
+
+## How did you make your report?
+
+[Share your
+experience](https://github.com/shanlong-who/DSIR/issues/new?template=use-case.yml)
+and tell us whether you rendered a bundled example or used DSIR to
+retrieve data. Keep local snapshots and private reports out of the
+issue. Sharing is voluntary. Your GitHub issue and username are public.
+We ask for separate permission to list a case.

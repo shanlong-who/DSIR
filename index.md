@@ -314,8 +314,11 @@ Community
 Ask a question, report a problem or suggest a feature on GitHub. Include
 your DSIR version and a small example using public or simulated data.
 
-Using DSIR in research, teaching or reporting? You can voluntarily share
-a link to public work. GitHub issues are public.
+Using DSIR in research, teaching or reporting? [Share your
+experience](https://github.com/shanlong-who/DSIR/issues/new?template=use-case.yml)
+
+Sharing is voluntary. Your GitHub issue and username are public. We ask
+for separate permission to list a case.
 
 Cite the software with citation(“DSIR”) and the data with
 dsir_citation(x).

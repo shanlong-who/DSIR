@@ -277,3 +277,10 @@ and
 | [`snapshot()`](https://shanlong-who.github.io/DSIR/reference/snapshot.md) | Caches an expression in a local RDS file. Use `refresh = TRUE` to run it again. Pass the full GHO batch to protect a previous file if any indicator fails. `batch$data` alone loses that information. |
 | [`data_snapshot()`](https://shanlong-who.github.io/DSIR/reference/data_snapshot.md) | Saves an extract and its query context for audit. Use `data_snapshot(raw, file = "old.rds")` with raw GHO or SDG observations, or the output from [`ghe_data()`](https://shanlong-who.github.io/DSIR/reference/ghe_data.md). |
 | [`compare_snapshots()`](https://shanlong-who.github.io/DSIR/reference/compare_snapshots.md) | Compares saved extracts with the same source and query selection. Use `compare_snapshots("old.rds", "new.rds")` to find added, removed and revised records. |
+
+## What did you use DSIR for?
+
+[Share your
+experience](https://github.com/shanlong-who/DSIR/issues/new?template=use-case.yml)
+with a public example. Sharing is voluntary. Your GitHub issue and
+username are public. We ask for separate permission to list a case.
