@@ -10,10 +10,16 @@
 #'   for the other methods.
 #' @param row.names Optional row names for the data frame.
 #' @param optional Passed to [as.data.frame()].
+#' @param compact Set to `TRUE` for a one-row assessment summary. Counts
+#'   of current and target-year attainment have separate known denominators.
+#'   `at_risk` counts series meeting the rule now but missing a future deadline.
+#'   The default status counts and comparison flows are unchanged.
 #' @param y Unused. Leave as `NULL`.
 #' @param type Use `"trajectory"` for series panels. An assessment also
 #'   supports `"gap"` for signed target gaps and `"pace"` for historical
 #'   and required annual percentage reductions on the log scale.
+#'   Use `"revision"` on a [dsir_compare()] result to plot the three
+#'   target-year estimates and their corresponding thresholds.
 #' @param country Optional vector of codes when `iso3` is a grouping column.
 #' @param title,subtitle,ylab,caption Optional strings passed to the plot.
 #' @details
@@ -29,12 +35,17 @@
 #'   tibble of trend or status counts, projection coverage, or comparison
 #'   flows. `as.data.frame()` extracts the series results. `plot()` returns
 #'   a ggplot. The original object retains the settings and diagnostics.
+#'   The compact summary counts `current_met` out of `current_known` and
+#'   `projected_met` out of `projected_known`. These totals overlap with
+#'   the status counts. `rounding_risk` counts target-year display ties.
+#'   For a past deadline, the target-year decision uses the historical value.
 #' @examples
 #' rates <- data.frame(iso3 = rep(c("AAA", "BBB"), each = 3),
 #'                     year = rep(2022:2024, 2), value_num = c(36, 35, 32, 29, 27, 26))
 #' p <- dsir_project(rates, unit = "per 1000 live births")
 #' a <- dsir_assess(p, dsir_target("3.2.1"))
 #' summary(a)
+#' summary(a, compact = TRUE)
 #' as.data.frame(a)[c("iso3", "gap", "status")]
 #' plot(a)
 #' plot(a, type = "pace")
@@ -56,6 +67,13 @@ print.dsir_analysis <- function(x, ...) {
     show <- c(x$by, "start_year", "end_year", "end_value", "aarr", "target_year",
               "projected", "target_value", "status", "diagnostic", "assessment_diagnostic")
     print(x$results[intersect(show, names(x$results))], ...)
+    if (inherits(x, "dsir_assessment") && !is.null(x$metadata$digits)) {
+      n <- sum(x$results$rounding_risk | x$results$current_rounding_risk, na.rm = TRUE)
+      if (n > 0L) {
+        cat("Rounding to", x$metadata$digits, "decimal places hides a gap in", n,
+            "series. Check rounding_risk and current_rounding_risk.\n")
+      }
+    }
   }
   invisible(x)
 }
@@ -70,8 +88,27 @@ as.data.frame.dsir_analysis <- function(x, row.names = NULL, optional = FALSE, .
 
 #' @rdname dsir_analysis
 #' @export
-summary.dsir_analysis <- function(object, ...) {
+summary.dsir_analysis <- function(object, ..., compact = FALSE) {
   rlang::check_dots_empty()
+  if (!rlang::is_bool(compact)) cli::cli_abort("Use TRUE or FALSE for {.arg compact}.")
+  if (compact) {
+    if (!inherits(object, "dsir_assessment")) {
+      cli::cli_abort("Use {.arg compact} with a target assessment.")
+    }
+    r <- object$results
+    # Saved 1.1.0 objects predate the display check. Use whole units for them.
+    ties <- r[["rounding_risk"]] %||% .dsi_rounding_risk(r$projected, r$target_value, 0L)
+    return(tibble::tibble(
+      total = nrow(r), current_known = sum(!is.na(r$current_met)),
+      current_met = sum(r$current_met, na.rm = TRUE),
+      projected_known = sum(!is.na(r$projected_met)),
+      projected_met = sum(r$projected_met, na.rm = TRUE),
+      at_risk = sum(r$status == "at_risk"), rounding_risk = sum(ties, na.rm = TRUE),
+      achieved = sum(r$status == "achieved"), on_track = sum(r$status == "on_track"),
+      acceleration_needed = sum(r$status == "acceleration_needed"),
+      not_met = sum(r$status == "not_met"), insufficient_data = sum(r$status == "insufficient_data")
+    ))
+  }
   if (!is.null(object$flows)) return(object$flows)
   r <- object$results
   groups <- switch(class(object)[1L],
@@ -85,7 +122,7 @@ summary.dsir_analysis <- function(object, ...) {
 
 #' @rdname dsir_analysis
 #' @export
-plot.dsir_analysis <- function(x, y = NULL, ..., type = c("trajectory", "gap", "pace"),
+plot.dsir_analysis <- function(x, y = NULL, ..., type = c("trajectory", "gap", "pace", "revision"),
                                country = NULL, title = NULL, subtitle = NULL,
                                ylab = NULL, caption = NULL) {
   rlang::check_dots_empty()
@@ -94,12 +131,18 @@ plot.dsir_analysis <- function(x, y = NULL, ..., type = c("trajectory", "gap", "
   for (label in list(title, subtitle, ylab, caption)) {
     if (!is.null(label) && !rlang::is_string(label)) cli::cli_abort("Plot labels must be strings.")
   }
-  if (type != "trajectory" && !inherits(x, "dsir_assessment")) {
+  if (type %in% c("gap", "pace") && !inherits(x, "dsir_assessment")) {
     cli::cli_abort("Use {.fn dsir_assess} before plotting gaps or required pace.")
   }
   if (!is.null(country) && (!"iso3" %in% x$by || !is.character(country) ||
       !length(country) || anyNA(country) || !all(country %in% x$results$iso3))) {
     cli::cli_abort("Select available {.field iso3} codes from a country analysis.")
+  }
+  if (type == "revision") {
+    if (!inherits(x, "dsir_assessment_comparison")) {
+      cli::cli_abort("Use {.fn dsir_compare} before plotting revisions.")
+    }
+    return(.dsi_revision_plot(x, country, title, subtitle, ylab, caption))
   }
   subset_country <- function(data) {
     if (is.null(country)) data else data[data$iso3 %in% country, , drop = FALSE]

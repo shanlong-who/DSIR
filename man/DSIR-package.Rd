@@ -31,11 +31,13 @@ compared offline with \code{\link[=compare_snapshots]{compare_snapshots()}}, pre
 observation keys and query context.
 }
 \details{
-For annual series use \code{\link[=dsir_trend]{dsir_trend()}} and \code{\link[=dsir_project]{dsir_project()}} to describe
+For annual series check usable years with \code{\link[=dsir_preflight]{dsir_preflight()}}.
+Use \code{\link[=dsir_trend]{dsir_trend()}} and \code{\link[=dsir_project]{dsir_project()}} to describe
 historical changes and extend a deterministic scenario. Define a goal
 with \code{\link[=dsir_target]{dsir_target()}}, check progress with \code{\link[=dsir_assess]{dsir_assess()}} and compare
 conclusions across editions with \code{\link[=dsir_compare]{dsir_compare()}}. \code{\link[=required_aarr]{required_aarr()}}
 gives the annual reduction needed to reach a positive threshold.
+Use \code{\link[=dsir_sensitivity]{dsir_sensitivity()}} to test how assumptions affect the decision.
 }
 \seealso{
 Useful links:

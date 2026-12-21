@@ -94,6 +94,14 @@ to binary projected attainment in A vs B, B vs C and A vs C respectively.
 Unknown comparisons are NA. \code{flows} counts entries into and exits from
 the group projected to miss the target. Net equals entries minus exits.
 Offset counts movements hidden by cancellation within each comparison.
+\code{table} gives three rows per series in \code{stage} order (A, B, C), including
+\code{edition}, \code{start_year}, \code{end_year}, \code{target_year}, \code{projected},
+\code{target_value}, \code{projected_met}, \code{status}, \code{unit} and the assessment
+diagnostic. Missing stages remain visible. \code{common_years} describes A/B
+support and \code{revision_comparable} additionally requires both decisions.
+Both flags refer to the same A/B pair on all three rows. A key whose name
+clashes with a table field receives a unique numeric suffix in this table.
+Use \code{plot(change, type = "revision")} to see each value and threshold.
 \code{assessments} contains all three complete assessments. \code{trajectories},
 \code{by}, \code{diagnostics} and \code{metadata} support inspection and plotting.
 }
@@ -122,6 +130,8 @@ change <- dsir_compare(old, new, goal, method = "endpoint",
                        unit = "per 1000 live births", editions = c("v1", "v2"))
 change$results
 change$flows
+change$table
+plot(change, type = "revision")
 }
 \seealso{
 \code{\link[=dsir_assess]{dsir_assess()}}, \code{\link[=compare_snapshots]{compare_snapshots()}}, \link{dsir_analysis}

@@ -42,6 +42,14 @@
 #'   Unknown comparisons are NA. `flows` counts entries into and exits from
 #'   the group projected to miss the target. Net equals entries minus exits.
 #'   Offset counts movements hidden by cancellation within each comparison.
+#'   `table` gives three rows per series in `stage` order (A, B, C), including
+#'   `edition`, `start_year`, `end_year`, `target_year`, `projected`,
+#'   `target_value`, `projected_met`, `status`, `unit` and the assessment
+#'   diagnostic. Missing stages remain visible. `common_years` describes A/B
+#'   support and `revision_comparable` additionally requires both decisions.
+#'   Both flags refer to the same A/B pair on all three rows. A key whose name
+#'   clashes with a table field receives a unique numeric suffix in this table.
+#'   Use `plot(change, type = "revision")` to see each value and threshold.
 #'   `assessments` contains all three complete assessments. `trajectories`,
 #'   `by`, `diagnostics` and `metadata` support inspection and plotting.
 #' @seealso [dsir_assess()], [compare_snapshots()], [dsir_analysis]
@@ -54,6 +62,8 @@
 #'                        unit = "per 1000 live births", editions = c("v1", "v2"))
 #' change$results
 #' change$flows
+#' change$table
+#' plot(change, type = "revision")
 dsir_compare <- function(old, new, target, by = NULL, year = "year", value = "value_num",
                          start = NULL, end = NULL, new_end = NULL,
                          method = c("regression", "endpoint", "constant"),
@@ -175,7 +185,81 @@ dsir_compare <- function(old, new, target, by = NULL, year = "year", value = "va
                    metadata = list(editions = editions, start = start, end = end,
                                    new_end = new_end, method = method, scale = scale,
                                    snapshots = evidence, settings = lapply(fits, function(f) f$metadata)))
+  list_out$table <- .dsi_revision_table(list_out)
   structure(list_out, class = c("dsir_assessment_comparison", "dsir_analysis"))
+}
+
+# Reshape the already aligned values so the table and flows use identical pairs.
+.dsi_revision_table <- function(x) {
+  r <- x$results
+  m <- x$metadata
+  stack <- function(prefix) {
+    columns <- r[paste0(prefix, c("_a", "_b", "_c"))]
+    as.vector(do.call(rbind, unname(as.list(columns))))
+  }
+  n <- nrow(r)
+  reason <- stack("reason")
+  status <- stack("status")
+  reason[is.na(status)] <- "unmatched_series"
+  data <- tibble::tibble(
+    stage = rep(c("A", "B", "C"), n),
+    edition = rep(unname(m$editions[c(1, 2, 2)]), n),
+    start_year = m$start, end_year = rep(c(m$end, m$end, m$new_end), n),
+    target_year = x$target$year, projected = stack("projected"),
+    target_value = stack("target"), projected_met = stack("met"),
+    status = status, unit = x$target$unit, assessment_diagnostic = reason,
+    common_years = rep(r$common_years, each = 3L),
+    revision_comparable = rep(!is.na(r$revision_changed), each = 3L))
+  if (!length(x$by)) return(data)
+  keys <- r[rep(seq_len(n), each = 3L), x$by, drop = FALSE]
+  names(keys) <- make.unique(c(names(data), x$by))[-seq_along(data)]
+  vctrs::vec_cbind(keys, data)
+}
+
+.dsi_revision_plot <- function(x, country = NULL, title = NULL, subtitle = NULL,
+                               ylab = NULL, caption = NULL) {
+  # Rebuild only for saved comparisons made before the table was introduced.
+  d <- x$table %||% .dsi_revision_table(x)
+  if (!is.null(country)) d <- d[d$iso3 %in% country, ]
+  if (!any(is.finite(d$projected) | is.finite(d$target_value))) {
+    cli::cli_abort("No finite values or thresholds to display.")
+  }
+  labels <- if (length(x$by)) {
+    keys <- d[d$stage == "A", seq_along(x$by), drop = FALSE]
+    make.unique(do.call(paste, c(unname(as.list(keys)), sep = " / ")))
+  } else "Series"
+  d$series <- rep(labels, each = 3L)
+  d$series[!d$revision_comparable] <- paste(d$series[!d$revision_comparable],
+                                            "| A/B not comparable")
+  d$decision <- ifelse(is.na(d$projected_met), "Unknown",
+                       ifelse(d$projected_met, "Met", "Missed"))
+  ticks <- paste0(d$stage[1:3], "\n", d$start_year[1:3], "-", d$end_year[1:3])
+  editions <- paste("A", x$metadata$editions[1L], "  |  B and C", x$metadata$editions[2L])
+  p <- ggplot2::ggplot(d, ggplot2::aes(x = .data$stage)) +
+    ggplot2::geom_segment(ggplot2::aes(xend = .data$stage, y = .data$projected,
+                                      yend = .data$target_value),
+                          colour = "grey65", linewidth = 0.8, na.rm = TRUE) +
+    ggplot2::geom_point(ggplot2::aes(y = .data$target_value, colour = "Threshold"),
+                        shape = 0, size = 4.5, stroke = 1, na.rm = TRUE) +
+    ggplot2::geom_point(ggplot2::aes(y = .data$projected, colour = "Projection"),
+                        size = 2.8, na.rm = TRUE) +
+    ggplot2::geom_text(ggplot2::aes(label = .data$decision), y = Inf,
+                       vjust = 1.3, size = 3.2) +
+    ggplot2::scale_x_discrete(breaks = c("A", "B", "C"), labels = ticks) +
+    ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0.10, 0.28))) +
+    ggplot2::scale_colour_manual(name = NULL,
+      values = c(Projection = "#0072B2", Threshold = "#D55E00")) +
+    ggplot2::labs(x = NULL, y = ylab %||% x$target$unit,
+      title = title %||% paste("Assessment for", x$target$year),
+      subtitle = subtitle %||% editions,
+      caption = caption %||% paste("Met if the projected value is", x$target$comparator,
+                                   "the threshold.")) +
+    theme_dsi(grid = "y") +
+    ggplot2::theme(plot.background = ggplot2::element_rect(fill = "white", colour = NA))
+  if (length(x$by) || any(!d$revision_comparable)) {
+    p <- p + ggplot2::facet_wrap(ggplot2::vars(.data$series), ncol = min(2L, length(labels)))
+  }
+  p
 }
 
 .dsi_cmp_clean <- function(x) {

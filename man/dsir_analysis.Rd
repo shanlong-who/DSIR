@@ -12,13 +12,13 @@
 
 \method{as.data.frame}{dsir_analysis}(x, row.names = NULL, optional = FALSE, ...)
 
-\method{summary}{dsir_analysis}(object, ...)
+\method{summary}{dsir_analysis}(object, ..., compact = FALSE)
 
 \method{plot}{dsir_analysis}(
   x,
   y = NULL,
   ...,
-  type = c("trajectory", "gap", "pace"),
+  type = c("trajectory", "gap", "pace", "revision"),
   country = NULL,
   title = NULL,
   subtitle = NULL,
@@ -37,11 +37,18 @@ for the other methods.}
 
 \item{optional}{Passed to \code{\link[=as.data.frame]{as.data.frame()}}.}
 
+\item{compact}{Set to \code{TRUE} for a one-row assessment summary. Counts
+of current and target-year attainment have separate known denominators.
+\code{at_risk} counts series meeting the rule now but missing a future deadline.
+The default status counts and comparison flows are unchanged.}
+
 \item{y}{Unused. Leave as \code{NULL}.}
 
 \item{type}{Use \code{"trajectory"} for series panels. An assessment also
 supports \code{"gap"} for signed target gaps and \code{"pace"} for historical
-and required annual percentage reductions on the log scale.}
+and required annual percentage reductions on the log scale.
+Use \code{"revision"} on a \code{\link[=dsir_compare]{dsir_compare()}} result to plot the three
+target-year estimates and their corresponding thresholds.}
 
 \item{country}{Optional vector of codes when \code{iso3} is a grouping column.}
 
@@ -52,6 +59,10 @@ and required annual percentage reductions on the log scale.}
 tibble of trend or status counts, projection coverage, or comparison
 flows. \code{as.data.frame()} extracts the series results. \code{plot()} returns
 a ggplot. The original object retains the settings and diagnostics.
+The compact summary counts \code{current_met} out of \code{current_known} and
+\code{projected_met} out of \code{projected_known}. These totals overlap with
+the status counts. \code{rounding_risk} counts target-year display ties.
+For a past deadline, the target-year decision uses the historical value.
 }
 \description{
 Print an analysis, extract a plain results table, summarise outcomes or
@@ -72,6 +83,7 @@ rates <- data.frame(iso3 = rep(c("AAA", "BBB"), each = 3),
 p <- dsir_project(rates, unit = "per 1000 live births")
 a <- dsir_assess(p, dsir_target("3.2.1"))
 summary(a)
+summary(a, compact = TRUE)
 as.data.frame(a)[c("iso3", "gap", "status")]
 plot(a)
 plot(a, type = "pace")

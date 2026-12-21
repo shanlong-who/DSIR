@@ -4,7 +4,7 @@
 \alias{dsir_assess}
 \title{Assess Progress Towards an Indicator Target}
 \usage{
-dsir_assess(projection, target, by = NULL, official = NULL)
+dsir_assess(projection, target, by = NULL, official = NULL, digits = 0)
 }
 \arguments{
 \item{projection}{Output of \code{\link[=dsir_project]{dsir_project()}} or a data frame of external
@@ -25,6 +25,9 @@ remain missing. An existing \code{official} column is retained by default.
 If an external table has a published \code{status} column, specify
 \code{official = "status"} to retain those labels before calculating
 the new status. These labels do not override calculated statuses.}
+
+\item{digits}{Number of decimal places (0 to 15) to check for a display
+tie. Defaults to whole units. This does not round the stored values.}
 }
 \value{
 A \code{dsir_assessment} list with \code{target}, \code{results}, \code{trajectories},
@@ -34,6 +37,14 @@ A \code{dsir_assessment} list with \code{target}, \code{results}, \code{trajecto
 leave \code{current_met} known. A missing baseline or unmatched target
 leaves the threshold unknown. Check \code{assessment_diagnostic} and the
 projection diagnostics for each series.
+
+\code{rounding_risk} and \code{current_rounding_risk} flag different values that
+would equal the threshold after rounding both with \code{\link[=round]{round()}} to
+\code{digits} decimal places. A surplus or a shortfall can be hidden.
+Exact equality is not flagged. An unknown comparison gives \code{NA}.
+Printing the assessment reports the number of affected series.
+Decisions always use the original values. Use
+\code{summary(x, compact = TRUE)} to retain the separate count at risk.
 
 Future statuses are \code{achieved}, \code{at_risk} (met now but missed at the
 deadline), \code{on_track}, \code{acceleration_needed} or \code{insufficient_data}.

@@ -18,6 +18,8 @@
 #'   If an external table has a published `status` column, specify
 #'   `official = "status"` to retain those labels before calculating
 #'   the new status. These labels do not override calculated statuses.
+#' @param digits Number of decimal places (0 to 15) to check for a display
+#'   tie. Defaults to whole units. This does not round the stored values.
 #'
 #' @details
 #' Both the projection and the target must state the same unit. For the
@@ -53,6 +55,14 @@
 #'   leaves the threshold unknown. Check `assessment_diagnostic` and the
 #'   projection diagnostics for each series.
 #'
+#'   `rounding_risk` and `current_rounding_risk` flag different values that
+#'   would equal the threshold after rounding both with [round()] to
+#'   `digits` decimal places. A surplus or a shortfall can be hidden.
+#'   Exact equality is not flagged. An unknown comparison gives `NA`.
+#'   Printing the assessment reports the number of affected series.
+#'   Decisions always use the original values. Use
+#'   `summary(x, compact = TRUE)` to retain the separate count at risk.
+#'
 #'   Future statuses are `achieved`, `at_risk` (met now but missed at the
 #'   deadline), `on_track`, `acceleration_needed` or `insufficient_data`.
 #'   `status3` combines the first two under `achieved`. A missed current
@@ -87,7 +97,11 @@
 #'                        target_year = 2030, unit = "percent", label = "met")
 #' goal <- dsir_target(value = 95, direction = "higher", unit = "percent")
 #' dsir_assess(external, goal, official = "label")$results
-dsir_assess <- function(projection, target, by = NULL, official = NULL) {
+dsir_assess <- function(projection, target, by = NULL, official = NULL, digits = 0) {
+  if (!is.numeric(digits) || length(digits) != 1L || !is.null(dim(digits)) ||
+      !is.finite(digits) || digits < 0 || digits > 15 || digits != trunc(digits)) {
+    cli::cli_abort("Use one whole number from 0 to 15 for {.arg digits}.")
+  }
   if (!inherits(target, "dsir_target")) cli::cli_abort("Supply a {.fn dsir_target} definition.")
   if (is.data.frame(projection)) {
     projection <- .dsi_external_projection(projection, by, target)
@@ -126,6 +140,9 @@ dsir_assess <- function(projection, target, by = NULL, official = NULL) {
   r$target_value <- resolved$value
   r$official <- labels
   r <- .dsi_classify_target(r, target, resolved$issue)
+  meta$digits <- as.integer(digits)
+  r$rounding_risk <- .dsi_rounding_risk(r$projected, r$target_value, digits)
+  r$current_rounding_risk <- .dsi_rounding_risk(r$end_value, r$target_value, digits)
   r <- .dsi_target_pace(r, target$direction, meta$scale)
   met <- .dsi_target_met(paths$value, r$target_value[groups], target$comparator)
   eligible <- which(met & paths$year > r$end_year[groups])
@@ -137,11 +154,17 @@ dsir_assess <- function(projection, target, by = NULL, official = NULL) {
   if (!is.null(required)) paths <- vctrs::vec_rbind(paths, required)
   diagnostics <- projection$diagnostics
   diagnostics$assessment_diagnostic <- r$assessment_diagnostic
+  diagnostics$rounding_risk <- r$rounding_risk
+  diagnostics$current_rounding_risk <- r$current_rounding_risk
   structure(list(results = r, trajectories = paths, diagnostics = diagnostics,
     metadata = meta, by = key, target = target),
     class = c("dsir_assessment", "dsir_analysis"))
 }
 
+
+.dsi_rounding_risk <- function(value, threshold, digits) {
+  value != threshold & round(value, digits) == round(threshold, digits)
+}
 
 .dsi_external_projection <- function(x, by, target) {
   r <- tibble::as_tibble(x)
@@ -196,7 +219,7 @@ dsir_assess <- function(projection, target, by = NULL, official = NULL) {
   reserved <- c("target_value", "baseline_value", "current_met", "projected_met", "gap",
                 "status", "status3", "required_growth", "required_change", "required_aarr",
                 "boundary_change", "boundary_growth", "pace_gap", "attainment_year",
-                "assessment_diagnostic", "official")
+                "assessment_diagnostic", "official", "rounding_risk", "current_rounding_risk")
   if (any(key %in% reserved)) cli::cli_abort("A grouping column conflicts with an assessment field.")
   if (!all(target$keys %in% key)) cli::cli_abort("Use only grouping keys in the target table.")
   units <- target$unit
