@@ -260,9 +260,9 @@
 - en: GitHub · DSIR 1.1.0 and later for projections and target assessment
   zh: GitHub · 趋势推算和目标评估需要 DSIR 1.1.0 或更高版本
   fr: GitHub · DSIR 1.1.0 ou version ultérieure pour les projections et les cibles
-- en: CRAN 1.0.0 lacks these functions. Use the block below for the latest GitHub version. To install exactly 1.1.0, replace <code>DSIR@main</code> with <code>DSIR@v1.1.0</code>.
-  zh: CRAN 1.0.0 尚无这些函数。运行下方代码可安装 GitHub 最新版。要固定安装 1.1.0，请将 <code>DSIR@main</code> 改为 <code>DSIR@v1.1.0</code>。
-  fr: La version 1.0.0 du CRAN ne contient pas ces fonctions. Utilisez le bloc ci-dessous pour la dernière version sur GitHub. Pour installer précisément la version 1.1.0, remplacez <code>DSIR@main</code> par <code>DSIR@v1.1.0</code>.
+- en: CRAN 1.0.0 lacks these functions. Use the block below for the latest GitHub version. To install exactly 1.1.0, replace <code>@main</code> with <code>@v1.1.0</code>.
+  zh: CRAN 1.0.0 尚无这些函数。运行下方代码可安装 GitHub 最新版。要固定安装 1.1.0，请将 <code>@main</code> 改为 <code>@v1.1.0</code>。
+  fr: La version 1.0.0 du CRAN ne contient pas ces fonctions. Utilisez le bloc ci-dessous pour la dernière version sur GitHub. Pour installer précisément la version 1.1.0, remplacez <code>@main</code> par <code>@v1.1.0</code>.
 - en: Check your version in step 2. The chart in step 3 requires DSIR 1.0.0 or later.
   zh: 第 3 步的绘图示例需要 DSIR 1.0.0 或更高版本。请在第 2 步查看版本号。
   fr: Vérifiez votre version à l’étape 2. Le graphique de l’étape 3 nécessite DSIR 1.0.0 ou une version ultérieure.

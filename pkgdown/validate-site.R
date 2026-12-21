@@ -138,7 +138,7 @@ validate_multilingual_site <- function(destination = "docs") {
       if (page %in% c("index.html", "articles/technical-overview.html", "articles/projections.html")) {
         main <- xml_text(xml_find_first(document, "//main"))
         check(grepl("remotes::install_github", main, fixed = TRUE) &&
-              grepl(paste0("DSIR@v", version), main, fixed = TRUE) &&
+              grepl(paste0("@v", version), main, fixed = TRUE) &&
               grepl("1.0.0", main, fixed = TRUE),
               paste("Missing versioned GitHub installation guidance:", relative))
       }
