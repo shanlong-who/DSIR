@@ -26,7 +26,7 @@
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/reference/figures/logo.png">
 <meta property="og:url" content="https://shanlong-who.github.io/DSIR/index.html">
 <meta property="og:type" content="website">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"DSIR","description":"DSIR is an open-source R package for working with WHO GHO, WHO GHE and UN SDG data. Check which countries and years have data, compare trends and cite the sources behind your charts.","programmingLanguage":"R","version":"1.0.0","inLanguage":"en","url":"https://shanlong-who.github.io/DSIR/index.html","image":"https://shanlong-who.github.io/DSIR/reference/figures/logo.png","codeRepository":"https://github.com/shanlong-who/DSIR","license":"https://opensource.org/license/mit"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"DSIR","description":"DSIR is an open-source R package for working with WHO GHO, WHO GHE and UN SDG data. Check which countries and years have data, compare trends and cite the sources behind your charts.","programmingLanguage":"R","version":"1.1.0","inLanguage":"en","url":"https://shanlong-who.github.io/DSIR/index.html","image":"https://shanlong-who.github.io/DSIR/reference/figures/logo.png","codeRepository":"https://github.com/shanlong-who/DSIR","license":"https://opensource.org/license/mit"}</script>
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -36,7 +36,7 @@
 
     <a class="navbar-brand me-2" href="index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -57,6 +57,7 @@
     <li><a class="dropdown-item" href="articles/data-snapshots.html">Cache, resume and cite</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>Analysis and reporting</h6></li>
     <li><a class="dropdown-item" href="articles/visualizing-indicators.html">Trends and uncertainty</a></li>
+    <li><a class="dropdown-item" href="articles/projections.html">Projections and targets</a></li>
     <li><a class="dropdown-item" href="articles/country-trend-matrix.html">Country trend matrix</a></li>
     <li><a class="dropdown-item" href="articles/country-profile.html">Country health profile</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>Technical reference</h6></li>
@@ -119,7 +120,7 @@ DSIR is an open-source R package for working with WHO GHO, WHO GHE and UN SDG da
 <p><a href="articles/technical-overview.html">Technical Overview <span aria-hidden="true">→</span></a> <a href="https://github.com/shanlong-who/DSIR" class="external-link">GitHub <span aria-hidden="true">→</span></a> <a href="authors.html#citation">Cite DSIR →</a></p>
 </div>
 <p class="dsi-project-note">
-DSIR 1.0.0 is available on CRAN. <a href="news/index.html">Release notes →</a>
+DSIR 1.0.0 is available on CRAN. <a href="news/index.html">Release notes →</a><br><a href="articles/projections.html">DSIR 1.1.0 on GitHub · Projections and targets →</a>
 </p>
 </div>
 <figure class="dsi-workflow" aria-labelledby="workflow-title"><figcaption id="workflow-title">
@@ -166,9 +167,9 @@ Use R 4.1 or later to install or update DSIR from CRAN.
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span></code></pre></div>
 <details><summary>
-Latest development version from GitHub (optional)
+GitHub · DSIR 1.1.0 and later for projections and target assessment
 </summary><p>
-To try the latest changes, run this block instead of the CRAN command.
+CRAN 1.0.0 lacks these functions. Use the block below for the latest GitHub version. To install exactly 1.1.0, replace <a href="mailto:DSIR@main" class="email">DSIR@main</a> with <a href="mailto:DSIR@v1.1.0" class="email">DSIR@v1.1.0</a>.
 </p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"remotes"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
@@ -345,7 +346,7 @@ Examine WHO estimates by cause, age, sex, country and year.
 Assess progress towards SDG targets
 </h3>
 <p>
-Retrieve health-related SDG series and analyse changes over time.
+Retrieve health-related SDG series and analyse changes over time. <a href="articles/projections.html">Try the SDG 3.2 example in DSIR 1.1.0.</a>
 </p>
 </li>
 <li>
@@ -388,15 +389,18 @@ Philippines report adapted from UNICEF Data Warehouse (WHO/UNICEF WUENIC, UN IGM
 Package updates
 </p>
 <h2 id="development-roadmap">
-New in DSIR 1.0.0
+New in DSIR 1.1.0
 </h2>
 <p>
-Save GHO observations locally, work offline and resume interrupted batches.
+Would a country reach the 2030 child mortality target if its recent trend continued? Check how the answer changes when earlier estimates are revised.
 </p>
 <p class="dsi-small">
-Check a supported release and cite the original source, even when you read a cached copy.
+Explore simulated mortality and WHO/UNICEF vaccination estimates. Scenarios give no probability of attainment.
 </p>
+<a href="articles/projections.html">Explore projections and targets <span aria-hidden="true">→</span></a>
+<p class="dsi-small">
 <a href="articles/data-snapshots.html#offline-gho">Try the offline workflow <span aria-hidden="true">→</span></a>
+</p>
 </section><section class="dsi-developer" aria-labelledby="developer"><p class="dsi-eyebrow">
 The person behind the project
 </p>
@@ -429,7 +433,7 @@ Using DSIR in research, teaching or reporting? You can voluntarily share a link 
 Cite the software with citation(“DSIR”) and the data with dsir_citation(x).
 </p>
 </div>
-<nav class="dsi-resource-links" aria-label="Documentation and package resources"><a href="authors.html#citation">Cite DSIR →</a> <a href="reference/dsir_citation.html">Cite the data →</a> <a href="https://github.com/shanlong-who/DSIR/issues" class="external-link">GitHub Issues →</a> <a href="articles/technical-overview.html">Technical overview →</a> <a href="news/index.html">Updates →</a> <a href="https://cran.r-project.org/package=DSIR" class="external-link">CRAN →</a> <a href="https://github.com/shanlong-who/DSIR/tree/a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39/R" class="external-link">Source code for the documented R functions →</a> <a href="https://github.com/shanlong-who/DSIR/blob/main/.github/CONTRIBUTING.md" class="external-link">How to contribute →</a>
+<nav class="dsi-resource-links" aria-label="Documentation and package resources"><a href="authors.html#citation">Cite DSIR →</a> <a href="reference/dsir_citation.html">Cite the data →</a> <a href="https://github.com/shanlong-who/DSIR/issues" class="external-link">GitHub Issues →</a> <a href="articles/technical-overview.html">Technical overview →</a> <a href="news/index.html">Updates →</a> <a href="https://cran.r-project.org/package=DSIR" class="external-link">CRAN →</a> <a href="https://github.com/shanlong-who/DSIR/tree/7f40faf109604a6f0a6803f2e1ab91141767bde7/R" class="external-link">DSIR 1.1.0 source code →</a> <a href="https://github.com/shanlong-who/DSIR/blob/main/.github/CONTRIBUTING.md" class="external-link">How to contribute →</a>
 </nav></section>
 </div>
   </main><aside class="col-md-3"></aside>

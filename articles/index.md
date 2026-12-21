@@ -36,6 +36,12 @@
   Choose a trend chart, a country comparison or a plot with reported
   uncertainty intervals.
 
+- [Project health indicators and assess
+  targets](https://shanlong-who.github.io/DSIR/articles/projections.md):
+
+  Check progress towards a mortality target, compare revised estimates
+  over the same years and define a coverage target.
+
 - [Compare country health indicator
   trends](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.md):
 

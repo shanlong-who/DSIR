@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -56,6 +56,7 @@
     <li><a class="dropdown-item" href="../articles/data-snapshots.html">缓存、续传与引用</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>分析与报告</h6></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">趋势与不确定性</a></li>
+    <li><a class="dropdown-item" href="../articles/projections.html">趋势推算与目标评估</a></li>
     <li><a class="dropdown-item" href="../articles/country-trend-matrix.html">国家趋势矩阵</a></li>
     <li><a class="dropdown-item" href="../articles/country-profile.html">国家卫生概况报告</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>技术参考</h6></li>
@@ -264,7 +265,71 @@
       </dl>
 </div>
 <div class="section level2">
-      <h2 id="--3">全球卫生观察站<a class="anchor" aria-label="anchor" href="#--3"></a>
+      <h2 id="--3">趋势推算与目标评估<a class="anchor" aria-label="anchor" href="#--3"></a>
+</h2>
+
+      <div class="section-desc"><p>使用 1.1.0 开发版估计历史趋势、按指定情景推算、评估目标并比较两个数据版本的判断。</p></div>
+
+      <dl></dl>
+</div>
+<div class="section level2">
+
+
+
+
+      <dl>
+<dt>
+
+          <code><a href="dsir_trend.html">dsir_trend()</a></code>
+
+        </dt>
+        <dd>估计卫生指标的历史趋势</dd>
+
+        <dt>
+
+          <code><a href="dsir_project.html">dsir_project()</a></code>
+
+        </dt>
+        <dd>按指定情景推算年度指标</dd>
+
+        <dt>
+
+          <code><a href="dsir_target.html">dsir_target()</a></code> <code><a href="dsir_target.html">print(<i>&lt;dsir_target&gt;</i>)</a></code>
+
+        </dt>
+        <dd>定义卫生指标目标</dd>
+
+        <dt>
+
+          <code><a href="dsir_assess.html">dsir_assess()</a></code>
+
+        </dt>
+        <dd>评估卫生指标达标进展</dd>
+
+        <dt>
+
+          <code><a href="required_aarr.html">required_aarr()</a></code>
+
+        </dt>
+        <dd>计算达标所需年均下降率</dd>
+
+        <dt>
+
+          <code><a href="dsir_compare.html">dsir_compare()</a></code>
+
+        </dt>
+        <dd>比较两版数据的达标判断</dd>
+
+        <dt>
+
+          <code><a href="dsir_analysis.html">print(<i>&lt;dsir_analysis&gt;</i>)</a></code> <code><a href="dsir_analysis.html">as.data.frame(<i>&lt;dsir_analysis&gt;</i>)</a></code> <code><a href="dsir_analysis.html">summary(<i>&lt;dsir_analysis&gt;</i>)</a></code> <code><a href="dsir_analysis.html">plot(<i>&lt;dsir_analysis&gt;</i>)</a></code>
+
+        </dt>
+        <dd>查看和绘制指标分析结果</dd>
+      </dl>
+</div>
+<div class="section level2">
+      <h2 id="--4">全球卫生观察站<a class="anchor" aria-label="anchor" href="#--4"></a>
 </h2>
 
       <div class="section-desc"><p>搜索两个目录，比较来源并批量下载 GHO 指标。</p></div>
@@ -356,7 +421,7 @@
       </dl>
 </div>
 <div class="section level2">
-      <h2 id="--4">全球卫生估计<a class="anchor" aria-label="anchor" href="#--4"></a>
+      <h2 id="--5">全球卫生估计<a class="anchor" aria-label="anchor" href="#--5"></a>
 </h2>
 
       <div class="section-desc"><p>按死因、年龄、性别及度量筛选 WHO 估计。</p></div>
@@ -406,7 +471,7 @@
       </dl>
 </div>
 <div class="section level2">
-      <h2 id="--5">可持续发展目标指标<a class="anchor" aria-label="anchor" href="#--5"></a>
+      <h2 id="--6">可持续发展目标指标<a class="anchor" aria-label="anchor" href="#--6"></a>
 </h2>
 
       <div class="section-desc"><p>查找联合国指标、系列和地区数据。</p></div>
@@ -484,7 +549,7 @@
       </dl>
 </div>
 <div class="section level2">
-      <h2 id="--6">地图（试验性）<a class="anchor" aria-label="anchor" href="#--6"></a>
+      <h2 id="--7">地图（试验性）<a class="anchor" aria-label="anchor" href="#--7"></a>
 </h2>
 
       <div class="section-desc"><p>使用自己的边界或明确允许下载 WHO 边界。</p></div>
@@ -527,7 +592,7 @@
       </dl>
 </div>
 <div class="section level2">
-      <h2 id="--7">图表样式<a class="anchor" aria-label="anchor" href="#--7"></a>
+      <h2 id="--8">图表样式<a class="anchor" aria-label="anchor" href="#--8"></a>
 </h2>
 
       <div class="section-desc"><p>设置 ggplot2 和 flextable 样式。</p></div>
@@ -577,7 +642,7 @@
       </dl>
 </div>
 <div class="section level2">
-      <h2 id="--8">实用工具<a class="anchor" aria-label="anchor" href="#--8"></a>
+      <h2 id="--9">实用工具<a class="anchor" aria-label="anchor" href="#--9"></a>
 </h2>
 
       <div class="section-desc"><p>计算变化，保存提取的数据并引用报告中的数据来源。</p></div>

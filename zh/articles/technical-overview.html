@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -56,6 +56,7 @@
     <li><a class="dropdown-item" href="../articles/data-snapshots.html">缓存、续传与引用</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>分析与报告</h6></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">趋势与不确定性</a></li>
+    <li><a class="dropdown-item" href="../articles/projections.html">趋势推算与目标评估</a></li>
     <li><a class="dropdown-item" href="../articles/country-trend-matrix.html">国家趋势矩阵</a></li>
     <li><a class="dropdown-item" href="../articles/country-profile.html">国家卫生概况报告</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>技术参考</h6></li>
@@ -108,10 +109,15 @@
 <p>DSIR 1.0.0 已在 CRAN 发布。使用 R 4.1 或更高版本安装或更新 DSIR。</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span></code></pre></div>
-<p>下方图表示例需要 DSIR 1.0.0
-或更高版本。核对已安装的版本，分享分析时请注明版本号。</p>
+<p>趋势推算、目标评估和跨版本比较需要 DSIR 1.1.0 或更高版本。CRAN 1.0.0
+可运行下方绘图示例。如需六个新函数，在新的 R 会话中选择以下 GitHub
+安装方式。将 <span class="citation">@v1.1.0</span> 换成 <span class="citation">@main</span> 可安装最新开发版。</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html" class="external-link">packageVersion</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"remotes"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"shanlong-who/DSIR@v1.1.0"</span>, upgrade <span class="op">=</span> <span class="st">"never"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html" class="external-link">packageVersion</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span></code></pre></div>
 <p>安装后重启 R，离线查询老挝、菲律宾和越南所属的 WHO
 区域。三国均属西太平洋区域。</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
@@ -652,6 +658,24 @@ legacy。其他查询先查 xMart。直接读取项目发布时，用 backend = 
 <span>                      checkpoint <span class="op">=</span> <span class="va">job</span><span class="op">)</span></span>
 <span><span class="va">batch</span><span class="op">$</span><span class="va">status</span></span>
 <span><span class="fu"><a href="../reference/dsir_citation.html">dsir_citation</a></span><span class="op">(</span><span class="va">batch</span>, format <span class="op">=</span> <span class="st">"table"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="推算指标并评估目标">推算指标并评估目标<a class="anchor" aria-label="anchor" href="#%E6%8E%A8%E7%AE%97%E6%8C%87%E6%A0%87%E5%B9%B6%E8%AF%84%E4%BC%B0%E7%9B%AE%E6%A0%87"></a>
+</h2>
+<p>本例需要 GitHub 上的 DSIR 1.1.0 或更高版本。CRAN 1.0.0
+支持前面的示例。假设五岁以下儿童死亡率在六年内从每千活产 40 例降至 30
+例。若保持同样的年均下降率，再过六年能否降至 25 例或以下？</p>
+<div class="sourceCode" id="cb43"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="va">rates</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2018</span>, <span class="fl">2021</span>, <span class="fl">2024</span><span class="op">)</span>, value_num <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">40</span>, <span class="fl">34</span>, <span class="fl">30</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">trend</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_trend.html">dsir_trend</a></span><span class="op">(</span><span class="va">rates</span>, method <span class="op">=</span> <span class="st">"endpoint"</span>, unit <span class="op">=</span> <span class="st">"per 1000 live births"</span><span class="op">)</span></span>
+<span><span class="va">path</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_project.html">dsir_project</a></span><span class="op">(</span><span class="va">trend</span>, to <span class="op">=</span> <span class="fl">2030</span>, direction <span class="op">=</span> <span class="st">"lower"</span><span class="op">)</span></span>
+<span><span class="va">assessment</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_assess.html">dsir_assess</a></span><span class="op">(</span><span class="va">path</span>, <span class="fu"><a href="../reference/dsir_target.html">dsir_target</a></span><span class="op">(</span><span class="st">"3.2.1"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">assessment</span><span class="op">$</span><span class="va">results</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"end_value"</span>, <span class="st">"projected"</span>, <span class="st">"target_value"</span>, <span class="st">"status"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="fl">100</span> <span class="op">*</span> <span class="fu"><a href="../reference/required_aarr.html">required_aarr</a></span><span class="op">(</span><span class="fl">30</span>, <span class="fl">25</span>, <span class="fl">6</span><span class="op">)</span></span></code></pre></div>
+<p>2030 年推算值为每千活产 22.5 例。模拟数据中的年均下降率约为
+4.68%，高于所需的 2.99%。该情景不提供达标概率。用
+<code><a href="../reference/dsir_compare.html">dsir_compare()</a></code> 先按修订数据重算相同年份，再延长时期。见<a href="projections.html">离线教程</a>。</p>
 </div>
 <div class="section level2">
 <h2 id="用-ai-助手辅助分析">用 AI 助手辅助分析<a class="anchor" aria-label="anchor" href="#%E7%94%A8-ai-%E5%8A%A9%E6%89%8B%E8%BE%85%E5%8A%A9%E5%88%86%E6%9E%90"></a>

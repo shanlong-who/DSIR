@@ -55,6 +55,22 @@ and compared offline with
 [`compare_snapshots()`](https://shanlong-who.github.io/DSIR/reference/compare_snapshots.md),
 preserving their full observation keys and query context.
 
+## Details
+
+For annual series use
+[`dsir_trend()`](https://shanlong-who.github.io/DSIR/reference/dsir_trend.md)
+and
+[`dsir_project()`](https://shanlong-who.github.io/DSIR/reference/dsir_project.md)
+to describe historical changes and extend a deterministic scenario.
+Define a goal with
+[`dsir_target()`](https://shanlong-who.github.io/DSIR/reference/dsir_target.md),
+check progress with
+[`dsir_assess()`](https://shanlong-who.github.io/DSIR/reference/dsir_assess.md)
+and compare conclusions across editions with
+[`dsir_compare()`](https://shanlong-who.github.io/DSIR/reference/dsir_compare.md).
+[`required_aarr()`](https://shanlong-who.github.io/DSIR/reference/required_aarr.md)
+gives the annual reduction needed to reach a positive threshold.
+
 ## See also
 
 Useful links:

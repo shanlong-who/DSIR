@@ -28,7 +28,9 @@ Tutorials](https://shanlong-who.github.io/DSIR/articles/index.md)
 →](https://shanlong-who.github.io/DSIR/authors.html#citation)
 
 DSIR 1.0.0 is available on CRAN. [Release notes
-→](https://shanlong-who.github.io/DSIR/news/index.md)
+→](https://shanlong-who.github.io/DSIR/news/index.md)  
+[DSIR 1.1.0 on GitHub · Projections and targets
+→](https://shanlong-who.github.io/DSIR/articles/projections.md)
 
 1.  01
     **Access**WHO GHO · WHO GHE · UN SDG
@@ -54,9 +56,11 @@ Use R 4.1 or later to install or update DSIR from CRAN.
 install.packages("DSIR")
 ```
 
-Latest development version from GitHub (optional)
+GitHub · DSIR 1.1.0 and later for projections and target assessment
 
-To try the latest changes, run this block instead of the CRAN command.
+CRAN 1.0.0 lacks these functions. Use the block below for the latest
+GitHub version. To install exactly 1.1.0, replace <DSIR@main> with
+<DSIR@v1.1.0>.
 
 ``` r
 
@@ -228,7 +232,9 @@ international health data.
 
 - ### Assess progress towards SDG targets
 
-  Retrieve health-related SDG series and analyse changes over time.
+  Retrieve health-related SDG series and analyse changes over time. [Try
+  the SDG 3.2 example in DSIR
+  1.1.0.](https://shanlong-who.github.io/DSIR/articles/projections.md)
 
 - ### Prepare reproducible reports
 
@@ -272,13 +278,17 @@ terms](https://www.worldbank.org/ext/en/legal/terms-conditions/datasets)
 
 Package updates
 
-## New in DSIR 1.0.0
+## New in DSIR 1.1.0
 
-Save GHO observations locally, work offline and resume interrupted
-batches.
+Would a country reach the 2030 child mortality target if its recent
+trend continued? Check how the answer changes when earlier estimates are
+revised.
 
-Check a supported release and cite the original source, even when you
-read a cached copy.
+Explore simulated mortality and WHO/UNICEF vaccination estimates.
+Scenarios give no probability of attainment.
+
+[Explore projections and targets
+→](https://shanlong-who.github.io/DSIR/articles/projections.md)
 
 [Try the offline workflow
 →](https://shanlong-who.github.io/DSIR/articles/data-snapshots.html#offline-gho)
@@ -315,8 +325,7 @@ dsir_citation(x).
 [Technical overview
 →](https://shanlong-who.github.io/DSIR/articles/technical-overview.md)
 [Updates →](https://shanlong-who.github.io/DSIR/news/index.md) [CRAN
-→](https://cran.r-project.org/package=DSIR) [Source code for the
-documented R functions
-→](https://github.com/shanlong-who/DSIR/tree/a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39/R)
+→](https://cran.r-project.org/package=DSIR) [DSIR 1.1.0 source code
+→](https://github.com/shanlong-who/DSIR/tree/7f40faf109604a6f0a6803f2e1ab91141767bde7/R)
 [How to contribute
 →](https://github.com/shanlong-who/DSIR/blob/main/.github/CONTRIBUTING.md)

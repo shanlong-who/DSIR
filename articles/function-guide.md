@@ -7,7 +7,7 @@ Philippines. Quotation marks tell R that `"PHL"` is text.
 
 ## Your first chart
 
-1.  Install DSIR from CRAN once in a fresh R session. This tutorial
+1.  Install DSIR from CRAN once in a fresh R session. This chart
     requires DSIR 1.0.0 or later. Run
     [`library(DSIR)`](https://github.com/shanlong-who/DSIR) each time
     you start R and check the installed version before continuing.
@@ -226,6 +226,25 @@ weights.
 | [`age_standardize()`](https://shanlong-who.github.io/DSIR/reference/age_standardize.md) | Calculates a directly standardized rate. Supply event `count`, population `pop` and standard weights `stdpop` for the same age groups in the same order. Set `per` for the rate scale and `ci = TRUE` for an interval. |
 | [`life_table()`](https://shanlong-who.github.io/DSIR/reference/life_table.md) | Builds a period life table from the lower bounds of age groups `age` and their death rates `mx` per person-year. Set `sex` if needed. The `ex` column gives remaining life expectancy. |
 | [`geomean()`](https://shanlong-who.github.io/DSIR/reference/geomean.md) | Calculates a geometric mean. Try `geomean(c(0.6, 0.8, 0.95))`. Set `w` for optional weights. |
+
+## Project a trend and assess a target
+
+The six functions below require DSIR 1.1.0 or later from GitHub. See the
+installation instructions in the [projection
+tutorial](https://shanlong-who.github.io/DSIR/articles/projections.md).
+Try the [offline example for SDG
+3.2](https://shanlong-who.github.io/DSIR/articles/projections.md). It
+uses simulated rates to show how an assessment can change after a data
+revision.
+
+| Function | What it does and how to use it |
+|----|----|
+| [`dsir_trend()`](https://shanlong-who.github.io/DSIR/reference/dsir_trend.md) | Estimate historical change for each series. Use `by` to identify groups and inspect `diagnostics` before projecting a trend. |
+| [`dsir_project()`](https://shanlong-who.github.io/DSIR/reference/dsir_project.md) | Extend a trend to a given year under a stated scenario. Choose the original, log or logit scale. No prediction interval is implied. |
+| [`dsir_target()`](https://shanlong-who.github.io/DSIR/reference/dsir_target.md) | Define your own threshold or use `dsir_target("3.2.1")` for the national under-five mortality target in 2030. |
+| [`dsir_assess()`](https://shanlong-who.github.io/DSIR/reference/dsir_assess.md) | Compare both the latest value and the target-year value with a threshold. Check the gap and the pace required. |
+| [`required_aarr()`](https://shanlong-who.github.io/DSIR/reference/required_aarr.md) | Find the minimum annual reduction for a positive upper limit. Multiply `required_aarr(30, 25, 6)` by 100 to express it as a percentage. |
+| [`dsir_compare()`](https://shanlong-who.github.io/DSIR/reference/dsir_compare.md) | Repeat the assessment using revised estimates over the same period, then add the newer years and check the changes separately. |
 
 ## Make charts, maps and report tables
 

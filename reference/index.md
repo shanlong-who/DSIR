@@ -59,6 +59,31 @@ Life tables and age standardization for mortality and rate analysis.
 - [`who_std_pop`](https://shanlong-who.github.io/DSIR/reference/who_std_pop.md)
   : WHO 2026 Standard Population
 
+## Projections and target assessment
+
+Estimate historical trends, project explicit scenarios, assess targets
+and compare assessments across data editions in the 1.1.0 development
+version.
+
+- [`dsir_trend()`](https://shanlong-who.github.io/DSIR/reference/dsir_trend.md)
+  : Estimate Historical Trends in Health Indicators
+- [`dsir_project()`](https://shanlong-who.github.io/DSIR/reference/dsir_project.md)
+  : Project Annual Health Indicators Under a Specified Scenario
+- [`dsir_target()`](https://shanlong-who.github.io/DSIR/reference/dsir_target.md)
+  [`print(`*`<dsir_target>`*`)`](https://shanlong-who.github.io/DSIR/reference/dsir_target.md)
+  : Define a Health Indicator Target
+- [`dsir_assess()`](https://shanlong-who.github.io/DSIR/reference/dsir_assess.md)
+  : Assess Progress Towards an Indicator Target
+- [`required_aarr()`](https://shanlong-who.github.io/DSIR/reference/required_aarr.md)
+  : Annual Reduction Required to Meet a Threshold
+- [`dsir_compare()`](https://shanlong-who.github.io/DSIR/reference/dsir_compare.md)
+  : Compare Target Assessments Across Two Data Editions
+- [`print(`*`<dsir_analysis>`*`)`](https://shanlong-who.github.io/DSIR/reference/dsir_analysis.md)
+  [`as.data.frame(`*`<dsir_analysis>`*`)`](https://shanlong-who.github.io/DSIR/reference/dsir_analysis.md)
+  [`summary(`*`<dsir_analysis>`*`)`](https://shanlong-who.github.io/DSIR/reference/dsir_analysis.md)
+  [`plot(`*`<dsir_analysis>`*`)`](https://shanlong-who.github.io/DSIR/reference/dsir_analysis.md)
+  : Inspect and Plot Indicator Analyses
+
 ## GHO indicator data
 
 WHO Global Health Observatory queries with xMart-first automatic

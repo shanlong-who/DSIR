@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -56,6 +56,7 @@
     <li><a class="dropdown-item" href="../articles/data-snapshots.html">缓存、续传与引用</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>分析与报告</h6></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">趋势与不确定性</a></li>
+    <li><a class="dropdown-item" href="../articles/projections.html">趋势推算与目标评估</a></li>
     <li><a class="dropdown-item" href="../articles/country-trend-matrix.html">国家趋势矩阵</a></li>
     <li><a class="dropdown-item" href="../articles/country-profile.html">国家卫生概况报告</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>技术参考</h6></li>
@@ -108,7 +109,7 @@
 <h2 id="先画出第一张图">先画出第一张图<a class="anchor" aria-label="anchor" href="#%E5%85%88%E7%94%BB%E5%87%BA%E7%AC%AC%E4%B8%80%E5%BC%A0%E5%9B%BE"></a>
 </h2>
 <ol style="list-style-type: decimal">
-<li>在新的 R 会话中从 CRAN 安装 DSIR，只需安装一次。本教程需要 DSIR
+<li>在新的 R 会话中从 CRAN 安装 DSIR，只需安装一次。这张图需要 DSIR
 1.0.0 或更高版本。每次启动 R 时运行
 <code><a href="https://github.com/shanlong-who/DSIR" class="external-link">library(DSIR)</a></code>，继续前请先核对已安装的版本。</li>
 </ol>
@@ -525,6 +526,52 @@ Plots（绘图）窗口。</p>
 <td>求几何平均数。例如
 <code>geomean(c(0.6, 0.8, 0.95))</code>。需要加权时用
 <code>w</code>。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section level2">
+<h2 id="推算趋势并评估目标">推算趋势并评估目标<a class="anchor" aria-label="anchor" href="#%E6%8E%A8%E7%AE%97%E8%B6%8B%E5%8A%BF%E5%B9%B6%E8%AF%84%E4%BC%B0%E7%9B%AE%E6%A0%87"></a>
+</h2>
+<p>以下六个函数需要 GitHub 上的 DSIR 1.1.0 或更高版本。安装方法见<a href="projections.html">推算教程</a>。<a href="projections.html">SDG 3.2
+离线示例</a>用模拟死亡率说明历史数据修订后，达标判断可能如何改变。</p>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th>函数</th>
+<th>什么时候用、怎么用</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code><a href="../reference/dsir_trend.html">dsir_trend()</a></code></td>
+<td>逐条估计历史趋势。用 <code>by</code> 指定分组列，推算前先查看
+<code>diagnostics</code>。</td>
+</tr>
+<tr class="even">
+<td><code><a href="../reference/dsir_project.html">dsir_project()</a></code></td>
+<td>在指定情景下，将原始、对数或 logit
+尺度的趋势延伸到目标年份。结果不含预测区间。</td>
+</tr>
+<tr class="odd">
+<td><code><a href="../reference/dsir_target.html">dsir_target()</a></code></td>
+<td>自定义目标，或用 <code>dsir_target("3.2.1")</code> 选择 2030
+年各国五岁以下儿童死亡率目标。</td>
+</tr>
+<tr class="even">
+<td><code><a href="../reference/dsir_assess.html">dsir_assess()</a></code></td>
+<td>分别将最新值和目标年数值与阈值比较，查看差距和所需改善速度。</td>
+</tr>
+<tr class="odd">
+<td><code><a href="../reference/required_aarr.html">required_aarr()</a></code></td>
+<td>计算降至指定上限所需的最低年均下降率。上限须为正数。<code>required_aarr(30, 25, 6)</code>
+的结果乘以 100 即为百分数。</td>
+</tr>
+<tr class="even">
+<td><code><a href="../reference/dsir_compare.html">dsir_compare()</a></code></td>
+<td>先用修订后的估计值重算相同年份，再延长分析时期，分别查看两次变化。</td>
 </tr>
 </tbody>
 </table>

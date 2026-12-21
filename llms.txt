@@ -28,7 +28,9 @@ Tutorials](https://shanlong-who.github.io/DSIR/articles/index.md)
 →](https://shanlong-who.github.io/DSIR/authors.html#citation)
 
 DSIR 1.0.0 is available on CRAN. [Release notes
-→](https://shanlong-who.github.io/DSIR/news/index.md)
+→](https://shanlong-who.github.io/DSIR/news/index.md)  
+[DSIR 1.1.0 on GitHub · Projections and targets
+→](https://shanlong-who.github.io/DSIR/articles/projections.md)
 
 1.  01
     **Access**WHO GHO · WHO GHE · UN SDG
@@ -54,9 +56,11 @@ Use R 4.1 or later to install or update DSIR from CRAN.
 install.packages("DSIR")
 ```
 
-Latest development version from GitHub (optional)
+GitHub · DSIR 1.1.0 and later for projections and target assessment
 
-To try the latest changes, run this block instead of the CRAN command.
+CRAN 1.0.0 lacks these functions. Use the block below for the latest
+GitHub version. To install exactly 1.1.0, replace <DSIR@main> with
+<DSIR@v1.1.0>.
 
 ``` r
 
@@ -228,7 +232,9 @@ international health data.
 
 - ### Assess progress towards SDG targets
 
-  Retrieve health-related SDG series and analyse changes over time.
+  Retrieve health-related SDG series and analyse changes over time. [Try
+  the SDG 3.2 example in DSIR
+  1.1.0.](https://shanlong-who.github.io/DSIR/articles/projections.md)
 
 - ### Prepare reproducible reports
 
@@ -272,13 +278,17 @@ terms](https://www.worldbank.org/ext/en/legal/terms-conditions/datasets)
 
 Package updates
 
-## New in DSIR 1.0.0
+## New in DSIR 1.1.0
 
-Save GHO observations locally, work offline and resume interrupted
-batches.
+Would a country reach the 2030 child mortality target if its recent
+trend continued? Check how the answer changes when earlier estimates are
+revised.
 
-Check a supported release and cite the original source, even when you
-read a cached copy.
+Explore simulated mortality and WHO/UNICEF vaccination estimates.
+Scenarios give no probability of attainment.
+
+[Explore projections and targets
+→](https://shanlong-who.github.io/DSIR/articles/projections.md)
 
 [Try the offline workflow
 →](https://shanlong-who.github.io/DSIR/articles/data-snapshots.html#offline-gho)
@@ -315,9 +325,8 @@ dsir_citation(x).
 [Technical overview
 →](https://shanlong-who.github.io/DSIR/articles/technical-overview.md)
 [Updates →](https://shanlong-who.github.io/DSIR/news/index.md) [CRAN
-→](https://cran.r-project.org/package=DSIR) [Source code for the
-documented R functions
-→](https://github.com/shanlong-who/DSIR/tree/a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39/R)
+→](https://cran.r-project.org/package=DSIR) [DSIR 1.1.0 source code
+→](https://github.com/shanlong-who/DSIR/tree/7f40faf109604a6f0a6803f2e1ab91141767bde7/R)
 [How to contribute
 →](https://github.com/shanlong-who/DSIR/blob/main/.github/CONTRIBUTING.md)
 
@@ -381,6 +390,31 @@ Life tables and age standardization for mortality and rate analysis.
   : Directly Age-Standardized Rate
 - [`who_std_pop`](https://shanlong-who.github.io/DSIR/reference/who_std_pop.md)
   : WHO 2026 Standard Population
+
+## Projections and target assessment
+
+Estimate historical trends, project explicit scenarios, assess targets
+and compare assessments across data editions in the 1.1.0 development
+version.
+
+- [`dsir_trend()`](https://shanlong-who.github.io/DSIR/reference/dsir_trend.md)
+  : Estimate Historical Trends in Health Indicators
+- [`dsir_project()`](https://shanlong-who.github.io/DSIR/reference/dsir_project.md)
+  : Project Annual Health Indicators Under a Specified Scenario
+- [`dsir_target()`](https://shanlong-who.github.io/DSIR/reference/dsir_target.md)
+  [`print(`*`<dsir_target>`*`)`](https://shanlong-who.github.io/DSIR/reference/dsir_target.md)
+  : Define a Health Indicator Target
+- [`dsir_assess()`](https://shanlong-who.github.io/DSIR/reference/dsir_assess.md)
+  : Assess Progress Towards an Indicator Target
+- [`required_aarr()`](https://shanlong-who.github.io/DSIR/reference/required_aarr.md)
+  : Annual Reduction Required to Meet a Threshold
+- [`dsir_compare()`](https://shanlong-who.github.io/DSIR/reference/dsir_compare.md)
+  : Compare Target Assessments Across Two Data Editions
+- [`print(`*`<dsir_analysis>`*`)`](https://shanlong-who.github.io/DSIR/reference/dsir_analysis.md)
+  [`as.data.frame(`*`<dsir_analysis>`*`)`](https://shanlong-who.github.io/DSIR/reference/dsir_analysis.md)
+  [`summary(`*`<dsir_analysis>`*`)`](https://shanlong-who.github.io/DSIR/reference/dsir_analysis.md)
+  [`plot(`*`<dsir_analysis>`*`)`](https://shanlong-who.github.io/DSIR/reference/dsir_analysis.md)
+  : Inspect and Plot Indicator Analyses
 
 ## GHO indicator data
 
@@ -535,6 +569,12 @@ Calculate changes, preserve extracts and cite the data used in a report.
   Choose a trend chart, a country comparison or a plot with reported
   uncertainty intervals.
 
+- [Project health indicators and assess
+  targets](https://shanlong-who.github.io/DSIR/articles/projections.md):
+
+  Check progress towards a mortality target, compare revised estimates
+  over the same years and define a coverage target.
+
 - [Compare country health indicator
   trends](https://shanlong-who.github.io/DSIR/articles/country-trend-matrix.md):
 
@@ -558,4 +598,4 @@ Calculate changes, preserve extracts and cite the data used in a report.
 
 ## Function inventory
 
-- [Exported R functions](https://shanlong-who.github.io/DSIR/functions.json): Signatures and reference pages for the documented DSIR revision.
+- [Exported R functions](https://shanlong-who.github.io/DSIR/functions.json): Signatures and reference pages for this build. The linked release is identified by revision_version and revision. The source_sha256 field fingerprints the local inputs.

@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -56,6 +56,7 @@
     <li><a class="dropdown-item" href="../articles/data-snapshots.html">缓存、续传与引用</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>分析与报告</h6></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">趋势与不确定性</a></li>
+    <li><a class="dropdown-item" href="../articles/projections.html">趋势推算与目标评估</a></li>
     <li><a class="dropdown-item" href="../articles/country-trend-matrix.html">国家趋势矩阵</a></li>
     <li><a class="dropdown-item" href="../articles/country-profile.html">国家卫生概况报告</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>技术参考</h6></li>
@@ -93,6 +94,13 @@
       <small>来源： <a href="https://github.com/shanlong-who/DSIR/blob/main/pkgdown/i18n/news.txt" class="external-link"><code>pkgdown/i18n/news.txt</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.1.0" id="dsir-110-2026-12-21">DSIR 1.1.0 (2026-12-21)<a class="anchor" aria-label="anchor" href="#dsir-110-2026-12-21"></a>
+</h2>
+<ul>
+<li>GitHub 版。用 <code><a href="../reference/dsir_trend.html">dsir_trend()</a></code> 描述年度变化，<code><a href="../reference/dsir_project.html">dsir_project()</a></code> 在原始、对数或 logit 尺度上推算指定情景。结果不含预测区间或达标概率。用 <code><a href="../reference/dsir_target.html">dsir_target()</a></code> 定义自选目标或选用 SDG 3.2.1 和 3.2.2 的阈值，用 <code><a href="../reference/dsir_assess.html">dsir_assess()</a></code> 区分当前与目标年的达标情况，查看差距、所需速度和失守风险。<code><a href="../reference/required_aarr.html">required_aarr()</a></code> 返回以小数表示的所需年均下降率。<code><a href="../reference/dsir_compare.html">dsir_compare()</a></code> 先用修订数据重算同一时期，再延长分析时期。结果保留三次判断，列出进出名单的情况和被净变化掩盖的变动。结果支持 <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>、<code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> 和 <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame()</a></code>。<code><a href="../reference/aarr.html">aarr()</a></code>、观测表和快照比较维持原有行为。</li>
+</ul>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0.0" id="dsir-100-2026-12-16">DSIR 1.0.0 (2026-12-16)<a class="anchor" aria-label="anchor" href="#dsir-100-2026-12-16"></a>
 </h2>

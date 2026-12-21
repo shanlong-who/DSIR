@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -56,6 +56,7 @@
     <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, resume and cite</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>Analysis and reporting</h6></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Trends and uncertainty</a></li>
+    <li><a class="dropdown-item" href="../articles/projections.html">Projections and targets</a></li>
     <li><a class="dropdown-item" href="../articles/country-trend-matrix.html">Country trend matrix</a></li>
     <li><a class="dropdown-item" href="../articles/country-profile.html">Country health profile</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>Technical reference</h6></li>
@@ -111,7 +112,7 @@ is text.</p>
 <h2 id="your-first-chart">Your first chart<a class="anchor" aria-label="anchor" href="#your-first-chart"></a>
 </h2>
 <ol style="list-style-type: decimal">
-<li>Install DSIR from CRAN once in a fresh R session. This tutorial
+<li>Install DSIR from CRAN once in a fresh R session. This chart
 requires DSIR 1.0.0 or later. Run <code><a href="https://github.com/shanlong-who/DSIR" class="external-link">library(DSIR)</a></code> each time
 you start R and check the installed version before continuing.</li>
 </ol>
@@ -562,6 +563,58 @@ remaining life expectancy.</td>
 <td>Calculates a geometric mean. Try
 <code>geomean(c(0.6, 0.8, 0.95))</code>. Set <code>w</code> for optional
 weights.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section level2">
+<h2 id="project-a-trend-and-assess-a-target">Project a trend and assess a target<a class="anchor" aria-label="anchor" href="#project-a-trend-and-assess-a-target"></a>
+</h2>
+<p>The six functions below require DSIR 1.1.0 or later from GitHub. See
+the installation instructions in the <a href="projections.html">projection tutorial</a>. Try the <a href="projections.html">offline example for SDG 3.2</a>. It uses
+simulated rates to show how an assessment can change after a data
+revision.</p>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th>Function</th>
+<th>What it does and how to use it</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code><a href="../reference/dsir_trend.html">dsir_trend()</a></code></td>
+<td>Estimate historical change for each series. Use <code>by</code> to
+identify groups and inspect <code>diagnostics</code> before projecting a
+trend.</td>
+</tr>
+<tr class="even">
+<td><code><a href="../reference/dsir_project.html">dsir_project()</a></code></td>
+<td>Extend a trend to a given year under a stated scenario. Choose the
+original, log or logit scale. No prediction interval is implied.</td>
+</tr>
+<tr class="odd">
+<td><code><a href="../reference/dsir_target.html">dsir_target()</a></code></td>
+<td>Define your own threshold or use <code>dsir_target("3.2.1")</code>
+for the national under-five mortality target in 2030.</td>
+</tr>
+<tr class="even">
+<td><code><a href="../reference/dsir_assess.html">dsir_assess()</a></code></td>
+<td>Compare both the latest value and the target-year value with a
+threshold. Check the gap and the pace required.</td>
+</tr>
+<tr class="odd">
+<td><code><a href="../reference/required_aarr.html">required_aarr()</a></code></td>
+<td>Find the minimum annual reduction for a positive upper limit.
+Multiply <code>required_aarr(30, 25, 6)</code> by 100 to express it as a
+percentage.</td>
+</tr>
+<tr class="even">
+<td><code><a href="../reference/dsir_compare.html">dsir_compare()</a></code></td>
+<td>Repeat the assessment using revised estimates over the same period,
+then add the newer years and check the changes separately.</td>
 </tr>
 </tbody>
 </table>

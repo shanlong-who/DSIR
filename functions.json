@@ -1,7 +1,9 @@
 {
   "package": "DSIR",
-  "version": "1.0.0",
-  "revision": "a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39",
+  "version": "1.1.0",
+  "revision": "7f40faf109604a6f0a6803f2e1ab91141767bde7",
+  "revision_version": "1.1.0",
+  "source_sha256": "f48965900031e29924ff1495590a0e62abeea62e62dbbc90f2f4dd736d91e9bc",
   "functions": [
     {
       "name": "aarr",
@@ -46,6 +48,12 @@
       "url": "https://shanlong-who.github.io/DSIR/reference/dsi_flextable_defaults.html"
     },
     {
+      "name": "dsir_assess",
+      "title": "Assess Progress Towards an Indicator Target",
+      "signature": "dsir_assess(projection, target, by = NULL, official = NULL)",
+      "url": "https://shanlong-who.github.io/DSIR/reference/dsir_assess.html"
+    },
+    {
       "name": "dsir_check_coverage",
       "title": "Check Country and Year Coverage Before Comparing Estimates",
       "signature": "dsir_check_coverage(data, area, year)",
@@ -56,6 +64,12 @@
       "title": "Cite the Data Behind a DSIR Analysis",
       "signature": "dsir_citation(x, format = c(\"text\", \"table\"))",
       "url": "https://shanlong-who.github.io/DSIR/reference/dsir_citation.html"
+    },
+    {
+      "name": "dsir_compare",
+      "title": "Compare Target Assessments Across Two Data Editions",
+      "signature": "dsir_compare(old, new, target, by = NULL, year = \"year\", value = \"value_num\", start = NULL, end = NULL, new_end = NULL, method = c(\"regression\", \"endpoint\", \"constant\"), scale = c(\"log\", \"identity\", \"logit\"), bounds = NULL, unit = NULL, anchor = c(\"latest\", \"fitted\"), worsening = c(\"continue\", \"hold\"), rate = NULL, editions = NULL, official_old = NULL, official_new = NULL)",
+      "url": "https://shanlong-who.github.io/DSIR/reference/dsir_compare.html"
     },
     {
       "name": "dsir_map",
@@ -92,6 +106,24 @@
       "title": "Profile a Cleaned Indicator Before Analysis",
       "signature": "dsir_profile(x, area = NULL)",
       "url": "https://shanlong-who.github.io/DSIR/reference/dsir_profile.html"
+    },
+    {
+      "name": "dsir_project",
+      "title": "Project Annual Health Indicators Under a Specified Scenario",
+      "signature": "dsir_project(data, to = 2030, by = NULL, year = \"year\", value = \"value_num\", start = NULL, end = NULL, method = c(\"regression\", \"endpoint\", \"constant\"), scale = c(\"log\", \"identity\", \"logit\"), bounds = NULL, unit = NULL, edition = NULL, anchor = c(\"latest\", \"fitted\"), worsening = c(\"continue\", \"hold\"), direction = NULL, rate = NULL)",
+      "url": "https://shanlong-who.github.io/DSIR/reference/dsir_project.html"
+    },
+    {
+      "name": "dsir_target",
+      "title": "Define a Health Indicator Target",
+      "signature": "dsir_target(id = NULL, value = NULL, year = 2030, direction = NULL, unit = NULL, type = \"absolute\", baseline_year = NULL, baseline_value = NULL, baseline = \"revised\", scope = \"national\", comparator = NULL, source = NULL, version = NULL)",
+      "url": "https://shanlong-who.github.io/DSIR/reference/dsir_target.html"
+    },
+    {
+      "name": "dsir_trend",
+      "title": "Estimate Historical Trends in Health Indicators",
+      "signature": "dsir_trend(data, by = NULL, year = \"year\", value = \"value_num\", start = NULL, end = NULL, method = c(\"regression\", \"endpoint\"), scale = c(\"log\", \"identity\", \"logit\"), bounds = NULL, unit = NULL, edition = NULL, ci = FALSE, conf_level = 0.95)",
+      "url": "https://shanlong-who.github.io/DSIR/reference/dsir_trend.html"
     },
     {
       "name": "geomean",
@@ -218,6 +250,12 @@
       "title": "Convert UN M49 Numeric Codes to ISO3 Codes",
       "signature": "m49_to_iso3(m49)",
       "url": "https://shanlong-who.github.io/DSIR/reference/m49_to_iso3.html"
+    },
+    {
+      "name": "required_aarr",
+      "title": "Annual Reduction Required to Meet a Threshold",
+      "signature": "required_aarr(current, target, years)",
+      "url": "https://shanlong-who.github.io/DSIR/reference/required_aarr.html"
     },
     {
       "name": "scale_x_dsi_col",

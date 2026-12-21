@@ -26,7 +26,7 @@
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/reference/figures/logo.png">
 <meta property="og:url" content="https://shanlong-who.github.io/DSIR/zh/index.html">
 <meta property="og:type" content="website">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"DSIR","description":"DSIR 是一个开源 R 包。你可以用它获取 WHO 全球卫生观察站（GHO）、全球卫生估计（GHE）和联合国可持续发展目标（SDG）数据，查看各国有数据的年份、比较趋势，并为图表注明来源。","programmingLanguage":"R","version":"1.0.0","inLanguage":"zh-CN","url":"https://shanlong-who.github.io/DSIR/zh/index.html","image":"https://shanlong-who.github.io/DSIR/reference/figures/logo.png","codeRepository":"https://github.com/shanlong-who/DSIR","license":"https://opensource.org/license/mit"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"DSIR","description":"DSIR 是一个开源 R 包。你可以用它获取 WHO 全球卫生观察站（GHO）、全球卫生估计（GHE）和联合国可持续发展目标（SDG）数据，查看各国有数据的年份、比较趋势，并为图表注明来源。","programmingLanguage":"R","version":"1.1.0","inLanguage":"zh-CN","url":"https://shanlong-who.github.io/DSIR/zh/index.html","image":"https://shanlong-who.github.io/DSIR/reference/figures/logo.png","codeRepository":"https://github.com/shanlong-who/DSIR","license":"https://opensource.org/license/mit"}</script>
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">跳到正文</a>
@@ -36,7 +36,7 @@
 
     <a class="navbar-brand me-2" href="index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -57,6 +57,7 @@
     <li><a class="dropdown-item" href="articles/data-snapshots.html">缓存、续传与引用</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>分析与报告</h6></li>
     <li><a class="dropdown-item" href="articles/visualizing-indicators.html">趋势与不确定性</a></li>
+    <li><a class="dropdown-item" href="articles/projections.html">趋势推算与目标评估</a></li>
     <li><a class="dropdown-item" href="articles/country-trend-matrix.html">国家趋势矩阵</a></li>
     <li><a class="dropdown-item" href="articles/country-profile.html">国家卫生概况报告</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>技术参考</h6></li>
@@ -119,7 +120,7 @@ DSIR 是一个开源 R 包。你可以用它获取 WHO 全球卫生观察站（G
 <p><a href="articles/technical-overview.html">技术概览 <span aria-hidden="true">→</span></a> <a href="https://github.com/shanlong-who/DSIR" class="external-link">GitHub <span aria-hidden="true">→</span></a> <a href="authors.html#citation">引用 DSIR →</a></p>
 </div>
 <p class="dsi-project-note">
-DSIR 1.0.0 已在 CRAN 发布。 <a href="news/index.html">查看更新说明 →</a>
+DSIR 1.0.0 已在 CRAN 发布。 <a href="news/index.html">查看更新说明 →</a><br><a href="articles/projections.html">GitHub 版 DSIR 1.1.0 · 趋势推算与目标评估 →</a>
 </p>
 </div>
 <figure class="dsi-workflow" aria-labelledby="workflow-title"><figcaption id="workflow-title">
@@ -166,9 +167,9 @@ DSIR 1.0.0 已在 CRAN 发布。 <a href="news/index.html">查看更新说明 �
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span></code></pre></div>
 <details><summary>
-GitHub 最新开发版（可选）
+GitHub · 趋势推算和目标评估需要 DSIR 1.1.0 或更高版本
 </summary><p>
-如需试用最新改动，请运行下方代码，跳过上面的 CRAN 安装命令。
+CRAN 1.0.0 尚无这些函数。运行下方代码可安装 GitHub 最新版。要固定安装 1.1.0，请将 <a href="mailto:DSIR@main" class="email">DSIR@main</a> 改为 <a href="mailto:DSIR@v1.1.0" class="email">DSIR@v1.1.0</a>。
 </p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"remotes"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
@@ -345,7 +346,7 @@ DSIR 将常用的全球卫生数据源与分析工具整合到一套连贯的 R 
 评估 SDG 目标进展
 </h3>
 <p>
-获取与卫生相关的 SDG 序列，分析其随时间的变化。
+获取与卫生相关的 SDG 序列，分析其随时间的变化。 <a href="articles/projections.html">用 DSIR 1.1.0 试做 SDG 3.2 示例。</a>
 </p>
 </li>
 <li>
@@ -388,15 +389,18 @@ DSIR 将常用的全球卫生数据源与分析工具整合到一套连贯的 R 
 版本更新
 </p>
 <h2 id="development-roadmap">
-DSIR 1.0.0 新功能
+DSIR 1.1.0 新功能
 </h2>
 <p>
-将 GHO 数据保存在本地，离线分析，批量下载中断后可继续。
+如果近期趋势延续，一个国家到 2030 年能否达到儿童死亡率目标？用修订后的历史估计值再算一次，看看判断是否改变。
 </p>
 <p class="dsi-small">
-对照支持的官方版本核查数据。即使从缓存读取，也能引用原始来源。
+用模拟死亡率和世卫组织与联合国儿童基金会的疫苗接种率估计值练习。情景推算不提供达标概率。
 </p>
+<a href="articles/projections.html">了解趋势推算与目标评估 <span aria-hidden="true">→</span></a>
+<p class="dsi-small">
 <a href="articles/data-snapshots.html#offline-gho">试用离线流程 <span aria-hidden="true">→</span></a>
+</p>
 </section><section class="dsi-developer" aria-labelledby="developer"><p class="dsi-eyebrow">
 项目维护者
 </p>
@@ -429,7 +433,7 @@ DSIR 是由个人维护的开源项目，并非 WHO 官方软件产品，也未�
 使用 citation(“DSIR”) 引用软件，使用 dsir_citation(x) 引用数据。
 </p>
 </div>
-<nav class="dsi-resource-links" aria-label="文档与 R 包资源"><a href="authors.html#citation">引用 DSIR →</a> <a href="reference/dsir_citation.html">引用数据 →</a> <a href="https://github.com/shanlong-who/DSIR/issues" class="external-link">GitHub 问题与反馈 →</a> <a href="articles/technical-overview.html">技术概览 →</a> <a href="news/index.html">更新记录 →</a> <a href="https://cran.r-project.org/package=DSIR" class="external-link">CRAN →</a> <a href="https://github.com/shanlong-who/DSIR/tree/a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39/R" class="external-link">查看文档中 R 函数的源代码 →</a> <a href="https://github.com/shanlong-who/DSIR/blob/main/.github/CONTRIBUTING.md" class="external-link">参与贡献 →</a>
+<nav class="dsi-resource-links" aria-label="文档与 R 包资源"><a href="authors.html#citation">引用 DSIR →</a> <a href="reference/dsir_citation.html">引用数据 →</a> <a href="https://github.com/shanlong-who/DSIR/issues" class="external-link">GitHub 问题与反馈 →</a> <a href="articles/technical-overview.html">技术概览 →</a> <a href="news/index.html">更新记录 →</a> <a href="https://cran.r-project.org/package=DSIR" class="external-link">CRAN →</a> <a href="https://github.com/shanlong-who/DSIR/tree/7f40faf109604a6f0a6803f2e1ab91141767bde7/R" class="external-link">DSIR 1.1.0 源代码 →</a> <a href="https://github.com/shanlong-who/DSIR/blob/main/.github/CONTRIBUTING.md" class="external-link">参与贡献 →</a>
 </nav></section>
 </div>
   </main><aside class="col-md-3"></aside>

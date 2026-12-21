@@ -1,5 +1,33 @@
 # Changelog
 
+## DSIR 1.1.0 (2026-12-21)
+
+- Use
+  [`dsir_trend()`](https://shanlong-who.github.io/DSIR/reference/dsir_trend.md)
+  to summarise annual series and
+  [`dsir_project()`](https://shanlong-who.github.io/DSIR/reference/dsir_project.md)
+  to extend an explicit scenario on the original, log or logit scale.
+  These deterministic paths carry no forecast interval or attainment
+  probability.
+- Define a custom target with
+  [`dsir_target()`](https://shanlong-who.github.io/DSIR/reference/dsir_target.md)
+  or select SDG 3.2.1 or 3.2.2. Use
+  [`dsir_assess()`](https://shanlong-who.github.io/DSIR/reference/dsir_assess.md)
+  to separate current attainment from projected attainment. Check the
+  gap, the required pace and potential loss of attainment.
+  [`required_aarr()`](https://shanlong-who.github.io/DSIR/reference/required_aarr.md)
+  returns a fraction per year.
+- [`dsir_compare()`](https://shanlong-who.github.io/DSIR/reference/dsir_compare.md)
+  repeats an assessment with revised estimates for the same years before
+  extending the period. It keeps the three assessments separate and
+  reports entries, exits and changes hidden in net counts.
+- Use [`plot()`](https://rdrr.io/r/graphics/plot.default.html),
+  [`summary()`](https://rdrr.io/r/base/summary.html) and
+  [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) on
+  analysis results. Existing
+  [`aarr()`](https://shanlong-who.github.io/DSIR/reference/aarr.md),
+  observation tables and snapshot comparisons are unchanged.
+
 ## DSIR 1.0.0 (2026-12-16)
 
 CRAN release: 2026-12-19

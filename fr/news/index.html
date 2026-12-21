@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -56,6 +56,7 @@
     <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, reprise et citation</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>Analyse et rapports</h6></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Tendances et incertitude</a></li>
+    <li><a class="dropdown-item" href="../articles/projections.html">Projections et cibles</a></li>
     <li><a class="dropdown-item" href="../articles/country-trend-matrix.html">Matrice des tendances par pays</a></li>
     <li><a class="dropdown-item" href="../articles/country-profile.html">Profil sanitaire national</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>Documentation technique</h6></li>
@@ -93,6 +94,13 @@
       <small>Source : <a href="https://github.com/shanlong-who/DSIR/blob/main/pkgdown/i18n/news.txt" class="external-link"><code>pkgdown/i18n/news.txt</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.1.0" id="dsir-110-2026-12-21">DSIR 1.1.0 (2026-12-21)<a class="anchor" aria-label="anchor" href="#dsir-110-2026-12-21"></a>
+</h2>
+<ul>
+<li>Version sur GitHub. Décrivez les évolutions annuelles avec <code><a href="../reference/dsir_trend.html">dsir_trend()</a></code> et prolongez un scénario avec <code><a href="../reference/dsir_project.html">dsir_project()</a></code> sur l’échelle initiale, logarithmique ou logit. Les résultats ne comportent ni intervalle de prévision ni probabilité d’atteindre la cible. Utilisez <code><a href="../reference/dsir_target.html">dsir_target()</a></code> pour définir une cible ou choisir le seuil de l’indicateur 3.2.1 ou 3.2.2 des ODD. Avec <code><a href="../reference/dsir_assess.html">dsir_assess()</a></code>, distinguez la situation actuelle de celle projetée à l’échéance. Examinez l’écart, le rythme nécessaire et le risque de repasser du mauvais côté du seuil. <code><a href="../reference/required_aarr.html">required_aarr()</a></code> exprime le taux de réduction annuel nécessaire en fraction. <code><a href="../reference/dsir_compare.html">dsir_compare()</a></code> reprend la même période avec les estimations révisées avant de la prolonger. Les trois évaluations distinguent les entrées et les sorties que peut masquer le solde. Les résultats acceptent <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>, <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> et <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame()</a></code>. Les tables d’observations, <code><a href="../reference/aarr.html">aarr()</a></code> et la comparaison des instantanés restent inchangés.</li>
+</ul>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0.0" id="dsir-100-2026-12-16">DSIR 1.0.0 (2026-12-16)<a class="anchor" aria-label="anchor" href="#dsir-100-2026-12-16"></a>
 </h2>

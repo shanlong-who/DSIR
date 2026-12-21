@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -56,6 +56,7 @@
     <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, reprise et citation</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>Analyse et rapports</h6></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Tendances et incertitude</a></li>
+    <li><a class="dropdown-item" href="../articles/projections.html">Projections et cibles</a></li>
     <li><a class="dropdown-item" href="../articles/country-trend-matrix.html">Matrice des tendances par pays</a></li>
     <li><a class="dropdown-item" href="../articles/country-profile.html">Profil sanitaire national</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>Documentation technique</h6></li>
@@ -109,11 +110,18 @@
 ultérieure pour installer ou mettre à jour le package.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span></code></pre></div>
-<p>Le graphique ci-dessous nécessite DSIR 1.0.0 ou une version
-ultérieure. Vérifiez la version installée et précisez-la lorsque vous
-partagez votre analyse.</p>
+<p>Les projections, les évaluations et les comparaisons entre éditions
+nécessitent DSIR 1.1.0 ou une version ultérieure. Le graphique
+fonctionne avec la version 1.0.0 du CRAN. Pour les six nouvelles
+fonctions, utilisez cette installation GitHub dans une nouvelle session
+R. Remplacez <span class="citation">@v1.1.0</span> par <span class="citation">@main</span> pour la dernière version de
+développement.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html" class="external-link">packageVersion</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"remotes"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"shanlong-who/DSIR@v1.1.0"</span>, upgrade <span class="op">=</span> <span class="st">"never"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html" class="external-link">packageVersion</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span></code></pre></div>
 <p>Redémarrez R et cherchez hors ligne la région de l’OMS pour la RDP
 lao, les Philippines et le Viet Nam. Les trois pays se trouvent dans la
 Région du Pacifique occidental.</p>
@@ -684,6 +692,29 @@ batch$status avant de produire la table des sources.</p>
 <span>                      checkpoint <span class="op">=</span> <span class="va">job</span><span class="op">)</span></span>
 <span><span class="va">batch</span><span class="op">$</span><span class="va">status</span></span>
 <span><span class="fu"><a href="../reference/dsir_citation.html">dsir_citation</a></span><span class="op">(</span><span class="va">batch</span>, format <span class="op">=</span> <span class="st">"table"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="projeter-un-indicateur-et-évaluer-une-cible">Projeter un indicateur et évaluer une cible<a class="anchor" aria-label="anchor" href="#projeter-un-indicateur-et-%C3%A9valuer-une-cible"></a>
+</h2>
+<p>Installez DSIR 1.1.0 ou une version ultérieure depuis GitHub pour cet
+exemple. La version 1.0.0 du CRAN permet de reproduire les exemples
+précédents. Supposons que la mortalité des moins de cinq ans passe de 40
+à 30 décès pour 1 000 naissances vivantes en six ans. Au même rythme
+annuel, atteindrait-elle 25 ou moins six ans plus tard ?</p>
+<div class="sourceCode" id="cb43"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
+<span><span class="va">rates</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2018</span>, <span class="fl">2021</span>, <span class="fl">2024</span><span class="op">)</span>, value_num <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">40</span>, <span class="fl">34</span>, <span class="fl">30</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">trend</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_trend.html">dsir_trend</a></span><span class="op">(</span><span class="va">rates</span>, method <span class="op">=</span> <span class="st">"endpoint"</span>, unit <span class="op">=</span> <span class="st">"per 1000 live births"</span><span class="op">)</span></span>
+<span><span class="va">path</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_project.html">dsir_project</a></span><span class="op">(</span><span class="va">trend</span>, to <span class="op">=</span> <span class="fl">2030</span>, direction <span class="op">=</span> <span class="st">"lower"</span><span class="op">)</span></span>
+<span><span class="va">assessment</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_assess.html">dsir_assess</a></span><span class="op">(</span><span class="va">path</span>, <span class="fu"><a href="../reference/dsir_target.html">dsir_target</a></span><span class="op">(</span><span class="st">"3.2.1"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">assessment</span><span class="op">$</span><span class="va">results</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"end_value"</span>, <span class="st">"projected"</span>, <span class="st">"target_value"</span>, <span class="st">"status"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="fl">100</span> <span class="op">*</span> <span class="fu"><a href="../reference/required_aarr.html">required_aarr</a></span><span class="op">(</span><span class="fl">30</span>, <span class="fl">25</span>, <span class="fl">6</span><span class="op">)</span></span></code></pre></div>
+<p>La projection pour 2030 donne 22,5 décès pour 1 000 naissances
+vivantes. Dans cet exemple fictif, la baisse annuelle de 4,68 % dépasse
+les 2,99 % nécessaires. Le scénario ne donne aucune probabilité
+d’atteinte. Utilisez <code><a href="../reference/dsir_compare.html">dsir_compare()</a></code> pour répéter les mêmes
+années avec les estimations révisées avant de prolonger la période. Voir
+le <a href="projections.html">tutoriel hors ligne</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="utiliser-dsir-avec-un-assistant-ia">Utiliser DSIR avec un assistant IA<a class="anchor" aria-label="anchor" href="#utiliser-dsir-avec-un-assistant-ia"></a>

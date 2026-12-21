@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -56,6 +56,7 @@
     <li><a class="dropdown-item" href="../articles/data-snapshots.html">Cache, resume and cite</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>Analysis and reporting</h6></li>
     <li><a class="dropdown-item" href="../articles/visualizing-indicators.html">Trends and uncertainty</a></li>
+    <li><a class="dropdown-item" href="../articles/projections.html">Projections and targets</a></li>
     <li><a class="dropdown-item" href="../articles/country-trend-matrix.html">Country trend matrix</a></li>
     <li><a class="dropdown-item" href="../articles/country-profile.html">Country health profile</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>Technical reference</h6></li>
@@ -93,6 +94,17 @@
       <small>Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.1.0" id="dsir-110-2026-12-21">DSIR 1.1.0 (2026-12-21)<a class="anchor" aria-label="anchor" href="#dsir-110-2026-12-21"></a>
+</h2>
+<ul>
+<li>Use <code><a href="../reference/dsir_trend.html">dsir_trend()</a></code> to summarise annual series and <code><a href="../reference/dsir_project.html">dsir_project()</a></code> to extend an explicit scenario on the original, log or logit scale. These deterministic paths carry no forecast interval or attainment probability.</li>
+<li>Define a custom target with <code><a href="../reference/dsir_target.html">dsir_target()</a></code> or select SDG 3.2.1 or 3.2.2. Use <code><a href="../reference/dsir_assess.html">dsir_assess()</a></code> to separate current attainment from projected attainment. Check the gap, the required pace and potential loss of attainment. <code><a href="../reference/required_aarr.html">required_aarr()</a></code> returns a fraction per year.</li>
+<li>
+<code><a href="../reference/dsir_compare.html">dsir_compare()</a></code> repeats an assessment with revised estimates for the same years before extending the period. It keeps the three assessments separate and reports entries, exits and changes hidden in net counts.</li>
+<li>Use <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>, <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> and <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame()</a></code> on analysis results. Existing <code><a href="../reference/aarr.html">aarr()</a></code>, observation tables and snapshot comparisons are unchanged.</li>
+</ul>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0.0" id="dsir-100-2026-12-16">DSIR 1.0.0 (2026-12-16)<a class="anchor" aria-label="anchor" href="#dsir-100-2026-12-16"></a>
 </h2>
