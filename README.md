@@ -23,9 +23,13 @@ DSIR 1.0.0 is available on [CRAN](https://CRAN.R-project.org/package=DSIR). Use 
 install.packages("DSIR")
 ```
 
-The chart below requires DSIR 1.0.0 or later. Check your installed version and record it when sharing your analysis.
+**Projections, target assessment and comparisons across editions require DSIR 1.1.0 or later.** CRAN 1.0.0 supports the chart below. For the six new functions, choose this GitHub installation in a fresh R session. Replace `@v1.1.0` with `@main` for the latest development version.
 
 ```r
+if (!requireNamespace("remotes", quietly = TRUE)) {
+  install.packages("remotes")
+}
+remotes::install_github("shanlong-who/DSIR@v1.1.0", upgrade = "never")
 packageVersion("DSIR")
 ```
 
@@ -76,6 +80,7 @@ On 13 December 2026 the query returned nine observed country-years. Live data ca
 | Study mortality | `life_table()`, `age_standardize()` and `who_std_pop` |
 | Make charts, maps and tables | `theme_dsi()`, `dsir_map()` and `dsi_flextable_defaults()` in the [reference](https://shanlong-who.github.io/DSIR/reference/index.html) |
 | Track source revisions | `data_snapshot()` and `compare_snapshots()` in the [snapshot guide](https://shanlong-who.github.io/DSIR/articles/data-snapshots.html) |
+| Assess targets and compare data editions | `dsir_assess()` and `dsir_compare()` in the [1.1.0 tutorial](vignettes/projections.Rmd) |
 | Work offline or resume a batch | [GHO cache and checkpoints](https://shanlong-who.github.io/DSIR/articles/data-snapshots.html#offline-gho) |
 | Cite the data behind a report | `dsir_citation(x)` or `dsir_citation(batch, format = "table")` |
 
@@ -673,6 +678,32 @@ batch <- gho_download(c("MCV2", "WHS4_100"), area = c("PHL", "LAO", "VNM"),
 batch$status
 dsir_citation(batch, format = "table")
 ```
+
+## Project an indicator and assess a target
+
+Use **DSIR 1.1.0 or later** from GitHub for this example. Check
+`packageVersion("DSIR")` in a fresh R session before continuing.
+
+Suppose under-five mortality declined from 40 to 30 deaths per 1,000
+live births in six years. Would a further six years at the same annual
+rate bring it to 25 or less?
+
+```r
+library(DSIR)
+rates <- data.frame(year = c(2018, 2021, 2024), value_num = c(40, 34, 30))
+trend <- dsir_trend(rates, method = "endpoint", unit = "per 1000 live births")
+path <- dsir_project(trend, to = 2030, direction = "lower")
+assessment <- dsir_assess(path, dsir_target("3.2.1"))
+assessment$results[, c("end_value", "projected", "target_value", "status")]
+100 * required_aarr(30, 25, 6)
+```
+
+The simulated rate reaches 22.5 in 2030. The historical decline of about
+4.68% per year exceeds the required 2.99%. These are conditional projections
+without a probability of attainment. Use `dsir_compare()` to repeat the same
+years with revised estimates before adding new years. The
+[offline tutorial](vignettes/projections.Rmd) covers a worsening trend,
+bounded coverage and changes in the baseline used to set a target.
 
 ## Using DSIR with an AI assistant
 

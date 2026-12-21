@@ -12,7 +12,7 @@ les Philippines. Les guillemets indiquent à R que `"PHL"` est du texte.
 ## Votre premier graphique
 
 1. Dans une nouvelle session R, installez DSIR une seule fois depuis le
-   CRAN. Ce tutoriel nécessite DSIR 1.0.0 ou une version ultérieure.
+   CRAN. Ce graphique nécessite DSIR 1.0.0 ou une version ultérieure.
    Lancez `library(DSIR)` à chaque démarrage de R et vérifiez la version
    installée avant de continuer.
 
@@ -129,6 +129,22 @@ les noms et codes des pays. `wpro_cty`, `afro_cty`, `amro_cty`, `emro_cty`,
 | `age_standardize()` | Calcule un taux standardisé directement. Donnez les événements `count`, la population `pop` et les poids `stdpop` dans le même ordre d’âge. `per` fixe l’échelle et `ci = TRUE` ajoute un intervalle. |
 | `life_table()` | Construit une table de mortalité du moment à partir des âges de début `age` et des taux de mortalité `mx` par personne-année. Précisez `sex` si besoin. La colonne `ex` donne l’espérance de vie restante. |
 | `geomean()` | Calcule une moyenne géométrique. Essayez `geomean(c(0.6, 0.8, 0.95))`. Utilisez `w` pour pondérer les valeurs. |
+
+## Projeter une tendance et évaluer une cible
+
+Ces six fonctions nécessitent DSIR 1.1.0 ou une version ultérieure sur GitHub.
+Consultez les instructions du [tutoriel de projection](projections.html).
+L’[exemple hors ligne sur la cible 3.2 des ODD](projections.html) montre
+comment la révision de taux fictifs peut changer une évaluation.
+
+| Fonction | À quoi elle sert et comment l’utiliser |
+| --- | --- |
+| `dsir_trend()` | Estimez la tendance passée de chaque série. Précisez les groupes avec `by` et consultez `diagnostics` avant la projection. |
+| `dsir_project()` | Prolongez une tendance selon un scénario sur l’échelle initiale, logarithmique ou logit. La projection ne fournit aucun intervalle de prévision. |
+| `dsir_target()` | Définissez une cible ou choisissez `dsir_target("3.2.1")` pour la mortalité des moins de cinq ans à l’échelle nationale en 2030. |
+| `dsir_assess()` | Comparez au seuil la valeur actuelle et celle de l’année cible. Vérifiez l’écart et le rythme nécessaire. |
+| `required_aarr()` | Calculez la baisse annuelle minimale requise pour atteindre un plafond positif. Multipliez `required_aarr(30, 25, 6)` par 100 pour obtenir un pourcentage. |
+| `dsir_compare()` | Refaites l’évaluation sur la même période avec les estimations révisées, puis ajoutez les nouvelles années. Examinez les deux changements séparément. |
 
 ## Créer des graphiques, des cartes et des tableaux
 

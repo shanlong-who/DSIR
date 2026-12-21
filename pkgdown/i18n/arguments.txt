@@ -1,4 +1,55 @@
 id|zh|fr
+dsir_trend.data|每组每年一个观测值的普通数据表或 DSIR 清洗表。用 start 限定拟合期时保留更早的基线。|Table annuelle ordinaire ou nettoyée par DSIR, avec une seule valeur par groupe et par an. Gardez les années de référence antérieures à start.
+dsir_project.data|年度数据表或 dsir_trend 结果。传入趋势对象时省略从 by 到 edition 的拟合参数。|Table annuelle ou résultat de dsir_trend. Pour une tendance déjà calculée, omettez les paramètres d’ajustement de by à edition.
+by|分组列名。默认按地区和可识别的分层分组。若只有一条序列，可指定 character(0)。|Noms des colonnes de regroupement. Par défaut, regroupement par territoire et strates reconnues. Utilisez character(0) pour une série unique.
+year, value|数值型年份列和指标值列的名称。年份须为整数。|Noms des colonnes numériques de l’année et de la valeur. Les années sont entières.
+start, end|拟合期首尾年份，包含两端。默认逐组取可用的首尾值。指定年份必须有数据。|Première et dernière années incluses, par défaut celles des valeurs disponibles par groupe. Les années imposées doivent être renseignées.
+dsir_trend.method|regression 用全部可用年份拟合直线，endpoint 只比较起止两年。|Avec regression, ajustez une droite sur toutes les années disponibles. Avec endpoint, comparez les deux extrémités.
+dsir_project.method|regression 用回归，endpoint 用起止点，constant 保持最近一期水平。|Utilisez regression pour la régression, endpoint pour les deux extrémités et constant pour conserver la dernière valeur.
+scale|log 要求正值，identity 使用原始单位，logit 要求数值严格介于两个有限边界之间。|Choisissez log pour les valeurs positives, identity pour l’unité d’origine et logit pour les valeurs strictement comprises entre deux bornes finies.
+bounds|原始单位的上下界。logit 默认从 0 到 1，百分数请用 c(0, 100)。不自动截断。|Bornes dans l’unité d’origine. Pour logit, les bornes par défaut sont 0 et 1. Utilisez c(0, 100) pour les pourcentages. Aucune troncature automatique.
+unit|指标单位，须与已有单位一致。|Unité de l’indicateur, identique à celle des données.
+edition|可选的单个数据版本名称。|Libellé facultatif de l’édition des données.
+dsir_trend.ci|是否计算回归斜率的 t 区间，对数尺度另给出年均下降率区间。需要剩余自由度。|Calculer un intervalle de Student pour la pente et, sur l’échelle logarithmique, pour le taux de réduction. Nécessite des degrés de liberté résiduels.
+to|推算终止年份。若在历史时期内，用该年已有的值，不填补缺失。|Dernière année de projection. Pour une année passée, utilisez sa valeur sans combler les lacunes.
+anchor|以最新值 latest 或回归的末年拟合值 fitted 为起点。|Partez de la dernière observation (latest) ou de la valeur ajustée par régression pour cette année (fitted).
+worsening|continue 延续趋势。hold 将恶化趋势的推算斜率设为零。|Continuez la tendance avec continue ou fixez la pente à zéro en cas de dégradation avec hold.
+direction|lower 表示越低越好，higher 表示越高越好。使用 hold 时必须明确。|Utilisez lower si une baisse est souhaitée et higher si une hausse est souhaitée. Obligatoire avec hold.
+rate|指定推算尺度上带符号的年度斜率。对数尺度上每年下降 3％ 用 log(0.97)。不能与 constant 合用。|Pente annuelle signée sur l’échelle choisie. Pour une baisse de 3 pour cent par an sur l’échelle logarithmique, utilisez log(0.97). Incompatible avec constant.
+dsir_target.id|单独给出 3.2.1 或 3.2.2 即可使用内置目标。自定义目标可另设编号。|Utilisez 3.2.1 ou 3.2.2 seul pour les cibles intégrées. Identifiant facultatif et distinct pour une autre cible.
+dsir_target.value|阈值或变化幅度。也可传入含 value 和分组键的数据表，每个键唯一。|Seuil ou ampleur du changement. Une table avec une colonne value et des clés de groupe uniques est aussi possible.
+dsir_target.year|目标年份，默认为 2030。|Année cible, par défaut 2030.
+dsir_target.direction|lower 设上限，higher 设下限。|Utilisez lower pour un plafond et higher pour un minimum.
+dsir_target.unit|自定义目标必须注明与推算相同的单位。不自动换算百分数和比例。|Même unité que la projection, obligatoire pour une cible personnalisée. Aucune conversion automatique entre proportion et pourcentage.
+dsir_target.type|absolute 为阈值，relative 为相对变化比例，change 为原始单位的变化。变化幅度非负，方向另设。|absolute indique un niveau, relative une fraction et change une variation dans l’unité d’origine. Donnez une amplitude positive ou nulle et précisez le sens séparément.
+baseline_year|相对变化或绝对变化的确切基线年份。|Année exacte de référence pour une variation relative ou absolue.
+baseline_value|固定基线值。提供单值或分组表中的 baseline_value 列。|Valeur fixe de référence. Fournissez un nombre ou la colonne baseline_value de la table par groupe.
+baseline|revised 从每版数据中重新读取基线，fixed 保留指定基线值。|Avec revised, relisez la valeur de référence de chaque édition. Avec fixed, conservez la valeur indiquée.
+dsir_target.scope|national、regional 或 global。请提供对应地理层级的数据，不自动汇总。|Portée national, regional ou global. Fournissez les données au niveau choisi. Aucune agrégation automatique.
+comparator|默认含等号。低值目标用小于或小于等于，高值目标用大于或大于等于。|Seuil inclus par défaut. Choisissez une inégalité stricte ou large dans le sens de la cible.
+source, version|自定义目标的来源和版本。|Source et version de la cible personnalisée.
+dsir_target.x|要显示的目标定义。|Définition de la cible à afficher.
+dsir_target....|保留给以后的显示选项。|Réservé aux futures options d’affichage.
+projection|dsir_project 结果，或每组一行的外部表，含 end_year、end_value、target_year、projected 和 unit。请提供目标当年的值，若已过期则使用当年观测值。外部表的变化目标需要固定基线。|Résultat de dsir_project ou table externe avec une ligne par groupe et les colonnes end_year, end_value, target_year, projected et unit. Fournissez la valeur de l’année cible et utilisez une observation si cette année est passée. Une cible de variation avec données externes nécessite une référence fixe.
+target|由 dsir_target 定义的目标。|Cible définie par dsir_target.
+dsir_assess.by|外部表的分组列名，多行时必填。推算对象自带分组列。|Colonnes de regroupement de la table externe, obligatoires pour plusieurs lignes. Les projections DSIR conservent leurs clés.
+official|发布方分类所在列的名称，或含分组键和 official 列的数据表。默认保留已有的 official 列。若原分类存于 status 列，请指定 official = "status"，与新计算的结果分别保留。|Nom de la colonne du classement publié ou table avec les clés et la colonne official. Une colonne official existante est conservée par défaut. Si le classement figure dans status, précisez official = "status" pour le conserver à part.
+current|当前值，必须为正。|Valeurs actuelles strictement positives.
+required_aarr.target|与当前值单位一致的正数上限。|Plafonds positifs dans la même unité que les valeurs actuelles.
+years|距目标年剩余的年数，须为正数。|Nombre strictement positif d’années avant l’échéance.
+dsir_compare.old, new|同一口径的新旧年度表，或两份能通过 compare_snapshots 核验的内存快照。|Deux tables annuelles de même définition ou deux instantanés en mémoire compatibles avec compare_snapshots.
+dsir_compare.start, end|A 和 B 共同起止年份，默认为整张旧版表的最早和最晚年份。|Années communes de début et de fin pour A et B. Par défaut, années extrêmes de toute l’ancienne table.
+new_end|C 的截止年份，默认为新版最后一年。不能早于 end 或晚于目标年。|Dernière année de C, par défaut celle de la nouvelle édition. Elle doit se situer entre end et l’échéance incluse.
+dsir_compare.method|regression 用回归，endpoint 用起止点，constant 保持最近一期水平。|Utilisez regression pour la régression, endpoint pour les deux extrémités et constant pour conserver la dernière valeur.
+editions|按时间先后提供两个不同的版本名。使用普通表格时必填。|Deux noms d’édition distincts par ordre chronologique, obligatoires pour les tables ordinaires.
+official_old, official_new|可选的两份发布方判断表。给出分组键和逻辑列 met。TRUE 表示已达标或预计达标。|Deux tables facultatives de classements publiés, avec les clés et la colonne logique met. TRUE indique que la cible est atteinte ou devrait l’être.
+x, object|趋势、推算、目标评估或版本比较结果。|Résultat d’une analyse de tendance, d’une projection, d’une évaluation ou d’une comparaison.
+dsir_analysis....|显示结果表时的附加参数。其他方法保留。|Options d’affichage de la table. Réservé aux autres méthodes.
+row.names|可选的数据框行名。|Noms de lignes facultatifs de la table.
+optional|传给 as.data.frame 的选项。|Option transmise à as.data.frame.
+dsir_analysis.type|trajectory 显示轨迹。目标评估还支持 gap 显示差距，pace 比较对数尺度的历史与所需年均下降率。|trajectory affiche les trajectoires. Pour une évaluation, gap donne les écarts et pace compare les baisses annuelles passées et nécessaires sur l’échelle logarithmique.
+dsir_analysis.country|按 iso3 分组时可以指定国家代码。|Codes des pays en cas de regroupement par iso3.
+title, subtitle, ylab, caption|可选图标题、副标题、纵轴标题和图注。|Titre, sous-titre, libellé de l’axe vertical et légende facultatifs.
 year|整数年份。|Années entières.
 value|与年份对应的指标值。|Valeurs correspondant aux années.
 method|regression 用对数线性回归，endpoint 只用起止点。|Régression log-linéaire (regression) ou première et dernière valeurs (endpoint).

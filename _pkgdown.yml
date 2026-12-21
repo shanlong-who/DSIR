@@ -52,6 +52,8 @@ navbar:
       - text: Analysis and reporting
       - text: Trends and uncertainty
         href: articles/visualizing-indicators.html
+      - text: Projections and targets
+        href: articles/projections.html
       - text: Country trend matrix
         href: articles/country-trend-matrix.html
       - text: Country health profile
@@ -74,7 +76,7 @@ articles:
 - title: Access and manage data
   contents: [DSIR, ghe-xmart, data-snapshots]
 - title: Analysis and reporting
-  contents: [visualizing-indicators, country-trend-matrix, articles/country-profile]
+  contents: [visualizing-indicators, projections, country-trend-matrix, articles/country-profile]
 - title: Technical reference
   contents: [articles/technical-overview]
 reference:
@@ -110,6 +112,16 @@ reference:
   - life_table
   - age_standardize
   - who_std_pop
+- title: Projections and target assessment
+  desc: Estimate historical trends, project explicit scenarios, assess targets and compare assessments across data editions in the 1.1.0 development version.
+  contents:
+  - dsir_trend
+  - dsir_project
+  - dsir_target
+  - dsir_assess
+  - required_aarr
+  - dsir_compare
+  - dsir_analysis
 - title: GHO indicator data
   desc: WHO Global Health Observatory queries with xMart-first automatic selection and explicit provider controls.
   contents:

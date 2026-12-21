@@ -26,7 +26,7 @@
 <a href="https://github.com/shanlong-who/DSIR">GitHub <span aria-hidden="true">&rarr;</span></a>
 <a href="authors.html#citation">Cite DSIR →</a>
 </div>
-<p class="dsi-project-note">DSIR 1.0.0 is available on CRAN. <a href="news/index.html">Release notes →</a></p>
+<p class="dsi-project-note">DSIR 1.0.0 is available on CRAN. <a href="news/index.html">Release notes →</a><br><a href="articles/projections.html">DSIR 1.1.0 on GitHub · Projections and targets →</a></p>
 </div>
 
 <figure class="dsi-workflow" aria-labelledby="workflow-title">
@@ -52,8 +52,8 @@ install.packages("DSIR")
 ```
 
 <details>
-<summary>Latest development version from GitHub (optional)</summary>
-<p>To try the latest changes, run this block instead of the CRAN command.</p>
+<summary>GitHub · DSIR 1.1.0 and later for projections and target assessment</summary>
+<p>CRAN 1.0.0 lacks these functions. Use the block below for the latest GitHub version. To install exactly 1.1.0, replace DSIR@main with DSIR@v1.1.0.</p>
 
 ```r
 if (!requireNamespace("remotes", quietly = TRUE)) {
@@ -181,7 +181,7 @@ dsir_citation(x)
 <ul class="dsi-application-grid">
 <li><h3>Monitor health indicators</h3><p>Explore observations across countries and years, keeping population groups and data sources visible.</p></li>
 <li><h3>Explore mortality and disease burden</h3><p>Examine WHO estimates by cause, age, sex, country and year.</p></li>
-<li><h3>Assess progress towards SDG targets</h3><p>Retrieve health-related SDG series and analyse changes over time.</p></li>
+<li><h3>Assess progress towards SDG targets</h3><p>Retrieve health-related SDG series and analyse changes over time. <a href="articles/projections.html">Try the SDG 3.2 example in DSIR 1.1.0.</a></p></li>
 <li><h3>Prepare reproducible reports</h3><p>Reuse data preparation steps, charts and table styles across analytical outputs.</p></li>
 </ul>
 <p class="dsi-small">These are potential uses of the package, not claims of official adoption by WHO.</p>
@@ -211,10 +211,11 @@ dsir_citation(x)
 <div class="dsi-section dsi-about-grid">
 <section class="dsi-roadmap" aria-labelledby="development-roadmap">
 <p class="dsi-eyebrow">Package updates</p>
-<h2 id="development-roadmap">New in DSIR 1.0.0</h2>
-<p>Save GHO observations locally, work offline and resume interrupted batches.</p>
-<p class="dsi-small">Check a supported release and cite the original source, even when you read a cached copy.</p>
-<a href="articles/data-snapshots.html#offline-gho">Try the offline workflow <span aria-hidden="true">&rarr;</span></a>
+<h2 id="development-roadmap">New in DSIR 1.1.0</h2>
+<p>Would a country reach the 2030 child mortality target if its recent trend continued? Check how the answer changes when earlier estimates are revised.</p>
+<p class="dsi-small">Explore simulated mortality and WHO/UNICEF vaccination estimates. Scenarios give no probability of attainment.</p>
+<a href="articles/projections.html">Explore projections and targets <span aria-hidden="true">&rarr;</span></a>
+<p class="dsi-small"><a href="articles/data-snapshots.html#offline-gho">Try the offline workflow <span aria-hidden="true">&rarr;</span></a></p>
 </section>
 <section class="dsi-developer" aria-labelledby="developer">
 <p class="dsi-eyebrow">The person behind the project</p>
@@ -240,7 +241,7 @@ dsir_citation(x)
 <a href="articles/technical-overview.html">Technical overview →</a>
 <a href="news/index.html">Updates →</a>
 <a href="https://cran.r-project.org/package=DSIR">CRAN →</a>
-<a href="https://github.com/shanlong-who/DSIR/tree/a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39/R">Source code for the documented R functions →</a>
+<a href="https://github.com/shanlong-who/DSIR/tree/7f40faf109604a6f0a6803f2e1ab91141767bde7/R">DSIR 1.1.0 source code →</a>
 <a href="https://github.com/shanlong-who/DSIR/blob/main/.github/CONTRIBUTING.md">How to contribute →</a>
 </nav>
 </section>

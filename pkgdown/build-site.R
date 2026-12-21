@@ -11,7 +11,7 @@ source("pkgdown/site-sources.R")
 source("pkgdown/localize.R")
 source("pkgdown/discovery.R")
 
-translated_articles <- c("DSIR", "ghe-xmart", "visualizing-indicators",
+translated_articles <- c("DSIR", "ghe-xmart", "visualizing-indicators", "projections",
   "function-guide", "country-trend-matrix", "data-snapshots", "country-profile")
 
 article_source <- function(root, article) {
@@ -251,6 +251,18 @@ finish_language_pages <- function(destination, language, labels, base.url) {
   }
 }
 
+clean_search_index <- function(file) {
+  # pkgdown can emit a lone empty path for a section without indexed text.
+  entries <- jsonlite::read_json(file)
+  empty <- vapply(entries, function(x) identical(x, list(path = list())), logical(1))
+  if (!any(empty)) return(invisible(NULL))
+  keep <- entries[!empty]
+  if (!length(keep)) stop("No searchable entries in ", file)
+  jsonlite::write_json(keep, file, auto_unbox = TRUE, null = "null")
+  stopifnot(identical(jsonlite::read_json(file), keep))
+  invisible(NULL)
+}
+
 build_multilingual_site <- function(root = ".", destination = "docs", build.english = TRUE) {
   root <- path_abs(root)
   destination <- path_abs(destination)
@@ -258,6 +270,15 @@ build_multilingual_site <- function(root = ".", destination = "docs", build.engl
   # pkgdown renders extra root Markdown files, including ignored local files.
   # Build from the maintained sources without moving or editing the originals.
   root <- stage_site_source(root)
+  # Article subprocesses must use this checkout in all three languages.
+  # An installed CRAN release may predate the documented functions.
+  withr::local_temp_libpaths()
+  site.lib <- .libPaths()[1L]
+  withr::local_envvar(c(R_LIBS = paste(.libPaths(), collapse = .Platform$path.sep)))
+  utils::install.packages(root, lib = site.lib, repos = NULL, type = "source",
+                          dependencies = FALSE, quiet = TRUE)
+  expected <- read.dcf(path(root, "DESCRIPTION"), fields = "Version")[1L, 1L]
+  stopifnot(as.character(utils::packageVersion("DSIR", lib.loc = site.lib)) == expected)
   file_copy(path(root, "pkgdown/profile-preview.png"), path(root, "man/figures/profile-preview.png"))
   file_copy(path(root, "pkgdown/mcv2-preview.png"), path(root, "man/figures/mcv2-preview.png"))
   # Only the temporary website tree needs the smaller display copy.
@@ -344,6 +365,9 @@ build_multilingual_site <- function(root = ".", destination = "docs", build.engl
       })
     }
     finish_language_pages(destination, language, local.labels, base.url)
+  }
+  for (language in c("", "zh", "fr")) {
+    clean_search_index(path(destination, language, "search.json"))
   }
   build_inventory(root, destination, base.url)
   urls <- unlist(lapply(c("", "zh/", "fr/"), function(prefix) {

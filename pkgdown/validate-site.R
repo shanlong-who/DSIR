@@ -24,6 +24,9 @@ validate_multilingual_site <- function(destination = "docs") {
   check(identical(sort(inventory$functions$name), exports), "Function inventory differs from NAMESPACE")
   check(identical(inventory$version, version) && grepl("^[a-f0-9]{40}$", inventory$revision),
         "Missing package version or revision")
+  check(identical(inventory$source_sha256, inventory_digest(".")) &&
+          identical(inventory$revision_version, version),
+        "Incorrect inventory source digest or linked release version")
   check(all(inventory$functions$url %in% urls) && all(nzchar(inventory$functions$signature)),
         "Missing function signature or invalid reference URL")
   check(any(grepl(paste0(base.url, "functions.json"), read_utf8(path(destination, "llms.txt")),
@@ -32,11 +35,18 @@ validate_multilingual_site <- function(destination = "docs") {
   topics <- translations(".", "topics")
   for (language in c("en", "zh", "fr")) {
     prefix <- if (language == "en") "" else paste0(language, "/")
-    search <- paste(read_utf8(path(destination, prefix, "search.json")), collapse = "")
+    entries <- jsonlite::read_json(path(destination, prefix, "search.json"))
+    targets <- vapply(entries, function(x) {
+      if (is.character(x$path) && length(x$path) == 1L) x$path else ""
+    }, character(1))
+    check(length(targets) > 0L && all(startsWith(targets, paste0(base.url, prefix))) &&
+            all(targets %in% urls), paste("Invalid search destination:", language))
     for (topic in c("gho_info", "gho_download", "dsir_profile", "who_areas", "dsir_citation",
-                    "dsir_map_cache", "dsir_map_status", "dsir_map_update")) {
+                    "dsir_map_cache", "dsir_map_status", "dsir_map_update",
+                    "dsir_trend", "dsir_project", "dsir_target", "dsir_assess",
+                    "dsir_compare", "required_aarr")) {
       target <- paste0(base.url, prefix, "reference/", topic, ".html")
-      check(grepl(target, search, fixed = TRUE), paste("Missing search result:", target))
+      check(target %in% targets, paste("Missing search result:", target))
     }
     for (page in translated_pages) {
       relative <- paste0(prefix, page)
@@ -54,11 +64,13 @@ validate_multilingual_site <- function(destination = "docs") {
         "articles/data-snapshots.html" = c("max_stale", "on_failure", "checkpoint",
           "resume", "dsir_citation", "check_freshness"),
         "articles/ghe-xmart.html" = c("IM_MCV2", "IM_DTP3", "WHS4_100"),
-        "articles/technical-overview.html" = c("dsir_citation", "checkpoint", "only"),
+        "articles/technical-overview.html" = c("dsir_citation", "checkpoint", "only", "dsir_assess", version),
+        "articles/projections.html" = c("dsir_trend", "dsir_project", "dsir_target", "dsir_assess",
+          "required_aarr", "dsir_compare", "3.2.1", "3.2.2", "logit", version),
         "reference/gho_download.html" = c("max_age", "max_stale", "checkpoint", "resume"),
         "reference/gho_data.html" = c("cache_dir", "on_failure", "check_freshness"),
         "reference/dsir_citation.html" = c("text", "table"),
-        "news/index.html" = c("1.0.0", "dsir_citation", "resume"),
+        "news/index.html" = c("1.0.0", "dsir_citation", "resume", version, "dsir_compare"),
         character())
       if (length(terms)) {
         content <- xml_text(xml_find_first(document, "//main"))
@@ -120,9 +132,15 @@ validate_multilingual_site <- function(destination = "docs") {
                       "articles/technical-overview.html", "articles/country-profile.html")) {
         main <- xml_text(xml_find_first(document, "//main"))
         check(grepl('install.packages("DSIR")', main, fixed = TRUE) &&
-              grepl("CRAN", main, fixed = TRUE) && grepl(version, main, fixed = TRUE) &&
-              (page == "index.html" || !grepl("install_github", main, fixed = TRUE)),
+              grepl("CRAN", main, fixed = TRUE) && grepl("1.0.0", main, fixed = TRUE),
               paste("Check CRAN installation guidance:", relative))
+      }
+      if (page %in% c("index.html", "articles/technical-overview.html", "articles/projections.html")) {
+        main <- xml_text(xml_find_first(document, "//main"))
+        check(grepl("remotes::install_github", main, fixed = TRUE) &&
+              grepl(paste0("DSIR@v", version), main, fixed = TRUE) &&
+              grepl("1.0.0", main, fixed = TRUE),
+              paste("Missing versioned GitHub installation guidance:", relative))
       }
       if (page == "index.html") {
         schema <- xml_text(xml_find_first(document, "//script[@type='application/ld+json']"))
@@ -140,6 +158,8 @@ validate_multilingual_site <- function(destination = "docs") {
               paste("Expected CRAN first and GitHub second:", relative))
         note <- xml_find_first(document, "//main//p[@class='dsi-project-note']")
         check(grepl(version, xml_text(note), fixed = TRUE) &&
+              grepl("1.0.0", xml_text(note), fixed = TRUE) &&
+              length(xml_find_all(note, "./a[@href='articles/projections.html']")) == 1L &&
               length(xml_find_all(note, "./a[@href='news/index.html']")) == 1L,
               paste("Check homepage release announcement:", relative))
         release <- xml_text(xml_find_first(document, "//*[@id='development-roadmap']"))

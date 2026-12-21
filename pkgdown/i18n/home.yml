@@ -154,15 +154,24 @@
 - en: Package updates
   zh: 版本更新
   fr: Mises à jour du package
-- en: New in DSIR 1.0.0
-  zh: DSIR 1.0.0 新功能
-  fr: Nouveautés de DSIR 1.0.0
-- en: Save GHO observations locally, work offline and resume interrupted batches.
-  zh: 将 GHO 数据保存在本地，离线分析，批量下载中断后可继续。
-  fr: Enregistrez les observations GHO, travaillez hors ligne et reprenez les téléchargements interrompus.
-- en: Check a supported release and cite the original source, even when you read a cached copy.
-  zh: 对照支持的官方版本核查数据。即使从缓存读取，也能引用原始来源。
-  fr: Comparez les données à une publication prise en charge et citez la source d’origine, même à partir du cache.
+- en: DSIR 1.1.0 on GitHub · Projections and targets →
+  zh: GitHub 版 DSIR 1.1.0 · 趋势推算与目标评估 →
+  fr: DSIR 1.1.0 sur GitHub · Projections et cibles →
+- en: Try the SDG 3.2 example in DSIR 1.1.0.
+  zh: 用 DSIR 1.1.0 试做 SDG 3.2 示例。
+  fr: Essayez l’exemple de la cible 3.2 des ODD avec DSIR 1.1.0.
+- en: New in DSIR 1.1.0
+  zh: DSIR 1.1.0 新功能
+  fr: Nouveautés de DSIR 1.1.0
+- en: Would a country reach the 2030 child mortality target if its recent trend continued? Check how the answer changes when earlier estimates are revised.
+  zh: 如果近期趋势延续，一个国家到 2030 年能否达到儿童死亡率目标？用修订后的历史估计值再算一次，看看判断是否改变。
+  fr: Si la tendance récente se poursuivait, le pays atteindrait-il la cible de mortalité des enfants en 2030 ? Vérifiez si la révision des estimations passées change la réponse.
+- en: Explore simulated mortality and WHO/UNICEF vaccination estimates. Scenarios give no probability of attainment.
+  zh: 用模拟死亡率和世卫组织与联合国儿童基金会的疫苗接种率估计值练习。情景推算不提供达标概率。
+  fr: Explorez des taux de mortalité fictifs et les estimations vaccinales de l’OMS et de l’UNICEF. Les scénarios ne donnent pas de probabilité d’atteinte.
+- en: Explore projections and targets
+  zh: 了解趋势推算与目标评估
+  fr: Explorer les projections et les cibles
 - en: Try the offline workflow
   zh: 试用离线流程
   fr: Essayer le mode hors ligne
@@ -248,18 +257,18 @@
 - en: Use R 4.1 or later to install or update DSIR from CRAN.
   zh: 使用 R 4.1 或更高版本，运行以下命令即可从 CRAN 安装或更新 DSIR。
   fr: Avec R 4.1 ou une version ultérieure, installez ou mettez à jour DSIR depuis le CRAN.
-- en: Latest development version from GitHub (optional)
-  zh: GitHub 最新开发版（可选）
-  fr: Dernière version de développement sur GitHub (facultatif)
-- en: To try the latest changes, run this block instead of the CRAN command.
-  zh: 如需试用最新改动，请运行下方代码，跳过上面的 CRAN 安装命令。
-  fr: Pour essayer les dernières modifications, exécutez ce bloc à la place de la commande CRAN.
+- en: GitHub · DSIR 1.1.0 and later for projections and target assessment
+  zh: GitHub · 趋势推算和目标评估需要 DSIR 1.1.0 或更高版本
+  fr: GitHub · DSIR 1.1.0 ou version ultérieure pour les projections et les cibles
+- en: CRAN 1.0.0 lacks these functions. Use the block below for the latest GitHub version. To install exactly 1.1.0, replace DSIR@main with DSIR@v1.1.0.
+  zh: CRAN 1.0.0 尚无这些函数。运行下方代码可安装 GitHub 最新版。要固定安装 1.1.0，请将 DSIR@main 改为 DSIR@v1.1.0。
+  fr: La version 1.0.0 du CRAN ne contient pas ces fonctions. Utilisez le bloc ci-dessous pour la dernière version sur GitHub. Pour installer précisément la version 1.1.0, remplacez DSIR@main par DSIR@v1.1.0.
 - en: Check your version in step 2. The chart in step 3 requires DSIR 1.0.0 or later.
   zh: 第 3 步的绘图示例需要 DSIR 1.0.0 或更高版本。请在第 2 步查看版本号。
   fr: Vérifiez votre version à l’étape 2. Le graphique de l’étape 3 nécessite DSIR 1.0.0 ou une version ultérieure.
-- en: Source code for the documented R functions →
-  zh: 查看文档中 R 函数的源代码 →
-  fr: Code source des fonctions R documentées →
+- en: DSIR 1.1.0 source code →
+  zh: DSIR 1.1.0 源代码 →
+  fr: Code source de DSIR 1.1.0 →
 - en: 02 / Offline
   zh: 02 / 离线练习
   fr: 02 / Hors ligne

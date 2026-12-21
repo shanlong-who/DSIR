@@ -22,6 +22,7 @@ zh:
     ghe-xmart: WHO 死亡估计
     data-snapshots: 缓存、续传与引用
     visualizing-indicators: 趋势与不确定性
+    projections: 趋势推算与目标评估
     country-trend-matrix: 国家趋势矩阵
     country-profile: 国家卫生概况报告
     technical-overview: 技术概览
@@ -56,6 +57,7 @@ fr:
     ghe-xmart: Estimations de mortalité de l’OMS
     data-snapshots: Cache, reprise et citation
     visualizing-indicators: Tendances et incertitude
+    projections: Projections et cibles
     country-trend-matrix: Matrice des tendances par pays
     country-profile: Profil sanitaire national
     technical-overview: Présentation technique

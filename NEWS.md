@@ -2,6 +2,21 @@
 
 For full source, see <https://github.com/shanlong-who/DSIR>.
 
+# DSIR 1.1.0 (2026-12-21)
+
+* Use `dsir_trend()` to summarise annual series and `dsir_project()` to
+  extend an explicit scenario on the original, log or logit scale. These
+  deterministic paths carry no forecast interval or attainment probability.
+* Define a custom target with `dsir_target()` or select SDG 3.2.1 or 3.2.2.
+  Use `dsir_assess()` to separate current attainment from projected
+  attainment. Check the gap, the required pace and potential loss of
+  attainment. `required_aarr()` returns a fraction per year.
+* `dsir_compare()` repeats an assessment with revised estimates for the
+  same years before extending the period. It keeps the three assessments
+  separate and reports entries, exits and changes hidden in net counts.
+* Use `plot()`, `summary()` and `as.data.frame()` on analysis results.
+  Existing `aarr()`, observation tables and snapshot comparisons are unchanged.
+
 # DSIR 1.0.0 (2026-12-16)
 
 * The `dsir_data` class, 15 core columns and core retrieval metadata are

@@ -3,6 +3,10 @@
 tutorial_alt <- function(chunk, language) {
   local_text <- function(en, zh, fr) switch(language, en = en, zh = zh, fr = fr)
   switch(chunk,
+    "target-path" = local_text(
+      "With the simulated trends extended to 2030, country A is below the threshold of 25 deaths per 1,000 live births. Country B rises above it.",
+      "模拟趋势延续到 2030 年时，A 国五岁以下儿童死亡率低于每千活产 25 例的目标，B 国则升至目标以上。",
+      "En prolongeant les tendances fictives jusqu’en 2030, le pays A se situe sous le seuil de 25 décès pour 1 000 naissances vivantes. Le pays B le dépasse."),
     "first-chart" = local_text(
       "Practice data for the Philippines show vaccination coverage rising from 72% in 2022 to 77% in 2023 and 81% in 2024.",
       "练习用模拟数据中，菲律宾疫苗接种率从 2022 年的 72% 升至 2023 年的 77% 和 2024 年的 81%。",
@@ -113,10 +117,18 @@ finish_metadata <- function(document, language, page, relative, base.url) {
   invisible(document)
 }
 
+# The linked release and the R code used to build preview pages can differ.
+inventory_digest <- function(root) {
+  scripts <- sort(list.files(path(root, "R"), pattern = "\\.R$"), method = "radix")
+  files <- c("DESCRIPTION", "NAMESPACE", paste0("R/", scripts))
+  hashes <- vapply(file.path(root, files), source_hash, character(1))
+  digest(paste(files, hashes, collapse = "\n"), algo = "sha256", serialize = FALSE)
+}
+
 build_inventory <- function(root, destination, base.url) {
   package <- read.dcf(path(root, "DESCRIPTION"), fields = c("Package", "Version"))
   home <- paste(read_utf8(path(root, "pkgdown/index.md")), collapse = "\n")
-  # This revision identifies the R functions linked from the documentation.
+  # The homepage pins the commit containing the documented R functions.
   revision <- regmatches(home, gregexpr('(?<=/DSIR/tree/)[0-9a-f]{40}(?=/R")',
                                        home, perl = TRUE))[[1L]]
   stopifnot(length(revision) == 1L)
@@ -147,7 +159,8 @@ build_inventory <- function(root, destination, base.url) {
   }
   stopifnot(setequal(names(entries), exports))
   inventory <- list(package = package[1L, "Package"], version = package[1L, "Version"],
-                    revision = revision[[1L]],
+                    revision = revision[[1L]], revision_version = package[1L, "Version"],
+                    source_sha256 = inventory_digest(root),
                     functions = unname(entries[exports]))
   jsonlite::write_json(inventory, path(destination, "functions.json"),
                        auto_unbox = TRUE, pretty = TRUE)
@@ -155,7 +168,7 @@ build_inventory <- function(root, destination, base.url) {
   link <- paste0(base.url, "functions.json")
   if (!any(grepl(link, read_utf8(llms), fixed = TRUE))) {
     cat("\n\n## Function inventory\n\n- [Exported R functions](", link,
-        "): Signatures and reference pages for the documented DSIR revision.\n",
+        "): Signatures and reference pages for this build. The linked release is identified by revision_version and revision. The source_sha256 field fingerprints the local inputs.\n",
         sep = "", file = llms, append = TRUE)
   }
   invisible(inventory)

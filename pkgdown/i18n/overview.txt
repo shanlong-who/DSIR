@@ -15,3 +15,4 @@ id|zh|fr
 39|全球卫生估计|Estimations sanitaires mondiales
 40|2026 标准人口|Population type de 2026
 41|离线分析、续传和引用|Travail hors ligne, reprise et citation
+43|推算指标并评估目标|Projeter un indicateur et évaluer une cible

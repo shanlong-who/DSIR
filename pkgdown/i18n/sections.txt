@@ -1,4 +1,5 @@
 id|zh|fr|desc_zh|desc_fr
+Projections and target assessment|趋势推算与目标评估|Projections et évaluation des cibles|使用 1.1.0 开发版估计历史趋势、按指定情景推算、评估目标并比较两个数据版本的判断。|Avec la version de développement 1.1.0, estimez les tendances, projetez un scénario, évaluez une cible et comparez deux éditions des données.
 Data objects and discovery catalogs|数据对象与离线目录|Objets de données et catalogues|核对来源、分组和覆盖情况，制作图表。|Vérifier la provenance, les ventilations et la couverture avant de tracer un graphique.
 WHO country metadata|国家与地区|Pays et territoires|查询 WHO 会员国、其他地区和区域分组。|Consulter les États Membres de l’OMS, les autres territoires et les régions.
 Demographic methods|人口统计方法|Méthodes démographiques|编制寿命表、计算标化率。|Construire des tables de mortalité et standardiser des taux.
