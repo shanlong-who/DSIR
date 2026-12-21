@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/shanlong-who/DSIR/blob/main/inst/CITATION)
+[`inst/CITATION`](https://github.com/shanlong-who/DSIR/blob/v1.1.0/inst/CITATION)
 
 Ding S (2026). *DSIR: Data Science Infrastructure for Global Health*.
 [doi:10.32614/CRAN.package.DSIR](https://doi.org/10.32614/CRAN.package.DSIR).
