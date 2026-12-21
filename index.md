@@ -59,8 +59,8 @@ install.packages("DSIR")
 GitHub · DSIR 1.1.0 and later for projections and target assessment
 
 CRAN 1.0.0 lacks these functions. Use the block below for the latest
-GitHub version. To install exactly 1.1.0, replace <DSIR@main> with
-<DSIR@v1.1.0>.
+GitHub version. To install exactly 1.1.0, replace `@main` with
+`@v1.1.0`.
 
 ``` r
 
