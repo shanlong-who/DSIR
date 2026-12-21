@@ -229,22 +229,24 @@ weights.
 
 ## Project a trend and assess a target
 
-The six functions below require DSIR 1.1.0 or later from GitHub. See the
-installation instructions in the [projection
-tutorial](https://shanlong-who.github.io/DSIR/articles/projections.md).
-Try the [offline example for SDG
-3.2](https://shanlong-who.github.io/DSIR/articles/projections.md). It
-uses simulated rates to show how an assessment can change after a data
-revision.
+DSIR 1.1.0 introduced the six core functions. DSIR 1.1.1 adds
+[`dsir_preflight()`](https://shanlong-who.github.io/DSIR/reference/dsir_preflight.md),
+[`dsir_sensitivity()`](https://shanlong-who.github.io/DSIR/reference/dsir_sensitivity.md)
+and the reporting options below. Follow the [projection
+tutorial](https://shanlong-who.github.io/DSIR/articles/projections.md)
+to install 1.1.1 from GitHub, explore a revision to simulated mortality
+rates and compare two time windows for vaccination coverage.
 
 | Function | What it does and how to use it |
 |----|----|
+| [`dsir_preflight()`](https://shanlong-who.github.io/DSIR/reference/dsir_preflight.md) | Check years, bounds and baseline values before fitting. Look at `issues` to see which problems block the analysis. |
 | [`dsir_trend()`](https://shanlong-who.github.io/DSIR/reference/dsir_trend.md) | Estimate historical change for each series. Use `by` to identify groups and inspect `diagnostics` before projecting a trend. |
 | [`dsir_project()`](https://shanlong-who.github.io/DSIR/reference/dsir_project.md) | Extend a trend to a given year under a stated scenario. Choose the original, log or logit scale. No prediction interval is implied. |
 | [`dsir_target()`](https://shanlong-who.github.io/DSIR/reference/dsir_target.md) | Define your own threshold or use `dsir_target("3.2.1")` for the national under-five mortality target in 2030. |
-| [`dsir_assess()`](https://shanlong-who.github.io/DSIR/reference/dsir_assess.md) | Compare both the latest value and the target-year value with a threshold. Check the gap and the pace required. |
+| [`dsir_assess()`](https://shanlong-who.github.io/DSIR/reference/dsir_assess.md) | Compare the latest and target-year values with a threshold. Set `digits` to check rounding. Use `summary(x, compact = TRUE)` to count groups at risk of losing attainment. |
 | [`required_aarr()`](https://shanlong-who.github.io/DSIR/reference/required_aarr.md) | Find the minimum annual reduction for a positive upper limit. Multiply `required_aarr(30, 25, 6)` by 100 to express it as a percentage. |
-| [`dsir_compare()`](https://shanlong-who.github.io/DSIR/reference/dsir_compare.md) | Repeat the assessment using revised estimates over the same period, then add the newer years and check the changes separately. |
+| [`dsir_compare()`](https://shanlong-who.github.io/DSIR/reference/dsir_compare.md) | Separate historical revisions from the effect of adding years. Inspect `x$table` and `plot(x, type = "revision")` for the three assessments. |
+| [`dsir_sensitivity()`](https://shanlong-who.github.io/DSIR/reference/dsir_sensitivity.md) | Compare named scenarios with the first one. Count changes in attainment among paired series and report any changes in eligibility separately. |
 
 ## Make charts, maps and report tables
 

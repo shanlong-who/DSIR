@@ -29,7 +29,7 @@ Tutorials](https://shanlong-who.github.io/DSIR/articles/index.md)
 
 DSIR 1.0.0 is available on CRAN. [Release notes
 →](https://shanlong-who.github.io/DSIR/news/index.md)  
-[DSIR 1.1.0 on GitHub · Projections and targets
+[DSIR 1.1.1 on GitHub · Projections and targets
 →](https://shanlong-who.github.io/DSIR/articles/projections.md)
 
 1.  01
@@ -56,11 +56,12 @@ Use R 4.1 or later to install or update DSIR from CRAN.
 install.packages("DSIR")
 ```
 
-GitHub · DSIR 1.1.0 and later for projections and target assessment
+GitHub · DSIR 1.1.1 for all projection and target assessment tools
 
-CRAN 1.0.0 lacks these functions. Use the block below for the latest
-GitHub version. To install exactly 1.1.0, replace `@main` with
-`@v1.1.0`.
+DSIR 1.1.0 introduced projections and target assessment. Use 1.1.1 for
+data checks, scenario comparisons and the new reporting tools. CRAN
+1.0.0 has neither set. The code below installs the latest GitHub
+version. Replace `@main` with `@v1.1.1` to install this release.
 
 ``` r
 
@@ -234,7 +235,7 @@ international health data.
 
   Retrieve health-related SDG series and analyse changes over time. [Try
   the SDG 3.2 example in DSIR
-  1.1.0.](https://shanlong-who.github.io/DSIR/articles/projections.md)
+  1.1.1.](https://shanlong-who.github.io/DSIR/articles/projections.md)
 
 - ### Prepare reproducible reports
 
@@ -278,11 +279,12 @@ terms](https://www.worldbank.org/ext/en/legal/terms-conditions/datasets)
 
 Package updates
 
-## New in DSIR 1.1.0
+## New in DSIR 1.1.1
 
-Would a country reach the 2030 child mortality target if its recent
-trend continued? Check how the answer changes when earlier estimates are
-revised.
+Would the 2030 decision change with a shorter series or revised data?
+Check the years, compare scenarios, spot gaps hidden by rounding and
+plot revisions. See how many countries could lose ground after meeting
+the target.
 
 Explore simulated mortality and WHO/UNICEF vaccination estimates.
 Scenarios give no probability of attainment.
@@ -325,8 +327,8 @@ dsir_citation(x).
 [Technical overview
 →](https://shanlong-who.github.io/DSIR/articles/technical-overview.md)
 [Updates →](https://shanlong-who.github.io/DSIR/news/index.md) [CRAN
-→](https://cran.r-project.org/package=DSIR) [DSIR 1.1.0 source code
-→](https://github.com/shanlong-who/DSIR/tree/7f40faf109604a6f0a6803f2e1ab91141767bde7/R)
+→](https://cran.r-project.org/package=DSIR) [DSIR 1.1.1 source code
+→](https://github.com/shanlong-who/DSIR/tree/421dec1af83c5334a58c6cc4e84d3967e03e6ceb/R)
 [How to contribute
 →](https://github.com/shanlong-who/DSIR/blob/main/.github/CONTRIBUTING.md)
 
@@ -393,10 +395,11 @@ Life tables and age standardization for mortality and rate analysis.
 
 ## Projections and target assessment
 
-Estimate historical trends, project explicit scenarios, assess targets
-and compare assessments across data editions in the 1.1.0 development
-version.
+Check data, estimate trends, assess progress and compare scenarios and
+data editions.
 
+- [`dsir_preflight()`](https://shanlong-who.github.io/DSIR/reference/dsir_preflight.md)
+  : Check Annual Series Before Fitting a Trend
 - [`dsir_trend()`](https://shanlong-who.github.io/DSIR/reference/dsir_trend.md)
   : Estimate Historical Trends in Health Indicators
 - [`dsir_project()`](https://shanlong-who.github.io/DSIR/reference/dsir_project.md)
@@ -408,6 +411,9 @@ version.
   : Assess Progress Towards an Indicator Target
 - [`required_aarr()`](https://shanlong-who.github.io/DSIR/reference/required_aarr.md)
   : Annual Reduction Required to Meet a Threshold
+- [`dsir_sensitivity()`](https://shanlong-who.github.io/DSIR/reference/dsir_sensitivity.md)
+  [`print(`*`<dsir_sensitivity>`*`)`](https://shanlong-who.github.io/DSIR/reference/dsir_sensitivity.md)
+  : Compare Target Decisions Under Alternative Projection Scenarios
 - [`dsir_compare()`](https://shanlong-who.github.io/DSIR/reference/dsir_compare.md)
   : Compare Target Assessments Across Two Data Editions
 - [`print(`*`<dsir_analysis>`*`)`](https://shanlong-who.github.io/DSIR/reference/dsir_analysis.md)

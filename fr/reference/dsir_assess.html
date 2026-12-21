@@ -20,9 +20,9 @@
 <link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/reference/dsir_assess.html">
 <link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/reference/dsir_assess.html">
 <link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/reference/dsir_assess.html">
-<meta name="description" content="Comparez au seuil la valeur actuelle et celle de l’année cible. Vérifiez l’écart et le rythme nécessaire.">
+<meta name="description" content="Comparez au seuil la valeur actuelle et celle de l’année cible. Vérifiez les arrondis avec digits. Utilisez summary(x, compact = TRUE) pour compter les groupes qui risquent de ne plus atteindre la cible.">
 <meta property="og:title" content="Évaluer les progrès vers une cible — dsir_assess • DSIR">
-<meta property="og:description" content="Comparez au seuil la valeur actuelle et celle de l’année cible. Vérifiez l’écart et le rythme nécessaire.">
+<meta property="og:description" content="Comparez au seuil la valeur actuelle et celle de l’année cible. Vérifiez les arrondis avec digits. Utilisez summary(x, compact = TRUE) pour compter les groupes qui risquent de ne plus atteindre la cible.">
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/reference/figures/logo.png">
 <meta property="og:url" content="https://shanlong-who.github.io/DSIR/fr/reference/dsir_assess.html">
 <meta property="og:type" content="website">
@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -96,13 +96,13 @@
     </div>
 
     <div class="ref-description section level2">
-    <p>Comparez au seuil la valeur actuelle et celle de l’année cible. Vérifiez l’écart et le rythme nécessaire.</p>
+    <p>Comparez au seuil la valeur actuelle et celle de l’année cible. Vérifiez les arrondis avec <code>digits</code>. Utilisez <code>summary(x, compact = TRUE)</code> pour compter les groupes qui risquent de ne plus atteindre la cible.</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-usage">Utilisation<a class="anchor" aria-label="anchor" href="#ref-usage"></a>
 </h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">dsir_assess</span><span class="op">(</span><span class="va">projection</span>, <span class="va">target</span>, by <span class="op">=</span> <span class="cn">NULL</span>, official <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">dsir_assess</span><span class="op">(</span><span class="va">projection</span>, <span class="va">target</span>, by <span class="op">=</span> <span class="cn">NULL</span>, official <span class="op">=</span> <span class="cn">NULL</span>, digits <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -127,12 +127,16 @@
 </dt>
 <dd><p>Nom de la colonne du classement publié ou table avec les clés et la colonne official. Une colonne official existante est conservée par défaut. Si le classement figure dans status, précisez official = "status" pour le conserver à part.</p></dd>
 
+<dt id="arg-digits">digits<a class="anchor" aria-label="anchor" href="#arg-digits"></a>
+</dt>
+<dd><p>Nombre de décimales de 0 à 15 pour repérer les égalités dues à l’arrondi, par défaut 0. La décision utilise les valeurs non arrondies.</p></dd>
+
 </dl>
 </div>
     <div class="section level2">
     <h2 id="valeur-de-retour">Valeur de retour<a class="anchor" aria-label="anchor" href="#valeur-de-retour"></a>
 </h2>
-    <p>Objet dsir_assessment. Les champs current_met et projected_met indiquent si le seuil est atteint actuellement et à l’échéance. Un écart gap positif indique un manque. Le statut at_risk indique que le seuil est atteint actuellement mais ne le serait plus à l’échéance. Les champs boundary_change et boundary_growth donnent la variation annuelle et le taux de croissance annuel composé pour arriver exactement au seuil, en conservant leur signe. Le champ official conserve le classement publié. Consultez diagnostics pour les résultats manquants.</p>
+    <p>Objet dsir_assessment. Les champs current_met et projected_met indiquent si le seuil est atteint actuellement et à l’échéance. Un écart gap positif indique un manque. Le statut at_risk indique que le seuil est atteint actuellement mais ne le serait plus à l’échéance. Les champs boundary_change et boundary_growth donnent la variation annuelle et le taux de croissance annuel composé pour arriver exactement au seuil, en conservant leur signe. Le champ official conserve le classement publié. Consultez diagnostics pour les résultats manquants. Les champs rounding_risk et current_rounding_risk signalent les écarts masqués par l’arrondi à l’échéance et aujourd’hui.</p>
     </div>
     <div class="section level2">
     <h2 id="voir-galement">Voir également<a class="anchor" aria-label="anchor" href="#voir-galement"></a>

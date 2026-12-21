@@ -1,9 +1,9 @@
 {
   "package": "DSIR",
-  "version": "1.1.0",
-  "revision": "7f40faf109604a6f0a6803f2e1ab91141767bde7",
-  "revision_version": "1.1.0",
-  "source_sha256": "f48965900031e29924ff1495590a0e62abeea62e62dbbc90f2f4dd736d91e9bc",
+  "version": "1.1.1",
+  "revision": "421dec1af83c5334a58c6cc4e84d3967e03e6ceb",
+  "revision_version": "1.1.1",
+  "source_sha256": "8160c691f00d44aea61710570d8a2ccf0707181884335a9d1a891c52d8aa88d2",
   "functions": [
     {
       "name": "aarr",
@@ -50,7 +50,7 @@
     {
       "name": "dsir_assess",
       "title": "Assess Progress Towards an Indicator Target",
-      "signature": "dsir_assess(projection, target, by = NULL, official = NULL)",
+      "signature": "dsir_assess(projection, target, by = NULL, official = NULL, digits = 0)",
       "url": "https://shanlong-who.github.io/DSIR/reference/dsir_assess.html"
     },
     {
@@ -102,6 +102,12 @@
       "url": "https://shanlong-who.github.io/DSIR/reference/dsir_metadata.html"
     },
     {
+      "name": "dsir_preflight",
+      "title": "Check Annual Series Before Fitting a Trend",
+      "signature": "dsir_preflight(data, by = NULL, year = \"year\", value = \"value_num\", start = NULL, end = NULL, method = c(\"regression\", \"endpoint\", \"constant\"), scale = c(\"log\", \"identity\", \"logit\"), bounds = NULL, unit = NULL, edition = NULL, target = NULL)",
+      "url": "https://shanlong-who.github.io/DSIR/reference/dsir_preflight.html"
+    },
+    {
       "name": "dsir_profile",
       "title": "Profile a Cleaned Indicator Before Analysis",
       "signature": "dsir_profile(x, area = NULL)",
@@ -112,6 +118,12 @@
       "title": "Project Annual Health Indicators Under a Specified Scenario",
       "signature": "dsir_project(data, to = 2030, by = NULL, year = \"year\", value = \"value_num\", start = NULL, end = NULL, method = c(\"regression\", \"endpoint\", \"constant\"), scale = c(\"log\", \"identity\", \"logit\"), bounds = NULL, unit = NULL, edition = NULL, anchor = c(\"latest\", \"fitted\"), worsening = c(\"continue\", \"hold\"), direction = NULL, rate = NULL)",
       "url": "https://shanlong-who.github.io/DSIR/reference/dsir_project.html"
+    },
+    {
+      "name": "dsir_sensitivity",
+      "title": "Compare Target Decisions Under Alternative Projection Scenarios",
+      "signature": "dsir_sensitivity(data, target, scenarios, by = NULL, year = \"year\", value = \"value_num\", ...)",
+      "url": "https://shanlong-who.github.io/DSIR/reference/dsir_sensitivity.html"
     },
     {
       "name": "dsir_target",

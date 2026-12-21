@@ -61,10 +61,11 @@ Life tables and age standardization for mortality and rate analysis.
 
 ## Projections and target assessment
 
-Estimate historical trends, project explicit scenarios, assess targets
-and compare assessments across data editions in the 1.1.0 development
-version.
+Check data, estimate trends, assess progress and compare scenarios and
+data editions.
 
+- [`dsir_preflight()`](https://shanlong-who.github.io/DSIR/reference/dsir_preflight.md)
+  : Check Annual Series Before Fitting a Trend
 - [`dsir_trend()`](https://shanlong-who.github.io/DSIR/reference/dsir_trend.md)
   : Estimate Historical Trends in Health Indicators
 - [`dsir_project()`](https://shanlong-who.github.io/DSIR/reference/dsir_project.md)
@@ -76,6 +77,9 @@ version.
   : Assess Progress Towards an Indicator Target
 - [`required_aarr()`](https://shanlong-who.github.io/DSIR/reference/required_aarr.md)
   : Annual Reduction Required to Meet a Threshold
+- [`dsir_sensitivity()`](https://shanlong-who.github.io/DSIR/reference/dsir_sensitivity.md)
+  [`print(`*`<dsir_sensitivity>`*`)`](https://shanlong-who.github.io/DSIR/reference/dsir_sensitivity.md)
+  : Compare Target Decisions Under Alternative Projection Scenarios
 - [`dsir_compare()`](https://shanlong-who.github.io/DSIR/reference/dsir_compare.md)
   : Compare Target Assessments Across Two Data Editions
 - [`print(`*`<dsir_analysis>`*`)`](https://shanlong-who.github.io/DSIR/reference/dsir_analysis.md)

@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -108,16 +108,19 @@ trend still put attainment at risk? Work through two simulated
 countries, then repeat the analysis after a data revision. Finally, use
 vaccination estimates from three Western Pacific countries.</p>
 <div class="section level2">
-<h2 id="install-dsir-1-1-0-from-github">Install DSIR 1.1.0 from GitHub<a class="anchor" aria-label="anchor" href="#install-dsir-1-1-0-from-github"></a>
+<h2 id="install-dsir-1-1-1-from-github">Install DSIR 1.1.1 from GitHub<a class="anchor" aria-label="anchor" href="#install-dsir-1-1-1-from-github"></a>
 </h2>
-<p>These six functions require <strong>DSIR 1.1.0 or later</strong>.
-CRAN 1.0.0 predates them. Run this block once online in a fresh R
-session. After installation the examples run offline.</p>
+<p>DSIR 1.1.0 introduced six functions for trends, projections and
+target assessment. Use <strong>DSIR 1.1.1 or later</strong> for the data
+checks, sensitivity analysis, rounding flags, compact summary and
+revision chart in this tutorial. CRAN 1.0.0 predates both versions. Run
+this block once online in a fresh R session. After installation the
+examples run offline.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"remotes"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"shanlong-who/DSIR@v1.1.0"</span>, upgrade <span class="op">=</span> <span class="st">"never"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"shanlong-who/DSIR@v1.1.1"</span>, upgrade <span class="op">=</span> <span class="st">"never"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="choose-a-series-and-a-threshold">Choose a series and a threshold<a class="anchor" aria-label="anchor" href="#choose-a-series-and-a-threshold"></a>
@@ -131,7 +134,7 @@ denominator. Both definitions are available offline. Use
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html" class="external-link">packageVersion</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] '1.1.0'</span></span>
+<span><span class="co">#&gt; [1] '1.1.1'</span></span>
 <span><span class="va">goal</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_target.html">dsir_target</a></span><span class="op">(</span><span class="st">"3.2.1"</span><span class="op">)</span></span>
 <span><span class="va">goal</span></span>
 <span><span class="co">#&gt; Target 3.2.1 | national | 2030 </span></span>
@@ -151,6 +154,39 @@ baseline years when selecting a trend window with
 <code>start</code>.</p>
 </div>
 <div class="section level2">
+<h2 id="check-the-years-before-fitting">Check the years before fitting<a class="anchor" aria-label="anchor" href="#check-the-years-before-fitting"></a>
+</h2>
+<p>Both countries have the two endpoints needed for this scenario. The
+four missing years in each series are worth reporting. A missing
+endpoint would block the calculation. Check <code>blocking</code> to
+tell these cases apart.</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">check</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_preflight.html">dsir_preflight</a></span><span class="op">(</span></span>
+<span>  <span class="va">old</span>, by <span class="op">=</span> <span class="st">"country"</span>, start <span class="op">=</span> <span class="fl">2018</span>, end <span class="op">=</span> <span class="fl">2024</span>, method <span class="op">=</span> <span class="st">"endpoint"</span>,</span>
+<span>  scale <span class="op">=</span> <span class="st">"log"</span>, unit <span class="op">=</span> <span class="va">mortality.unit</span>, target <span class="op">=</span> <span class="va">goal</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">check</span><span class="op">$</span><span class="va">results</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"country"</span>, <span class="st">"n_eligible"</span>, <span class="st">"earliest_start"</span>, <span class="st">"ready"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 4</span></span></span>
+<span><span class="co">#&gt;   country n_eligible earliest_start ready</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> A                3           <span style="text-decoration: underline;">2</span>018 TRUE </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> B                3           <span style="text-decoration: underline;">2</span>018 TRUE</span></span>
+<span><span class="va">check</span><span class="op">$</span><span class="va">issues</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 8 × 4</span></span></span>
+<span><span class="co">#&gt;   country  year issue        blocking</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> A        <span style="text-decoration: underline;">2</span>019 missing_year FALSE   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> A        <span style="text-decoration: underline;">2</span>020 missing_year FALSE   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> A        <span style="text-decoration: underline;">2</span>022 missing_year FALSE   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> A        <span style="text-decoration: underline;">2</span>023 missing_year FALSE   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> B        <span style="text-decoration: underline;">2</span>019 missing_year FALSE   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> B        <span style="text-decoration: underline;">2</span>020 missing_year FALSE   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span> B        <span style="text-decoration: underline;">2</span>022 missing_year FALSE   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">8</span> B        <span style="text-decoration: underline;">2</span>023 missing_year FALSE</span></span></code></pre></div>
+<p>The earliest usable start is a diagnostic. Changing the window
+changes the question, so choose the years explicitly.</p>
+</div>
+<div class="section level2">
 <h2 id="estimate-the-trend-then-extend-it">Estimate the trend, then extend it<a class="anchor" aria-label="anchor" href="#estimate-the-trend-then-extend-it"></a>
 </h2>
 <p>Use the two endpoints here so the calculation can be checked by hand.
@@ -160,7 +196,7 @@ while the average annual rate of reduction (AARR) is positive. The
 default regression instead uses all available years. Any confidence
 interval requested for that regression describes the historical trend
 only.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">trend</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_trend.html">dsir_trend</a></span><span class="op">(</span></span>
 <span>  <span class="va">old</span>, by <span class="op">=</span> <span class="st">"country"</span>, method <span class="op">=</span> <span class="st">"endpoint"</span>, scale <span class="op">=</span> <span class="st">"log"</span>,</span>
 <span>  start <span class="op">=</span> <span class="fl">2018</span>, end <span class="op">=</span> <span class="fl">2024</span>, unit <span class="op">=</span> <span class="va">mortality.unit</span>, edition <span class="op">=</span> <span class="st">"First"</span></span>
@@ -186,6 +222,13 @@ only.</p>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> A            22.5 FALSE       TRUE          on_track</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> B            26.9 TRUE        FALSE         at_risk</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">assessment</span>, compact <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 12</span></span></span>
+<span><span class="co">#&gt;   total current_known current_met projected_known projected_met at_risk</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>     2             2           1               2             1       1</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 6 more variables: rounding_risk &lt;int&gt;, achieved &lt;int&gt;, on_track &lt;int&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   acceleration_needed &lt;int&gt;, not_met &lt;int&gt;, insufficient_data &lt;int&gt;</span></span></span>
 <span><span class="fl">100</span> <span class="op">*</span> <span class="fu"><a href="../reference/required_aarr.html">required_aarr</a></span><span class="op">(</span>current <span class="op">=</span> <span class="fl">30</span>, target <span class="op">=</span> <span class="fl">25</span>, years <span class="op">=</span> <span class="fl">6</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 2.992988</span></span></code></pre></div>
 <p>The <code>gaps</code> flag reflects the missing years between
@@ -196,15 +239,42 @@ below 25. Its upward trend would take it above 25 by 2030, so it is
 <code>at_risk</code>. Always use the full precision for the decision.
 These labels describe the specified scenario. They do not give an
 official assessment or a probability of reaching the target.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<p>The compact summary counts one country meeting the target now and one
+in 2030. They are different countries. The <code>at_risk</code> count
+makes the potential loss of attainment visible even when the total stays
+the same.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">assessment</span><span class="op">)</span></span></code></pre></div>
 <p><img src="projections_files/figure-html/target-path-1.png" class="r-plt" alt="With the simulated trends extended to 2030, country A is below the threshold of 25 deaths per 1,000 live births. Country B rises above it." width="672"></p>
+<div class="section level3">
+<h3 id="check-what-rounding-could-hide">Check what rounding could hide<a class="anchor" aria-label="anchor" href="#check-what-rounding-could-hide"></a>
+</h3>
+<p>Suppose a separate projection gives 25.24. At zero decimal places it
+looks equal to the ceiling of 25. DSIR compares the original values. Use
+<code>digits</code> to check the precision planned for your report.</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">example.point</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>end_year <span class="op">=</span> <span class="fl">2024</span>, end_value <span class="op">=</span> <span class="fl">26</span>,</span>
+<span>                            target_year <span class="op">=</span> <span class="fl">2030</span>, projected <span class="op">=</span> <span class="fl">25.24</span>,</span>
+<span>                            unit <span class="op">=</span> <span class="va">mortality.unit</span><span class="op">)</span></span>
+<span><span class="va">near</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_assess.html">dsir_assess</a></span><span class="op">(</span><span class="va">example.point</span>, <span class="va">goal</span>, digits <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
+<span><span class="va">near</span><span class="op">$</span><span class="va">results</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"projected"</span>, <span class="st">"target_value"</span>, <span class="st">"projected_met"</span>, <span class="st">"rounding_risk"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 4</span></span></span>
+<span><span class="co">#&gt;   projected target_value projected_met rounding_risk</span></span>
+<span><span class="co">#&gt;       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>        </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>      25.2           25 FALSE         TRUE</span></span></code></pre></div>
+<p>Here <code>projected_met</code> is false and
+<code>rounding_risk</code> is true. Show more decimal places. Check
+<code>current_rounding_risk</code> for the latest value too.</p>
+</div>
+<div class="section level3">
+<h3 id="change-the-assumption-about-worsening-trends">Change the assumption about worsening trends<a class="anchor" aria-label="anchor" href="#change-the-assumption-about-worsening-trends"></a>
+</h3>
 <p>Keeping the latest value when a trend worsens changes the assumption.
 B now stays at 22. Compare the two scenarios before choosing one for a
 report. To try a specified 3% annual decline, use
 <code>rate = log(0.97)</code> on the log scale. To keep all series flat,
 use <code>method = "constant"</code> with the original table.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">held</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_project.html">dsir_project</a></span><span class="op">(</span><span class="va">trend</span>, to <span class="op">=</span> <span class="fl">2030</span>, direction <span class="op">=</span> <span class="st">"lower"</span>, worsening <span class="op">=</span> <span class="st">"hold"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/dsir_assess.html">dsir_assess</a></span><span class="op">(</span><span class="va">held</span>, <span class="va">goal</span><span class="op">)</span><span class="op">$</span><span class="va">results</span><span class="op">[</span>, <span class="va">fields</span><span class="op">]</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 5</span></span></span>
@@ -213,6 +283,7 @@ use <code>method = "constant"</code> with the original table.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> A            22.5 FALSE       TRUE          on_track</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> B            22   TRUE        TRUE          achieved</span></span></code></pre></div>
 </div>
+</div>
 <div class="section level2">
 <h2 id="repeat-the-same-years-before-extending-the-window">Repeat the same years before extending the window<a class="anchor" aria-label="anchor" href="#repeat-the-same-years-before-extending-the-window"></a>
 </h2>
@@ -220,7 +291,7 @@ use <code>method = "constant"</code> with the original table.</p>
 for both countries. Keep the same definition, units, groups, method and
 target. Record each edition, its source and the date it became
 available. The last estimated year may be earlier than publication.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">new</span> <span class="op">&lt;-</span> <span class="va">old</span></span>
 <span><span class="va">new</span><span class="op">$</span><span class="va">value_num</span><span class="op">[</span><span class="va">new</span><span class="op">$</span><span class="va">country</span> <span class="op">==</span> <span class="st">"A"</span> <span class="op">&amp;</span> <span class="va">new</span><span class="op">$</span><span class="va">year</span> <span class="op">==</span> <span class="fl">2024</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fl">32</span></span>
 <span><span class="va">new</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="va">new</span>, <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
@@ -231,12 +302,17 @@ available. The last estimated year may be earlier than publication.</p>
 <span>  start <span class="op">=</span> <span class="fl">2018</span>, end <span class="op">=</span> <span class="fl">2024</span>, new_end <span class="op">=</span> <span class="fl">2025</span>,</span>
 <span>  method <span class="op">=</span> <span class="st">"endpoint"</span>, scale <span class="op">=</span> <span class="st">"log"</span>, editions <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"First"</span>, <span class="st">"Second"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
-<span><span class="va">change</span><span class="op">$</span><span class="va">results</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"country"</span>, <span class="st">"projected_a"</span>, <span class="st">"projected_b"</span>, <span class="st">"projected_c"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 4</span></span></span>
-<span><span class="co">#&gt;   country projected_a projected_b projected_c</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> A              22.5        25.6        24.4</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> B              26.9        26.9        25.4</span></span>
+<span><span class="va">change</span><span class="op">$</span><span class="va">table</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"country"</span>, <span class="st">"stage"</span>, <span class="st">"edition"</span>, <span class="st">"end_year"</span>,</span>
+<span>                 <span class="st">"projected"</span>, <span class="st">"target_value"</span>, <span class="st">"projected_met"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 7</span></span></span>
+<span><span class="co">#&gt;   country stage edition end_year projected target_value projected_met</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>        </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> A       A     First       <span style="text-decoration: underline;">2</span>024      22.5           25 TRUE         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> A       B     Second      <span style="text-decoration: underline;">2</span>024      25.6           25 FALSE        </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> A       C     Second      <span style="text-decoration: underline;">2</span>025      24.4           25 TRUE         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> B       A     First       <span style="text-decoration: underline;">2</span>024      26.9           25 FALSE        </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> B       B     Second      <span style="text-decoration: underline;">2</span>024      26.9           25 FALSE        </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> B       C     Second      <span style="text-decoration: underline;">2</span>025      25.4           25 FALSE</span></span>
 <span><span class="va">change</span><span class="op">$</span><span class="va">results</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"country"</span>, <span class="st">"revision_changed"</span>, <span class="st">"extension_changed"</span>,</span>
 <span>                   <span class="st">"overall_changed"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 4</span></span></span>
@@ -245,34 +321,14 @@ available. The last estimated year may be earlier than publication.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> A       TRUE             TRUE              FALSE          </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> B       FALSE            FALSE             FALSE</span></span></code></pre></div>
 <p>For country A, read the three calculations in order.</p>
-<table class="table">
-<thead><tr class="header">
-<th>Calculation</th>
-<th>Edition</th>
-<th>Years</th>
-<th align="right">Projection for 2030</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td>A</td>
-<td>First</td>
-<td>2018–24</td>
-<td align="right">22.5</td>
-</tr>
-<tr class="even">
-<td>B</td>
-<td>Second</td>
-<td>2018–24</td>
-<td align="right">25.6</td>
-</tr>
-<tr class="odd">
-<td>C</td>
-<td>Second</td>
-<td>2018–25</td>
-<td align="right">About 24.4</td>
-</tr>
-</tbody>
-</table>
+<ol style="list-style-type: decimal">
+<li>The first edition through 2024 gives 22.5.</li>
+<li>The second edition over the same years gives 25.6.</li>
+<li>Extending the second edition through 2025 gives about 24.4.</li>
+</ol>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">change</span>, type <span class="op">=</span> <span class="st">"revision"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="projections_files/figure-html/revision-chart-1.png" class="r-plt" alt="Country A crosses above 25 with revised estimates and falls below 25 with the extra year. Country B stays above 25." width="672"></p>
 <p>The final comparison hides two changes of direction. Replacing the
 historical estimates takes the projection above 25. Adding one year
 brings it back below 25. The comparison cannot identify which new
@@ -287,7 +343,7 @@ observations behind an assessment.</p>
 Examine diagnostics and investigate the observations before deciding
 what to do. For annual changes in original units, such as years of life
 expectancy, consider <code>scale = "identity"</code>.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">coverage</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2018</span>, <span class="fl">2021</span>, <span class="fl">2024</span><span class="op">)</span>, value_num <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">80</span>, <span class="fl">84</span>, <span class="fl">88</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_project.html">dsir_project</a></span><span class="op">(</span><span class="va">coverage</span>, to <span class="op">=</span> <span class="fl">2030</span>, scale <span class="op">=</span> <span class="st">"logit"</span>,</span>
 <span>                  bounds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">100</span><span class="op">)</span>, direction <span class="op">=</span> <span class="st">"higher"</span>, unit <span class="op">=</span> <span class="st">"percent"</span><span class="op">)</span></span>
@@ -321,7 +377,10 @@ estimates of national immunization coverage</a>, 2025 revision, series
 Warehouse (<a href="https://creativecommons.org/licenses/by/3.0/igo/" class="external-link">CC
 BY 3.0 IGO</a>). The 90% threshold is illustrative. The calculations are
 our own.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<p>Use <code><a href="../reference/dsir_sensitivity.html">dsir_sensitivity()</a></code> to compare two fitting windows.
+Put the reference scenario first. Both scenarios use the same edition,
+threshold and deadline.</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dtp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  iso3 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"LAO"</span>, <span class="st">"PHL"</span>, <span class="st">"VNM"</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">11</span><span class="op">)</span>,</span>
 <span>  year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">2015</span><span class="op">:</span><span class="fl">2025</span>, <span class="fl">3</span><span class="op">)</span>,</span>
@@ -330,29 +389,32 @@ our own.</p>
 <span>                <span class="fl">97</span>, <span class="fl">96</span>, <span class="fl">94</span>, <span class="fl">75</span>, <span class="fl">89</span>, <span class="fl">94</span>, <span class="fl">83</span>, <span class="fl">91</span>, <span class="fl">65</span>, <span class="fl">97</span>, <span class="fl">97</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">benchmark</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_target.html">dsir_target</a></span><span class="op">(</span>value <span class="op">=</span> <span class="fl">90</span>, direction <span class="op">=</span> <span class="st">"higher"</span>, unit <span class="op">=</span> <span class="st">"percent"</span><span class="op">)</span></span>
-<span><span class="va">check_window</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">first</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">scenario</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_project.html">dsir_project</a></span><span class="op">(</span></span>
-<span>    <span class="va">dtp</span>, by <span class="op">=</span> <span class="st">"iso3"</span>, start <span class="op">=</span> <span class="va">first</span>, end <span class="op">=</span> <span class="fl">2025</span>, to <span class="op">=</span> <span class="fl">2030</span>,</span>
-<span>    scale <span class="op">=</span> <span class="st">"logit"</span>, bounds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">100</span><span class="op">)</span>, unit <span class="op">=</span> <span class="st">"percent"</span>,</span>
-<span>    edition <span class="op">=</span> <span class="st">"WUENIC 2025"</span>, direction <span class="op">=</span> <span class="st">"higher"</span></span>
-<span>  <span class="op">)</span></span>
-<span>  <span class="fu"><a href="../reference/dsir_assess.html">dsir_assess</a></span><span class="op">(</span><span class="va">scenario</span>, <span class="va">benchmark</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span><span class="va">long</span> <span class="op">&lt;-</span> <span class="fu">check_window</span><span class="op">(</span><span class="fl">2015</span><span class="op">)</span></span>
-<span><span class="va">recent</span> <span class="op">&lt;-</span> <span class="fu">check_window</span><span class="op">(</span><span class="fl">2020</span><span class="op">)</span></span>
-<span><span class="va">show</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"iso3"</span>, <span class="st">"start_year"</span>, <span class="st">"end_value"</span>, <span class="st">"projected"</span>, <span class="st">"status"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="va">long</span><span class="op">$</span><span class="va">results</span><span class="op">[</span>, <span class="va">show</span><span class="op">]</span>, <span class="va">recent</span><span class="op">$</span><span class="va">results</span><span class="op">[</span>, <span class="va">show</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 5</span></span></span>
-<span><span class="co">#&gt;   iso3  start_year end_value projected status             </span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>              </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> LAO         <span style="text-decoration: underline;">2</span>015        67      58.0 acceleration_needed</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> PHL         <span style="text-decoration: underline;">2</span>015        71      67.2 acceleration_needed</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> VNM         <span style="text-decoration: underline;">2</span>015        97      96.5 achieved           </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> LAO         <span style="text-decoration: underline;">2</span>020        67      72.3 acceleration_needed</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> PHL         <span style="text-decoration: underline;">2</span>020        71      62.4 acceleration_needed</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> VNM         <span style="text-decoration: underline;">2</span>020        97      99.0 achieved</span></span></code></pre></div>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">long</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">windows</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_sensitivity.html">dsir_sensitivity</a></span><span class="op">(</span></span>
+<span>  <span class="va">dtp</span>, <span class="va">benchmark</span>, by <span class="op">=</span> <span class="st">"iso3"</span>, end <span class="op">=</span> <span class="fl">2025</span>, edition <span class="op">=</span> <span class="st">"WUENIC 2025"</span>,</span>
+<span>  scenarios <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>main <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>start <span class="op">=</span> <span class="fl">2015</span><span class="op">)</span>, recent <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>start <span class="op">=</span> <span class="fl">2020</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  scale <span class="op">=</span> <span class="st">"logit"</span>, bounds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">100</span><span class="op">)</span>, unit <span class="op">=</span> <span class="st">"percent"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">windows</span><span class="op">$</span><span class="va">summary</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 10</span></span></span>
+<span><span class="co">#&gt;   reference scenario total paired changed gained  lost neither newly_met</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> main      recent       3      3       0      0     0       0         0</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 1 more variable: newly_missed &lt;int&gt;</span></span></span>
+<span><span class="va">windows</span><span class="op">$</span><span class="va">results</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"iso3"</span>, <span class="st">"reference_projected"</span>, <span class="st">"projected"</span>,</span>
+<span>                    <span class="st">"eligibility"</span>, <span class="st">"changed"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 5</span></span></span>
+<span><span class="co">#&gt;   iso3  reference_projected projected eligibility changed</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> LAO                  58.0      72.3 paired      FALSE  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> PHL                  67.2      62.4 paired      FALSE  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> VNM                  96.5      99.0 paired      FALSE</span></span></code></pre></div>
+<p>All three countries are assessable under both scenarios
+(<code>paired</code>). Count changes in projected attainment only within
+that group. The <code>gained</code> and <code>lost</code> counts refer
+to changes in data eligibility. The chart shows the reference
+scenario.</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">windows</span><span class="op">$</span><span class="va">assessments</span><span class="op">$</span><span class="va">main</span><span class="op">)</span></span></code></pre></div>
 <p><img src="projections_files/figure-html/wpr-chart-1.png" class="r-plt" alt="Extending the 2015 to 2025 trends, DTP3 coverage stays below 90% in Lao PDR and the Philippines, and above 90% in Viet Nam in 2030." width="672"></p>
 <p>For Lao PDR both scenarios start from 67% in 2025. Starting the
 regression in 2015 gives about 58% in 2030. Starting in 2020 gives about

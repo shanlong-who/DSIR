@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -570,10 +570,11 @@ weights.</td>
 <div class="section level2">
 <h2 id="project-a-trend-and-assess-a-target">Project a trend and assess a target<a class="anchor" aria-label="anchor" href="#project-a-trend-and-assess-a-target"></a>
 </h2>
-<p>The six functions below require DSIR 1.1.0 or later from GitHub. See
-the installation instructions in the <a href="projections.html">projection tutorial</a>. Try the <a href="projections.html">offline example for SDG 3.2</a>. It uses
-simulated rates to show how an assessment can change after a data
-revision.</p>
+<p>DSIR 1.1.0 introduced the six core functions. DSIR 1.1.1 adds
+<code><a href="../reference/dsir_preflight.html">dsir_preflight()</a></code>, <code><a href="../reference/dsir_sensitivity.html">dsir_sensitivity()</a></code> and the
+reporting options below. Follow the <a href="projections.html">projection tutorial</a> to install 1.1.1 from
+GitHub, explore a revision to simulated mortality rates and compare two
+time windows for vaccination coverage.</p>
 <table class="table">
 <colgroup>
 <col width="50%">
@@ -585,36 +586,50 @@ revision.</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
+<td><code><a href="../reference/dsir_preflight.html">dsir_preflight()</a></code></td>
+<td>Check years, bounds and baseline values before fitting. Look at
+<code>issues</code> to see which problems block the analysis.</td>
+</tr>
+<tr class="even">
 <td><code><a href="../reference/dsir_trend.html">dsir_trend()</a></code></td>
 <td>Estimate historical change for each series. Use <code>by</code> to
 identify groups and inspect <code>diagnostics</code> before projecting a
 trend.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code><a href="../reference/dsir_project.html">dsir_project()</a></code></td>
 <td>Extend a trend to a given year under a stated scenario. Choose the
 original, log or logit scale. No prediction interval is implied.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code><a href="../reference/dsir_target.html">dsir_target()</a></code></td>
 <td>Define your own threshold or use <code>dsir_target("3.2.1")</code>
 for the national under-five mortality target in 2030.</td>
 </tr>
-<tr class="even">
-<td><code><a href="../reference/dsir_assess.html">dsir_assess()</a></code></td>
-<td>Compare both the latest value and the target-year value with a
-threshold. Check the gap and the pace required.</td>
-</tr>
 <tr class="odd">
+<td><code><a href="../reference/dsir_assess.html">dsir_assess()</a></code></td>
+<td>Compare the latest and target-year values with a threshold. Set
+<code>digits</code> to check rounding. Use
+<code>summary(x, compact = TRUE)</code> to count groups at risk of
+losing attainment.</td>
+</tr>
+<tr class="even">
 <td><code><a href="../reference/required_aarr.html">required_aarr()</a></code></td>
 <td>Find the minimum annual reduction for a positive upper limit.
 Multiply <code>required_aarr(30, 25, 6)</code> by 100 to express it as a
 percentage.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code><a href="../reference/dsir_compare.html">dsir_compare()</a></code></td>
-<td>Repeat the assessment using revised estimates over the same period,
-then add the newer years and check the changes separately.</td>
+<td>Separate historical revisions from the effect of adding years.
+Inspect <code>x$table</code> and <code>plot(x, type = "revision")</code>
+for the three assessments.</td>
+</tr>
+<tr class="even">
+<td><code><a href="../reference/dsir_sensitivity.html">dsir_sensitivity()</a></code></td>
+<td>Compare named scenarios with the first one. Count changes in
+attainment among paired series and report any changes in eligibility
+separately.</td>
 </tr>
 </tbody>
 </table>

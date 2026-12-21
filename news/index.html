@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -94,6 +94,17 @@
       <small>Source: <a href="https://github.com/shanlong-who/DSIR/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.1.1" id="dsir-111-2026-12-21">DSIR 1.1.1 (2026-12-21)<a class="anchor" aria-label="anchor" href="#dsir-111-2026-12-21"></a>
+</h2>
+<ul>
+<li>Check annual data before fitting with <code><a href="../reference/dsir_preflight.html">dsir_preflight()</a></code>. Review missing endpoints, gaps, invalid years and baseline issues together.</li>
+<li>Use <code><a href="../reference/dsir_sensitivity.html">dsir_sensitivity()</a></code> to compare named windows, methods and assumptions against a reference scenario. Count decisions that change among paired series separately from gains and losses in coverage.</li>
+<li>Use <code>summary(assessment, compact = TRUE)</code> for current and deadline counts with separate denominators and an explicit count at risk.</li>
+<li>Set <code>digits</code> in <code><a href="../reference/dsir_assess.html">dsir_assess()</a></code> to flag gaps hidden by rounding at the requested precision. All classifications still use unrounded values.</li>
+<li>Inspect <code>comparison$table</code> or <code>plot(comparison, type = "revision")</code> for the three estimates and their thresholds across data editions.</li>
+</ul>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.1.0" id="dsir-110-2026-12-21">DSIR 1.1.0 (2026-12-21)<a class="anchor" aria-label="anchor" href="#dsir-110-2026-12-21"></a>
 </h2>

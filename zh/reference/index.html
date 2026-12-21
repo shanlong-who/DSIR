@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -268,7 +268,7 @@
       <h2 id="--3">趋势推算与目标评估<a class="anchor" aria-label="anchor" href="#--3"></a>
 </h2>
 
-      <div class="section-desc"><p>使用 1.1.0 开发版估计历史趋势、按指定情景推算、评估目标并比较两个数据版本的判断。</p></div>
+      <div class="section-desc"><p>检查数据，推算趋势，评估目标，比较情景和数据修订的影响。完整示例需要 DSIR 1.1.1。</p></div>
 
       <dl></dl>
 </div>
@@ -279,6 +279,13 @@
 
       <dl>
 <dt>
+
+          <code><a href="dsir_preflight.html">dsir_preflight()</a></code>
+
+        </dt>
+        <dd>拟合趋势前检查年度数据</dd>
+
+        <dt>
 
           <code><a href="dsir_trend.html">dsir_trend()</a></code>
 
@@ -312,6 +319,13 @@
 
         </dt>
         <dd>计算达标所需年均下降率</dd>
+
+        <dt>
+
+          <code><a href="dsir_sensitivity.html">dsir_sensitivity()</a></code> <code><a href="dsir_sensitivity.html">print(<i>&lt;dsir_sensitivity&gt;</i>)</a></code>
+
+        </dt>
+        <dd>比较不同推算情景下的达标判断</dd>
 
         <dt>
 

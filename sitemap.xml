@@ -22,6 +22,12 @@
     <loc>https://shanlong-who.github.io/DSIR/articles/technical-overview.html</loc>
   </url>
   <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/dsir_preflight.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/reference/dsir_sensitivity.html</loc>
+  </url>
+  <url>
     <loc>https://shanlong-who.github.io/DSIR/reference/dsir_map_cache.html</loc>
   </url>
   <url>
@@ -265,6 +271,12 @@
     <loc>https://shanlong-who.github.io/DSIR/zh/articles/technical-overview.html</loc>
   </url>
   <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/dsir_preflight.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/zh/reference/dsir_sensitivity.html</loc>
+  </url>
+  <url>
     <loc>https://shanlong-who.github.io/DSIR/zh/reference/dsir_map_cache.html</loc>
   </url>
   <url>
@@ -506,6 +518,12 @@
   </url>
   <url>
     <loc>https://shanlong-who.github.io/DSIR/fr/articles/technical-overview.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/dsir_preflight.html</loc>
+  </url>
+  <url>
+    <loc>https://shanlong-who.github.io/DSIR/fr/reference/dsir_sensitivity.html</loc>
   </url>
   <url>
     <loc>https://shanlong-who.github.io/DSIR/fr/reference/dsir_map_cache.html</loc>

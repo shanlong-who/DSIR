@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -110,14 +110,14 @@ draw deterministic paths and gaps. Methods work locally.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">x</span>, row.names <span class="op">=</span> <span class="cn">NULL</span>, optional <span class="op">=</span> <span class="cn">FALSE</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'dsir_analysis'</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span>, compact <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'dsir_analysis'</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  y <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span>,</span>
-<span>  type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"trajectory"</span>, <span class="st">"gap"</span>, <span class="st">"pace"</span><span class="op">)</span>,</span>
+<span>  type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"trajectory"</span>, <span class="st">"gap"</span>, <span class="st">"pace"</span>, <span class="st">"revision"</span><span class="op">)</span>,</span>
 <span>  country <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  title <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  subtitle <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -154,6 +154,14 @@ for the other methods.</p></dd>
 <dd><p>Passed to <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame()</a></code>.</p></dd>
 
 
+<dt id="arg-compact">compact<a class="anchor" aria-label="anchor" href="#arg-compact"></a>
+</dt>
+<dd><p>Set to <code>TRUE</code> for a one-row assessment summary. Counts
+of current and target-year attainment have separate known denominators.
+<code>at_risk</code> counts series meeting the rule now but missing a future deadline.
+The default status counts and comparison flows are unchanged.</p></dd>
+
+
 <dt id="arg-y">y<a class="anchor" aria-label="anchor" href="#arg-y"></a>
 </dt>
 <dd><p>Unused. Leave as <code>NULL</code>.</p></dd>
@@ -163,7 +171,9 @@ for the other methods.</p></dd>
 </dt>
 <dd><p>Use <code>"trajectory"</code> for series panels. An assessment also
 supports <code>"gap"</code> for signed target gaps and <code>"pace"</code> for historical
-and required annual percentage reductions on the log scale.</p></dd>
+and required annual percentage reductions on the log scale.
+Use <code>"revision"</code> on a <code><a href="dsir_compare.html">dsir_compare()</a></code> result to plot the three
+target-year estimates and their corresponding thresholds.</p></dd>
 
 
 <dt id="arg-country">country<a class="anchor" aria-label="anchor" href="#arg-country"></a>
@@ -183,7 +193,11 @@ and required annual percentage reductions on the log scale.</p></dd>
     <p><code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> returns the input invisibly. <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> returns a
 tibble of trend or status counts, projection coverage, or comparison
 flows. <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame()</a></code> extracts the series results. <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> returns
-a ggplot. The original object retains the settings and diagnostics.</p>
+a ggplot. The original object retains the settings and diagnostics.
+The compact summary counts <code>current_met</code> out of <code>current_known</code> and
+<code>projected_met</code> out of <code>projected_known</code>. These totals overlap with
+the status counts. <code>rounding_risk</code> counts target-year display ties.
+For a past deadline, the target-year decision uses the historical value.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a>
@@ -205,6 +219,7 @@ and C (extended). Different scenarios can share the same history.</p>
 <span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="dsir_project.html">dsir_project</a></span><span class="op">(</span><span class="va">rates</span>, unit <span class="op">=</span> <span class="st">"per 1000 live births"</span><span class="op">)</span></span>
 <span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="dsir_assess.html">dsir_assess</a></span><span class="op">(</span><span class="va">p</span>, <span class="fu"><a href="dsir_target.html">dsir_target</a></span><span class="op">(</span><span class="st">"3.2.1"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">a</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">a</span>, compact <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">a</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"iso3"</span>, <span class="st">"gap"</span>, <span class="st">"status"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">a</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">a</span>, type <span class="op">=</span> <span class="st">"pace"</span><span class="op">)</span></span></code></pre></div>

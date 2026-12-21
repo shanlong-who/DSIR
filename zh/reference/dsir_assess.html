@@ -20,9 +20,9 @@
 <link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/reference/dsir_assess.html">
 <link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/reference/dsir_assess.html">
 <link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/reference/dsir_assess.html">
-<meta name="description" content="分别将最新值和目标年数值与阈值比较，查看差距和所需改善速度。">
+<meta name="description" content="分别将最新值和目标年数值与阈值比较。用 digits 检查舍入影响，用 summary(x, compact = TRUE) 查看存在失守风险的组数。">
 <meta property="og:title" content="评估卫生指标达标进展 — dsir_assess • DSIR">
-<meta property="og:description" content="分别将最新值和目标年数值与阈值比较，查看差距和所需改善速度。">
+<meta property="og:description" content="分别将最新值和目标年数值与阈值比较。用 digits 检查舍入影响，用 summary(x, compact = TRUE) 查看存在失守风险的组数。">
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/reference/figures/logo.png">
 <meta property="og:url" content="https://shanlong-who.github.io/DSIR/zh/reference/dsir_assess.html">
 <meta property="og:type" content="website">
@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -96,13 +96,13 @@
     </div>
 
     <div class="ref-description section level2">
-    <p>分别将最新值和目标年数值与阈值比较，查看差距和所需改善速度。</p>
+    <p>分别将最新值和目标年数值与阈值比较。用 <code>digits</code> 检查舍入影响，用 <code>summary(x, compact = TRUE)</code> 查看存在失守风险的组数。</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-usage">用法<a class="anchor" aria-label="anchor" href="#ref-usage"></a>
 </h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">dsir_assess</span><span class="op">(</span><span class="va">projection</span>, <span class="va">target</span>, by <span class="op">=</span> <span class="cn">NULL</span>, official <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">dsir_assess</span><span class="op">(</span><span class="va">projection</span>, <span class="va">target</span>, by <span class="op">=</span> <span class="cn">NULL</span>, official <span class="op">=</span> <span class="cn">NULL</span>, digits <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -127,12 +127,16 @@
 </dt>
 <dd><p>发布方分类所在列的名称，或含分组键和 official 列的数据表。默认保留已有的 official 列。若原分类存于 status 列，请指定 official = "status"，与新计算的结果分别保留。</p></dd>
 
+<dt id="arg-digits">digits<a class="anchor" aria-label="anchor" href="#arg-digits"></a>
+</dt>
+<dd><p>按 0 到 15 位小数检查显示值是否与阈值相同，默认为 0。始终用原始精度判断达标情况。</p></dd>
+
 </dl>
 </div>
     <div class="section level2">
     <h2 id="--1">值<a class="anchor" aria-label="anchor" href="#--1"></a>
 </h2>
-    <p>返回 dsir_assessment 对象。current_met 和 projected_met 分别表示当前与目标年是否达标。gap 为正表示仍有差距。at_risk 表示目前达标、按情景到期将失守。boundary_change 和 boundary_growth 分别表示恰好到达阈值的年变化量和年复合增长率，均保留正负号。official 单独保存发布方的判断。查看 diagnostics 了解无法评估的原因。</p>
+    <p>返回 dsir_assessment 对象。current_met 和 projected_met 分别表示当前与目标年是否达标。gap 为正表示仍有差距。at_risk 表示目前达标、按情景到期将失守。boundary_change 和 boundary_growth 分别表示恰好到达阈值的年变化量和年复合增长率，均保留正负号。official 单独保存发布方的判断。查看 diagnostics 了解无法评估的原因。rounding_risk 和 current_rounding_risk 分别标记目标年和当前值中被舍入掩盖的差距。</p>
     </div>
     <div class="section level2">
     <h2 id="--2">相关话题<a class="anchor" aria-label="anchor" href="#--2"></a>

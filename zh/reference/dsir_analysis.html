@@ -20,9 +20,9 @@
 <link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/reference/dsir_analysis.html">
 <link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/reference/dsir_analysis.html">
 <link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/reference/dsir_analysis.html">
-<meta name="description" content="用 print 显示结果，summary 汇总，as.data.frame 提取结果表，plot 返回 ggplot。轨迹图的点代表已有数据，虚线代表推算，点线标出目标。图中不提供达标概率。">
+<meta name="description" content="用 print 显示结果，summary 汇总，as.data.frame 提取结果表，plot 返回 ggplot。轨迹图的点代表已有数据，虚线代表推算，点线标出目标。图中不提供达标概率。用 compact = TRUE 汇总可评估数、达标数和失守风险。用 revision 图比较三个目标年估计值。">
 <meta property="og:title" content="查看和绘制指标分析结果 — dsir_analysis • DSIR">
-<meta property="og:description" content="用 print 显示结果，summary 汇总，as.data.frame 提取结果表，plot 返回 ggplot。轨迹图的点代表已有数据，虚线代表推算，点线标出目标。图中不提供达标概率。">
+<meta property="og:description" content="用 print 显示结果，summary 汇总，as.data.frame 提取结果表，plot 返回 ggplot。轨迹图的点代表已有数据，虚线代表推算，点线标出目标。图中不提供达标概率。用 compact = TRUE 汇总可评估数、达标数和失守风险。用 revision 图比较三个目标年估计值。">
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/reference/figures/logo.png">
 <meta property="og:url" content="https://shanlong-who.github.io/DSIR/zh/reference/dsir_analysis.html">
 <meta property="og:type" content="website">
@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -96,7 +96,7 @@
     </div>
 
     <div class="ref-description section level2">
-    <p>用 print 显示结果，summary 汇总，as.data.frame 提取结果表，plot 返回 ggplot。轨迹图的点代表已有数据，虚线代表推算，点线标出目标。图中不提供达标概率。</p>
+    <p>用 print 显示结果，summary 汇总，as.data.frame 提取结果表，plot 返回 ggplot。轨迹图的点代表已有数据，虚线代表推算，点线标出目标。图中不提供达标概率。用 compact = TRUE 汇总可评估数、达标数和失守风险。用 revision 图比较三个目标年估计值。</p>
     </div>
 
     <div class="section level2">
@@ -109,14 +109,14 @@
 <span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">x</span>, row.names <span class="op">=</span> <span class="cn">NULL</span>, optional <span class="op">=</span> <span class="cn">FALSE</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># dsir_analysis 类的 S3 方法</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span>, compact <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># dsir_analysis 类的 S3 方法</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  y <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span>,</span>
-<span>  type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"trajectory"</span>, <span class="st">"gap"</span>, <span class="st">"pace"</span><span class="op">)</span>,</span>
+<span>  type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"trajectory"</span>, <span class="st">"gap"</span>, <span class="st">"pace"</span>, <span class="st">"revision"</span><span class="op">)</span>,</span>
 <span>  country <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  title <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  subtitle <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -147,13 +147,17 @@
 </dt>
 <dd><p>传给 as.data.frame 的选项。</p></dd>
 
+<dt id="arg-compact">compact<a class="anchor" aria-label="anchor" href="#arg-compact"></a>
+</dt>
+<dd><p>设为 TRUE 可将目标评估汇总成一行，分别列出当前与目标年的达标数、可评估数和失守风险数。</p></dd>
+
 <dt id="arg-y">y<a class="anchor" aria-label="anchor" href="#arg-y"></a>
 </dt>
 <dd><p>保留为 NULL。</p></dd>
 
 <dt id="arg-type">type<a class="anchor" aria-label="anchor" href="#arg-type"></a>
 </dt>
-<dd><p>trajectory 显示轨迹。目标评估还支持 gap 显示差距，pace 比较对数尺度的历史与所需年均下降率。</p></dd>
+<dd><p>trajectory 显示轨迹。目标评估还支持 gap 显示差距，pace 比较对数尺度的历史与所需年均下降率。用 revision 对照 A、B、C 三次推算与各自的阈值。</p></dd>
 
 <dt id="arg-country">country<a class="anchor" aria-label="anchor" href="#arg-country"></a>
 </dt>
@@ -168,7 +172,7 @@
     <div class="section level2">
     <h2 id="--1">值<a class="anchor" aria-label="anchor" href="#--1"></a>
 </h2>
-    <p>用 print 显示结果，summary 汇总，as.data.frame 提取结果表，plot 返回 ggplot。轨迹图的点代表已有数据，虚线代表推算，点线标出目标。图中不提供达标概率。</p>
+    <p>用 print 显示结果，summary 汇总，as.data.frame 提取结果表，plot 返回 ggplot。轨迹图的点代表已有数据，虚线代表推算，点线标出目标。图中不提供达标概率。用 compact = TRUE 汇总可评估数、达标数和失守风险。用 revision 图比较三个目标年估计值。</p>
     </div>
     <div class="section level2">
     <h2 id="--2">相关话题<a class="anchor" aria-label="anchor" href="#--2"></a>
@@ -184,6 +188,7 @@
 <span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="dsir_project.html">dsir_project</a></span><span class="op">(</span><span class="va">rates</span>, unit <span class="op">=</span> <span class="st">"per 1000 live births"</span><span class="op">)</span></span>
 <span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="dsir_assess.html">dsir_assess</a></span><span class="op">(</span><span class="va">p</span>, <span class="fu"><a href="dsir_target.html">dsir_target</a></span><span class="op">(</span><span class="st">"3.2.1"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">a</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">a</span>, compact <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">a</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"iso3"</span>, <span class="st">"gap"</span>, <span class="st">"status"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">a</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">a</span>, type <span class="op">=</span> <span class="st">"pace"</span><span class="op">)</span></span></code></pre></div>

@@ -20,9 +20,9 @@
 <link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/reference/dsir_compare.html">
 <link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/reference/dsir_compare.html">
 <link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/reference/dsir_compare.html">
-<meta name="description" content="Refaites l’évaluation sur la même période avec les estimations révisées, puis ajoutez les nouvelles années. Examinez les deux changements séparément.">
+<meta name="description" content="Distinguez l’effet des révisions de celui des années ajoutées. Comparez les trois évaluations avec x$table et plot(x, type = &quot;revision&quot;).">
 <meta property="og:title" content="Comparer les évaluations de deux éditions — dsir_compare • DSIR">
-<meta property="og:description" content="Refaites l’évaluation sur la même période avec les estimations révisées, puis ajoutez les nouvelles années. Examinez les deux changements séparément.">
+<meta property="og:description" content="Distinguez l’effet des révisions de celui des années ajoutées. Comparez les trois évaluations avec x$table et plot(x, type = &quot;revision&quot;).">
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/reference/figures/logo.png">
 <meta property="og:url" content="https://shanlong-who.github.io/DSIR/fr/reference/dsir_compare.html">
 <meta property="og:type" content="website">
@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -96,7 +96,7 @@
     </div>
 
     <div class="ref-description section level2">
-    <p>Refaites l’évaluation sur la même période avec les estimations révisées, puis ajoutez les nouvelles années. Examinez les deux changements séparément.</p>
+    <p>Distinguez l’effet des révisions de celui des années ajoutées. Comparez les trois évaluations avec <code>x$table</code> et <code>plot(x, type = "revision")</code>.</p>
     </div>
 
     <div class="section level2">
@@ -196,7 +196,7 @@
     <div class="section level2">
     <h2 id="valeur-de-retour">Valeur de retour<a class="anchor" aria-label="anchor" href="#valeur-de-retour"></a>
 </h2>
-    <p>Objet dsir_assessment_comparison. A utilise l’ancienne édition, B reprend les mêmes années avec la nouvelle, C prolonge la période. La table results garde les groupes des deux éditions. La table flows compte les entrées et les sorties du groupe qui manquerait la cible, y compris les mouvements qui se compensent. Les comparaisons impossibles donnent NA.</p>
+    <p>Objet dsir_assessment_comparison. A utilise l’ancienne édition, B reprend les mêmes années avec la nouvelle, C prolonge la période. La table results garde les groupes des deux éditions. La table flows compte les entrées et les sorties du groupe qui manquerait la cible, y compris les mouvements qui se compensent. Les comparaisons impossibles donnent NA. Le tableau table présente A, B et C avec leurs seuils respectifs.</p>
     </div>
     <div class="section level2">
     <h2 id="voir-galement">Voir également<a class="anchor" aria-label="anchor" href="#voir-galement"></a>
@@ -213,7 +213,9 @@
 <span><span class="va">change</span> <span class="op">&lt;-</span> <span class="fu">dsir_compare</span><span class="op">(</span><span class="va">old</span>, <span class="va">new</span>, <span class="va">goal</span>, method <span class="op">=</span> <span class="st">"endpoint"</span>,</span>
 <span>                       unit <span class="op">=</span> <span class="st">"per 1000 live births"</span>, editions <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"v1"</span>, <span class="st">"v2"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">change</span><span class="op">$</span><span class="va">results</span></span>
-<span><span class="va">change</span><span class="op">$</span><span class="va">flows</span></span></code></pre></div>
+<span><span class="va">change</span><span class="op">$</span><span class="va">flows</span></span>
+<span><span class="va">change</span><span class="op">$</span><span class="va">table</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">change</span>, type <span class="op">=</span> <span class="st">"revision"</span><span class="op">)</span></span></code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table des matières"><h2>Sur cette page</h2>
     </nav></aside>

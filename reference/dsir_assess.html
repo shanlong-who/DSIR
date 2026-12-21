@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -103,7 +103,7 @@ the same unrounded threshold. Retain published classifications separately.</p>
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a>
 </h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">dsir_assess</span><span class="op">(</span><span class="va">projection</span>, <span class="va">target</span>, by <span class="op">=</span> <span class="cn">NULL</span>, official <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">dsir_assess</span><span class="op">(</span><span class="va">projection</span>, <span class="va">target</span>, by <span class="op">=</span> <span class="cn">NULL</span>, official <span class="op">=</span> <span class="cn">NULL</span>, digits <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -142,6 +142,12 @@ If an external table has a published <code>status</code> column, specify
 <code>official = "status"</code> to retain those labels before calculating
 the new status. These labels do not override calculated statuses.</p></dd>
 
+
+<dt id="arg-digits">digits<a class="anchor" aria-label="anchor" href="#arg-digits"></a>
+</dt>
+<dd><p>Number of decimal places (0 to 15) to check for a display
+tie. Defaults to whole units. This does not round the stored values.</p></dd>
+
 </dl>
 </div>
     <div class="section level2">
@@ -154,6 +160,13 @@ the new status. These labels do not override calculated statuses.</p></dd>
 leave <code>current_met</code> known. A missing baseline or unmatched target
 leaves the threshold unknown. Check <code>assessment_diagnostic</code> and the
 projection diagnostics for each series.</p>
+<p><code>rounding_risk</code> and <code>current_rounding_risk</code> flag different values that
+would equal the threshold after rounding both with <code><a href="https://rdrr.io/r/base/Round.html" class="external-link">round()</a></code> to
+<code>digits</code> decimal places. A surplus or a shortfall can be hidden.
+Exact equality is not flagged. An unknown comparison gives <code>NA</code>.
+Printing the assessment reports the number of affected series.
+Decisions always use the original values. Use
+<code>summary(x, compact = TRUE)</code> to retain the separate count at risk.</p>
 <p>Future statuses are <code>achieved</code>, <code>at_risk</code> (met now but missed at the
 deadline), <code>on_track</code>, <code>acceleration_needed</code> or <code>insufficient_data</code>.
 <code>status3</code> combines the first two under <code>achieved</code>. A missed current

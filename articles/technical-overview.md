@@ -45,17 +45,19 @@ install or update the package.
 install.packages("DSIR")
 ```
 
-**Projections, target assessment and comparisons across editions require
-DSIR 1.1.0 or later.** CRAN 1.0.0 supports the chart below. For the six
-new functions, choose this GitHub installation in a fresh R session.
-Replace `@v1.1.0` with `@main` for the latest development version.
+**Install DSIR 1.1.1 from GitHub for all examples.** CRAN 1.0.0 supports
+the chart below. Projections and target assessment first appeared in
+1.1.0. Version 1.1.1 adds checks before fitting, scenario comparisons, a
+compact summary, rounding alerts and a revision chart. In a fresh R
+session use the following block. Replace `@v1.1.1` with `@main` for the
+latest development version.
 
 ``` r
 
 if (!requireNamespace("remotes", quietly = TRUE)) {
   install.packages("remotes")
 }
-remotes::install_github("shanlong-who/DSIR@v1.1.0", upgrade = "never")
+remotes::install_github("shanlong-who/DSIR@v1.1.1", upgrade = "never")
 packageVersion("DSIR")
 ```
 
@@ -117,7 +119,7 @@ citing a result.
 | Study mortality | [`life_table()`](https://shanlong-who.github.io/DSIR/reference/life_table.md), [`age_standardize()`](https://shanlong-who.github.io/DSIR/reference/age_standardize.md) and `who_std_pop` |
 | Make charts, maps and tables | [`theme_dsi()`](https://shanlong-who.github.io/DSIR/reference/theme_dsi.md), [`dsir_map()`](https://shanlong-who.github.io/DSIR/reference/dsir_map.md) and [`dsi_flextable_defaults()`](https://shanlong-who.github.io/DSIR/reference/dsi_flextable_defaults.md) in the [reference](https://shanlong-who.github.io/DSIR/reference/index.html) |
 | Track source revisions | [`data_snapshot()`](https://shanlong-who.github.io/DSIR/reference/data_snapshot.md) and [`compare_snapshots()`](https://shanlong-who.github.io/DSIR/reference/compare_snapshots.md) in the [snapshot guide](https://shanlong-who.github.io/DSIR/articles/data-snapshots.html) |
-| Assess targets and compare data editions | [`dsir_assess()`](https://shanlong-who.github.io/DSIR/reference/dsir_assess.md) and [`dsir_compare()`](https://shanlong-who.github.io/DSIR/reference/dsir_compare.md) in the [1.1.0 tutorial](https://shanlong-who.github.io/DSIR/articles/projections.md) |
+| Assess targets and compare scenarios or editions | [`dsir_preflight()`](https://shanlong-who.github.io/DSIR/reference/dsir_preflight.md), [`dsir_assess()`](https://shanlong-who.github.io/DSIR/reference/dsir_assess.md), [`dsir_sensitivity()`](https://shanlong-who.github.io/DSIR/reference/dsir_sensitivity.md) and [`dsir_compare()`](https://shanlong-who.github.io/DSIR/reference/dsir_compare.md) in the [1.1.1 tutorial](https://shanlong-who.github.io/DSIR/articles/projections.md) |
 | Work offline or resume a batch | [GHO cache and checkpoints](https://shanlong-who.github.io/DSIR/articles/data-snapshots.html#offline-gho) |
 | Cite the data behind a report | `dsir_citation(x)` or `dsir_citation(batch, format = "table")` |
 
@@ -814,7 +816,7 @@ dsir_citation(batch, format = "table")
 
 ## Project an indicator and assess a target
 
-Use **DSIR 1.1.0 or later** from GitHub for this example. Check
+Use **DSIR 1.1.1 or later** from GitHub for this example. Check
 `packageVersion("DSIR")` in a fresh R session before continuing.
 
 Suppose under-five mortality declined from 40 to 30 deaths per 1,000
@@ -825,22 +827,36 @@ rate bring it to 25 or less?
 
 library(DSIR)
 rates <- data.frame(year = c(2018, 2021, 2024), value_num = c(40, 34, 30))
+goal <- dsir_target("3.2.1")
+check <- dsir_preflight(rates, method = "endpoint", target = goal, unit = goal$unit)
+check$issues
 trend <- dsir_trend(rates, method = "endpoint", unit = "per 1000 live births")
 path <- dsir_project(trend, to = 2030, direction = "lower")
-assessment <- dsir_assess(path, dsir_target("3.2.1"))
-assessment$results[, c("end_value", "projected", "target_value", "status")]
+assessment <- dsir_assess(path, goal, digits = 0)
+assessment$results[, c("end_value", "projected", "target_value", "status", "rounding_risk")]
+summary(assessment, compact = TRUE)
 100 * required_aarr(30, 25, 6)
+scenarios <- dsir_sensitivity(
+  rates, goal, list(main = list(method = "endpoint"), flat = list(method = "constant")),
+  unit = goal$unit
+)
+scenarios$summary
 ```
 
 The simulated rate reaches 22.5 in 2030. The historical decline of about
 4.68% per year exceeds the required 2.99%. These are conditional
-projections without a probability of attainment. Use
+projections without a probability of attainment. Holding the rate at 30
+instead would miss the target. Compare decisions only for paired series.
+Review gained and lost coverage separately. Use
 [`dsir_compare()`](https://shanlong-who.github.io/DSIR/reference/dsir_compare.md)
 to repeat the same years with revised estimates before adding new years.
 The [offline
 tutorial](https://shanlong-who.github.io/DSIR/articles/projections.md)
 covers a worsening trend, bounded coverage and changes in the baseline
-used to set a target.
+used to set a target. Inspect the three estimates in `comparison$table`
+and `plot(comparison, type = "revision")` for a
+[`dsir_compare()`](https://shanlong-who.github.io/DSIR/reference/dsir_compare.md)
+result.
 
 ## Using DSIR with an AI assistant
 

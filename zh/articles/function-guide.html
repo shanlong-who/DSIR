@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -533,8 +533,11 @@ Plots（绘图）窗口。</p>
 <div class="section level2">
 <h2 id="推算趋势并评估目标">推算趋势并评估目标<a class="anchor" aria-label="anchor" href="#%E6%8E%A8%E7%AE%97%E8%B6%8B%E5%8A%BF%E5%B9%B6%E8%AF%84%E4%BC%B0%E7%9B%AE%E6%A0%87"></a>
 </h2>
-<p>以下六个函数需要 GitHub 上的 DSIR 1.1.0 或更高版本。安装方法见<a href="projections.html">推算教程</a>。<a href="projections.html">SDG 3.2
-离线示例</a>用模拟死亡率说明历史数据修订后，达标判断可能如何改变。</p>
+<p>DSIR 1.1.0 引入了六个核心函数。1.1.1 新增
+<code><a href="../reference/dsir_preflight.html">dsir_preflight()</a></code>、<code><a href="../reference/dsir_sensitivity.html">dsir_sensitivity()</a></code>
+和下表中的汇报选项。跟着<a href="projections.html">推算教程</a>从 GitHub
+安装
+1.1.1，用模拟死亡率查看历史修订的影响，再用疫苗接种率比较两个时间窗。</p>
 <table class="table">
 <colgroup>
 <col width="50%">
@@ -546,32 +549,44 @@ Plots（绘图）窗口。</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
+<td><code><a href="../reference/dsir_preflight.html">dsir_preflight()</a></code></td>
+<td>在拟合前检查年份、取值范围和基线值。从 <code>issues</code>
+查看哪些问题会阻止分析。</td>
+</tr>
+<tr class="even">
 <td><code><a href="../reference/dsir_trend.html">dsir_trend()</a></code></td>
 <td>逐条估计历史趋势。用 <code>by</code> 指定分组列，推算前先查看
 <code>diagnostics</code>。</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code><a href="../reference/dsir_project.html">dsir_project()</a></code></td>
 <td>在指定情景下，将原始、对数或 logit
 尺度的趋势延伸到目标年份。结果不含预测区间。</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code><a href="../reference/dsir_target.html">dsir_target()</a></code></td>
 <td>自定义目标，或用 <code>dsir_target("3.2.1")</code> 选择 2030
 年各国五岁以下儿童死亡率目标。</td>
 </tr>
-<tr class="even">
-<td><code><a href="../reference/dsir_assess.html">dsir_assess()</a></code></td>
-<td>分别将最新值和目标年数值与阈值比较，查看差距和所需改善速度。</td>
-</tr>
 <tr class="odd">
+<td><code><a href="../reference/dsir_assess.html">dsir_assess()</a></code></td>
+<td>分别将最新值和目标年数值与阈值比较。用 <code>digits</code>
+检查舍入影响，用 <code>summary(x, compact = TRUE)</code>
+查看存在失守风险的组数。</td>
+</tr>
+<tr class="even">
 <td><code><a href="../reference/required_aarr.html">required_aarr()</a></code></td>
 <td>计算降至指定上限所需的最低年均下降率。上限须为正数。<code>required_aarr(30, 25, 6)</code>
 的结果乘以 100 即为百分数。</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code><a href="../reference/dsir_compare.html">dsir_compare()</a></code></td>
-<td>先用修订后的估计值重算相同年份，再延长分析时期，分别查看两次变化。</td>
+<td>分开查看修订历史数据和延长分析时期的影响。用 <code>x$table</code> 和
+<code>plot(x, type = "revision")</code> 对比三次评估。</td>
+</tr>
+<tr class="even">
+<td><code><a href="../reference/dsir_sensitivity.html">dsir_sensitivity()</a></code></td>
+<td>将各个命名情景与第一个情景比较。在共同可评估的序列中统计达标判断的变化，单独报告可评估范围的变化。</td>
 </tr>
 </tbody>
 </table>

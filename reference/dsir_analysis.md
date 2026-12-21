@@ -13,14 +13,14 @@ print(x, ...)
 as.data.frame(x, row.names = NULL, optional = FALSE, ...)
 
 # S3 method for class 'dsir_analysis'
-summary(object, ...)
+summary(object, ..., compact = FALSE)
 
 # S3 method for class 'dsir_analysis'
 plot(
   x,
   y = NULL,
   ...,
-  type = c("trajectory", "gap", "pace"),
+  type = c("trajectory", "gap", "pace", "revision"),
   country = NULL,
   title = NULL,
   subtitle = NULL,
@@ -54,6 +54,13 @@ plot(
   Passed to
   [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html).
 
+- compact:
+
+  Set to `TRUE` for a one-row assessment summary. Counts of current and
+  target-year attainment have separate known denominators. `at_risk`
+  counts series meeting the rule now but missing a future deadline. The
+  default status counts and comparison flows are unchanged.
+
 - y:
 
   Unused. Leave as `NULL`.
@@ -62,7 +69,11 @@ plot(
 
   Use `"trajectory"` for series panels. An assessment also supports
   `"gap"` for signed target gaps and `"pace"` for historical and
-  required annual percentage reductions on the log scale.
+  required annual percentage reductions on the log scale. Use
+  `"revision"` on a
+  [`dsir_compare()`](https://shanlong-who.github.io/DSIR/reference/dsir_compare.md)
+  result to plot the three target-year estimates and their corresponding
+  thresholds.
 
 - country:
 
@@ -80,7 +91,11 @@ tibble of trend or status counts, projection coverage, or comparison
 flows. [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html)
 extracts the series results.
 [`plot()`](https://rdrr.io/r/graphics/plot.default.html) returns a
-ggplot. The original object retains the settings and diagnostics.
+ggplot. The original object retains the settings and diagnostics. The
+compact summary counts `current_met` out of `current_known` and
+`projected_met` out of `projected_known`. These totals overlap with the
+status counts. `rounding_risk` counts target-year display ties. For a
+past deadline, the target-year decision uses the historical value.
 
 ## Details
 
@@ -100,6 +115,7 @@ rates <- data.frame(iso3 = rep(c("AAA", "BBB"), each = 3),
 p <- dsir_project(rates, unit = "per 1000 live births")
 a <- dsir_assess(p, dsir_target("3.2.1"))
 summary(a)
+summary(a, compact = TRUE)
 as.data.frame(a)[c("iso3", "gap", "status")]
 plot(a)
 plot(a, type = "pace")

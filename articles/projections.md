@@ -5,18 +5,20 @@ trend still put attainment at risk? Work through two simulated
 countries, then repeat the analysis after a data revision. Finally, use
 vaccination estimates from three Western Pacific countries.
 
-## Install DSIR 1.1.0 from GitHub
+## Install DSIR 1.1.1 from GitHub
 
-These six functions require **DSIR 1.1.0 or later**. CRAN 1.0.0 predates
-them. Run this block once online in a fresh R session. After
-installation the examples run offline.
+DSIR 1.1.0 introduced six functions for trends, projections and target
+assessment. Use **DSIR 1.1.1 or later** for the data checks, sensitivity
+analysis, rounding flags, compact summary and revision chart in this
+tutorial. CRAN 1.0.0 predates both versions. Run this block once online
+in a fresh R session. After installation the examples run offline.
 
 ``` r
 
 if (!requireNamespace("remotes", quietly = TRUE)) {
   install.packages("remotes")
 }
-remotes::install_github("shanlong-who/DSIR@v1.1.0", upgrade = "never")
+remotes::install_github("shanlong-who/DSIR@v1.1.1", upgrade = "never")
 ```
 
 ## Choose a series and a threshold
@@ -33,7 +35,7 @@ when you need the UN target directory.
 
 library(DSIR)
 packageVersion("DSIR")
-#> [1] '1.1.0'
+#> [1] '1.1.1'
 goal <- dsir_target("3.2.1")
 goal
 #> Target 3.2.1 | national | 2030 
@@ -52,6 +54,41 @@ the relevant dimension columns. For other tables name the year and value
 columns explicitly if they differ from the defaults. Keep a single value
 per group and year. Retain earlier baseline years when selecting a trend
 window with `start`.
+
+## Check the years before fitting
+
+Both countries have the two endpoints needed for this scenario. The four
+missing years in each series are worth reporting. A missing endpoint
+would block the calculation. Check `blocking` to tell these cases apart.
+
+``` r
+
+check <- dsir_preflight(
+  old, by = "country", start = 2018, end = 2024, method = "endpoint",
+  scale = "log", unit = mortality.unit, target = goal
+)
+check$results[, c("country", "n_eligible", "earliest_start", "ready")]
+#> # A tibble: 2 × 4
+#>   country n_eligible earliest_start ready
+#>   <chr>        <int>          <int> <lgl>
+#> 1 A                3           2018 TRUE 
+#> 2 B                3           2018 TRUE
+check$issues
+#> # A tibble: 8 × 4
+#>   country  year issue        blocking
+#>   <chr>   <int> <chr>        <lgl>   
+#> 1 A        2019 missing_year FALSE   
+#> 2 A        2020 missing_year FALSE   
+#> 3 A        2022 missing_year FALSE   
+#> 4 A        2023 missing_year FALSE   
+#> 5 B        2019 missing_year FALSE   
+#> 6 B        2020 missing_year FALSE   
+#> 7 B        2022 missing_year FALSE   
+#> 8 B        2023 missing_year FALSE
+```
+
+The earliest usable start is a diagnostic. Changing the window changes
+the question, so choose the years explicitly.
 
 ## Estimate the trend, then extend it
 
@@ -90,6 +127,13 @@ assessment$results[, fields]
 #>   <chr>       <dbl> <lgl>       <lgl>         <chr>   
 #> 1 A            22.5 FALSE       TRUE          on_track
 #> 2 B            26.9 TRUE        FALSE         at_risk
+summary(assessment, compact = TRUE)
+#> # A tibble: 1 × 12
+#>   total current_known current_met projected_known projected_met at_risk
+#>   <int>         <int>       <int>           <int>         <int>   <int>
+#> 1     2             2           1               2             1       1
+#> # ℹ 6 more variables: rounding_risk <int>, achieved <int>, on_track <int>,
+#> #   acceleration_needed <int>, not_met <int>, insufficient_data <int>
 100 * required_aarr(current = 30, target = 25, years = 6)
 #> [1] 2.992988
 ```
@@ -103,6 +147,10 @@ precision for the decision. These labels describe the specified
 scenario. They do not give an official assessment or a probability of
 reaching the target.
 
+The compact summary counts one country meeting the target now and one in
+2030. They are different countries. The `at_risk` count makes the
+potential loss of attainment visible even when the total stays the same.
+
 ``` r
 
 plot(assessment)
@@ -111,6 +159,30 @@ plot(assessment)
 ![The projected under-five mortality rate is below 25 in country A and
 above 25 in country B in
 2030.](projections_files/figure-html/target-path-1.png)
+
+### Check what rounding could hide
+
+Suppose a separate projection gives 25.24. At zero decimal places it
+looks equal to the ceiling of 25. DSIR compares the original values. Use
+`digits` to check the precision planned for your report.
+
+``` r
+
+example.point <- data.frame(end_year = 2024, end_value = 26,
+                            target_year = 2030, projected = 25.24,
+                            unit = mortality.unit)
+near <- dsir_assess(example.point, goal, digits = 0)
+near$results[, c("projected", "target_value", "projected_met", "rounding_risk")]
+#> # A tibble: 1 × 4
+#>   projected target_value projected_met rounding_risk
+#>       <dbl>        <dbl> <lgl>         <lgl>        
+#> 1      25.2           25 FALSE         TRUE
+```
+
+Here `projected_met` is false and `rounding_risk` is true. Show more
+decimal places. Check `current_rounding_risk` for the latest value too.
+
+### Change the assumption about worsening trends
 
 Keeping the latest value when a trend worsens changes the assumption. B
 now stays at 22. Compare the two scenarios before choosing one for a
@@ -148,12 +220,17 @@ change <- dsir_compare(
   start = 2018, end = 2024, new_end = 2025,
   method = "endpoint", scale = "log", editions = c("First", "Second")
 )
-change$results[, c("country", "projected_a", "projected_b", "projected_c")]
-#> # A tibble: 2 × 4
-#>   country projected_a projected_b projected_c
-#>   <chr>         <dbl>       <dbl>       <dbl>
-#> 1 A              22.5        25.6        24.4
-#> 2 B              26.9        26.9        25.4
+change$table[, c("country", "stage", "edition", "end_year",
+                 "projected", "target_value", "projected_met")]
+#> # A tibble: 6 × 7
+#>   country stage edition end_year projected target_value projected_met
+#>   <chr>   <chr> <chr>      <dbl>     <dbl>        <dbl> <lgl>        
+#> 1 A       A     First       2024      22.5           25 TRUE         
+#> 2 A       B     Second      2024      25.6           25 FALSE        
+#> 3 A       C     Second      2025      24.4           25 TRUE         
+#> 4 B       A     First       2024      26.9           25 FALSE        
+#> 5 B       B     Second      2024      26.9           25 FALSE        
+#> 6 B       C     Second      2025      25.4           25 FALSE
 change$results[, c("country", "revision_changed", "extension_changed",
                    "overall_changed")]
 #> # A tibble: 2 × 4
@@ -165,11 +242,18 @@ change$results[, c("country", "revision_changed", "extension_changed",
 
 For country A, read the three calculations in order.
 
-| Calculation | Edition | Years   | Projection for 2030 |
-|-------------|---------|---------|--------------------:|
-| A           | First   | 2018–24 |                22.5 |
-| B           | Second  | 2018–24 |                25.6 |
-| C           | Second  | 2018–25 |          About 24.4 |
+1.  The first edition through 2024 gives 22.5.
+2.  The second edition over the same years gives 25.6.
+3.  Extending the second edition through 2025 gives about 24.4.
+
+``` r
+
+plot(change, type = "revision")
+```
+
+![Country A crosses above 25 under the revised estimates and back below
+25 when 2025 is included. Country B remains above 25 in all three
+runs.](projections_files/figure-html/revision-chart-1.png)
 
 The final comparison hides two changes of direction. Replacing the
 historical estimates takes the projection above 25. Adding one year
@@ -223,6 +307,11 @@ Data Warehouse ([CC BY 3.0
 IGO](https://creativecommons.org/licenses/by/3.0/igo/)). The 90%
 threshold is illustrative. The calculations are our own.
 
+Use
+[`dsir_sensitivity()`](https://shanlong-who.github.io/DSIR/reference/dsir_sensitivity.md)
+to compare two fitting windows. Put the reference scenario first. Both
+scenarios use the same edition, threshold and deadline.
+
 ``` r
 
 dtp <- data.frame(
@@ -233,32 +322,35 @@ dtp <- data.frame(
                 97, 96, 94, 75, 89, 94, 83, 91, 65, 97, 97)
 )
 benchmark <- dsir_target(value = 90, direction = "higher", unit = "percent")
-check_window <- function(first) {
-  scenario <- dsir_project(
-    dtp, by = "iso3", start = first, end = 2025, to = 2030,
-    scale = "logit", bounds = c(0, 100), unit = "percent",
-    edition = "WUENIC 2025", direction = "higher"
-  )
-  dsir_assess(scenario, benchmark)
-}
-long <- check_window(2015)
-recent <- check_window(2020)
-show <- c("iso3", "start_year", "end_value", "projected", "status")
-rbind(long$results[, show], recent$results[, show])
-#> # A tibble: 6 × 5
-#>   iso3  start_year end_value projected status             
-#>   <chr>      <int>     <dbl>     <dbl> <chr>              
-#> 1 LAO         2015        67      58.0 acceleration_needed
-#> 2 PHL         2015        71      67.2 acceleration_needed
-#> 3 VNM         2015        97      96.5 achieved           
-#> 4 LAO         2020        67      72.3 acceleration_needed
-#> 5 PHL         2020        71      62.4 acceleration_needed
-#> 6 VNM         2020        97      99.0 achieved
+windows <- dsir_sensitivity(
+  dtp, benchmark, by = "iso3", end = 2025, edition = "WUENIC 2025",
+  scenarios = list(main = list(start = 2015), recent = list(start = 2020)),
+  scale = "logit", bounds = c(0, 100), unit = "percent"
+)
+windows$summary
+#> # A tibble: 1 × 10
+#>   reference scenario total paired changed gained  lost neither newly_met
+#>   <chr>     <chr>    <int>  <int>   <int>  <int> <int>   <int>     <int>
+#> 1 main      recent       3      3       0      0     0       0         0
+#> # ℹ 1 more variable: newly_missed <int>
+windows$results[, c("iso3", "reference_projected", "projected",
+                    "eligibility", "changed")]
+#> # A tibble: 3 × 5
+#>   iso3  reference_projected projected eligibility changed
+#>   <chr>               <dbl>     <dbl> <chr>       <lgl>  
+#> 1 LAO                  58.0      72.3 paired      FALSE  
+#> 2 PHL                  67.2      62.4 paired      FALSE  
+#> 3 VNM                  96.5      99.0 paired      FALSE
 ```
+
+All three countries are assessable under both scenarios (`paired`).
+Count changes in projected attainment only within that group. The
+`gained` and `lost` counts refer to changes in data eligibility. The
+chart shows the reference scenario.
 
 ``` r
 
-plot(long)
+plot(windows$assessments$main)
 ```
 
 ![The 2015 to 2025 trends for Lao PDR and the Philippines project below

@@ -6,7 +6,7 @@ same unrounded threshold. Retain published classifications separately.
 ## Usage
 
 ``` r
-dsir_assess(projection, target, by = NULL, official = NULL)
+dsir_assess(projection, target, by = NULL, official = NULL, digits = 0)
 ```
 
 ## Arguments
@@ -42,6 +42,11 @@ dsir_assess(projection, target, by = NULL, official = NULL)
   `official = "status"` to retain those labels before calculating the
   new status. These labels do not override calculated statuses.
 
+- digits:
+
+  Number of decimal places (0 to 15) to check for a display tie.
+  Defaults to whole units. This does not round the stored values.
+
 ## Value
 
 A `dsir_assessment` list with `target`, `results`, `trajectories`,
@@ -51,6 +56,15 @@ A `dsir_assessment` list with `target`, `results`, `trajectories`,
 known. A missing baseline or unmatched target leaves the threshold
 unknown. Check `assessment_diagnostic` and the projection diagnostics
 for each series.
+
+`rounding_risk` and `current_rounding_risk` flag different values that
+would equal the threshold after rounding both with
+[`round()`](https://rdrr.io/r/base/Round.html) to `digits` decimal
+places. A surplus or a shortfall can be hidden. Exact equality is not
+flagged. An unknown comparison gives `NA`. Printing the assessment
+reports the number of affected series. Decisions always use the original
+values. Use `summary(x, compact = TRUE)` to retain the separate count at
+risk.
 
 Future statuses are `achieved`, `at_risk` (met now but missed at the
 deadline), `on_track`, `acceleration_needed` or `insufficient_data`.

@@ -133,8 +133,17 @@ binary projected attainment in A vs B, B vs C and A vs C respectively.
 Unknown comparisons are NA. `flows` counts entries into and exits from
 the group projected to miss the target. Net equals entries minus exits.
 Offset counts movements hidden by cancellation within each comparison.
-`assessments` contains all three complete assessments. `trajectories`,
-`by`, `diagnostics` and `metadata` support inspection and plotting.
+`table` gives three rows per series in `stage` order (A, B, C),
+including `edition`, `start_year`, `end_year`, `target_year`,
+`projected`, `target_value`, `projected_met`, `status`, `unit` and the
+assessment diagnostic. Missing stages remain visible. `common_years`
+describes A/B support and `revision_comparable` additionally requires
+both decisions. Both flags refer to the same A/B pair on all three rows.
+A key whose name clashes with a table field receives a unique numeric
+suffix in this table. Use `plot(change, type = "revision")` to see each
+value and threshold. `assessments` contains all three complete
+assessments. `trajectories`, `by`, `diagnostics` and `metadata` support
+inspection and plotting.
 
 ## Details
 
@@ -168,4 +177,6 @@ change <- dsir_compare(old, new, goal, method = "endpoint",
                        unit = "per 1000 live births", editions = c("v1", "v2"))
 change$results
 change$flows
+change$table
+plot(change, type = "revision")
 ```

@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -247,6 +247,14 @@ to binary projected attainment in A vs B, B vs C and A vs C respectively.
 Unknown comparisons are NA. <code>flows</code> counts entries into and exits from
 the group projected to miss the target. Net equals entries minus exits.
 Offset counts movements hidden by cancellation within each comparison.
+<code>table</code> gives three rows per series in <code>stage</code> order (A, B, C), including
+<code>edition</code>, <code>start_year</code>, <code>end_year</code>, <code>target_year</code>, <code>projected</code>,
+<code>target_value</code>, <code>projected_met</code>, <code>status</code>, <code>unit</code> and the assessment
+diagnostic. Missing stages remain visible. <code>common_years</code> describes A/B
+support and <code>revision_comparable</code> additionally requires both decisions.
+Both flags refer to the same A/B pair on all three rows. A key whose name
+clashes with a table field receives a unique numeric suffix in this table.
+Use <code>plot(change, type = "revision")</code> to see each value and threshold.
 <code>assessments</code> contains all three complete assessments. <code>trajectories</code>,
 <code>by</code>, <code>diagnostics</code> and <code>metadata</code> support inspection and plotting.</p>
     </div>
@@ -279,7 +287,9 @@ accuracy. The latest historical year is distinct from the publication date.</p>
 <span><span class="va">change</span> <span class="op">&lt;-</span> <span class="fu">dsir_compare</span><span class="op">(</span><span class="va">old</span>, <span class="va">new</span>, <span class="va">goal</span>, method <span class="op">=</span> <span class="st">"endpoint"</span>,</span>
 <span>                       unit <span class="op">=</span> <span class="st">"per 1000 live births"</span>, editions <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"v1"</span>, <span class="st">"v2"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">change</span><span class="op">$</span><span class="va">results</span></span>
-<span><span class="va">change</span><span class="op">$</span><span class="va">flows</span></span></code></pre></div>
+<span><span class="va">change</span><span class="op">$</span><span class="va">flows</span></span>
+<span><span class="va">change</span><span class="op">$</span><span class="va">table</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">change</span>, type <span class="op">=</span> <span class="st">"revision"</span><span class="op">)</span></span></code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

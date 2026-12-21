@@ -57,7 +57,9 @@ preserving their full observation keys and query context.
 
 ## Details
 
-For annual series use
+For annual series check usable years with
+[`dsir_preflight()`](https://shanlong-who.github.io/DSIR/reference/dsir_preflight.md).
+Use
 [`dsir_trend()`](https://shanlong-who.github.io/DSIR/reference/dsir_trend.md)
 and
 [`dsir_project()`](https://shanlong-who.github.io/DSIR/reference/dsir_project.md)
@@ -69,7 +71,9 @@ check progress with
 and compare conclusions across editions with
 [`dsir_compare()`](https://shanlong-who.github.io/DSIR/reference/dsir_compare.md).
 [`required_aarr()`](https://shanlong-who.github.io/DSIR/reference/required_aarr.md)
-gives the annual reduction needed to reach a positive threshold.
+gives the annual reduction needed to reach a positive threshold. Use
+[`dsir_sensitivity()`](https://shanlong-who.github.io/DSIR/reference/dsir_sensitivity.md)
+to test how assumptions affect the decision.
 
 ## See also
 
