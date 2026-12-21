@@ -3,6 +3,10 @@
 tutorial_alt <- function(chunk, language) {
   local_text <- function(en, zh, fr) switch(language, en = en, zh = zh, fr = fr)
   switch(chunk,
+    "wpr-chart" = local_text(
+      "Extending the 2015 to 2025 trends, DTP3 coverage stays below 90% in Lao PDR and the Philippines, and above 90% in Viet Nam in 2030.",
+      "按 2015 至 2025 年趋势推算，2030 年老挝和菲律宾的第三剂百白破疫苗接种率仍低于 90%，越南仍高于 90%。",
+      "Si les tendances de 2015 à 2025 se poursuivent, la couverture du DTC3 en 2030 reste inférieure à 90 % en RDP lao et aux Philippines, et supérieure à 90 % au Viet Nam."),
     "target-path" = local_text(
       "With the simulated trends extended to 2030, country A is below the threshold of 25 deaths per 1,000 live births. Country B rises above it.",
       "模拟趋势延续到 2030 年时，A 国五岁以下儿童死亡率低于每千活产 25 例的目标，B 国则升至目标以上。",
