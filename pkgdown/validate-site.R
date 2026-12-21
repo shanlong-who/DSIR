@@ -149,6 +149,8 @@ validate_multilingual_site <- function(destination = "docs") {
         source.url <- paste0("https://github.com/shanlong-who/DSIR/tree/", inventory$revision, "/R")
         check(source.url %in% xml_attr(xml_find_all(document, "//main//a[@href]"), "href"),
               paste("R function source mismatch:", relative))
+        check(!length(xml_find_all(document, "//main//a[starts-with(@href, 'mailto:DSIR@')]")),
+              paste("GitHub version parsed as an email address:", relative))
         install.code <- trimws(xml_text(xml_find_all(document,
           "(//main//div[@class='dsi-install'])[1]//pre")))
         check(length(install.code) == 2L &&

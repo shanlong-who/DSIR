@@ -53,7 +53,7 @@ install.packages("DSIR")
 
 <details>
 <summary>GitHub · DSIR 1.1.0 and later for projections and target assessment</summary>
-<p>CRAN 1.0.0 lacks these functions. Use the block below for the latest GitHub version. To install exactly 1.1.0, replace DSIR@main with DSIR@v1.1.0.</p>
+<p>CRAN 1.0.0 lacks these functions. Use the block below for the latest GitHub version. To install exactly 1.1.0, replace <code>DSIR@main</code> with <code>DSIR@v1.1.0</code>.</p>
 
 ```r
 if (!requireNamespace("remotes", quietly = TRUE)) {
