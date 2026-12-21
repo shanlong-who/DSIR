@@ -58,3 +58,7 @@ output: rmarkdown::html_document
 请将 CSV 文件和对应的 SHA-256 校验文件一起保存在 `data/local/`。脚本会阻止覆盖已有快照。从 **Sources & data** 记录数据提供方、指标代码、国家、年份范围和获取日期。请单独引用软件。
 
 示例数据的许可仅适用于模板随附的数据。请勿把自行获取的 GHO 快照和基于这些数据生成的报告放入公开下载包。分享前，请另行核对相应的数据使用条款。
+
+## 你是怎样生成报告的？
+
+欢迎[分享使用经验](https://github.com/shanlong-who/DSIR/issues/new?template=use-case.yml)，说明你是用随附示例生成报告，还是用 DSIR 获取了数据。请勿上传本地快照或非公开报告。分享完全自愿。GitHub 议题和用户名都会公开。收录案例需要你另行授权。

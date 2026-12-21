@@ -140,3 +140,7 @@ DSIR 的饼图函数以后只做兼容性维护和错误修复。`theme_dsi()` �
 | `snapshot()` | 将表达式的结果保存到本地 RDS 文件。设 `refresh = TRUE` 重新执行。传入完整批次，某项失败时会保留旧文件。单独传入 `batch$data` 会丢失批次信息。 |
 | `data_snapshot()` | 把原始数据和查询条件一起保存下来。例如 `data_snapshot(raw, file = "old.rds")`。GHO 和 SDG 传入原始表，GHE 传入 `ghe_data()` 的结果。 |
 | `compare_snapshots()` | 比较同一来源、同一筛选条件的两次取数。用 `compare_snapshots("old.rds", "new.rds")` 查看新增、消失和修订的记录。 |
+
+## 你用 DSIR 做了什么？
+
+欢迎用公开示例[分享使用经验](https://github.com/shanlong-who/DSIR/issues/new?template=use-case.yml)。分享完全自愿。GitHub 议题和用户名都会公开。收录案例需要你另行授权。

@@ -174,3 +174,7 @@ DSIR maintient sa fonction de diagramme circulaire pour préserver la compatibil
 | `snapshot()` | Enregistre une expression dans un fichier RDS local. Utilisez `refresh = TRUE` pour la réévaluer. Passez le lot GHO entier pour préserver le fichier en cas d’échec. `batch$data` seul perd les informations sur le lot. |
 | `data_snapshot()` | Enregistre un extrait avec les critères de la requête. Utilisez `data_snapshot(raw, file = "old.rds")` avec les données brutes GHO ou ODD, ou le résultat de `ghe_data()`. |
 | `compare_snapshots()` | Compare des extraits de même source et de même sélection. Utilisez `compare_snapshots("old.rds", "new.rds")` pour voir les ajouts, retraits et révisions. |
+
+## Comment avez-vous utilisé DSIR ?
+
+[Partagez votre expérience](https://github.com/shanlong-who/DSIR/issues/new?template=use-case.yml) à partir d’un exemple public. Le partage est facultatif. Votre ticket GitHub et votre nom d’utilisateur sont publics. Nous demandons un accord distinct pour répertorier un cas.

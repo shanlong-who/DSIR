@@ -58,3 +58,7 @@ Le rendu en ligne laisse les exemples fournis intacts. La première commande lan
 Conservez le CSV et son fichier SHA-256 ensemble dans `data/local/`. Le script refuse de remplacer les fichiers existants. Dans **Sources & data**, relevez le fournisseur, les codes, le pays, la période et les dates de consultation. Citez le logiciel séparément.
 
 Les licences des exemples couvrent uniquement les données fournies avec le modèle. Excluez des téléchargements publics les copies locales des données du GHO et les rapports qui en découlent. Vérifiez séparément leurs conditions de réutilisation avant toute diffusion.
+
+## Comment avez-vous produit votre rapport ?
+
+[Partagez votre expérience](https://github.com/shanlong-who/DSIR/issues/new?template=use-case.yml) en précisant si vous avez utilisé un exemple fourni ou récupéré des données avec DSIR. Ne joignez ni copies locales ni rapports privés. Le partage est facultatif. Votre ticket GitHub et votre nom d’utilisateur sont publics. Nous demandons un accord distinct pour répertorier un cas.

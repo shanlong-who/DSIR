@@ -231,7 +231,8 @@ dsir_citation(x)
 <p class="dsi-eyebrow">Community</p>
 <h2 id="support">Support and citation</h2>
 <p>Ask a question, report a problem or suggest a feature on GitHub. Include your DSIR version and a small example using public or simulated data.</p>
-<p>Using DSIR in research, teaching or reporting? You can voluntarily share a link to public work. GitHub issues are public.</p>
+<p>Using DSIR in research, teaching or reporting? <a href="https://github.com/shanlong-who/DSIR/issues/new?template=use-case.yml">Share your experience</a></p>
+<p class="dsi-small">Sharing is voluntary. Your GitHub issue and username are public. We ask for separate permission to list a case.</p>
 <p class="dsi-small">Cite the software with citation("DSIR") and the data with dsir_citation(x).</p>
 </div>
 <nav class="dsi-resource-links" aria-label="Documentation and package resources">

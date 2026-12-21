@@ -143,6 +143,25 @@ validate_multilingual_site <- function(destination = "docs") {
               grepl("1.0.0", main, fixed = TRUE),
               paste("Missing versioned GitHub installation guidance:", relative))
       }
+      if (page %in% c("index.html", "articles/technical-overview.html",
+                      "articles/function-guide.html", "articles/country-profile.html")) {
+        form <- "https://github.com/shanlong-who/DSIR/issues/new?template=use-case.yml"
+        link <- xml_find_all(document, paste0("//main//a[@href='", form, "']"))
+        caption <- c(en = "Share your experience", zh = "分享使用经验", fr = "Partagez votre expérience")
+        notice <- c(en = "Sharing is voluntary. Your GitHub issue and username are public.",
+                    zh = "分享完全自愿。GitHub 议题和用户名都会公开。",
+                    fr = "Le partage est facultatif. Votre ticket GitHub et votre nom d’utilisateur sont publics.")
+        permission <- c(en = "We ask for separate permission to list a case.",
+                        zh = "收录案例需要你另行授权。",
+                        fr = "Nous demandons un accord distinct pour répertorier un cas.")
+        # Pandoc may wrap a link label across lines.
+        page_text <- function(node) trimws(gsub("[[:space:]]+", " ", xml_text(node)))
+        body <- page_text(xml_find_first(document, "//main"))
+        check(length(link) == 1L && page_text(link) == caption[[language]] &&
+                grepl(notice[[language]], body, fixed = TRUE) &&
+                grepl(permission[[language]], body, fixed = TRUE),
+              paste("Check the public use case link and notice:", relative))
+      }
       if (page == "index.html") {
         schema <- xml_text(xml_find_first(document, "//script[@type='application/ld+json']"))
         check(jsonlite::validate(schema) && jsonlite::fromJSON(schema)[["@type"]] == "SoftwareSourceCode",

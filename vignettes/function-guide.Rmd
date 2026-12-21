@@ -216,3 +216,7 @@ It continues to maintain both `theme_dsi()` and `theme_dsi_facet()`.
 | `snapshot()` | Caches an expression in a local RDS file. Use `refresh = TRUE` to run it again. Pass the full GHO batch to protect a previous file if any indicator fails. `batch$data` alone loses that information. |
 | `data_snapshot()` | Saves an extract and its query context for audit. Use `data_snapshot(raw, file = "old.rds")` with raw GHO or SDG observations, or the output from `ghe_data()`. |
 | `compare_snapshots()` | Compares saved extracts with the same source and query selection. Use `compare_snapshots("old.rds", "new.rds")` to find added, removed and revised records. |
+
+## What did you use DSIR for?
+
+[Share your experience](https://github.com/shanlong-who/DSIR/issues/new?template=use-case.yml) with a public example. Sharing is voluntary. Your GitHub issue and username are public. We ask for separate permission to list a case.
