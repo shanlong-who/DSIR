@@ -1,32 +1,27 @@
 ## DSIR 1.0.0
 
-This updates DSIR 0.15.0 on CRAN. It adds local caching, resumable GHO
-downloads, source citations and access to selected WHO and WHO/UNICEF
-releases. Automatic GHO selection now prefers the legacy service for
-unstratified country queries for six indicators. Users can select a
-specific backend to reproduce an earlier choice.
+This updates DSIR 0.15.0, published on 23 November 2026. We are submitting
+slightly early because two WHO services returned different revisions of
+the same indicators. For six indicators, automatic selection now prefers
+the service that matched the official estimates in our comparison of
+unstratified country data. Users can still select the service explicitly.
 
-## Local checks
+The update also detects incomplete downloads and lets users retrieve
+specific releases of tuberculosis and immunization estimates. We plan
+to space routine updates further apart.
 
-Both checks used the same source archive on Windows 11 x64 with R 4.6.2.
+## Checks
 
-* `R CMD check --as-cran --run-donttest` completed with 0 errors,
-  0 warnings and 0 notes. This included incoming checks, rebuilding
-  all six vignettes and checking the PDF and HTML manuals.
-* `R CMD check --no-manual` completed with 0 errors, 0 warnings and 0 notes.
+We ran R CMD check --as-cran --run-donttest on the same source archive
+with R-devel (r91109) on Ubuntu and R 4.6.2 on Ubuntu, macOS (Apple
+Silicon) and Windows. All four checks returned 0 errors, 0 warnings
+and 0 notes.
 
-## Network tests and examples
-
-The offline checkout suite passed 4,007 assertions with no unmocked HTTP
-requests. The 32 live tests require explicit opt-in and skip on CRAN.
-With live tests enabled locally, all 4,117 assertions passed with no
-warnings or skips.
-
-Examples that contact public services run interactively or when
-`DSIR_RUN_LIVE_TESTS=true`. All 20 such help topics were run separately
-against the installed candidate with no warnings or errors.
+The 32 live tests are opt-in and skip on CRAN. With those tests enabled,
+the full checkout suite passed 4,117 assertions with no warnings or skips.
 
 ## Reverse dependencies
 
-Local checks of the CRAN versions of cataScience (3.0.0) and exmort
-(0.1.2) both returned OK with DSIR 1.0.0 installed.
+Both CRAN packages that suggest DSIR, cataScience 3.0.0 and exmort
+0.1.2, passed R CMD check --no-manual with DSIR 1.0.0 installed on
+Windows.
