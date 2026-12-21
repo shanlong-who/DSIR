@@ -154,18 +154,18 @@
 - en: Package updates
   zh: 版本更新
   fr: Mises à jour du package
-- en: DSIR 1.1.0 on GitHub · Projections and targets →
-  zh: GitHub 版 DSIR 1.1.0 · 趋势推算与目标评估 →
-  fr: DSIR 1.1.0 sur GitHub · Projections et cibles →
-- en: Try the SDG 3.2 example in DSIR 1.1.0.
-  zh: 用 DSIR 1.1.0 试做 SDG 3.2 示例。
-  fr: Essayez l’exemple de la cible 3.2 des ODD avec DSIR 1.1.0.
-- en: New in DSIR 1.1.0
-  zh: DSIR 1.1.0 新功能
-  fr: Nouveautés de DSIR 1.1.0
-- en: Would a country reach the 2030 child mortality target if its recent trend continued? Check how the answer changes when earlier estimates are revised.
-  zh: 如果近期趋势延续，一个国家到 2030 年能否达到儿童死亡率目标？用修订后的历史估计值再算一次，看看判断是否改变。
-  fr: Si la tendance récente se poursuivait, le pays atteindrait-il la cible de mortalité des enfants en 2030 ? Vérifiez si la révision des estimations passées change la réponse.
+- en: DSIR 1.1.1 on GitHub · Projections and targets →
+  zh: GitHub 版 DSIR 1.1.1 · 趋势推算与目标评估 →
+  fr: DSIR 1.1.1 sur GitHub · Projections et cibles →
+- en: Try the SDG 3.2 example in DSIR 1.1.1.
+  zh: 用 DSIR 1.1.1 试做 SDG 3.2 示例。
+  fr: Essayez l’exemple de la cible 3.2 des ODD avec DSIR 1.1.1.
+- en: New in DSIR 1.1.1
+  zh: DSIR 1.1.1 新功能
+  fr: Nouveautés de DSIR 1.1.1
+- en: Would the 2030 decision change with a shorter series or revised data? Check the years, compare scenarios, spot gaps hidden by rounding and plot revisions. See how many countries could lose ground after meeting the target.
+  zh: 缩短分析期或修订历史数据，会改变对 2030 年的达标判断吗？检查年份、比较情景、识别舍入掩盖的差距，用图查看修订影响，并统计目前达标但可能失守的国家数。
+  fr: Le bilan pour 2030 change-t-il avec une période plus courte ou des données révisées ? Vérifiez les années, comparez les scénarios, repérez les écarts masqués par l’arrondi et visualisez les révisions. Comptez les pays qui risquent de perdre le bénéfice d’une cible déjà atteinte.
 - en: Explore simulated mortality and WHO/UNICEF vaccination estimates. Scenarios give no probability of attainment.
   zh: 用模拟死亡率和世卫组织与联合国儿童基金会的疫苗接种率估计值练习。情景推算不提供达标概率。
   fr: Explorez des taux de mortalité fictifs et les estimations vaccinales de l’OMS et de l’UNICEF. Les scénarios ne donnent pas de probabilité d’atteinte.
@@ -257,18 +257,18 @@
 - en: Use R 4.1 or later to install or update DSIR from CRAN.
   zh: 使用 R 4.1 或更高版本，运行以下命令即可从 CRAN 安装或更新 DSIR。
   fr: Avec R 4.1 ou une version ultérieure, installez ou mettez à jour DSIR depuis le CRAN.
-- en: GitHub · DSIR 1.1.0 and later for projections and target assessment
-  zh: GitHub · 趋势推算和目标评估需要 DSIR 1.1.0 或更高版本
-  fr: GitHub · DSIR 1.1.0 ou version ultérieure pour les projections et les cibles
-- en: CRAN 1.0.0 lacks these functions. Use the block below for the latest GitHub version. To install exactly 1.1.0, replace <code>@main</code> with <code>@v1.1.0</code>.
-  zh: CRAN 1.0.0 尚无这些函数。运行下方代码可安装 GitHub 最新版。要固定安装 1.1.0，请将 <code>@main</code> 改为 <code>@v1.1.0</code>。
-  fr: La version 1.0.0 du CRAN ne contient pas ces fonctions. Utilisez le bloc ci-dessous pour la dernière version sur GitHub. Pour installer précisément la version 1.1.0, remplacez <code>@main</code> par <code>@v1.1.0</code>.
+- en: GitHub · DSIR 1.1.1 for all projection and target assessment tools
+  zh: GitHub · 安装 DSIR 1.1.1 使用全部趋势推算与目标评估工具
+  fr: GitHub · DSIR 1.1.1 pour tous les outils de projection et d’évaluation
+- en: DSIR 1.1.0 introduced projections and target assessment. Use 1.1.1 for data checks, scenario comparisons and the new reporting tools. CRAN 1.0.0 has neither set. The code below installs the latest GitHub version. Replace <code>@main</code> with <code>@v1.1.1</code> to install this release.
+  zh: DSIR 1.1.0 引入趋势推算与目标评估。数据预检、情景比较和新版报告工具需要 1.1.1。CRAN 1.0.0 尚无这些功能。下方代码安装 GitHub 最新版。要固定安装本版，请将 <code>@main</code> 改为 <code>@v1.1.1</code>。
+  fr: DSIR 1.1.0 a introduit les projections et l’évaluation des cibles. Installez la version 1.1.1 pour vérifier les données, comparer les scénarios et utiliser les nouveaux outils de présentation. Ces fonctions sont absentes de la version 1.0.0 du CRAN. Le code ci-dessous installe la dernière version sur GitHub. Pour cette édition, remplacez <code>@main</code> par <code>@v1.1.1</code>.
 - en: Check your version in step 2. The chart in step 3 requires DSIR 1.0.0 or later.
   zh: 第 3 步的绘图示例需要 DSIR 1.0.0 或更高版本。请在第 2 步查看版本号。
   fr: Vérifiez votre version à l’étape 2. Le graphique de l’étape 3 nécessite DSIR 1.0.0 ou une version ultérieure.
-- en: DSIR 1.1.0 source code →
-  zh: DSIR 1.1.0 源代码 →
-  fr: Code source de DSIR 1.1.0 →
+- en: DSIR 1.1.1 source code →
+  zh: DSIR 1.1.1 源代码 →
+  fr: Code source de DSIR 1.1.1 →
 - en: 02 / Offline
   zh: 02 / 离线练习
   fr: 02 / Hors ligne

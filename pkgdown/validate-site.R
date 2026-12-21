@@ -44,7 +44,7 @@ validate_multilingual_site <- function(destination = "docs") {
     for (topic in c("gho_info", "gho_download", "dsir_profile", "who_areas", "dsir_citation",
                     "dsir_map_cache", "dsir_map_status", "dsir_map_update",
                     "dsir_trend", "dsir_project", "dsir_target", "dsir_assess",
-                    "dsir_compare", "required_aarr")) {
+                    "dsir_compare", "required_aarr", "dsir_preflight", "dsir_sensitivity")) {
       target <- paste0(base.url, prefix, "reference/", topic, ".html")
       check(target %in% targets, paste("Missing search result:", target))
     }
@@ -66,7 +66,8 @@ validate_multilingual_site <- function(destination = "docs") {
         "articles/ghe-xmart.html" = c("IM_MCV2", "IM_DTP3", "WHS4_100"),
         "articles/technical-overview.html" = c("dsir_citation", "checkpoint", "only", "dsir_assess", version),
         "articles/projections.html" = c("dsir_trend", "dsir_project", "dsir_target", "dsir_assess",
-          "required_aarr", "dsir_compare", "3.2.1", "3.2.2", "logit", version),
+          "required_aarr", "dsir_compare", "3.2.1", "3.2.2", "logit", version,
+          "dsir_preflight", "dsir_sensitivity", "compact", "rounding_risk", "revision"),
         "reference/gho_download.html" = c("max_age", "max_stale", "checkpoint", "resume"),
         "reference/gho_data.html" = c("cache_dir", "on_failure", "check_freshness"),
         "reference/dsir_citation.html" = c("text", "table"),

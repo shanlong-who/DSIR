@@ -132,19 +132,22 @@ les noms et codes des pays. `wpro_cty`, `afro_cty`, `amro_cty`, `emro_cty`,
 
 ## Projeter une tendance et évaluer une cible
 
-Ces six fonctions nécessitent DSIR 1.1.0 ou une version ultérieure sur GitHub.
-Consultez les instructions du [tutoriel de projection](projections.html).
-L’[exemple hors ligne sur la cible 3.2 des ODD](projections.html) montre
-comment la révision de taux fictifs peut changer une évaluation.
+DSIR 1.1.0 a introduit les six fonctions de base. La version 1.1.1 ajoute
+`dsir_preflight()`, `dsir_sensitivity()` et les options de présentation
+ci-dessous. Suivez le [tutoriel de projection](projections.html) pour
+installer la version 1.1.1 depuis GitHub, examiner la révision de taux de
+mortalité fictifs et comparer deux périodes pour la couverture vaccinale.
 
 | Fonction | À quoi elle sert et comment l’utiliser |
 | --- | --- |
+| `dsir_preflight()` | Vérifiez les années, les bornes et les valeurs de référence avant l’ajustement. Consultez `issues` pour repérer les problèmes qui bloquent le calcul. |
 | `dsir_trend()` | Estimez la tendance passée de chaque série. Précisez les groupes avec `by` et consultez `diagnostics` avant la projection. |
 | `dsir_project()` | Prolongez une tendance selon un scénario sur l’échelle initiale, logarithmique ou logit. La projection ne fournit aucun intervalle de prévision. |
 | `dsir_target()` | Définissez une cible ou choisissez `dsir_target("3.2.1")` pour la mortalité des moins de cinq ans à l’échelle nationale en 2030. |
-| `dsir_assess()` | Comparez au seuil la valeur actuelle et celle de l’année cible. Vérifiez l’écart et le rythme nécessaire. |
+| `dsir_assess()` | Comparez au seuil la valeur actuelle et celle de l’année cible. Vérifiez les arrondis avec `digits`. Utilisez `summary(x, compact = TRUE)` pour compter les groupes qui risquent de ne plus atteindre la cible. |
 | `required_aarr()` | Calculez la baisse annuelle minimale requise pour atteindre un plafond positif. Multipliez `required_aarr(30, 25, 6)` par 100 pour obtenir un pourcentage. |
-| `dsir_compare()` | Refaites l’évaluation sur la même période avec les estimations révisées, puis ajoutez les nouvelles années. Examinez les deux changements séparément. |
+| `dsir_compare()` | Distinguez l’effet des révisions de celui des années ajoutées. Comparez les trois évaluations avec `x$table` et `plot(x, type = "revision")`. |
+| `dsir_sensitivity()` | Comparez les scénarios nommés au premier scénario. Comptez les changements de décision parmi les séries appariées et signalez séparément les séries qui deviennent évaluables ou cessent de l’être. |
 
 ## Créer des graphiques, des cartes et des tableaux
 

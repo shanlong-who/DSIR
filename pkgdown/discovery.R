@@ -3,6 +3,10 @@
 tutorial_alt <- function(chunk, language) {
   local_text <- function(en, zh, fr) switch(language, en = en, zh = zh, fr = fr)
   switch(chunk,
+    "revision-chart" = local_text(
+      "Country A crosses above 25 with revised estimates and falls below 25 with the extra year. Country B stays above 25.",
+      "修订后的估计值使 A 国推算值超过 25，加入新一年后又低于 25。B 国三次都高于 25。",
+      "Le pays A dépasse 25 après révision et repasse sous ce seuil avec une année de plus. Le pays B reste au-dessus de 25."),
     "wpr-chart" = local_text(
       "Extending the 2015 to 2025 trends, DTP3 coverage stays below 90% in Lao PDR and the Philippines, and above 90% in Viet Nam in 2030.",
       "按 2015 至 2025 年趋势推算，2030 年老挝和菲律宾的第三剂百白破疫苗接种率仍低于 90%，越南仍高于 90%。",

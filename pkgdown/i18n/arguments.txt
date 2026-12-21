@@ -1,4 +1,14 @@
 id|zh|fr
+dsir_preflight.data|每组每年一行的年度数据表。保留拟合期以前可能用到的基线年份。|Table annuelle avec une ligne par groupe et par an. Conservez les années de référence antérieures à la période étudiée.
+dsir_preflight.method|按拟采用的 regression、endpoint 或 constant 情景检查。constant 允许边界值。|Choisissez le scénario prévu, regression, endpoint ou constant. Le dernier accepte les valeurs aux bornes.
+dsir_preflight.target|可选的 dsir_target 定义。提供匹配的单位，修订基线时保留相应年份。|Cible facultative définie par dsir_target. Indiquez la même unité et conservez l’année de référence en cas de révision.
+dsir_sensitivity.data|同一版本的年度数据，每组每年一行。|Une seule édition des données annuelles, avec une ligne par groupe et par an.
+dsir_sensitivity.target|所有情景共用同一个 dsir_target 目标。|Une même cible définie par dsir_target pour tous les scénarios.
+dsir_sensitivity.scenarios|至少两个名称不同的参数列表。首个为参照。各情景可修改 start、end、method、scale、bounds、anchor、worsening 或 rate。用 list() 保留共用设置。|Au moins deux listes de paramètres avec des noms distincts. La première sert de référence. Adaptez start, end, method, scale, bounds, anchor, worsening ou rate. Gardez les réglages communs avec list().
+dsir_sensitivity....|各情景共用的具名推算参数，包括 unit 和 edition。打印时传递给汇总表。|Paramètres nommés communs aux projections, dont unit et edition. Pour l’affichage, options de la table récapitulative.
+dsir_sensitivity.x|要显示的敏感性分析结果。|Analyse de sensibilité à afficher.
+dsir_assess.digits|按 0 到 15 位小数检查显示值是否与阈值相同，默认为 0。始终用原始精度判断达标情况。|Nombre de décimales de 0 à 15 pour repérer les égalités dues à l’arrondi, par défaut 0. La décision utilise les valeurs non arrondies.
+dsir_analysis.compact|设为 TRUE 可将目标评估汇总成一行，分别列出当前与目标年的达标数、可评估数和失守风险数。|Avec TRUE, résumez une évaluation sur une ligne. Les effectifs évaluables et les cibles atteintes sont distincts pour le présent et l’échéance. Le risque de recul est compté à part.
 dsir_trend.data|每组每年一个观测值的普通数据表或 DSIR 清洗表。用 start 限定拟合期时保留更早的基线。|Table annuelle ordinaire ou nettoyée par DSIR, avec une seule valeur par groupe et par an. Gardez les années de référence antérieures à start.
 dsir_project.data|年度数据表或 dsir_trend 结果。传入趋势对象时省略从 by 到 edition 的拟合参数。|Table annuelle ou résultat de dsir_trend. Pour une tendance déjà calculée, omettez les paramètres d’ajustement de by à edition.
 by|分组列名。默认按地区和可识别的分层分组。若只有一条序列，可指定 character(0)。|Noms des colonnes de regroupement. Par défaut, regroupement par territoire et strates reconnues. Utilisez character(0) pour une série unique.
@@ -47,7 +57,7 @@ x, object|趋势、推算、目标评估或版本比较结果。|Résultat d’u
 dsir_analysis....|显示结果表时的附加参数。其他方法保留。|Options d’affichage de la table. Réservé aux autres méthodes.
 row.names|可选的数据框行名。|Noms de lignes facultatifs de la table.
 optional|传给 as.data.frame 的选项。|Option transmise à as.data.frame.
-dsir_analysis.type|trajectory 显示轨迹。目标评估还支持 gap 显示差距，pace 比较对数尺度的历史与所需年均下降率。|trajectory affiche les trajectoires. Pour une évaluation, gap donne les écarts et pace compare les baisses annuelles passées et nécessaires sur l’échelle logarithmique.
+dsir_analysis.type|trajectory 显示轨迹。目标评估还支持 gap 显示差距，pace 比较对数尺度的历史与所需年均下降率。用 revision 对照 A、B、C 三次推算与各自的阈值。|trajectory affiche les trajectoires. Pour une évaluation, gap donne les écarts et pace compare les baisses annuelles passées et nécessaires sur l’échelle logarithmique. Utilisez revision pour comparer les projections A, B et C à leurs seuils.
 dsir_analysis.country|按 iso3 分组时可以指定国家代码。|Codes des pays en cas de regroupement par iso3.
 title, subtitle, ylab, caption|可选图标题、副标题、纵轴标题和图注。|Titre, sous-titre, libellé de l’axe vertical et légende facultatifs.
 year|整数年份。|Années entières.

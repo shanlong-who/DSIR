@@ -13,17 +13,19 @@ still put attainment at risk? Work through two simulated countries, then
 repeat the analysis after a data revision. Finally, use vaccination
 estimates from three Western Pacific countries.
 
-## Install DSIR 1.1.0 from GitHub
+## Install DSIR 1.1.1 from GitHub
 
-These six functions require **DSIR 1.1.0 or later**. CRAN 1.0.0 predates
-them. Run this block once online in a fresh R session. After installation
-the examples run offline.
+DSIR 1.1.0 introduced six functions for trends, projections and target
+assessment. Use **DSIR 1.1.1 or later** for the data checks, sensitivity
+analysis, rounding flags, compact summary and revision chart in this
+tutorial. CRAN 1.0.0 predates both versions. Run this block once online
+in a fresh R session. After installation the examples run offline.
 
 ```{r install-projections, eval=FALSE}
 if (!requireNamespace("remotes", quietly = TRUE)) {
   install.packages("remotes")
 }
-remotes::install_github("shanlong-who/DSIR@v1.1.0", upgrade = "never")
+remotes::install_github("shanlong-who/DSIR@v1.1.1", upgrade = "never")
 ```
 
 ```{r projection-setup, include=FALSE}
@@ -58,6 +60,24 @@ columns explicitly if they differ from the defaults. Keep a single value
 per group and year. Retain earlier baseline years when selecting a trend
 window with `start`.
 
+## Check the years before fitting
+
+Both countries have the two endpoints needed for this scenario. The four
+missing years in each series are worth reporting. A missing endpoint would
+block the calculation. Check `blocking` to tell these cases apart.
+
+```{r check-years}
+check <- dsir_preflight(
+  old, by = "country", start = 2018, end = 2024, method = "endpoint",
+  scale = "log", unit = mortality.unit, target = goal
+)
+check$results[, c("country", "n_eligible", "earliest_start", "ready")]
+check$issues
+```
+
+The earliest usable start is a diagnostic. Changing the window changes
+the question, so choose the years explicitly.
+
 ## Estimate the trend, then extend it
 
 Use the two endpoints here so the calculation can be checked by hand.
@@ -78,6 +98,7 @@ path <- dsir_project(trend, to = 2030, direction = "lower")
 assessment <- dsir_assess(path, goal)
 fields <- c("country", "projected", "current_met", "projected_met", "status")
 assessment$results[, fields]
+summary(assessment, compact = TRUE)
 100 * required_aarr(current = 30, target = 25, years = 6)
 ```
 
@@ -90,9 +111,32 @@ by 2030, so it is `at_risk`. Always use the full precision for the decision.
 These labels describe the specified scenario. They do not give an official
 assessment or a probability of reaching the target.
 
+The compact summary counts one country meeting the target now and one
+in 2030. They are different countries. The `at_risk` count makes the
+potential loss of attainment visible even when the total stays the same.
+
 ```{r target-path, fig.width=7, fig.height=4.5, fig.alt="The projected under-five mortality rate is below 25 in country A and above 25 in country B in 2030."}
 plot(assessment)
 ```
+
+### Check what rounding could hide
+
+Suppose a separate projection gives 25.24. At zero decimal places it
+looks equal to the ceiling of 25. DSIR compares the original values.
+Use `digits` to check the precision planned for your report.
+
+```{r check-rounding}
+example.point <- data.frame(end_year = 2024, end_value = 26,
+                            target_year = 2030, projected = 25.24,
+                            unit = mortality.unit)
+near <- dsir_assess(example.point, goal, digits = 0)
+near$results[, c("projected", "target_value", "projected_met", "rounding_risk")]
+```
+
+Here `projected_met` is false and `rounding_risk` is true. Show more
+decimal places. Check `current_rounding_risk` for the latest value too.
+
+### Change the assumption about worsening trends
 
 Keeping the latest value when a trend worsens changes the assumption.
 B now stays at 22. Compare the two scenarios before choosing one for a
@@ -123,18 +167,21 @@ change <- dsir_compare(
   start = 2018, end = 2024, new_end = 2025,
   method = "endpoint", scale = "log", editions = c("First", "Second")
 )
-change$results[, c("country", "projected_a", "projected_b", "projected_c")]
+change$table[, c("country", "stage", "edition", "end_year",
+                 "projected", "target_value", "projected_met")]
 change$results[, c("country", "revision_changed", "extension_changed",
                    "overall_changed")]
 ```
 
 For country A, read the three calculations in order.
 
-| Calculation | Edition | Years | Projection for 2030 |
-| --- | --- | --- | ---: |
-| A | First | 2018–24 | 22.5 |
-| B | Second | 2018–24 | 25.6 |
-| C | Second | 2018–25 | About 24.4 |
+1. The first edition through 2024 gives 22.5.
+2. The second edition over the same years gives 25.6.
+3. Extending the second edition through 2025 gives about 24.4.
+
+```{r revision-chart, fig.width=7, fig.height=4.5, fig.alt="Country A crosses above 25 under the revised estimates and back below 25 when 2025 is included. Country B remains above 25 in all three runs."}
+plot(change, type = "revision")
+```
 
 The final comparison hides two changes of direction. Replacing the
 historical estimates takes the projection above 25. Adding one year
@@ -181,6 +228,9 @@ immunization coverage](https://data.unicef.org/resources/dataset/immunization/),
 Data Warehouse ([CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/)).
 The 90% threshold is illustrative. The calculations are our own.
 
+Use `dsir_sensitivity()` to compare two fitting windows. Put the reference
+scenario first. Both scenarios use the same edition, threshold and deadline.
+
 ```{r wpr-dtp3}
 dtp <- data.frame(
   iso3 = rep(c("LAO", "PHL", "VNM"), each = 11),
@@ -190,22 +240,23 @@ dtp <- data.frame(
                 97, 96, 94, 75, 89, 94, 83, 91, 65, 97, 97)
 )
 benchmark <- dsir_target(value = 90, direction = "higher", unit = "percent")
-check_window <- function(first) {
-  scenario <- dsir_project(
-    dtp, by = "iso3", start = first, end = 2025, to = 2030,
-    scale = "logit", bounds = c(0, 100), unit = "percent",
-    edition = "WUENIC 2025", direction = "higher"
-  )
-  dsir_assess(scenario, benchmark)
-}
-long <- check_window(2015)
-recent <- check_window(2020)
-show <- c("iso3", "start_year", "end_value", "projected", "status")
-rbind(long$results[, show], recent$results[, show])
+windows <- dsir_sensitivity(
+  dtp, benchmark, by = "iso3", end = 2025, edition = "WUENIC 2025",
+  scenarios = list(main = list(start = 2015), recent = list(start = 2020)),
+  scale = "logit", bounds = c(0, 100), unit = "percent"
+)
+windows$summary
+windows$results[, c("iso3", "reference_projected", "projected",
+                    "eligibility", "changed")]
 ```
 
+All three countries are assessable under both scenarios (`paired`).
+Count changes in projected attainment only within that group. The
+`gained` and `lost` counts refer to changes in data eligibility.
+The chart shows the reference scenario.
+
 ```{r wpr-chart, fig.width=7, fig.height=4.5, fig.alt="The 2015 to 2025 trends for Lao PDR and the Philippines project below 90 percent. Viet Nam stays above 90 percent."}
-plot(long)
+plot(windows$assessments$main)
 ```
 
 For Lao PDR both scenarios start from 67% in 2025. Starting the regression

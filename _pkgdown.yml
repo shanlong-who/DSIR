@@ -113,13 +113,15 @@ reference:
   - age_standardize
   - who_std_pop
 - title: Projections and target assessment
-  desc: Estimate historical trends, project explicit scenarios, assess targets and compare assessments across data editions in the 1.1.0 development version.
+  desc: Check data, estimate trends, assess progress and compare scenarios and data editions.
   contents:
+  - dsir_preflight
   - dsir_trend
   - dsir_project
   - dsir_target
   - dsir_assess
   - required_aarr
+  - dsir_sensitivity
   - dsir_compare
   - dsir_analysis
 - title: GHO indicator data

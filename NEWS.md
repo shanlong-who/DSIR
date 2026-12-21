@@ -2,6 +2,20 @@
 
 For full source, see <https://github.com/shanlong-who/DSIR>.
 
+# DSIR 1.1.1 (2026-12-21)
+
+* Check annual data before fitting with `dsir_preflight()`. Review missing
+  endpoints, gaps, invalid years and baseline issues together.
+* Use `dsir_sensitivity()` to compare named windows, methods and assumptions
+  against a reference scenario. Count decisions that change among paired
+  series separately from gains and losses in coverage.
+* Use `summary(assessment, compact = TRUE)` for current and deadline
+  counts with separate denominators and an explicit count at risk.
+* Set `digits` in `dsir_assess()` to flag gaps hidden by rounding at the
+  requested precision. All classifications still use unrounded values.
+* Inspect `comparison$table` or `plot(comparison, type = "revision")` for
+  the three estimates and their thresholds across data editions.
+
 # DSIR 1.1.0 (2026-12-21)
 
 * Use `dsir_trend()` to summarise annual series and `dsir_project()` to
