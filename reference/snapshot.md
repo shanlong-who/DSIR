@@ -64,10 +64,13 @@ The decision logic is:
 A failed, incomplete or fallback-dependent DSIR refresh returns the
 attempted result with a warning and leaves the file unchanged. Inspect
 [`dsir_metadata()`](https://shanlong-who.github.io/DSIR/reference/dsir_metadata.md)
-or the batch status before using it. Pass the entire
-[`gho_download()`](https://shanlong-who.github.io/DSIR/reference/gho_download.md)
-batch so that pending and failed items can be detected. The combined
-table alone has no record of omitted indicators.
+or the batch status before using it. Pass the entire batch from
+[`gho_download()`](https://shanlong-who.github.io/DSIR/reference/gho_download.md),
+[`ghe_download()`](https://shanlong-who.github.io/DSIR/reference/ghe_download.md)
+or
+[`sdg_download()`](https://shanlong-who.github.io/DSIR/reference/sdg_download.md)
+so that pending and failed items can be detected. The combined table
+alone has no record of omitted indicators.
 
 `snapshot()` deliberately does **not** invent file names, manage a cache
 directory, or hash arguments: you choose the path, so a project can use

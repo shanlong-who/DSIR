@@ -29,7 +29,9 @@ Tutorials](https://shanlong-who.github.io/DSIR/articles/index.md)
 
 DSIR 1.0.0 is available on CRAN. [Release notes
 →](https://shanlong-who.github.io/DSIR/news/index.md)  
-[DSIR 1.1.1 on GitHub · Projections and targets
+[DSIR 1.1.2 on GitHub · Exact years and batch downloads
+→](https://shanlong-who.github.io/DSIR/articles/DSIR.html#select-years)  
+[Projections and targets tutorial
 →](https://shanlong-who.github.io/DSIR/articles/projections.md)
 
 1.  01
@@ -56,12 +58,15 @@ Use R 4.1 or later to install or update DSIR from CRAN.
 install.packages("DSIR")
 ```
 
-GitHub · DSIR 1.1.1 for all projection and target assessment tools
+GitHub · DSIR 1.1.2 for exact years and batch downloads
 
-DSIR 1.1.0 introduced projections and target assessment. Use 1.1.1 for
-data checks, scenario comparisons and the new reporting tools. CRAN
-1.0.0 has neither set. The code below installs the latest GitHub
-version. Replace `@main` with `@v1.1.1` to install this release.
+Use 1.1.2 for `year` in GHO and SDG,
+[`ghe_download()`](https://shanlong-who.github.io/DSIR/reference/ghe_download.md)
+and
+[`sdg_download()`](https://shanlong-who.github.io/DSIR/reference/sdg_download.md).
+Projections and targets arrived in 1.1.0 and scenario comparisons in
+1.1.1. CRAN 1.0.0 lacks these features. Replace `@main` below with
+`@v1.1.2` to install this release.
 
 ``` r
 
@@ -235,7 +240,7 @@ international health data.
 
   Retrieve health-related SDG series and analyse changes over time. [Try
   the SDG 3.2 example in DSIR
-  1.1.1.](https://shanlong-who.github.io/DSIR/articles/projections.md)
+  1.1.2.](https://shanlong-who.github.io/DSIR/articles/projections.md)
 
 - ### Prepare reproducible reports
 
@@ -279,18 +284,19 @@ terms](https://www.worldbank.org/ext/en/legal/terms-conditions/datasets)
 
 Package updates
 
-## New in DSIR 1.1.1
+## New in DSIR 1.1.2
 
-Would the 2030 decision change with a shorter series or revised data?
-Check the years, compare scenarios, spot gaps hidden by rounding and
-plot revisions. See how many countries could lose ground after meeting
-the target.
+Need only 2015 and 2024? Use `year = c(2015, 2024)` in a GHO or SDG
+query. For a single year, write `year = 2024`.
 
-Explore simulated mortality and WHO/UNICEF vaccination estimates.
-Scenarios give no probability of attainment.
+Track each cause with
+[`ghe_download()`](https://shanlong-who.github.io/DSIR/reference/ghe_download.md)
+or each indicator with
+[`sdg_download()`](https://shanlong-who.github.io/DSIR/reference/sdg_download.md).
+Check the status and retry failed requests.
 
-[Explore projections and targets
-→](https://shanlong-who.github.io/DSIR/articles/projections.md)
+[Choose years and download a batch
+→](https://shanlong-who.github.io/DSIR/articles/DSIR.html#select-years)
 
 [Try the offline workflow
 →](https://shanlong-who.github.io/DSIR/articles/data-snapshots.html#offline-gho)
@@ -330,7 +336,7 @@ dsir_citation(x).
 [Technical overview
 →](https://shanlong-who.github.io/DSIR/articles/technical-overview.md)
 [Updates →](https://shanlong-who.github.io/DSIR/news/index.md) [CRAN
-→](https://cran.r-project.org/package=DSIR) [DSIR 1.1.1 source code
-→](https://github.com/shanlong-who/DSIR/tree/421dec1af83c5334a58c6cc4e84d3967e03e6ceb/R)
+→](https://cran.r-project.org/package=DSIR) [DSIR 1.1.2 source code
+→](https://github.com/shanlong-who/DSIR/tree/56c33c0da9ec1071dcef3878b9ca82a78fa785c1/R)
 [How to contribute
 →](https://github.com/shanlong-who/DSIR/blob/main/.github/CONTRIBUTING.md)

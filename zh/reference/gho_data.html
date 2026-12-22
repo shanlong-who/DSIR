@@ -20,9 +20,9 @@
 <link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/reference/gho_data.html">
 <link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/reference/gho_data.html">
 <link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/reference/gho_data.html">
-<meta name="description" content="填入指标代码、area 和年份。用 clean = FALSE 保留原始字段。固定来源后用 cache = &quot;prefer&quot; 复用数据，&quot;only&quot; 离线读取。结核病发病率、MCV2 或 DTP3 可用 check_freshness = TRUE 核对，也可指定 backend = &quot;release&quot; 和 release 直接读取官方发布。">
+<meta name="description" content="用 area 和 year 筛选单个指标的地区和年份。用 clean = FALSE 保留原始字段。固定来源后用 cache = &quot;prefer&quot; 复用数据，&quot;only&quot; 离线读取。结核病发病率、MCV2 或 DTP3 可用 check_freshness = TRUE 核对，也可指定 backend = &quot;release&quot; 和 release 直接读取官方发布。">
 <meta property="og:title" content="下载或离线读取 GHO 观测 — gho_data • DSIR">
-<meta property="og:description" content="填入指标代码、area 和年份。用 clean = FALSE 保留原始字段。固定来源后用 cache = &quot;prefer&quot; 复用数据，&quot;only&quot; 离线读取。结核病发病率、MCV2 或 DTP3 可用 check_freshness = TRUE 核对，也可指定 backend = &quot;release&quot; 和 release 直接读取官方发布。">
+<meta property="og:description" content="用 area 和 year 筛选单个指标的地区和年份。用 clean = FALSE 保留原始字段。固定来源后用 cache = &quot;prefer&quot; 复用数据，&quot;only&quot; 离线读取。结核病发病率、MCV2 或 DTP3 可用 check_freshness = TRUE 核对，也可指定 backend = &quot;release&quot; 和 release 直接读取官方发布。">
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/reference/figures/logo.png">
 <meta property="og:url" content="https://shanlong-who.github.io/DSIR/zh/reference/gho_data.html">
 <meta property="og:type" content="website">
@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -96,7 +96,7 @@
     </div>
 
     <div class="ref-description section level2">
-    <p>填入指标代码、<code>area</code> 和年份。用 <code>clean = FALSE</code> 保留原始字段。固定来源后用 <code>cache = "prefer"</code> 复用数据，<code>"only"</code> 离线读取。结核病发病率、MCV2 或 DTP3 可用 <code>check_freshness = TRUE</code> 核对，也可指定 <code>backend = "release"</code> 和 <code>release</code> 直接读取官方发布。</p>
+    <p>用 <code>area</code> 和 <code>year</code> 筛选单个指标的地区和年份。用 <code>clean = FALSE</code> 保留原始字段。固定来源后用 <code>cache = "prefer"</code> 复用数据，<code>"only"</code> 离线读取。结核病发病率、MCV2 或 DTP3 可用 <code>check_freshness = TRUE</code> 核对，也可指定 <code>backend = "release"</code> 和 <code>release</code> 直接读取官方发布。</p>
     </div>
 
     <div class="section level2">
@@ -106,6 +106,8 @@
 <span>  <span class="va">indicator</span>,</span>
 <span>  spatial_type <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  area <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  <span class="va">...</span>,</span>
+<span>  year <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  year_from <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  year_to <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  dim1 <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -143,6 +145,14 @@
 <dt id="arg-area">area<a class="anchor" aria-label="anchor" href="#arg-area"></a>
 </dt>
 <dd><p>国家或地区代码向量。</p></dd>
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a>
+</dt>
+<dd><p>兼容旧脚本的位置参数。指定年份时请写出参数名 year。</p></dd>
+
+<dt id="arg-year">year<a class="anchor" aria-label="anchor" href="#arg-year"></a>
+</dt>
+<dd><p>用 year = 2024 指定一年，用 year = c(2015, 2024) 只选这两年。不能与 year_from 或 year_to 混用。</p></dd>
 
 <dt id="arg-year-from">year_from<a class="anchor" aria-label="anchor" href="#arg-year-from"></a>
 </dt>
@@ -227,6 +237,8 @@
 <span><span class="co"># Compare two countries over three years.</span></span>
 <span><span class="fu">gho_data</span><span class="op">(</span><span class="st">"WHOSIS_000001"</span>, area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"FRA"</span>, <span class="st">"DEU"</span><span class="op">)</span>,</span>
 <span>         year_from <span class="op">=</span> <span class="fl">2018</span>, year_to <span class="op">=</span> <span class="fl">2020</span><span class="op">)</span></span>
+<span><span class="fu">gho_data</span><span class="op">(</span><span class="st">"MCV2"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year <span class="op">=</span> <span class="fl">2024</span>, backend <span class="op">=</span> <span class="st">"xmart"</span><span class="op">)</span></span>
+<span><span class="fu">gho_data</span><span class="op">(</span><span class="st">"MCV2"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2015</span>, <span class="fl">2020</span>, <span class="fl">2024</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Keep only the both-sexes breakdown, filtered server-side</span></span>
 <span><span class="fu">gho_data</span><span class="op">(</span><span class="st">"NCDMORT3070"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year_from <span class="op">=</span> <span class="fl">2020</span>, year_to <span class="op">=</span> <span class="fl">2021</span>,</span>

@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -111,6 +111,8 @@ committing to a downstream analysis.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">sdg_coverage</span><span class="op">(</span></span>
 <span>  <span class="va">indicator</span>,</span>
 <span>  area <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  <span class="va">...</span>,</span>
+<span>  year <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  year_from <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  year_to <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  series <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -138,6 +140,21 @@ ISO3 codes (e.g. <code>c("PHL", "FRA")</code>) — converted automatically via
 as returned by <code><a href="sdg_areas.html">sdg_areas()</a></code>. Do not mix the two formats in a
 single call. Default <code>NULL</code> returns all areas. Unknown ISO3 codes
 are dropped with a warning before the network call.</p></dd>
+
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a>
+</dt>
+<dd><p>Older positional arguments retain their original meaning. Use
+named arguments such as <code>year = 2024</code> for exact years.</p></dd>
+
+
+<dt id="arg-year">year<a class="anchor" aria-label="anchor" href="#arg-year"></a>
+</dt>
+<dd><p>Exact calendar year or numeric vector of years. Use
+<code>year = c(2015, 2024)</code> for just those two years. Supply either
+<code>year</code> or the bounds <code>year_from</code> and/or <code>year_to</code>. Filtering uses
+<code>timePeriodStart</code> after pagination checks. If the column is absent,
+an explicit <code>year</code> selection warns and returns no rows.</p></dd>
 
 
 <dt id="arg-year-from">year_from<a class="anchor" aria-label="anchor" href="#arg-year-from"></a>
@@ -218,6 +235,9 @@ and returns zero summary rows. Missing estimates still count as observations.</p
 <span></span>
 <span><span class="co"># Filter to a year range</span></span>
 <span><span class="fu">sdg_coverage</span><span class="op">(</span><span class="st">"3.4.1"</span>, area <span class="op">=</span> <span class="st">"156"</span>, year_from <span class="op">=</span> <span class="fl">2015</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Inspect coverage for a single calendar year</span></span>
+<span><span class="fu">sdg_coverage</span><span class="op">(</span><span class="st">"3.2.1"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year <span class="op">=</span> <span class="fl">2024</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

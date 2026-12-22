@@ -20,9 +20,9 @@
 <link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/reference/gho_download.html">
 <link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/reference/gho_download.html">
 <link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/reference/gho_download.html">
-<meta name="description" content="传入代码或含 indicator_code 的表。先看 batch$status，再用 batch$data。用 gho_download(batch) 重试失败项。需跨会话续传时，下载前设好 checkpoint 目录，重启后按原条件加 resume = TRUE 继续。">
+<meta name="description" content="传入代码或含 indicator_code 的表。用 year 为整个批次指定年份。先看 batch$status，再用 batch$data。用 gho_download(batch) 重试失败项。需跨会话续传时，下载前设好 checkpoint 目录，重启后按原条件加 resume = TRUE 继续。">
 <meta property="og:title" content="批量下载、重试和续传 — gho_download • DSIR">
-<meta property="og:description" content="传入代码或含 indicator_code 的表。先看 batch$status，再用 batch$data。用 gho_download(batch) 重试失败项。需跨会话续传时，下载前设好 checkpoint 目录，重启后按原条件加 resume = TRUE 继续。">
+<meta property="og:description" content="传入代码或含 indicator_code 的表。用 year 为整个批次指定年份。先看 batch$status，再用 batch$data。用 gho_download(batch) 重试失败项。需跨会话续传时，下载前设好 checkpoint 目录，重启后按原条件加 resume = TRUE 继续。">
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/reference/figures/logo.png">
 <meta property="og:url" content="https://shanlong-who.github.io/DSIR/zh/reference/gho_download.html">
 <meta property="og:type" content="website">
@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -96,7 +96,7 @@
     </div>
 
     <div class="ref-description section level2">
-    <p>传入代码或含 <code>indicator_code</code> 的表。先看 <code>batch$status</code>，再用 <code>batch$data</code>。用 <code>gho_download(batch)</code> 重试失败项。需跨会话续传时，下载前设好 <code>checkpoint</code> 目录，重启后按原条件加 <code>resume = TRUE</code> 继续。</p>
+    <p>传入代码或含 <code>indicator_code</code> 的表。用 <code>year</code> 为整个批次指定年份。先看 <code>batch$status</code>，再用 <code>batch$data</code>。用 <code>gho_download(batch)</code> 重试失败项。需跨会话续传时，下载前设好 <code>checkpoint</code> 目录，重启后按原条件加 <code>resume = TRUE</code> 继续。</p>
     </div>
 
     <div class="section level2">
@@ -106,6 +106,8 @@
 <span>  <span class="va">indicator</span>,</span>
 <span>  spatial_type <span class="op">=</span> <span class="st">"country"</span>,</span>
 <span>  area <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  <span class="va">...</span>,</span>
+<span>  year <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  year_from <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  year_to <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  dim1 <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -143,6 +145,14 @@
 <dt id="arg-area">area<a class="anchor" aria-label="anchor" href="#arg-area"></a>
 </dt>
 <dd><p>国家或地区代码向量。</p></dd>
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a>
+</dt>
+<dd><p>兼容旧脚本的位置参数。指定年份时请写出参数名 year。</p></dd>
+
+<dt id="arg-year">year<a class="anchor" aria-label="anchor" href="#arg-year"></a>
+</dt>
+<dd><p>用 year = 2024 指定一年，用 year = c(2015, 2024) 只选这两年。不能与 year_from 或 year_to 混用。</p></dd>
 
 <dt id="arg-year-from">year_from<a class="anchor" aria-label="anchor" href="#arg-year-from"></a>
 </dt>

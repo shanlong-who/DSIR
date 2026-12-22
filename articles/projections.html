@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -108,7 +108,7 @@ trend still put attainment at risk? Work through two simulated
 countries, then repeat the analysis after a data revision. Finally, use
 vaccination estimates from three Western Pacific countries.</p>
 <div class="section level2">
-<h2 id="install-dsir-1-1-1-from-github">Install DSIR 1.1.1 from GitHub<a class="anchor" aria-label="anchor" href="#install-dsir-1-1-1-from-github"></a>
+<h2 id="install-dsir-1-1-2-from-github">Install DSIR 1.1.2 from GitHub<a class="anchor" aria-label="anchor" href="#install-dsir-1-1-2-from-github"></a>
 </h2>
 <p>DSIR 1.1.0 introduced six functions for trends, projections and
 target assessment. Use <strong>DSIR 1.1.1 or later</strong> for the data
@@ -120,7 +120,7 @@ examples run offline.</p>
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"remotes"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"shanlong-who/DSIR@v1.1.1"</span>, upgrade <span class="op">=</span> <span class="st">"never"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"shanlong-who/DSIR@v1.1.2"</span>, upgrade <span class="op">=</span> <span class="st">"never"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="choose-a-series-and-a-threshold">Choose a series and a threshold<a class="anchor" aria-label="anchor" href="#choose-a-series-and-a-threshold"></a>
@@ -134,7 +134,7 @@ denominator. Both definitions are available offline. Use
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html" class="external-link">packageVersion</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] '1.1.1'</span></span>
+<span><span class="co">#&gt; [1] '1.1.2'</span></span>
 <span><span class="va">goal</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_target.html">dsir_target</a></span><span class="op">(</span><span class="st">"3.2.1"</span><span class="op">)</span></span>
 <span><span class="va">goal</span></span>
 <span><span class="co">#&gt; Target 3.2.1 | national | 2030 </span></span>

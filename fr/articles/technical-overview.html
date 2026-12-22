@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -111,16 +111,16 @@ ultérieure pour installer ou mettre à jour le package.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span></code></pre></div>
 <p>La version 1.0.0 du CRAN permet de tracer le graphique ci-dessous.
-Les projections et les cibles sont disponibles depuis la version 1.1.0.
-Pour les vérifications, la comparaison des scénarios, le résumé compact,
-les alertes d’arrondi et le graphique des révisions, installez la
-version 1.1.1 depuis GitHub dans une nouvelle session R. Remplacez <span class="citation">@v1.1.1</span> par <span class="citation">@main</span>
-pour la dernière version de développement.</p>
+Les projections et les cibles datent de la version 1.1.0, les contrôles
+et la comparaison des scénarios de la version 1.1.1. Installez la
+version 1.1.2 depuis GitHub pour choisir les années GHO ou ODD et
+télécharger les données GHE ou ODD par lot. Remplacez <span class="citation">@v1.1.2</span> par <span class="citation">@main</span>
+pour la version de développement.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"remotes"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"shanlong-who/DSIR@v1.1.1"</span>, upgrade <span class="op">=</span> <span class="st">"never"</span><span class="op">)</span></span>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"shanlong-who/DSIR@v1.1.2"</span>, upgrade <span class="op">=</span> <span class="st">"never"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html" class="external-link">packageVersion</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span></code></pre></div>
 <p>Redémarrez R et cherchez hors ligne la région de l’OMS pour la RDP
 lao, les Philippines et le Viet Nam. Les trois pays se trouvent dans la
@@ -154,7 +154,9 @@ dans les trois pays avant de comparer les valeurs.</p>
 <p>Installez readxl et sélectionnez un classeur contenant
 indicator_code. Les 38 pays et territoires proviennent de who_areas.
 Vérifiez status, relancez les échecs et lisez les réponses textuelles
-dans value.</p>
+dans value. Avec la version 1.1.2, téléchargez par cause ou indicateur
+des ODD. Précisez year par son nom sans le combiner avec les bornes.
+Évitez les doubles comptes entre causes ou séries partagées.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://readxl.tidyverse.org" class="external-link">readxl</a></span><span class="op">)</span></span>
@@ -163,7 +165,13 @@ dans value.</p>
 <span><span class="va">batch</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_download.html">gho_download</a></span><span class="op">(</span><span class="va">inventory</span>, area <span class="op">=</span> <span class="va">wpr</span>, backend <span class="op">=</span> <span class="st">"legacy"</span><span class="op">)</span></span>
 <span><span class="va">batch</span><span class="op">$</span><span class="va">status</span></span>
 <span><span class="va">batch</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_download.html">gho_download</a></span><span class="op">(</span><span class="va">batch</span><span class="op">)</span>  <span class="co"># Retry failed requests only</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">batch</span><span class="op">$</span><span class="va">items</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">batch</span><span class="op">$</span><span class="va">items</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">deaths</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ghe_download.html">ghe_download</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">10</span><span class="op">)</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year <span class="op">=</span> <span class="fl">2021</span>,</span>
+<span>                       sex <span class="op">=</span> <span class="st">"TOTAL"</span>, age <span class="op">=</span> <span class="st">"TOTAL"</span>, measure <span class="op">=</span> <span class="st">"deaths"</span><span class="op">)</span></span>
+<span><span class="va">child</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_download.html">sdg_download</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"3.2.1"</span>, <span class="st">"3.2.2"</span><span class="op">)</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2015</span>, <span class="fl">2024</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">deaths</span><span class="op">$</span><span class="va">status</span></span>
+<span><span class="va">child</span><span class="op">$</span><span class="va">status</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="examiner-les-objets-de-données">Examiner les objets de données<a class="anchor" aria-label="anchor" href="#examiner-les-objets-de-donn%C3%A9es"></a>
@@ -289,13 +297,14 @@ dsir_metadata(map)<math display="inline" xmlns="http://www.w3.org/1998/Math/Math
 <span><span class="co"># analysis has columns area_code, rate and unit; borders has area_code and geometry.</span></span>
 <span><span class="va">map</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_map.html">dsir_map</a></span><span class="op">(</span><span class="va">analysis</span>, value <span class="op">=</span> <span class="st">"rate"</span>, country <span class="op">=</span> <span class="st">"area_code"</span>,</span>
 <span>                boundaries <span class="op">=</span> <span class="va">borders</span>, boundary_key <span class="op">=</span> <span class="st">"area_code"</span><span class="op">)</span></span></code></pre></div>
-<p>Tracez les centres de l’OMS. Le tracé des points ne télécharge pas
-les polygones.</p>
+<p>Avec la version 1.1.2, choisissez une année avec year = 2024. Tracez
+les centres de l’OMS. Le tracé des points ne télécharge pas les
+polygones.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
-<span><span class="va">mcv2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, <span class="st">"country"</span>, <span class="va">wpro_cty</span>, year_from <span class="op">=</span> <span class="fl">2024</span>,</span>
-<span>                year_to <span class="op">=</span> <span class="fl">2024</span>, backend <span class="op">=</span> <span class="st">"xmart"</span><span class="op">)</span></span>
+<span><span class="va">mcv2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, <span class="st">"country"</span>, <span class="va">wpro_cty</span>, year <span class="op">=</span> <span class="fl">2024</span>,</span>
+<span>                backend <span class="op">=</span> <span class="st">"xmart"</span><span class="op">)</span></span>
 <span><span class="va">map</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_map.html">dsir_map</a></span><span class="op">(</span><span class="va">mcv2</span>, year <span class="op">=</span> <span class="fl">2024</span>, type <span class="op">=</span> <span class="st">"point"</span>, download <span class="op">=</span> <span class="st">"allow"</span><span class="op">)</span></span>
 <span><span class="va">map</span> <span class="op">&lt;-</span> <span class="va">map</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"MCV2 coverage in the Western Pacific"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/guides.html" class="external-link">guides</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/guide_colourbar.html" class="external-link">guide_colourbar</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Coverage (%)"</span><span class="op">)</span>,</span>
@@ -697,9 +706,8 @@ batch$status avant de produire la table des sources.</p>
 <h2 id="projeter-un-indicateur-et-évaluer-une-cible">Projeter un indicateur et évaluer une cible<a class="anchor" aria-label="anchor" href="#projeter-un-indicateur-et-%C3%A9valuer-une-cible"></a>
 </h2>
 <p>Installez DSIR 1.1.1 ou une version ultérieure depuis GitHub pour cet
-exemple. La version 1.0.0 du CRAN permet de reproduire les exemples
-précédents. Supposons que la mortalité des moins de cinq ans passe de 40
-à 30 décès pour 1 000 naissances vivantes en six ans. Au même rythme
+exemple. Supposons que la mortalité des moins de cinq ans passe de 40 à
+30 décès pour 1 000 naissances vivantes en six ans. Au même rythme
 annuel, atteindrait-elle 25 ou moins six ans plus tard ?</p>
 <div class="sourceCode" id="cb43"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>

@@ -1,9 +1,9 @@
 {
   "package": "DSIR",
-  "version": "1.1.1",
-  "revision": "421dec1af83c5334a58c6cc4e84d3967e03e6ceb",
-  "revision_version": "1.1.1",
-  "source_sha256": "8160c691f00d44aea61710570d8a2ccf0707181884335a9d1a891c52d8aa88d2",
+  "version": "1.1.2",
+  "revision": "56c33c0da9ec1071dcef3878b9ca82a78fa785c1",
+  "revision_version": "1.1.2",
+  "source_sha256": "d2a87e2554b18849b331ddff2a6a88e75dd6b7dee73ab4fa7ece9aae2f3c47b2",
   "functions": [
     {
       "name": "aarr",
@@ -180,6 +180,12 @@
       "url": "https://shanlong-who.github.io/DSIR/reference/ghe_dimensions.html"
     },
     {
+      "name": "ghe_download",
+      "title": "Download Global Health Estimates by Cause",
+      "signature": "ghe_download(cause, area = NULL, year = NULL, year_from = NULL, year_to = NULL, sex = NULL, age = NULL, measure = NULL, progress = interactive(), checkpoint = NULL, resume = FALSE)",
+      "url": "https://shanlong-who.github.io/DSIR/reference/ghe_download.html"
+    },
+    {
       "name": "gho_clean",
       "title": "Tidy a GHO Data Frame",
       "signature": "gho_clean(df, keep_dimensions = FALSE, keep_metadata = FALSE, output = c(\"dsir_data\", \"tibble\"))",
@@ -188,19 +194,19 @@
     {
       "name": "gho_count",
       "title": "Count Observations for a GHO Indicator Filter",
-      "signature": "gho_count(indicator, spatial_type = NULL, area = NULL, year_from = NULL, year_to = NULL, dim1 = NULL, dim2 = NULL, dim3 = NULL, dimensions = NULL, backend = NULL)",
+      "signature": "gho_count(indicator, spatial_type = NULL, area = NULL, ..., year = NULL, year_from = NULL, year_to = NULL, dim1 = NULL, dim2 = NULL, dim3 = NULL, dimensions = NULL, backend = NULL)",
       "url": "https://shanlong-who.github.io/DSIR/reference/gho_count.html"
     },
     {
       "name": "gho_coverage",
       "title": "Summarise Per-Location Data Coverage of a GHO Indicator",
-      "signature": "gho_coverage(indicator, spatial_type = \"country\", area = NULL, year_from = NULL, year_to = NULL, dim1 = NULL, dim2 = NULL, dim3 = NULL, dimensions = NULL, backend = NULL)",
+      "signature": "gho_coverage(indicator, spatial_type = \"country\", area = NULL, ..., year = NULL, year_from = NULL, year_to = NULL, dim1 = NULL, dim2 = NULL, dim3 = NULL, dimensions = NULL, backend = NULL)",
       "url": "https://shanlong-who.github.io/DSIR/reference/gho_coverage.html"
     },
     {
       "name": "gho_data",
       "title": "Fetch GHO Data",
-      "signature": "gho_data(indicator, spatial_type = NULL, area = NULL, year_from = NULL, year_to = NULL, dim1 = NULL, dim2 = NULL, dim3 = NULL, dimensions = NULL, backend = NULL, clean = TRUE, keep_dimensions = FALSE, keep_metadata = FALSE, check_freshness = FALSE, cache = \"off\", cache_dir = NULL, max_age = 7, on_failure = \"fail\", max_stale = 30, release = NULL)",
+      "signature": "gho_data(indicator, spatial_type = NULL, area = NULL, ..., year = NULL, year_from = NULL, year_to = NULL, dim1 = NULL, dim2 = NULL, dim3 = NULL, dimensions = NULL, backend = NULL, clean = TRUE, keep_dimensions = FALSE, keep_metadata = FALSE, check_freshness = FALSE, cache = \"off\", cache_dir = NULL, max_age = 7, on_failure = \"fail\", max_stale = 30, release = NULL)",
       "url": "https://shanlong-who.github.io/DSIR/reference/gho_data.html"
     },
     {
@@ -212,13 +218,13 @@
     {
       "name": "gho_download",
       "title": "Download Multiple GHO Indicators and Track Each Outcome",
-      "signature": "gho_download(indicator, spatial_type = \"country\", area = NULL, year_from = NULL, year_to = NULL, dim1 = NULL, dim2 = NULL, dim3 = NULL, dimensions = NULL, backend = NULL, progress = interactive(), cache = \"off\", cache_dir = NULL, max_age = 7, on_failure = \"fail\", max_stale = 30, check_freshness = FALSE, checkpoint = NULL, resume = FALSE, release = NULL)",
+      "signature": "gho_download(indicator, spatial_type = \"country\", area = NULL, ..., year = NULL, year_from = NULL, year_to = NULL, dim1 = NULL, dim2 = NULL, dim3 = NULL, dimensions = NULL, backend = NULL, progress = interactive(), cache = \"off\", cache_dir = NULL, max_age = 7, on_failure = \"fail\", max_stale = 30, check_freshness = FALSE, checkpoint = NULL, resume = FALSE, release = NULL)",
       "url": "https://shanlong-who.github.io/DSIR/reference/gho_download.html"
     },
     {
       "name": "gho_has_data",
       "title": "Check Whether a GHO Indicator Has Data for a Filter",
-      "signature": "gho_has_data(indicator, spatial_type = NULL, area = NULL, year_from = NULL, year_to = NULL, dim1 = NULL, dim2 = NULL, dim3 = NULL, dimensions = NULL, backend = NULL)",
+      "signature": "gho_has_data(indicator, spatial_type = NULL, area = NULL, ..., year = NULL, year_from = NULL, year_to = NULL, dim1 = NULL, dim2 = NULL, dim3 = NULL, dimensions = NULL, backend = NULL)",
       "url": "https://shanlong-who.github.io/DSIR/reference/gho_has_data.html"
     },
     {
@@ -230,7 +236,7 @@
     {
       "name": "gho_info",
       "title": "Inspect a GHO Code Across Directories",
-      "signature": "gho_info(indicator, area = NULL, year_from = NULL, year_to = NULL, coverage = !is.null(area) || !is.null(year_from) || !is.null(year_to), details = FALSE)",
+      "signature": "gho_info(indicator, area = NULL, ..., year = NULL, year_from = NULL, year_to = NULL, coverage = !is.null(area) || !is.null(year_from) || !is.null(year_to) || !is.null(year), details = FALSE)",
       "url": "https://shanlong-who.github.io/DSIR/reference/gho_info.html"
     },
     {
@@ -296,13 +302,13 @@
     {
       "name": "sdg_coverage",
       "title": "Explore Series Coverage of an SDG Indicator",
-      "signature": "sdg_coverage(indicator, area = NULL, year_from = NULL, year_to = NULL, series = NULL, dimensions = NULL)",
+      "signature": "sdg_coverage(indicator, area = NULL, ..., year = NULL, year_from = NULL, year_to = NULL, series = NULL, dimensions = NULL)",
       "url": "https://shanlong-who.github.io/DSIR/reference/sdg_coverage.html"
     },
     {
       "name": "sdg_data",
       "title": "Fetch SDG Data",
-      "signature": "sdg_data(indicator, area = NULL, year_from = NULL, year_to = NULL, page_size = 1000L, series = NULL, dimensions = NULL, clean = TRUE, keep_dimensions = FALSE, keep_metadata = FALSE)",
+      "signature": "sdg_data(indicator, area = NULL, ..., year = NULL, year_from = NULL, year_to = NULL, page_size = 1000L, series = NULL, dimensions = NULL, clean = TRUE, keep_dimensions = FALSE, keep_metadata = FALSE)",
       "url": "https://shanlong-who.github.io/DSIR/reference/sdg_data.html"
     },
     {
@@ -310,6 +316,12 @@
       "title": "List SDG Dimension Codes and Labels",
       "signature": "sdg_dimensions(indicator, series = NULL, include_attributes = FALSE)",
       "url": "https://shanlong-who.github.io/DSIR/reference/sdg_dimensions.html"
+    },
+    {
+      "name": "sdg_download",
+      "title": "Download SDG Data by Indicator",
+      "signature": "sdg_download(indicator, area = NULL, year = NULL, year_from = NULL, year_to = NULL, page_size = 1000L, series = NULL, dimensions = NULL, progress = interactive(), checkpoint = NULL, resume = FALSE)",
+      "url": "https://shanlong-who.github.io/DSIR/reference/sdg_download.html"
     },
     {
       "name": "sdg_goals",

@@ -20,9 +20,9 @@
 <link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/reference/gho_has_data.html">
 <link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/reference/gho_has_data.html">
 <link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/reference/gho_has_data.html">
-<meta name="description" content="Vérifie si la sélection contient des observations. Essayez gho_has_data(&quot;MCV2&quot;, area = &quot;PHL&quot;, year_from = 2024). Une requête échouée renvoie NA.">
+<meta name="description" content="Vérifie si la sélection contient des observations. Essayez gho_has_data(&quot;MCV2&quot;, area = &quot;PHL&quot;, year = 2024). Une requête échouée renvoie NA.">
 <meta property="og:title" content="Vérifier la présence de données GHO — gho_has_data • DSIR">
-<meta property="og:description" content="Vérifie si la sélection contient des observations. Essayez gho_has_data(&quot;MCV2&quot;, area = &quot;PHL&quot;, year_from = 2024). Une requête échouée renvoie NA.">
+<meta property="og:description" content="Vérifie si la sélection contient des observations. Essayez gho_has_data(&quot;MCV2&quot;, area = &quot;PHL&quot;, year = 2024). Une requête échouée renvoie NA.">
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/reference/figures/logo.png">
 <meta property="og:url" content="https://shanlong-who.github.io/DSIR/fr/reference/gho_has_data.html">
 <meta property="og:type" content="website">
@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -96,7 +96,7 @@
     </div>
 
     <div class="ref-description section level2">
-    <p>Vérifie si la sélection contient des observations. Essayez <code>gho_has_data("MCV2", area = "PHL", year_from = 2024)</code>. Une requête échouée renvoie <code>NA</code>.</p>
+    <p>Vérifie si la sélection contient des observations. Essayez <code>gho_has_data("MCV2", area = "PHL", year = 2024)</code>. Une requête échouée renvoie <code>NA</code>.</p>
     </div>
 
     <div class="section level2">
@@ -106,6 +106,8 @@
 <span>  <span class="va">indicator</span>,</span>
 <span>  spatial_type <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  area <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  <span class="va">...</span>,</span>
+<span>  year <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  year_from <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  year_to <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  dim1 <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -133,6 +135,14 @@
 <dt id="arg-area">area<a class="anchor" aria-label="anchor" href="#arg-area"></a>
 </dt>
 <dd><p>Vecteur de codes de pays ou territoires.</p></dd>
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a>
+</dt>
+<dd><p>Les arguments positionnels des anciens scripts conservent leur sens. Indiquez explicitement le nom year.</p></dd>
+
+<dt id="arg-year">year<a class="anchor" aria-label="anchor" href="#arg-year"></a>
+</dt>
+<dd><p>Utilisez year = 2024 pour une année ou year = c(2015, 2024) pour ces deux années uniquement. Ne combinez pas year avec year_from ou year_to.</p></dd>
 
 <dt id="arg-year-from">year_from<a class="anchor" aria-label="anchor" href="#arg-year-from"></a>
 </dt>

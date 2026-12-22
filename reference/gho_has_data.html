@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -109,6 +109,8 @@ result set. Useful as a quick precheck before <code><a href="gho_data.html">gho_
 <span>  <span class="va">indicator</span>,</span>
 <span>  spatial_type <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  area <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  <span class="va">...</span>,</span>
+<span>  year <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  year_from <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  year_to <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  dim1 <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -142,6 +144,21 @@ levels, the default).</p></dd>
 </dt>
 <dd><p>Character vector of country or region codes
 (e.g. <code>c("FRA", "DEU")</code>). Default <code>NULL</code> returns all areas.</p></dd>
+
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a>
+</dt>
+<dd><p>Older positional arguments retain their original meaning. Use
+named arguments such as <code>year = 2024</code> for exact years.</p></dd>
+
+
+<dt id="arg-year">year<a class="anchor" aria-label="anchor" href="#arg-year"></a>
+</dt>
+<dd><p>Exact calendar year or numeric vector of integer years, for
+example <code>2024</code> or <code>c(2015, 2020, 2024)</code>. Only the specified years
+are selected. Order and duplicates do not matter. Use either <code>year</code>
+or the inclusive bounds <code>year_from</code> and <code>year_to</code>. Single years and
+consecutive sets use the equivalent range in query records and caches.</p></dd>
 
 
 <dt id="arg-year-from">year_from<a class="anchor" aria-label="anchor" href="#arg-year-from"></a>

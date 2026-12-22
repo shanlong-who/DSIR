@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -113,7 +113,9 @@
 <h2 id="安装与准备">安装与准备<a class="anchor" aria-label="anchor" href="#%E5%AE%89%E8%A3%85%E4%B8%8E%E5%87%86%E5%A4%87"></a>
 </h2>
 <p>运行 <code>install.packages("DSIR")</code> 从 CRAN 安装 DSIR 1.0.0
-或更高版本。分步示例见<a href="function-guide.html">第一张图教程</a>。</p>
+或更高版本。分步示例见<a href="function-guide.html">第一张图教程</a>。
+要在 GHO 和 SDG 查询中<a href="#select-years">指定年份</a>，请使用 <a href="https://github.com/shanlong-who/DSIR/releases" class="external-link">GitHub 上的 DSIR
+1.1.2</a> 或更高版本。</p>
 <p>本教程还使用 <code>dplyr</code> 和
 <code>ggplot2</code>。如未安装，请先运行
 <code>install.packages(c("dplyr", "ggplot2"))</code>。</p>
@@ -624,6 +626,63 @@ RDS 保存这种结构。</p>
 <code><a href="../reference/sdg_coverage.html">sdg_coverage()</a></code>
 回答“有哪些序列及其覆盖范围”，而非增加下载前的简单可用性检查。</p>
 </div>
+</div>
+<div class="section level2">
+<h2 id="select-years">在 GHO 和 SDG 查询中指定年份<a class="anchor" aria-label="anchor" href="#select-years"></a>
+</h2>
+<p>假设报告需要菲律宾 2024 年的疫苗接种率，还要比较 2015、2020 和 2024
+年的数据。在 DSIR 1.1.2 中，用 <code><a href="../reference/gho_data.html">gho_data()</a></code> 获取单个指标，用
+<code><a href="../reference/gho_download.html">gho_download()</a></code>
+跟踪批量下载。批次内各指标共用同一组年份。使用合并数据前，先查看各指标的下载状态。</p>
+<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">one</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year <span class="op">=</span> <span class="fl">2024</span><span class="op">)</span></span>
+<span><span class="va">years</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2015</span>, <span class="fl">2020</span>, <span class="fl">2024</span><span class="op">)</span></span>
+<span><span class="va">batch</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_download.html">gho_download</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"MCV2"</span>, <span class="st">"WHS4_100"</span><span class="op">)</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year <span class="op">=</span> <span class="va">years</span><span class="op">)</span></span>
+<span><span class="va">batch</span><span class="op">$</span><span class="va">status</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">batch</span><span class="op">$</span><span class="va">data</span><span class="op">$</span><span class="va">year</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/sdg_coverage.html">sdg_coverage</a></span><span class="op">(</span><span class="st">"3.2.1"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year <span class="op">=</span> <span class="va">years</span><span class="op">)</span></span>
+<span><span class="va">rates</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_data.html">sdg_data</a></span><span class="op">(</span><span class="st">"3.2.1"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, series <span class="op">=</span> <span class="st">"SH_DYN_MORT"</span>,</span>
+<span>                  year <span class="op">=</span> <span class="va">years</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">rates</span><span class="op">$</span><span class="va">year</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>比较结果只会包含指定的三个年份中的可用记录。画图前请核对实际返回的年份和人群分组。要获取
+2020 至 2024 年的全部年份，可用 <code>year = 2020:2024</code> 或
+<code>year_from = 2020, year_to = 2024</code>，也可以像以前一样单独设置起始年或截止年。<code>year</code>
+与任一范围参数同时使用会报错。请填写数值年份，暂不支持
+<code>"latest"</code>。</p>
+<p>请写出参数名 <code>year</code>。旧版 GHO 和 SDG
+调用中按位置传入的起始年份仍表示 <code>year_from</code>。</p>
+</div>
+<div class="section level2">
+<h2 id="batch-downloads">按代码跟踪 GHE 和 SDG 批量下载<a class="anchor" aria-label="anchor" href="#batch-downloads"></a>
+</h2>
+<p>单次查询可用 <code><a href="../reference/ghe_data.html">ghe_data()</a></code> 或 <code><a href="../reference/sdg_data.html">sdg_data()</a></code>。从
+DSIR 1.1.2 起，用 <code><a href="../reference/ghe_download.html">ghe_download()</a></code> 分别跟踪各个死因，用
+<code><a href="../reference/sdg_download.html">sdg_download()</a></code>
+分别跟踪各项指标。第一个参数传入代码向量，同一批次的所有代码共用筛选条件。</p>
+<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">deaths</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ghe_download.html">ghe_download</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">10</span><span class="op">)</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year <span class="op">=</span> <span class="fl">2021</span>,</span>
+<span>                       sex <span class="op">=</span> <span class="st">"TOTAL"</span>, age <span class="op">=</span> <span class="st">"TOTAL"</span>, measure <span class="op">=</span> <span class="st">"deaths"</span><span class="op">)</span></span>
+<span><span class="va">deaths</span><span class="op">$</span><span class="va">status</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">deaths</span><span class="op">$</span><span class="va">items</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">codes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"3.2.1"</span>, <span class="st">"3.2.2"</span><span class="op">)</span></span>
+<span><span class="va">child</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_download.html">sdg_download</a></span><span class="op">(</span><span class="va">codes</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2015</span>, <span class="fl">2020</span>, <span class="fl">2024</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">child</span><span class="op">$</span><span class="va">status</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">child</span><span class="op">$</span><span class="va">data</span><span class="op">)</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/any.html" class="external-link">any</a></span><span class="op">(</span><span class="va">child</span><span class="op">$</span><span class="va">status</span><span class="op">$</span><span class="va">status</span> <span class="op">==</span> <span class="st">"failed"</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">child</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_download.html">sdg_download</a></span><span class="op">(</span><span class="va">child</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">child</span><span class="op">$</span><span class="va">status</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<p>使用 <code>$data</code> 中的合并表前，先查看 <code>$status</code>。用
+<code>$items</code> 和 <code>$metadata</code>
+按代码查看结果和元数据。全死因代码 0 已经包括代码 10
+的死亡人数，两者相加会重复计数。同一 SDG
+序列可能出现在多个指标下，汇总前要检查是否重叠。</p>
+<p>把已有批次传回原函数即可在内存中重试失败项。要在关闭 R
+后续传，请在首次调用时用 <code>checkpoint</code>
+指定新的本地目录。重新运行时保留原代码、筛选条件和目录，并加上
+<code>resume = TRUE</code>。这两种批量下载都不使用 GHO 观测缓存。</p>
 </div>
 <div class="section level2">
 <h2 id="下一步">下一步<a class="anchor" aria-label="anchor" href="#%E4%B8%8B%E4%B8%80%E6%AD%A5"></a>

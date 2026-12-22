@@ -10,6 +10,8 @@ gho_data(
   indicator,
   spatial_type = NULL,
   area = NULL,
+  ...,
+  year = NULL,
   year_from = NULL,
   year_to = NULL,
   dim1 = NULL,
@@ -47,6 +49,19 @@ gho_data(
 
   Character vector of country or region codes (e.g. `c("FRA", "DEU")`).
   Default `NULL` returns all areas.
+
+- ...:
+
+  Older positional arguments retain their original meaning. Use named
+  arguments such as `year = 2024` for exact years.
+
+- year:
+
+  Exact calendar year or numeric vector of integer years, for example
+  `2024` or `c(2015, 2020, 2024)`. Only the specified years are
+  selected. Order and duplicates do not matter. Use either `year` or the
+  inclusive bounds `year_from` and `year_to`. Single years and
+  consecutive sets use the equivalent range in query records and caches.
 
 - year_from:
 
@@ -344,6 +359,8 @@ if (FALSE) { # interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "tr
 # Compare two countries over three years.
 gho_data("WHOSIS_000001", area = c("FRA", "DEU"),
          year_from = 2018, year_to = 2020)
+gho_data("MCV2", area = "PHL", year = 2024, backend = "xmart")
+gho_data("MCV2", area = "PHL", year = c(2015, 2020, 2024))
 
 # Keep only the both-sexes breakdown, filtered server-side
 gho_data("NCDMORT3070", area = "PHL", year_from = 2020, year_to = 2021,

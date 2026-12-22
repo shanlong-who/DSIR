@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -129,18 +129,18 @@ differ.</p>
 later to install or update the package.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span></code></pre></div>
-<p><strong>Install DSIR 1.1.1 from GitHub for all examples.</strong>
-CRAN 1.0.0 supports the chart below. Projections and target assessment
-first appeared in 1.1.0. Version 1.1.1 adds checks before fitting,
-scenario comparisons, a compact summary, rounding alerts and a revision
-chart. In a fresh R session use the following block. Replace
-<code>@v1.1.1</code> with <code>@main</code> for the latest development
-version.</p>
+<p><strong>Install DSIR 1.1.2 from GitHub for all examples.</strong>
+CRAN 1.0.0 supports the chart below. Version 1.1.0 introduced
+projections and target assessment. Version 1.1.1 added data checks,
+sensitivity analysis and reporting tools. Version 1.1.2 adds exact years
+for GHO and SDG and batch downloads for GHE and SDG. Run the following
+block in a fresh R session. Replace <code>@v1.1.2</code> with
+<code>@main</code> for the latest development version.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"remotes"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"shanlong-who/DSIR@v1.1.1"</span>, upgrade <span class="op">=</span> <span class="st">"never"</span><span class="op">)</span></span>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"shanlong-who/DSIR@v1.1.2"</span>, upgrade <span class="op">=</span> <span class="st">"never"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html" class="external-link">packageVersion</a></span><span class="op">(</span><span class="st">"DSIR"</span><span class="op">)</span></span></code></pre></div>
 <div class="section level3">
 <h3 id="first-result-without-internet-access">First result without internet access<a class="anchor" aria-label="anchor" href="#first-result-without-internet-access"></a>
@@ -316,7 +316,13 @@ map cache for offline work. Keep the GHO observation cache separate from
 the map cache.</p>
 <details><summary>
 Batch downloads, metadata and raw GHO cleaning
-</summary><p><strong>Batch download.</strong> Select an Excel workbook with an
+</summary><p><strong>Exact years and batches in 1.1.2.</strong> Use
+<code>year = 2024</code> or <code>year = c(2015, 2024)</code> by name.
+Use <code>year_from</code> and/or <code>year_to</code> separately for
+ranges. Positional arguments in older scripts keep their original
+meaning. Check for overlapping causes and shared SDG series before
+adding values across items.</p>
+<p><strong>Batch download.</strong> Select an Excel workbook with an
 <code>indicator_code</code> column. Check the status before
 retrying.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
@@ -327,13 +333,20 @@ retrying.</p>
 <span><span class="va">batch</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_download.html">gho_download</a></span><span class="op">(</span><span class="va">inventory</span>, area <span class="op">=</span> <span class="va">wpr</span>, backend <span class="op">=</span> <span class="st">"legacy"</span><span class="op">)</span></span>
 <span><span class="va">batch</span><span class="op">$</span><span class="va">status</span></span>
 <span><span class="va">batch</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_download.html">gho_download</a></span><span class="op">(</span><span class="va">batch</span><span class="op">)</span>  <span class="co"># Retry failed requests only</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">batch</span><span class="op">$</span><span class="va">items</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">batch</span><span class="op">$</span><span class="va">items</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">deaths</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ghe_download.html">ghe_download</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">10</span><span class="op">)</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year <span class="op">=</span> <span class="fl">2021</span>,</span>
+<span>                       sex <span class="op">=</span> <span class="st">"TOTAL"</span>, age <span class="op">=</span> <span class="st">"TOTAL"</span>, measure <span class="op">=</span> <span class="st">"deaths"</span><span class="op">)</span></span>
+<span><span class="va">child</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_download.html">sdg_download</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"3.2.1"</span>, <span class="st">"3.2.2"</span><span class="op">)</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2015</span>, <span class="fl">2024</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">deaths</span><span class="op">$</span><span class="va">status</span></span>
+<span><span class="va">child</span><span class="op">$</span><span class="va">status</span></span></code></pre></div>
 <p><strong>SDG metadata.</strong> A series may link to several
-indicators. DSIR keeps each observation once. The cleaned
-<code>id</code> uses the first linked code in source order matching the
-request, or the first link if no match is available. Keep
-<code>indicator_codes</code> to inspect all links. Save with
-<code><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">saveRDS()</a></code> to preserve the object class and metadata.</p>
+indicators. Within one <code><a href="../reference/sdg_data.html">sdg_data()</a></code> query, DSIR keeps each
+observation once. The cleaned <code>id</code> uses the first linked code
+in source order matching the request, or the first link if no match is
+available. Keep <code>indicator_codes</code> to inspect all links. Save
+with <code><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">saveRDS()</a></code> to preserve the object class and
+metadata.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
 <span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_data.html">sdg_data</a></span><span class="op">(</span><span class="st">"3.2.1"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span>, keep_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
@@ -464,8 +477,8 @@ inputs at creation and does not track later ggplot edits.</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
-<span><span class="va">mcv2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, <span class="st">"country"</span>, <span class="va">wpro_cty</span>, year_from <span class="op">=</span> <span class="fl">2024</span>,</span>
-<span>                year_to <span class="op">=</span> <span class="fl">2024</span>, backend <span class="op">=</span> <span class="st">"xmart"</span><span class="op">)</span></span>
+<span><span class="va">mcv2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, <span class="st">"country"</span>, <span class="va">wpro_cty</span>, year <span class="op">=</span> <span class="fl">2024</span>,</span>
+<span>                backend <span class="op">=</span> <span class="st">"xmart"</span><span class="op">)</span></span>
 <span><span class="va">map</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dsir_map.html">dsir_map</a></span><span class="op">(</span><span class="va">mcv2</span>, year <span class="op">=</span> <span class="fl">2024</span>, type <span class="op">=</span> <span class="st">"point"</span>, download <span class="op">=</span> <span class="st">"allow"</span><span class="op">)</span></span>
 <span><span class="va">map</span> <span class="op">&lt;-</span> <span class="va">map</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"MCV2 coverage in the Western Pacific"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/guides.html" class="external-link">guides</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/guide_colourbar.html" class="external-link">guide_colourbar</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Coverage (%)"</span><span class="op">)</span>,</span>

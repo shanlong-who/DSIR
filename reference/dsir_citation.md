@@ -18,9 +18,12 @@ dsir_citation(x, format = c("text", "table"))
   [`ghe_data()`](https://shanlong-who.github.io/DSIR/reference/ghe_data.md)
   or
   [`sdg_data()`](https://shanlong-who.github.io/DSIR/reference/sdg_data.md)
-  with acquisition metadata, a
-  [`gho_download()`](https://shanlong-who.github.io/DSIR/reference/gho_download.md)
-  batch, or a
+  with acquisition metadata, a batch from
+  [`gho_download()`](https://shanlong-who.github.io/DSIR/reference/gho_download.md),
+  [`ghe_download()`](https://shanlong-who.github.io/DSIR/reference/ghe_download.md)
+  or
+  [`sdg_download()`](https://shanlong-who.github.io/DSIR/reference/sdg_download.md),
+  or a
   [`data_snapshot()`](https://shanlong-who.github.io/DSIR/reference/data_snapshot.md)
   object or trusted local snapshot file.
 

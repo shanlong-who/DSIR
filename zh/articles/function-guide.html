@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -223,6 +223,11 @@ Plots（绘图）窗口。</p>
 </h2>
 <p>GHO 是 WHO
 全球卫生观察站。一般先找指标代码，再选国家、年份，以及需要的人群分组。首次下载需要联网。重复查询可参阅<a href="data-snapshots.html#offline-gho">离线读取和批量续传</a>。</p>
+<p>以下 GHO 和 SDG 示例中的 <code>year</code> 需要 DSIR 1.1.2
+或更高版本。用 <code>year = 2024</code> 或
+<code>year = c(2015, 2020, 2024)</code> <a href="DSIR.html#select-years">指定年份</a>。用 <code>year_from</code> 和
+<code>year_to</code> 指定含首尾两年的范围时，请省略
+<code>year</code>。</p>
 <table class="table">
 <colgroup>
 <col width="50%">
@@ -243,16 +248,17 @@ Plots（绘图）窗口。</p>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/gho_info.html">gho_info()</a></code></td>
-<td>按准确代码对照两个目录。指定地区可查覆盖情况，用
-<code>details = TRUE</code> 下载观测并检查可用年份。</td>
+<td>按准确代码对照两个目录。指定 <code>area</code> 或 <code>year</code>
+可查覆盖情况，用 <code>details = TRUE</code>
+下载观测并检查可用年份。</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../reference/gho_download.html">gho_download()</a></code></td>
-<td>传入代码或含 <code>indicator_code</code> 的表。先看
-<code>batch$status</code>，再用 <code>batch$data</code>。用
-<code>gho_download(batch)</code> 重试失败项。需跨会话续传时，下载前设好
-<code>checkpoint</code> 目录，重启后按原条件加
-<code>resume = TRUE</code> 继续。</td>
+<td>传入代码或含 <code>indicator_code</code> 的表。用 <code>year</code>
+为整个批次指定年份。先看 <code>batch$status</code>，再用
+<code>batch$data</code>。用 <code>gho_download(batch)</code>
+重试失败项。需跨会话续传时，下载前设好 <code>checkpoint</code>
+目录，重启后按原条件加 <code>resume = TRUE</code> 继续。</td>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/gho_dimensions.html">gho_dimensions()</a></code></td>
@@ -261,10 +267,10 @@ Plots（绘图）窗口。</p>
 </tr>
 <tr class="odd">
 <td><code><a href="../reference/gho_data.html">gho_data()</a></code></td>
-<td>填入指标代码、<code>area</code> 和年份。用
-<code>clean = FALSE</code> 保留原始字段。固定来源后用
-<code>cache = "prefer"</code> 复用数据，<code>"only"</code>
-离线读取。结核病发病率、MCV2 或 DTP3 可用
+<td>用 <code>area</code> 和 <code>year</code>
+筛选单个指标的地区和年份。用 <code>clean = FALSE</code>
+保留原始字段。固定来源后用 <code>cache = "prefer"</code>
+复用数据，<code>"only"</code> 离线读取。结核病发病率、MCV2 或 DTP3 可用
 <code>check_freshness = TRUE</code> 核对，也可指定
 <code>backend = "release"</code> 和 <code>release</code> 直接读取<a href="ghe-xmart.html">官方发布</a>。</td>
 </tr>
@@ -277,18 +283,18 @@ Plots（绘图）窗口。</p>
 <tr class="odd">
 <td><code><a href="../reference/gho_has_data.html">gho_has_data()</a></code></td>
 <td>快速检查筛选条件下有没有记录。例如
-<code>gho_has_data("MCV2", area = "PHL", year_from = 2024)</code>。请求失败时返回
+<code>gho_has_data("MCV2", area = "PHL", year = 2024)</code>。请求失败时返回
 <code>NA</code>。</td>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/gho_count.html">gho_count()</a></code></td>
 <td>统计符合条件的记录数。例如
-<code>gho_count("MCV2", area = "PHL")</code>。同一年可能有多个人群分组，所以记录数可能多于年份数。</td>
+<code>gho_count("MCV2", area = "PHL", year = 2024)</code>。同一年可能有多个人群分组，所以记录数可能多于年份数。</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../reference/gho_coverage.html">gho_coverage()</a></code></td>
 <td>按地区列出年份范围、实际年份数和记录数。下载不完整时不返回汇总。例如
-<code>gho_coverage("MCV2", area = c("PHL", "LAO"))</code>。</td>
+<code>gho_coverage("MCV2", area = c("PHL", "LAO"), year = 2020:2024)</code>。</td>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/gho_last_updated.html">gho_last_updated()</a></code></td>
@@ -332,11 +338,17 @@ Plots（绘图）窗口。</p>
 0 表示全死因。</td>
 </tr>
 <tr class="even">
+<td><code><a href="../reference/ghe_download.html">ghe_download()</a></code></td>
+<td>从 DSIR 1.1.2 起，可<a href="DSIR.html#batch-downloads">按死因批量下载</a>。第一个参数填死因代码。查看
+<code>batch$status</code>，用 <code>ghe_download(batch)</code>
+重试失败项。不要把死因总数与其中的分项相加。</td>
+</tr>
+<tr class="odd">
 <td><code><a href="../reference/ghe_coverage.html">ghe_coverage()</a></code></td>
 <td>查看选定死因和人群有哪些年份的数据。例如
 <code>ghe_coverage("PHL", sex = "TOTAL", age = "TOTAL", cause = 0)</code>。</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code><a href="../reference/ghe_clean.html">ghe_clean()</a></code></td>
 <td>把已有的 GHE 结果整理成 DSIR 通用格式。用
 <code>ghe_clean(estimates, keep_dimensions = TRUE)</code>
@@ -388,21 +400,29 @@ Plots（绘图）窗口。</p>
 <tr class="even">
 <td><code><a href="../reference/sdg_coverage.html">sdg_coverage()</a></code></td>
 <td>按地区和系列查看年份范围及记录数。例如
-<code>sdg_coverage("3.6.1", area = "PHL")</code> 可以帮你选系列。</td>
+<code>sdg_coverage("3.6.1", area = "PHL", year = c(2015, 2020))</code>
+可以帮你选系列。</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../reference/sdg_data.html">sdg_data()</a></code></td>
 <td>下载观测。例如
-<code>sdg_data("3.6.1", area = "PHL", series = "SH_STA_TRAF")</code>
+<code>sdg_data("3.6.1", area = "PHL", series = "SH_STA_TRAF", year = 2020)</code>
 获取道路交通伤害死亡率。一次查询请选择 ISO3 或联合国 M49
 中的一种地区代码。</td>
 </tr>
 <tr class="even">
+<td><code><a href="../reference/sdg_download.html">sdg_download()</a></code></td>
+<td>从 DSIR 1.1.2 起，可<a href="DSIR.html#batch-downloads">按指标批量下载</a>。查看
+<code>batch$status</code>，用 <code>batch$items</code>
+检查各指标是否包含相同序列。用 <code>sdg_download(batch)</code>
+重试失败项。</td>
+</tr>
+<tr class="odd">
 <td><code><a href="../reference/sdg_clean.html">sdg_clean()</a></code></td>
 <td>整理已有的 SDG 原始表。设 <code>keep_dimensions = TRUE</code> 和
 <code>keep_metadata = TRUE</code> 可保留人群分组、单位等字段。</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code><a href="../reference/sdg_last_updated.html">sdg_last_updated()</a></code></td>
 <td>查询数据库整体的更新时间。括号内不用填参数。某个系列可能有自己的更新时间。</td>
 </tr>
@@ -537,7 +557,7 @@ Plots（绘图）窗口。</p>
 <code><a href="../reference/dsir_preflight.html">dsir_preflight()</a></code>、<code><a href="../reference/dsir_sensitivity.html">dsir_sensitivity()</a></code>
 和下表中的汇报选项。跟着<a href="projections.html">推算教程</a>从 GitHub
 安装
-1.1.1，用模拟死亡率查看历史修订的影响，再用疫苗接种率比较两个时间窗。</p>
+1.1.2，用模拟死亡率查看历史修订的影响，再用疫苗接种率比较两个时间窗。</p>
 <table class="table">
 <colgroup>
 <col width="50%">

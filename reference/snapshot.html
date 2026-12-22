@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -165,7 +165,8 @@ otherwise the empty result is returned. No file is written.</p></li>
 <p>A failed, incomplete or fallback-dependent DSIR refresh returns the
 attempted result with a warning and leaves the file unchanged. Inspect
 <code><a href="dsir_metadata.html">dsir_metadata()</a></code> or the batch status before using it. Pass the entire
-<code><a href="gho_download.html">gho_download()</a></code> batch so that pending and failed items can be detected.
+batch from <code><a href="gho_download.html">gho_download()</a></code>, <code><a href="ghe_download.html">ghe_download()</a></code> or <code><a href="sdg_download.html">sdg_download()</a></code> so
+that pending and failed items can be detected.
 The combined table alone has no record of omitted indicators.</p>
 <p><code>snapshot()</code> deliberately does <strong>not</strong> invent file names, manage a
 cache directory, or hash arguments: you choose the path, so a project

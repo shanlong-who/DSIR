@@ -10,9 +10,11 @@ estimates. Each directory is queried separately through
 gho_info(
   indicator,
   area = NULL,
+  ...,
+  year = NULL,
   year_from = NULL,
   year_to = NULL,
-  coverage = !is.null(area) || !is.null(year_from) || !is.null(year_to),
+  coverage = !is.null(area) || !is.null(year_from) || !is.null(year_to) || !is.null(year),
   details = FALSE
 )
 ```
@@ -28,6 +30,19 @@ gho_info(
   Country selection and inclusive years as in
   [`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md).
   Supplying a filter requests coverage by default.
+
+- ...:
+
+  Older positional arguments retain their original meaning. Use named
+  arguments such as `year = 2024` for exact years.
+
+- year:
+
+  Exact calendar year or numeric vector of integer years, for example
+  `2024` or `c(2015, 2020, 2024)`. Only the specified years are
+  selected. Order and duplicates do not matter. Use either `year` or the
+  inclusive bounds `year_from` and `year_to`. Single years and
+  consecutive sets use the equivalent range in query records and caches.
 
 - coverage:
 

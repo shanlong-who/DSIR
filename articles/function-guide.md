@@ -151,17 +151,23 @@ breakdown you need. A first download needs internet access. For a repeat
 query, see [offline access and batch
 recovery](https://shanlong-who.github.io/DSIR/articles/data-snapshots.html#offline-gho).
 
+The GHO and SDG examples with `year` require DSIR 1.1.2 or later.
+[Select exact
+years](https://shanlong-who.github.io/DSIR/articles/DSIR.html#select-years)
+with `year = 2024` or `year = c(2015, 2020, 2024)`. For an inclusive
+range, use `year_from` and `year_to` without `year`.
+
 | Function | What it does and how to use it |
 |----|----|
 | [`gho_indicators()`](https://shanlong-who.github.io/DSIR/reference/gho_indicators.md) | Finds indicators by keyword. Try `gho_indicators(search = "measles")` and use the returned indicator code. Use `gho_indicators("SDGSUICIDE", backend = "both")` to search both directories. Shared codes appear once per provider, xMart first. Use the selected row’s backend to download data. |
-| [`gho_info()`](https://shanlong-who.github.io/DSIR/reference/gho_info.md) | Compare both providers for one exact code. Add an area to check coverage. Use `details = TRUE` to download observations and inspect usable years. |
-| [`gho_download()`](https://shanlong-who.github.io/DSIR/reference/gho_download.md) | Supply codes or a table with `indicator_code`. Check `batch$status` before using `batch$data`. Retry failures with `gho_download(batch)`. For a restart, set a `checkpoint` directory before downloading and repeat the request with `resume = TRUE`. |
+| [`gho_info()`](https://shanlong-who.github.io/DSIR/reference/gho_info.md) | Compare both providers for one exact code. Add `area` or `year` to check coverage. Use `details = TRUE` to download observations and inspect usable years. |
+| [`gho_download()`](https://shanlong-who.github.io/DSIR/reference/gho_download.md) | Supply codes or a table with `indicator_code`. Set `year` once for the whole batch. Check `batch$status` before using `batch$data`. Retry failures with `gho_download(batch)`. For a restart, set a `checkpoint` directory before downloading and repeat the request with `resume = TRUE`. |
 | [`gho_dimensions()`](https://shanlong-who.github.io/DSIR/reference/gho_dimensions.md) | Lists available values for a dimension of an indicator. Try `gho_dimensions("MCV2", dimension = "SpatialDimType")`. |
-| [`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md) | Supply the indicator, `area` and years. Set `clean = FALSE` for provider columns. Pin the backend and use `cache = "prefer"` to reuse observations or `"only"` to read offline. For TB incidence, MCV2 and DTP3, use `check_freshness = TRUE` to compare estimates or `backend = "release"` with a `release` identifier to read [official releases](https://shanlong-who.github.io/DSIR/articles/ghe-xmart.md) directly. |
+| [`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md) | Fetch one indicator for the selected `area` and `year`. Set `clean = FALSE` for provider columns. Pin the backend and use `cache = "prefer"` to reuse observations or `"only"` to read offline. For TB incidence, MCV2 and DTP3, use `check_freshness = TRUE` to compare estimates or `backend = "release"` with a `release` identifier to read [official releases](https://shanlong-who.github.io/DSIR/articles/ghe-xmart.md) directly. |
 | [`gho_clean()`](https://shanlong-who.github.io/DSIR/reference/gho_clean.md) | Standardizes a GHO table you already have. Use `gho_clean(raw, keep_dimensions = TRUE, keep_metadata = TRUE)` to retain extra detail. |
-| [`gho_has_data()`](https://shanlong-who.github.io/DSIR/reference/gho_has_data.md) | Checks whether a selection has records. Try `gho_has_data("MCV2", area = "PHL", year_from = 2024)`. An unsuccessful request returns `NA`. |
-| [`gho_count()`](https://shanlong-who.github.io/DSIR/reference/gho_count.md) | Counts matching records. Try `gho_count("MCV2", area = "PHL")`. Counts can include multiple strata per year. |
-| [`gho_coverage()`](https://shanlong-who.github.io/DSIR/reference/gho_coverage.md) | Shows the year range, distinct years and records by area. Incomplete downloads return no summary. Try `gho_coverage("MCV2", area = c("PHL", "LAO"))`. |
+| [`gho_has_data()`](https://shanlong-who.github.io/DSIR/reference/gho_has_data.md) | Checks whether a selection has records. Try `gho_has_data("MCV2", area = "PHL", year = 2024)`. An unsuccessful request returns `NA`. |
+| [`gho_count()`](https://shanlong-who.github.io/DSIR/reference/gho_count.md) | Counts matching records. Try `gho_count("MCV2", area = "PHL", year = 2024)`. Counts can include multiple strata per year. |
+| [`gho_coverage()`](https://shanlong-who.github.io/DSIR/reference/gho_coverage.md) | Shows the year range, distinct years and records by area. Incomplete downloads return no summary. Try `gho_coverage("MCV2", area = c("PHL", "LAO"), year = 2020:2024)`. |
 | [`gho_last_updated()`](https://shanlong-who.github.io/DSIR/reference/gho_last_updated.md) | Checks the update time the provider reports. Try `gho_last_updated("MCV2", diagnostics = TRUE)` to inspect the result and its status. |
 
 ## Find and download WHO mortality and burden estimates
@@ -174,6 +180,7 @@ sex, age group, year and country before comparing estimates.
 | [`ghe_causes()`](https://shanlong-who.github.io/DSIR/reference/ghe_causes.md) | Finds GHE causes. Try `ghe_causes(search = "diabetes")` and read the cause code. |
 | [`ghe_dimensions()`](https://shanlong-who.github.io/DSIR/reference/ghe_dimensions.md) | Lists choices for one dimension. Try `ghe_dimensions("measure")` to see which measures you can request. |
 | [`ghe_data()`](https://shanlong-who.github.io/DSIR/reference/ghe_data.md) | Downloads a GHE long table. Use `clean = TRUE` for a DSIR table and add `keep_dimensions = TRUE` for units and population. Try `ghe_data("PHL", year = 2021, sex = "TOTAL", age = "TOTAL", cause = 0, measure = "deaths")`. Cause 0 means all causes. |
+| [`ghe_download()`](https://shanlong-who.github.io/DSIR/reference/ghe_download.md) | Track a [batch by cause](https://shanlong-who.github.io/DSIR/articles/DSIR.html#batch-downloads) in DSIR 1.1.2. Pass the cause codes first. Inspect `batch$status` and retry failures with `ghe_download(batch)`. Avoid adding cause totals to their components. |
 | [`ghe_coverage()`](https://shanlong-who.github.io/DSIR/reference/ghe_coverage.md) | Summarizes the years available for the selected cause and population group. Try `ghe_coverage("PHL", sex = "TOTAL", age = "TOTAL", cause = 0)`. |
 | [`ghe_clean()`](https://shanlong-who.github.io/DSIR/reference/ghe_clean.md) | Puts a GHE result into the standard DSIR format. Use `ghe_clean(estimates, keep_dimensions = TRUE)` to keep fields such as sex, age and unit. |
 
@@ -190,8 +197,9 @@ observations to download.
 | [`sdg_indicators()`](https://shanlong-who.github.io/DSIR/reference/sdg_indicators.md) | Finds indicators. Try `sdg_indicators(search = "mortality")`. |
 | [`sdg_areas()`](https://shanlong-who.github.io/DSIR/reference/sdg_areas.md) | Lists valid geographic area codes from the UN. Call it without arguments. |
 | [`sdg_dimensions()`](https://shanlong-who.github.io/DSIR/reference/sdg_dimensions.md) | Looks up dimension codes and labels. Use `sdg_dimensions("3.6.1", include_attributes = TRUE)` to also see attribute codes. |
-| [`sdg_coverage()`](https://shanlong-who.github.io/DSIR/reference/sdg_coverage.md) | Shows the available years and counts by area and series. Try `sdg_coverage("3.6.1", area = "PHL")` to choose a series. |
-| [`sdg_data()`](https://shanlong-who.github.io/DSIR/reference/sdg_data.md) | Downloads observations. Use `sdg_data("3.6.1", area = "PHL", series = "SH_STA_TRAF")` for the road traffic death rate. Use ISO3 or UN M49 area codes in a single query. |
+| [`sdg_coverage()`](https://shanlong-who.github.io/DSIR/reference/sdg_coverage.md) | Shows the available years and counts by area and series. Try `sdg_coverage("3.6.1", area = "PHL", year = c(2015, 2020))` to choose a series. |
+| [`sdg_data()`](https://shanlong-who.github.io/DSIR/reference/sdg_data.md) | Downloads observations. Use `sdg_data("3.6.1", area = "PHL", series = "SH_STA_TRAF", year = 2020)` for the road traffic death rate. Use ISO3 or UN M49 area codes in a single query. |
+| [`sdg_download()`](https://shanlong-who.github.io/DSIR/reference/sdg_download.md) | Track a [batch by indicator](https://shanlong-who.github.io/DSIR/articles/DSIR.html#batch-downloads) in DSIR 1.1.2. Check `batch$status` and inspect `batch$items` for shared series. Use `sdg_download(batch)` to retry failures. |
 | [`sdg_clean()`](https://shanlong-who.github.io/DSIR/reference/sdg_clean.md) | Standardizes an existing raw SDG table. Set `keep_dimensions = TRUE` and `keep_metadata = TRUE` to retain strata and attributes. |
 | [`sdg_last_updated()`](https://shanlong-who.github.io/DSIR/reference/sdg_last_updated.md) | Checks the provider’s database-wide update timestamp. Call it without arguments. An individual series may follow a different update schedule. |
 
@@ -234,7 +242,7 @@ DSIR 1.1.0 introduced the six core functions. DSIR 1.1.1 adds
 [`dsir_sensitivity()`](https://shanlong-who.github.io/DSIR/reference/dsir_sensitivity.md)
 and the reporting options below. Follow the [projection
 tutorial](https://shanlong-who.github.io/DSIR/articles/projections.md)
-to install 1.1.1 from GitHub, explore a revision to simulated mortality
+to install 1.1.2 from GitHub, explore a revision to simulated mortality
 rates and compare two time windows for vaccination coverage.
 
 | Function | What it does and how to use it |

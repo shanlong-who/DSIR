@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -236,6 +236,12 @@ d’abord le code de l’indicateur, puis choisissez les pays, les années et
 les sous-groupes souhaités. Le premier téléchargement exige une
 connexion. Voir aussi <a href="data-snapshots.html#offline-gho">le mode
 hors ligne et la reprise des lots</a>.</p>
+<p>Les exemples GHO et ODD avec <code>year</code> nécessitent DSIR 1.1.2
+ou une version ultérieure. Pour <a href="DSIR.html#select-years">choisir
+des années précises</a>, utilisez <code>year = 2024</code> ou
+<code>year = c(2015, 2020, 2024)</code>. Pour une période incluant les
+deux bornes, indiquez <code>year_from</code> et <code>year_to</code>
+sans <code>year</code>.</p>
 <table class="table">
 <colgroup>
 <col width="50%">
@@ -258,18 +264,20 @@ source de la ligne choisie.</td>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/gho_info.html">gho_info()</a></code></td>
-<td>Comparez les deux sources pour un code exact. Précisez le territoire
-pour connaître la couverture. Avec <code>details = TRUE</code>,
-téléchargez les observations et vérifiez les années utilisables.</td>
+<td>Comparez les deux sources pour un code exact. Précisez
+<code>area</code> ou <code>year</code> pour connaître la couverture.
+Avec <code>details = TRUE</code>, téléchargez les observations et
+vérifiez les années utilisables.</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../reference/gho_download.html">gho_download()</a></code></td>
-<td>Passez des codes ou une table avec <code>indicator_code</code>.
-Vérifiez <code>batch$status</code> avant d’utiliser
-<code>batch$data</code>. Relancez les échecs avec
-<code>gho_download(batch)</code>. Pour reprendre après un redémarrage,
-choisissez un dossier <code>checkpoint</code> au départ puis répétez la
-requête avec <code>resume = TRUE</code>.</td>
+<td>Passez des codes ou une table avec <code>indicator_code</code>. Le
+paramètre <code>year</code> vaut pour tout le lot. Vérifiez
+<code>batch$status</code> avant d’utiliser <code>batch$data</code>.
+Relancez les échecs avec <code>gho_download(batch)</code>. Pour
+reprendre après un redémarrage, choisissez un dossier
+<code>checkpoint</code> au départ puis répétez la requête avec
+<code>resume = TRUE</code>.</td>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/gho_dimensions.html">gho_dimensions()</a></code></td>
@@ -278,13 +286,15 @@ requête avec <code>resume = TRUE</code>.</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../reference/gho_data.html">gho_data()</a></code></td>
-<td>Précisez le code, <code>area</code> et les années. Utilisez
-<code>clean = FALSE</code> pour les champs d’origine. Fixez la source et
-utilisez <code>cache = "prefer"</code> pour réutiliser les observations
-ou <code>"only"</code> pour les relire hors ligne. Pour l’incidence de
-la tuberculose, le MCV2 et le DTP3, comparez les données avec
-<code>check_freshness = TRUE</code> ou consultez les <a href="ghe-xmart.html">publications officielles</a> directement avec
-<code>backend = "release"</code> et <code>release</code>.</td>
+<td>Téléchargez un indicateur en précisant <code>area</code> et
+<code>year</code>. Utilisez <code>clean = FALSE</code> pour les champs
+d’origine. Fixez la source et utilisez <code>cache = "prefer"</code>
+pour réutiliser les observations ou <code>"only"</code> pour les relire
+hors ligne. Pour l’incidence de la tuberculose, le MCV2 et le DTP3,
+comparez les données avec <code>check_freshness = TRUE</code> ou
+consultez les <a href="ghe-xmart.html">publications officielles</a>
+directement avec <code>backend = "release"</code> et
+<code>release</code>.</td>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/gho_clean.html">gho_clean()</a></code></td>
@@ -295,21 +305,21 @@ pour garder les détails.</td>
 <tr class="odd">
 <td><code><a href="../reference/gho_has_data.html">gho_has_data()</a></code></td>
 <td>Vérifie si la sélection contient des observations. Essayez
-<code>gho_has_data("MCV2", area = "PHL", year_from = 2024)</code>. Une
+<code>gho_has_data("MCV2", area = "PHL", year = 2024)</code>. Une
 requête échouée renvoie <code>NA</code>.</td>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/gho_count.html">gho_count()</a></code></td>
 <td>Compte les observations. Essayez
-<code>gho_count("MCV2", area = "PHL")</code>. Plusieurs sous-groupes
-peuvent être comptés pour une même année.</td>
+<code>gho_count("MCV2", area = "PHL", year = 2024)</code>. Plusieurs
+sous-groupes peuvent être comptés pour une même année.</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../reference/gho_coverage.html">gho_coverage()</a></code></td>
 <td>Indique la période, le nombre d’années distinctes et le nombre
 d’observations par zone. Un téléchargement incomplet ne produit aucun
 résumé. Essayez
-<code>gho_coverage("MCV2", area = c("PHL", "LAO"))</code>.</td>
+<code>gho_coverage("MCV2", area = c("PHL", "LAO"), year = 2020:2024)</code>.</td>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/gho_last_updated.html">gho_last_updated()</a></code></td>
@@ -358,12 +368,20 @@ les unités et la population. Essayez
 Le code 0 désigne toutes les causes.</td>
 </tr>
 <tr class="even">
+<td><code><a href="../reference/ghe_download.html">ghe_download()</a></code></td>
+<td>Depuis DSIR 1.1.2, suivez un <a href="DSIR.html#batch-downloads">lot
+par cause</a>. Passez les codes des causes en premier argument. Vérifiez
+<code>batch$status</code> et relancez les échecs avec
+<code>ghe_download(batch)</code>. Évitez de cumuler les totaux et leurs
+composantes.</td>
+</tr>
+<tr class="odd">
 <td><code><a href="../reference/ghe_coverage.html">ghe_coverage()</a></code></td>
 <td>Indique les années disponibles pour la cause et la population
 choisies. Essayez
 <code>ghe_coverage("PHL", sex = "TOTAL", age = "TOTAL", cause = 0)</code>.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code><a href="../reference/ghe_clean.html">ghe_clean()</a></code></td>
 <td>Met les estimations au format DSIR. Utilisez
 <code>ghe_clean(estimates, keep_dimensions = TRUE)</code> pour garder le
@@ -417,23 +435,31 @@ voyez aussi les codes des attributs.</td>
 <tr class="even">
 <td><code><a href="../reference/sdg_coverage.html">sdg_coverage()</a></code></td>
 <td>Affiche les années et les nombres d’observations par zone et série.
-Essayez <code>sdg_coverage("3.6.1", area = "PHL")</code> pour choisir
-une série.</td>
+Essayez
+<code>sdg_coverage("3.6.1", area = "PHL", year = c(2015, 2020))</code>
+pour choisir une série.</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../reference/sdg_data.html">sdg_data()</a></code></td>
 <td>Télécharge les observations. Essayez
-<code>sdg_data("3.6.1", area = "PHL", series = "SH_STA_TRAF")</code>
+<code>sdg_data("3.6.1", area = "PHL", series = "SH_STA_TRAF", year = 2020)</code>
 pour le taux de mortalité routière. Utilisez un seul type de code
 géographique par requête, ISO3 ou M49.</td>
 </tr>
 <tr class="even">
+<td><code><a href="../reference/sdg_download.html">sdg_download()</a></code></td>
+<td>Depuis DSIR 1.1.2, suivez un <a href="DSIR.html#batch-downloads">lot
+par indicateur</a>. Vérifiez <code>batch$status</code> et repérez les
+séries communes dans <code>batch$items</code>. Relancez les échecs avec
+<code>sdg_download(batch)</code>.</td>
+</tr>
+<tr class="odd">
 <td><code><a href="../reference/sdg_clean.html">sdg_clean()</a></code></td>
 <td>Met une table ODD brute au format DSIR. Utilisez
 <code>keep_dimensions = TRUE</code> et <code>keep_metadata = TRUE</code>
 pour conserver les sous-groupes et les attributs.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code><a href="../reference/sdg_last_updated.html">sdg_last_updated()</a></code></td>
 <td>Consulte la date de mise à jour de la base entière. Appelez la
 fonction sans argument. Une série peut avoir son propre calendrier de
@@ -580,7 +606,7 @@ pondérer les valeurs.</td>
 <p>DSIR 1.1.0 a introduit les six fonctions de base. La version 1.1.1
 ajoute <code><a href="../reference/dsir_preflight.html">dsir_preflight()</a></code>, <code><a href="../reference/dsir_sensitivity.html">dsir_sensitivity()</a></code> et
 les options de présentation ci-dessous. Suivez le <a href="projections.html">tutoriel de projection</a> pour installer la
-version 1.1.1 depuis GitHub, examiner la révision de taux de mortalité
+version 1.1.2 depuis GitHub, examiner la révision de taux de mortalité
 fictifs et comparer deux périodes pour la couverture vaccinale.</p>
 <table class="table">
 <colgroup>

@@ -20,9 +20,9 @@
 <link rel="alternate" hreflang="zh-CN" href="https://shanlong-who.github.io/DSIR/zh/reference/gho_info.html">
 <link rel="alternate" hreflang="fr" href="https://shanlong-who.github.io/DSIR/fr/reference/gho_info.html">
 <link rel="alternate" hreflang="x-default" href="https://shanlong-who.github.io/DSIR/reference/gho_info.html">
-<meta name="description" content="按准确代码对照两个目录。指定地区可查覆盖情况，用 details = TRUE 下载观测并检查可用年份。">
+<meta name="description" content="按准确代码对照两个目录。指定 area 或 year 可查覆盖情况，用 details = TRUE 下载观测并检查可用年份。">
 <meta property="og:title" content="对照两个目录中的同一代码 — gho_info • DSIR">
-<meta property="og:description" content="按准确代码对照两个目录。指定地区可查覆盖情况，用 details = TRUE 下载观测并检查可用年份。">
+<meta property="og:description" content="按准确代码对照两个目录。指定 area 或 year 可查覆盖情况，用 details = TRUE 下载观测并检查可用年份。">
 <meta property="og:image" content="https://shanlong-who.github.io/DSIR/reference/figures/logo.png">
 <meta property="og:url" content="https://shanlong-who.github.io/DSIR/zh/reference/gho_info.html">
 <meta property="og:type" content="website">
@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="切换导航栏">
@@ -96,7 +96,7 @@
     </div>
 
     <div class="ref-description section level2">
-    <p>按准确代码对照两个目录。指定地区可查覆盖情况，用 <code>details = TRUE</code> 下载观测并检查可用年份。</p>
+    <p>按准确代码对照两个目录。指定 <code>area</code> 或 <code>year</code> 可查覆盖情况，用 <code>details = TRUE</code> 下载观测并检查可用年份。</p>
     </div>
 
     <div class="section level2">
@@ -105,9 +105,11 @@
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">gho_info</span><span class="op">(</span></span>
 <span>  <span class="va">indicator</span>,</span>
 <span>  area <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  <span class="va">...</span>,</span>
+<span>  year <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  year_from <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  year_to <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  coverage <span class="op">=</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NULL.html" class="external-link">is.null</a></span><span class="op">(</span><span class="va">area</span><span class="op">)</span> <span class="op">||</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NULL.html" class="external-link">is.null</a></span><span class="op">(</span><span class="va">year_from</span><span class="op">)</span> <span class="op">||</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NULL.html" class="external-link">is.null</a></span><span class="op">(</span><span class="va">year_to</span><span class="op">)</span>,</span>
+<span>  coverage <span class="op">=</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NULL.html" class="external-link">is.null</a></span><span class="op">(</span><span class="va">area</span><span class="op">)</span> <span class="op">||</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NULL.html" class="external-link">is.null</a></span><span class="op">(</span><span class="va">year_from</span><span class="op">)</span> <span class="op">||</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NULL.html" class="external-link">is.null</a></span><span class="op">(</span><span class="va">year_to</span><span class="op">)</span> <span class="op">||</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NULL.html" class="external-link">is.null</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span>,</span>
 <span>  details <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -125,6 +127,14 @@
 <dt id="arg-area-year-from-year-to">area, year_from, year_to<a class="anchor" aria-label="anchor" href="#arg-area-year-from-year-to"></a>
 </dt>
 <dd><p>地区及起止年份。指定筛选条件会默认检查覆盖。</p></dd>
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a>
+</dt>
+<dd><p>兼容旧脚本的位置参数。指定年份时请写出参数名 year。</p></dd>
+
+<dt id="arg-year">year<a class="anchor" aria-label="anchor" href="#arg-year"></a>
+</dt>
+<dd><p>用 year = 2024 指定一年，用 year = c(2015, 2024) 只选这两年。不能与 year_from 或 year_to 混用。</p></dd>
 
 <dt id="arg-coverage">coverage<a class="anchor" aria-label="anchor" href="#arg-coverage"></a>
 </dt>

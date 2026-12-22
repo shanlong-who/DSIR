@@ -14,6 +14,8 @@ downstream analysis.
 sdg_coverage(
   indicator,
   area = NULL,
+  ...,
+  year = NULL,
   year_from = NULL,
   year_to = NULL,
   series = NULL,
@@ -37,6 +39,19 @@ sdg_coverage(
   Do not mix the two formats in a single call. Default `NULL` returns
   all areas. Unknown ISO3 codes are dropped with a warning before the
   network call.
+
+- ...:
+
+  Older positional arguments retain their original meaning. Use named
+  arguments such as `year = 2024` for exact years.
+
+- year:
+
+  Exact calendar year or numeric vector of years. Use
+  `year = c(2015, 2024)` for just those two years. Supply either `year`
+  or the bounds `year_from` and/or `year_to`. Filtering uses
+  `timePeriodStart` after pagination checks. If the column is absent, an
+  explicit `year` selection warns and returns no rows.
 
 - year_from:
 
@@ -112,5 +127,8 @@ sdg_coverage("3.4.1", area = c("156", "076"))
 
 # Filter to a year range
 sdg_coverage("3.4.1", area = "156", year_from = 2015)
+
+# Inspect coverage for a single calendar year
+sdg_coverage("3.2.1", area = "PHL", year = 2024)
 }
 ```

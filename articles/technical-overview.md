@@ -48,19 +48,20 @@ install or update the package.
 install.packages("DSIR")
 ```
 
-**Install DSIR 1.1.1 from GitHub for all examples.** CRAN 1.0.0 supports
-the chart below. Projections and target assessment first appeared in
-1.1.0. Version 1.1.1 adds checks before fitting, scenario comparisons, a
-compact summary, rounding alerts and a revision chart. In a fresh R
-session use the following block. Replace `@v1.1.1` with `@main` for the
-latest development version.
+**Install DSIR 1.1.2 from GitHub for all examples.** CRAN 1.0.0 supports
+the chart below. Version 1.1.0 introduced projections and target
+assessment. Version 1.1.1 added data checks, sensitivity analysis and
+reporting tools. Version 1.1.2 adds exact years for GHO and SDG and
+batch downloads for GHE and SDG. Run the following block in a fresh R
+session. Replace `@v1.1.2` with `@main` for the latest development
+version.
 
 ``` r
 
 if (!requireNamespace("remotes", quietly = TRUE)) {
   install.packages("remotes")
 }
-remotes::install_github("shanlong-who/DSIR@v1.1.1", upgrade = "never")
+remotes::install_github("shanlong-who/DSIR@v1.1.2", upgrade = "never")
 packageVersion("DSIR")
 ```
 
@@ -176,6 +177,12 @@ Keep the GHO observation cache separate from the map cache.
 
 Batch downloads, metadata and raw GHO cleaning
 
+**Exact years and batches in 1.1.2.** Use `year = 2024` or
+`year = c(2015, 2024)` by name. Use `year_from` and/or `year_to`
+separately for ranges. Positional arguments in older scripts keep their
+original meaning. Check for overlapping causes and shared SDG series
+before adding values across items.
+
 **Batch download.** Select an Excel workbook with an `indicator_code`
 column. Check the status before retrying.
 
@@ -189,13 +196,20 @@ batch <- gho_download(inventory, area = wpr, backend = "legacy")
 batch$status
 batch <- gho_download(batch)  # Retry failed requests only
 names(batch$items)
+
+deaths <- ghe_download(c(0, 10), area = "PHL", year = 2021,
+                       sex = "TOTAL", age = "TOTAL", measure = "deaths")
+child <- sdg_download(c("3.2.1", "3.2.2"), area = "PHL", year = c(2015, 2024))
+deaths$status
+child$status
 ```
 
-**SDG metadata.** A series may link to several indicators. DSIR keeps
-each observation once. The cleaned `id` uses the first linked code in
-source order matching the request, or the first link if no match is
-available. Keep `indicator_codes` to inspect all links. Save with
-[`saveRDS()`](https://rdrr.io/r/base/readRDS.html) to preserve the
+**SDG metadata.** A series may link to several indicators. Within one
+[`sdg_data()`](https://shanlong-who.github.io/DSIR/reference/sdg_data.md)
+query, DSIR keeps each observation once. The cleaned `id` uses the first
+linked code in source order matching the request, or the first link if
+no match is available. Keep `indicator_codes` to inspect all links. Save
+with [`saveRDS()`](https://rdrr.io/r/base/readRDS.html) to preserve the
 object class and metadata.
 
 ``` r
@@ -358,8 +372,8 @@ and does not track later ggplot edits.
 
 library(DSIR)
 library(ggplot2)
-mcv2 <- gho_data("MCV2", "country", wpro_cty, year_from = 2024,
-                year_to = 2024, backend = "xmart")
+mcv2 <- gho_data("MCV2", "country", wpro_cty, year = 2024,
+                backend = "xmart")
 map <- dsir_map(mcv2, year = 2024, type = "point", download = "allow")
 map <- map + labs(title = "MCV2 coverage in the Western Pacific") +
   guides(fill = guide_colourbar(title = "Coverage (%)"),

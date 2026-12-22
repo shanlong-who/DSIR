@@ -4,6 +4,9 @@ Install DSIR 1.0.0 or later from CRAN with `install.packages("DSIR")`.
 Install `dplyr` and `ggplot2` if needed. For a step-by-step example, see
 the [first chart
 tutorial](https://shanlong-who.github.io/DSIR/articles/function-guide.md).
+For [exact years](#select-years) in GHO and SDG queries, use [DSIR 1.1.2
+on GitHub](https://github.com/shanlong-who/DSIR/releases) or a later
+version.
 
 ``` r
 
@@ -735,6 +738,82 @@ little value — the more useful question before an SDG analysis is “which
 series are available?”, which is what
 [`sdg_coverage()`](https://shanlong-who.github.io/DSIR/reference/sdg_coverage.md)
 answers.
+
+## Select exact years in GHO and SDG queries
+
+Suppose a report needs a Philippine vaccination estimate for 2024 and a
+comparison across 2015, 2020 and 2024. In DSIR 1.1.2, use
+[`gho_data()`](https://shanlong-who.github.io/DSIR/reference/gho_data.md)
+for a single indicator and
+[`gho_download()`](https://shanlong-who.github.io/DSIR/reference/gho_download.md)
+to track a batch. The same year selection applies to every indicator in
+the batch. Check its status before using the combined data.
+
+``` r
+
+one <- gho_data("MCV2", area = "PHL", year = 2024)
+years <- c(2015, 2020, 2024)
+batch <- gho_download(c("MCV2", "WHS4_100"), area = "PHL", year = years)
+batch$status
+sort(unique(batch$data$year))
+
+sdg_coverage("3.2.1", area = "PHL", year = years)
+rates <- sdg_data("3.2.1", area = "PHL", series = "SH_DYN_MORT",
+                  year = years, keep_dimensions = TRUE)
+sort(unique(rates$year))
+```
+
+Only the three requested years can appear in the comparison. Check which
+years are present and inspect the population groups before plotting. For
+every year from 2020 through 2024, use `year = 2020:2024` or
+`year_from = 2020, year_to = 2024`. You can still supply either bound
+alone. Combining `year` with either bound raises an error. Use numeric
+years. The string `"latest"` is unsupported.
+
+Always name `year` explicitly. In older GHO and SDG calls, an unnamed
+start year still means `year_from`.
+
+## Track GHE and SDG downloads by code
+
+Use
+[`ghe_data()`](https://shanlong-who.github.io/DSIR/reference/ghe_data.md)
+or
+[`sdg_data()`](https://shanlong-who.github.io/DSIR/reference/sdg_data.md)
+for one query. In DSIR 1.1.2, use
+[`ghe_download()`](https://shanlong-who.github.io/DSIR/reference/ghe_download.md)
+to track each cause separately and
+[`sdg_download()`](https://shanlong-who.github.io/DSIR/reference/sdg_download.md)
+to track each indicator separately. The first argument is the list of
+codes. All codes in a batch share the same filters.
+
+``` r
+
+deaths <- ghe_download(c(0, 10), area = "PHL", year = 2021,
+                       sex = "TOTAL", age = "TOTAL", measure = "deaths")
+deaths$status
+names(deaths$items)
+
+codes <- c("3.2.1", "3.2.2")
+child <- sdg_download(codes, area = "PHL", year = c(2015, 2020, 2024))
+child$status
+head(child$data)
+if (any(child$status$status == "failed")) {
+  child <- sdg_download(child)
+  print(child$status)
+}
+```
+
+Check `$status` before using the combined table in `$data`. Inspect
+`$items` and `$metadata` by code. Cause 0 already includes cause 10.
+Adding these death counts would double count some deaths. The same SDG
+series may appear under several indicators. Check for overlap before
+combining estimates.
+
+Pass the previous batch to the same function to retry failures in
+memory. To resume after closing R, set `checkpoint` to a new local
+directory on the first call. Repeat the original call with the same
+codes, filters and directory and add `resume = TRUE`. These batches do
+not use the GHO observation cache.
 
 ## Where to next
 

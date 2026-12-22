@@ -9,6 +9,8 @@ optional filters by area, year, series, and named dimensions.
 sdg_data(
   indicator,
   area = NULL,
+  ...,
+  year = NULL,
   year_from = NULL,
   year_to = NULL,
   page_size = 1000L,
@@ -40,6 +42,19 @@ sdg_data(
   [`sdg_areas()`](https://shanlong-who.github.io/DSIR/reference/sdg_areas.md).
   Do not mix the two formats in a single call. Default `NULL` returns
   all areas.
+
+- ...:
+
+  Older positional arguments retain their original meaning. Use named
+  arguments such as `year = 2024` for exact years.
+
+- year:
+
+  Exact calendar year or numeric vector of years. Use
+  `year = c(2015, 2024)` for just those two years. Supply either `year`
+  or the bounds `year_from` and/or `year_to`. Filtering uses
+  `timePeriodStart` after pagination checks. If the column is absent, an
+  explicit `year` selection warns and returns no rows.
 
 - year_from:
 
@@ -183,6 +198,10 @@ sdg_catalog[sdg_catalog$code == "3.2.1", c("description", "series")]
 if (FALSE) { # interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")
 # One indicator, one country — the typical entry point
 sdg_data("1.1.1", area = "PHL", year_from = 2018, year_to = 2022)
+
+# Keep two observation years from the same series
+sdg_data("3.2.1", area = "PHL", series = "SH_DYN_MORT",
+         year = c(2015, 2024), keep_dimensions = TRUE)
 
 # Specific area and year range (M49 code)
 sdg_data("3.2.1", area = "156", year_from = 2015, year_to = 2023)

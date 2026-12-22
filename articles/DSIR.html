@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DSIR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -105,7 +105,8 @@
     
 <p>Install DSIR 1.0.0 or later from CRAN with
 <code>install.packages("DSIR")</code>. Install <code>dplyr</code> and
-<code>ggplot2</code> if needed. For a step-by-step example, see the <a href="function-guide.html">first chart tutorial</a>.</p>
+<code>ggplot2</code> if needed. For a step-by-step example, see the <a href="function-guide.html">first chart tutorial</a>. For <a href="#select-years">exact years</a> in GHO and SDG queries, use <a href="https://github.com/shanlong-who/DSIR/releases" class="external-link">DSIR 1.1.2 on
+GitHub</a> or a later version.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/shanlong-who/DSIR" class="external-link">DSIR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
@@ -709,6 +710,71 @@ generally complete enough that those screening helpers add little value
 — the more useful question before an SDG analysis is “which series are
 available?”, which is what <code><a href="../reference/sdg_coverage.html">sdg_coverage()</a></code> answers.</p>
 </div>
+</div>
+<div class="section level2">
+<h2 id="select-years">Select exact years in GHO and SDG queries<a class="anchor" aria-label="anchor" href="#select-years"></a>
+</h2>
+<p>Suppose a report needs a Philippine vaccination estimate for 2024 and
+a comparison across 2015, 2020 and 2024. In DSIR 1.1.2, use
+<code><a href="../reference/gho_data.html">gho_data()</a></code> for a single indicator and
+<code><a href="../reference/gho_download.html">gho_download()</a></code> to track a batch. The same year selection
+applies to every indicator in the batch. Check its status before using
+the combined data.</p>
+<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">one</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_data.html">gho_data</a></span><span class="op">(</span><span class="st">"MCV2"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year <span class="op">=</span> <span class="fl">2024</span><span class="op">)</span></span>
+<span><span class="va">years</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2015</span>, <span class="fl">2020</span>, <span class="fl">2024</span><span class="op">)</span></span>
+<span><span class="va">batch</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gho_download.html">gho_download</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"MCV2"</span>, <span class="st">"WHS4_100"</span><span class="op">)</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year <span class="op">=</span> <span class="va">years</span><span class="op">)</span></span>
+<span><span class="va">batch</span><span class="op">$</span><span class="va">status</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">batch</span><span class="op">$</span><span class="va">data</span><span class="op">$</span><span class="va">year</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/sdg_coverage.html">sdg_coverage</a></span><span class="op">(</span><span class="st">"3.2.1"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year <span class="op">=</span> <span class="va">years</span><span class="op">)</span></span>
+<span><span class="va">rates</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_data.html">sdg_data</a></span><span class="op">(</span><span class="st">"3.2.1"</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, series <span class="op">=</span> <span class="st">"SH_DYN_MORT"</span>,</span>
+<span>                  year <span class="op">=</span> <span class="va">years</span>, keep_dimensions <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">rates</span><span class="op">$</span><span class="va">year</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>Only the three requested years can appear in the comparison. Check
+which years are present and inspect the population groups before
+plotting. For every year from 2020 through 2024, use
+<code>year = 2020:2024</code> or
+<code>year_from = 2020, year_to = 2024</code>. You can still supply
+either bound alone. Combining <code>year</code> with either bound raises
+an error. Use numeric years. The string <code>"latest"</code> is
+unsupported.</p>
+<p>Always name <code>year</code> explicitly. In older GHO and SDG calls,
+an unnamed start year still means <code>year_from</code>.</p>
+</div>
+<div class="section level2">
+<h2 id="batch-downloads">Track GHE and SDG downloads by code<a class="anchor" aria-label="anchor" href="#batch-downloads"></a>
+</h2>
+<p>Use <code><a href="../reference/ghe_data.html">ghe_data()</a></code> or <code><a href="../reference/sdg_data.html">sdg_data()</a></code> for one query.
+In DSIR 1.1.2, use <code><a href="../reference/ghe_download.html">ghe_download()</a></code> to track each cause
+separately and <code><a href="../reference/sdg_download.html">sdg_download()</a></code> to track each indicator
+separately. The first argument is the list of codes. All codes in a
+batch share the same filters.</p>
+<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">deaths</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ghe_download.html">ghe_download</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">10</span><span class="op">)</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year <span class="op">=</span> <span class="fl">2021</span>,</span>
+<span>                       sex <span class="op">=</span> <span class="st">"TOTAL"</span>, age <span class="op">=</span> <span class="st">"TOTAL"</span>, measure <span class="op">=</span> <span class="st">"deaths"</span><span class="op">)</span></span>
+<span><span class="va">deaths</span><span class="op">$</span><span class="va">status</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">deaths</span><span class="op">$</span><span class="va">items</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">codes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"3.2.1"</span>, <span class="st">"3.2.2"</span><span class="op">)</span></span>
+<span><span class="va">child</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_download.html">sdg_download</a></span><span class="op">(</span><span class="va">codes</span>, area <span class="op">=</span> <span class="st">"PHL"</span>, year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2015</span>, <span class="fl">2020</span>, <span class="fl">2024</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">child</span><span class="op">$</span><span class="va">status</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">child</span><span class="op">$</span><span class="va">data</span><span class="op">)</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/any.html" class="external-link">any</a></span><span class="op">(</span><span class="va">child</span><span class="op">$</span><span class="va">status</span><span class="op">$</span><span class="va">status</span> <span class="op">==</span> <span class="st">"failed"</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">child</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdg_download.html">sdg_download</a></span><span class="op">(</span><span class="va">child</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">child</span><span class="op">$</span><span class="va">status</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<p>Check <code>$status</code> before using the combined table in
+<code>$data</code>. Inspect <code>$items</code> and
+<code>$metadata</code> by code. Cause 0 already includes cause 10.
+Adding these death counts would double count some deaths. The same SDG
+series may appear under several indicators. Check for overlap before
+combining estimates.</p>
+<p>Pass the previous batch to the same function to retry failures in
+memory. To resume after closing R, set <code>checkpoint</code> to a new
+local directory on the first call. Repeat the original call with the
+same codes, filters and directory and add <code>resume = TRUE</code>.
+These batches do not use the GHO observation cache.</p>
 </div>
 <div class="section level2">
 <h2 id="where-to-next">Where to next<a class="anchor" aria-label="anchor" href="#where-to-next"></a>

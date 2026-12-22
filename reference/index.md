@@ -123,6 +123,8 @@ measure filters.
 
 - [`ghe_data()`](https://shanlong-who.github.io/DSIR/reference/ghe_data.md)
   : Fetch WHO Global Health Estimates
+- [`ghe_download()`](https://shanlong-who.github.io/DSIR/reference/ghe_download.md)
+  : Download Global Health Estimates by Cause
 - [`ghe_causes()`](https://shanlong-who.github.io/DSIR/reference/ghe_causes.md)
   : Explore Global Health Estimates Causes
 - [`ghe_dimensions()`](https://shanlong-who.github.io/DSIR/reference/ghe_dimensions.md)
@@ -149,6 +151,8 @@ SDG API.
   : List SDG Dimension Codes and Labels
 - [`sdg_data()`](https://shanlong-who.github.io/DSIR/reference/sdg_data.md)
   : Fetch SDG Data
+- [`sdg_download()`](https://shanlong-who.github.io/DSIR/reference/sdg_download.md)
+  : Download SDG Data by Indicator
 - [`sdg_clean()`](https://shanlong-who.github.io/DSIR/reference/sdg_clean.md)
   : Tidy an SDG Data Frame
 - [`sdg_coverage()`](https://shanlong-who.github.io/DSIR/reference/sdg_coverage.md)

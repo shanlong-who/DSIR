@@ -5,7 +5,7 @@ trend still put attainment at risk? Work through two simulated
 countries, then repeat the analysis after a data revision. Finally, use
 vaccination estimates from three Western Pacific countries.
 
-## Install DSIR 1.1.1 from GitHub
+## Install DSIR 1.1.2 from GitHub
 
 DSIR 1.1.0 introduced six functions for trends, projections and target
 assessment. Use **DSIR 1.1.1 or later** for the data checks, sensitivity
@@ -18,7 +18,7 @@ in a fresh R session. After installation the examples run offline.
 if (!requireNamespace("remotes", quietly = TRUE)) {
   install.packages("remotes")
 }
-remotes::install_github("shanlong-who/DSIR@v1.1.1", upgrade = "never")
+remotes::install_github("shanlong-who/DSIR@v1.1.2", upgrade = "never")
 ```
 
 ## Choose a series and a threshold
@@ -35,7 +35,7 @@ when you need the UN target directory.
 
 library(DSIR)
 packageVersion("DSIR")
-#> [1] '1.1.1'
+#> [1] '1.1.2'
 goal <- dsir_target("3.2.1")
 goal
 #> Target 3.2.1 | national | 2030 
