@@ -242,7 +242,7 @@ dsir_citation(x)
 <a href="articles/technical-overview.html">Technical overview →</a>
 <a href="news/index.html">Updates →</a>
 <a href="https://cran.r-project.org/package=DSIR">CRAN →</a>
-<a href="https://github.com/shanlong-who/DSIR/tree/f08905bdedf75b1f1bea880e11b115ff270b06f0/R">DSIR 1.1.2 source code →</a>
+<a href="https://github.com/shanlong-who/DSIR/tree/56c33c0da9ec1071dcef3878b9ca82a78fa785c1/R">DSIR 1.1.2 source code →</a>
 <a href="https://github.com/shanlong-who/DSIR/blob/main/.github/CONTRIBUTING.md">How to contribute →</a>
 </nav>
 </section>
