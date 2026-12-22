@@ -1,14 +1,14 @@
-# Match legacy positional arguments against the original signature. The
-# ellipsis keeps year named-only and prevents shifting later arguments.
+# Re-evaluate the original call with the pre-1.1.2 positions. Keeping the
+# call intact preserves missing arguments, even when passed through a wrapper.
 .dsi_legacy_year_call <- function(fun, call, env) {
   args <- formals(fun)
   original <- setdiff(names(args), c("...", "year"))
-  legacy <- fun
-  formals(legacy) <- args[c(original, "...", "year")]
-  matched <- match.call(legacy, call, expand.dots = FALSE, envir = env)
-  if (length(matched[["..."]])) cli::cli_abort("Unused arguments. Check the argument names.")
-  matched[[1L]] <- fun
-  eval(matched, envir = env)
+  order <- c(original, "...", "year")
+  # Any dots left after re-matching are unknown names or excess arguments.
+  if (identical(names(args), order)) cli::cli_abort("Unused arguments. Check the argument names.")
+  formals(fun) <- args[order]
+  call[[1L]] <- fun
+  eval(call, envir = env)
 }
 
 # Keep the existing interval representation for equivalent requests, including

@@ -281,7 +281,7 @@ sdg_data <- function(indicator, area = NULL,
                      ..., year = NULL, year_from = NULL, year_to = NULL,
                      page_size = 1000L, series = NULL, dimensions = NULL,
                      clean = TRUE, keep_dimensions = FALSE, keep_metadata = FALSE) {
-  if (...length()) return(.dsi_legacy_year_call(sys.function(), match.call(), parent.frame()))
+  if (...length()) return(.dsi_legacy_year_call(sys.function(), sys.call(), parent.frame()))
   exact <- !is.null(year)
   years <- .dsi_year_selection(year, year_from, year_to)
   year <- years[["year"]]

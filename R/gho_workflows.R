@@ -33,7 +33,7 @@ gho_info <- function(indicator, area = NULL, ..., year = NULL, year_from = NULL,
                      coverage = !is.null(area) || !is.null(year_from) ||
                        !is.null(year_to) || !is.null(year),
                      details = FALSE) {
-  if (...length()) return(.dsi_legacy_year_call(sys.function(), match.call(), parent.frame()))
+  if (...length()) return(.dsi_legacy_year_call(sys.function(), sys.call(), parent.frame()))
   .dsi_check_flag(coverage, "coverage")
   .dsi_check_flag(details, "details")
   if (!rlang::is_string(indicator) || !nzchar(trimws(indicator))) {
@@ -169,7 +169,7 @@ gho_download <- function(indicator, spatial_type = "country", area = NULL,
                          cache = "off", cache_dir = NULL, max_age = 7, on_failure = "fail",
                          max_stale = 30, check_freshness = FALSE, checkpoint = NULL, resume = FALSE,
                          release = NULL) {
-  if (...length()) return(.dsi_legacy_year_call(sys.function(), match.call(), parent.frame()))
+  if (...length()) return(.dsi_legacy_year_call(sys.function(), sys.call(), parent.frame()))
   .dsi_check_flag(progress, "progress")
   .dsi_check_flag(resume, "resume")
   .dsi_check_flag(check_freshness, "check_freshness")

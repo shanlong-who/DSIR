@@ -66,5 +66,12 @@ test_that("positional bounds are unchanged and exact years use the same query", 
   expect_identical(since$year_from, 2020L)
   expect_identical(forward("X", year = 2020L)$year_to, 2020L)
   expect_identical(do.call(gho_count, list("X", "country", "PHL", 2020L)), since)
+  expected <- gho_count("X", area = "PHL", year_from = 2020L)
+  expect_identical(gho_count("X", , "PHL", 2020L), expected)
+  expect_identical(forward("X", , "PHL", 2020L), expected)
+  expect_identical(gho_count("X", , "PHL", , 2020L),
+                   gho_count("X", area = "PHL", year_to = 2020L))
+  expect_identical(gho_data("X", , "PHL", 2020L, clean = FALSE),
+                   gho_data("X", area = "PHL", year_from = 2020L, clean = FALSE))
   expect_error(gho_count("X", years = 2020), "Unused")
 })

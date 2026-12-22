@@ -63,7 +63,7 @@
 sdg_coverage <- function(indicator, area = NULL,
                          ..., year = NULL, year_from = NULL, year_to = NULL,
                          series = NULL, dimensions = NULL) {
-  if (...length()) return(.dsi_legacy_year_call(sys.function(), match.call(), parent.frame()))
+  if (...length()) return(.dsi_legacy_year_call(sys.function(), sys.call(), parent.frame()))
   df <- withCallingHandlers(sdg_data(
     indicator, area = area, year_from = year_from, year_to = year_to,
     series = series, dimensions = dimensions, clean = FALSE, year = year

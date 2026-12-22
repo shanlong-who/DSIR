@@ -329,7 +329,7 @@ gho_data <- function(indicator, spatial_type = NULL, area = NULL, ..., year = NU
                      keep_dimensions = FALSE, keep_metadata = FALSE, check_freshness = FALSE,
                      cache = "off", cache_dir = NULL, max_age = 7,
                      on_failure = "fail", max_stale = 30, release = NULL) {
-  if (...length()) return(.dsi_legacy_year_call(sys.function(), match.call(), parent.frame()))
+  if (...length()) return(.dsi_legacy_year_call(sys.function(), sys.call(), parent.frame()))
   .dsi_check_clean_options(clean, keep_dimensions, keep_metadata)
   .dsi_check_flag(check_freshness, "check_freshness")
   config <- .gho_cache_config(cache, cache_dir, max_age, on_failure, max_stale, backend)
@@ -386,7 +386,7 @@ gho_has_data <- function(indicator, spatial_type = NULL, area = NULL,
                          ..., year = NULL, year_from = NULL, year_to = NULL, dim1 = NULL,
                          dim2 = NULL, dim3 = NULL, dimensions = NULL,
                          backend = NULL) {
-  if (...length()) return(.dsi_legacy_year_call(sys.function(), match.call(), parent.frame()))
+  if (...length()) return(.dsi_legacy_year_call(sys.function(), sys.call(), parent.frame()))
   args <- list(indicator = indicator, spatial_type = spatial_type, area = area,
     year_from = year_from, year_to = year_to, dim1 = dim1, dim2 = dim2,
     dim3 = dim3, dimensions = dimensions, backend = backend)
@@ -421,7 +421,7 @@ gho_count <- function(indicator, spatial_type = NULL, area = NULL,
                       ..., year = NULL, year_from = NULL, year_to = NULL, dim1 = NULL,
                       dim2 = NULL, dim3 = NULL, dimensions = NULL,
                       backend = NULL) {
-  if (...length()) return(.dsi_legacy_year_call(sys.function(), match.call(), parent.frame()))
+  if (...length()) return(.dsi_legacy_year_call(sys.function(), sys.call(), parent.frame()))
   args <- list(indicator = indicator, spatial_type = spatial_type, area = area,
     year_from = year_from, year_to = year_to, dim1 = dim1, dim2 = dim2,
     dim3 = dim3, dimensions = dimensions, backend = backend)
@@ -478,7 +478,7 @@ gho_coverage <- function(indicator, spatial_type = "country", area = NULL,
                          ..., year = NULL, year_from = NULL, year_to = NULL, dim1 = NULL,
                          dim2 = NULL, dim3 = NULL, dimensions = NULL,
                          backend = NULL) {
-  if (...length()) return(.dsi_legacy_year_call(sys.function(), match.call(), parent.frame()))
+  if (...length()) return(.dsi_legacy_year_call(sys.function(), sys.call(), parent.frame()))
   args <- list(indicator = indicator, spatial_type = spatial_type, area = area,
     year_from = year_from, year_to = year_to, dim1 = dim1, dim2 = dim2,
     dim3 = dim3, dimensions = dimensions, backend = backend)
