@@ -13,6 +13,7 @@ Ce tutoriel présente le parcours habituel : rechercher des pays, obtenir les do
 ## Installation et préparation
 
 Installez DSIR 1.0.0 ou une version ultérieure depuis le CRAN avec `install.packages("DSIR")`. Consultez le [tutoriel du premier graphique](function-guide.html) pour un exemple pas à pas.
+Pour [choisir des années précises](#select-years) dans les requêtes GHO et ODD, utilisez [DSIR 1.1.2 sur GitHub](https://github.com/shanlong-who/DSIR/releases) ou une version ultérieure.
 
 Ce tutoriel utilise aussi `dplyr` et `ggplot2`. Si nécessaire, installez-les avec `install.packages(c("dplyr", "ggplot2"))`.
 
@@ -225,6 +226,26 @@ Un indicateur ODD peut contenir plusieurs **séries**, par exemple des vaccins, 
 <!-- chunk:31 -->
 
 DSIR ne fournit pas d'équivalents ODD de `gho_has_data()` et `gho_count()`. Sa conception privilégie l'examen des séries et de leur couverture avec `sdg_coverage()`, plutôt que des vérifications simples avant le téléchargement.
+
+## Choisir des années précises dans les requêtes GHO et ODD {#select-years}
+
+Un rapport doit présenter la couverture vaccinale aux Philippines en 2024 et comparer les années 2015, 2020 et 2024. Avec DSIR 1.1.2, utilisez `gho_data()` pour un seul indicateur et `gho_download()` pour suivre un lot. Les mêmes années s’appliquent à chaque indicateur du lot. Vérifiez le statut de chacun avant d’utiliser les données réunies.
+
+<!-- chunk:32 -->
+
+Seules les trois années demandées peuvent figurer dans la comparaison. Vérifiez les années disponibles et les groupes de population avant de tracer un graphique. Pour inclure toutes les années de 2020 à 2024, utilisez `year = 2020:2024` ou `year_from = 2020, year_to = 2024`. Vous pouvez aussi préciser une seule borne. Associer `year` à l’une des bornes déclenche une erreur. Indiquez les années en chiffres. La valeur `"latest"` n’est pas prise en charge.
+
+Indiquez le nom `year` explicitement. Dans les anciens appels GHO et ODD, une année de début passée par position correspond toujours à `year_from`.
+
+## Suivre les téléchargements GHE et ODD par code {#batch-downloads}
+
+Pour une seule requête, utilisez `ghe_data()` ou `sdg_data()`. Depuis DSIR 1.1.2, utilisez `ghe_download()` pour suivre chaque cause séparément et `sdg_download()` pour suivre chaque indicateur. Passez les codes en premier argument. Tous les codes du lot partagent les mêmes filtres.
+
+<!-- chunk:33 -->
+
+Consultez `$status` avant d’utiliser la table combinée `$data`. Examinez les résultats et les métadonnées par code dans `$items` et `$metadata`. Le total toutes causes confondues (code 0) inclut déjà les décès de la cause 10. Les additionner entraînerait un double comptage. Une même série peut relever de plusieurs indicateurs ODD. Vérifiez les recoupements avant d’agréger les estimations.
+
+Passez le lot à la même fonction pour relancer les requêtes en échec en mémoire. Pour reprendre après avoir fermé R, indiquez un nouveau dossier local avec `checkpoint` dès le premier appel. Répétez l’appel initial avec les mêmes codes, filtres et dossier en ajoutant `resume = TRUE`. Ces deux fonctions n’utilisent pas le cache des observations du GHO.
 
 ## Pour aller plus loin
 

@@ -142,6 +142,7 @@ reference:
   desc: Current WHO Global Health Estimates with exact cause, age, sex and measure filters.
   contents:
   - ghe_data
+  - ghe_download
   - ghe_causes
   - ghe_dimensions
   - ghe_coverage
@@ -155,6 +156,7 @@ reference:
   - sdg_indicators
   - sdg_dimensions
   - sdg_data
+  - sdg_download
   - sdg_clean
   - sdg_coverage
   - sdg_last_updated

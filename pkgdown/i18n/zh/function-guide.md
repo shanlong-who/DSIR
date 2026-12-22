@@ -32,17 +32,19 @@ output: rmarkdown::html_vignette
 
 GHO 是 WHO 全球卫生观察站。一般先找指标代码，再选国家、年份，以及需要的人群分组。首次下载需要联网。重复查询可参阅[离线读取和批量续传](data-snapshots.html#offline-gho)。
 
+以下 GHO 和 SDG 示例中的 `year` 需要 DSIR 1.1.2 或更高版本。用 `year = 2024` 或 `year = c(2015, 2020, 2024)` [指定年份](DSIR.html#select-years)。用 `year_from` 和 `year_to` 指定含首尾两年的范围时，请省略 `year`。
+
 | 函数 | 什么时候用、怎么用 |
 | --- | --- |
 | `gho_indicators()` | 按关键词找指标。试试 `gho_indicators(search = "measles")`，然后从结果里找到要用的指标代码。 用 `gho_indicators("SDGSUICIDE", backend = "both")` 可同时查询两个目录。同码按来源分别列出，xMart 在前。下载数据时传入所选行的后端。 |
-| `gho_info()` | 按准确代码对照两个目录。指定地区可查覆盖情况，用 `details = TRUE` 下载观测并检查可用年份。 |
-| `gho_download()` | 传入代码或含 `indicator_code` 的表。先看 `batch$status`，再用 `batch$data`。用 `gho_download(batch)` 重试失败项。需跨会话续传时，下载前设好 `checkpoint` 目录，重启后按原条件加 `resume = TRUE` 继续。 |
+| `gho_info()` | 按准确代码对照两个目录。指定 `area` 或 `year` 可查覆盖情况，用 `details = TRUE` 下载观测并检查可用年份。 |
+| `gho_download()` | 传入代码或含 `indicator_code` 的表。用 `year` 为整个批次指定年份。先看 `batch$status`，再用 `batch$data`。用 `gho_download(batch)` 重试失败项。需跨会话续传时，下载前设好 `checkpoint` 目录，重启后按原条件加 `resume = TRUE` 继续。 |
 | `gho_dimensions()` | 查看某个指标的分组或地区类型有哪些可选值。例如 `gho_dimensions("MCV2", dimension = "SpatialDimType")`。 |
-| `gho_data()` | 填入指标代码、`area` 和年份。用 `clean = FALSE` 保留原始字段。固定来源后用 `cache = "prefer"` 复用数据，`"only"` 离线读取。结核病发病率、MCV2 或 DTP3 可用 `check_freshness = TRUE` 核对，也可指定 `backend = "release"` 和 `release` 直接读取[官方发布](ghe-xmart.html)。 |
+| `gho_data()` | 用 `area` 和 `year` 筛选单个指标的地区和年份。用 `clean = FALSE` 保留原始字段。固定来源后用 `cache = "prefer"` 复用数据，`"only"` 离线读取。结核病发病率、MCV2 或 DTP3 可用 `check_freshness = TRUE` 核对，也可指定 `backend = "release"` 和 `release` 直接读取[官方发布](ghe-xmart.html)。 |
 | `gho_clean()` | 整理手头已有的 GHO 原始表。用 `gho_clean(raw, keep_dimensions = TRUE, keep_metadata = TRUE)` 保留更多细节。 |
-| `gho_has_data()` | 快速检查筛选条件下有没有记录。例如 `gho_has_data("MCV2", area = "PHL", year_from = 2024)`。请求失败时返回 `NA`。 |
-| `gho_count()` | 统计符合条件的记录数。例如 `gho_count("MCV2", area = "PHL")`。同一年可能有多个人群分组，所以记录数可能多于年份数。 |
-| `gho_coverage()` | 按地区列出年份范围、实际年份数和记录数。下载不完整时不返回汇总。例如 `gho_coverage("MCV2", area = c("PHL", "LAO"))`。 |
+| `gho_has_data()` | 快速检查筛选条件下有没有记录。例如 `gho_has_data("MCV2", area = "PHL", year = 2024)`。请求失败时返回 `NA`。 |
+| `gho_count()` | 统计符合条件的记录数。例如 `gho_count("MCV2", area = "PHL", year = 2024)`。同一年可能有多个人群分组，所以记录数可能多于年份数。 |
+| `gho_coverage()` | 按地区列出年份范围、实际年份数和记录数。下载不完整时不返回汇总。例如 `gho_coverage("MCV2", area = c("PHL", "LAO"), year = 2020:2024)`。 |
 | `gho_last_updated()` | 查询数据源报告的更新时间。用 `gho_last_updated("MCV2", diagnostics = TRUE)` 同时查看查询状态。 |
 
 ## 查询 WHO 死亡和疾病负担估计
@@ -54,6 +56,7 @@ GHE 是 WHO 全球卫生估计。比较前先确认国家、年份、死因、�
 | `ghe_causes()` | 搜索死因。试试 `ghe_causes(search = "diabetes")`，从结果中找到死因代码。 |
 | `ghe_dimensions()` | 查看一个维度有哪些可用选项。例如 `ghe_dimensions("measure")` 会列出可以请求的度量。 |
 | `ghe_data()` | 默认下载 GHE 长表。`clean = TRUE` 返回 DSIR 表，加上 `keep_dimensions = TRUE` 可保留单位、人口等字段。例如 `ghe_data("PHL", year = 2021, sex = "TOTAL", age = "TOTAL", cause = 0, measure = "deaths")`。死因代码 0 表示全死因。 |
+| `ghe_download()` | 从 DSIR 1.1.2 起，可[按死因批量下载](DSIR.html#batch-downloads)。第一个参数填死因代码。查看 `batch$status`，用 `ghe_download(batch)` 重试失败项。不要把死因总数与其中的分项相加。 |
 | `ghe_coverage()` | 查看选定死因和人群有哪些年份的数据。例如 `ghe_coverage("PHL", sex = "TOTAL", age = "TOTAL", cause = 0)`。 |
 | `ghe_clean()` | 把已有的 GHE 结果整理成 DSIR 通用格式。用 `ghe_clean(estimates, keep_dimensions = TRUE)` 保留性别、年龄组和单位等字段。 |
 
@@ -68,8 +71,9 @@ GHE 是 WHO 全球卫生估计。比较前先确认国家、年份、死因、�
 | `sdg_indicators()` | 按关键词查找指标。例如 `sdg_indicators(search = "mortality")`。 |
 | `sdg_areas()` | 列出联合国使用的地理区域代码。括号内不用填参数。 |
 | `sdg_dimensions()` | 查看某个指标的人群分组代码和名称。例如 `sdg_dimensions("3.6.1", include_attributes = TRUE)` 也会列出单位等属性的代码。 |
-| `sdg_coverage()` | 按地区和系列查看年份范围及记录数。例如 `sdg_coverage("3.6.1", area = "PHL")` 可以帮你选系列。 |
-| `sdg_data()` | 下载观测。例如 `sdg_data("3.6.1", area = "PHL", series = "SH_STA_TRAF")` 获取道路交通伤害死亡率。一次查询请选择 ISO3 或联合国 M49 中的一种地区代码。 |
+| `sdg_coverage()` | 按地区和系列查看年份范围及记录数。例如 `sdg_coverage("3.6.1", area = "PHL", year = c(2015, 2020))` 可以帮你选系列。 |
+| `sdg_data()` | 下载观测。例如 `sdg_data("3.6.1", area = "PHL", series = "SH_STA_TRAF", year = 2020)` 获取道路交通伤害死亡率。一次查询请选择 ISO3 或联合国 M49 中的一种地区代码。 |
+| `sdg_download()` | 从 DSIR 1.1.2 起，可[按指标批量下载](DSIR.html#batch-downloads)。查看 `batch$status`，用 `batch$items` 检查各指标是否包含相同序列。用 `sdg_download(batch)` 重试失败项。 |
 | `sdg_clean()` | 整理已有的 SDG 原始表。设 `keep_dimensions = TRUE` 和 `keep_metadata = TRUE` 可保留人群分组、单位等字段。 |
 | `sdg_last_updated()` | 查询数据库整体的更新时间。括号内不用填参数。某个系列可能有自己的更新时间。 |
 
@@ -102,7 +106,7 @@ GHE 是 WHO 全球卫生估计。比较前先确认国家、年份、死因、�
 
 ## 推算趋势并评估目标
 
-DSIR 1.1.0 引入了六个核心函数。1.1.1 新增 `dsir_preflight()`、`dsir_sensitivity()` 和下表中的汇报选项。跟着[推算教程](projections.html)从 GitHub 安装 1.1.1，用模拟死亡率查看历史修订的影响，再用疫苗接种率比较两个时间窗。
+DSIR 1.1.0 引入了六个核心函数。1.1.1 新增 `dsir_preflight()`、`dsir_sensitivity()` 和下表中的汇报选项。跟着[推算教程](projections.html)从 GitHub 安装 1.1.2，用模拟死亡率查看历史修订的影响，再用疫苗接种率比较两个时间窗。
 
 | 函数 | 什么时候用、怎么用 |
 | --- | --- |

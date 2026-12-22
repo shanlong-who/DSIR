@@ -6,7 +6,7 @@ output: rmarkdown::html_document
 
 Un pays a déjà atteint une cible de mortalité. Si la tendance se poursuit, respectera-t-il encore le seuil à l’échéance ? Étudiez deux pays fictifs, puis refaites les calculs après une révision des données. Enfin, utilisez les données de vaccination de trois pays du Pacifique occidental.
 
-## Installer DSIR 1.1.1 depuis GitHub
+## Installer DSIR 1.1.2 depuis GitHub
 
 DSIR 1.1.0 a introduit six fonctions pour les tendances, les projections et l’évaluation des cibles. Les contrôles des données, l’analyse de sensibilité, les alertes sur les arrondis, le résumé et le graphique des révisions de ce tutoriel nécessitent **DSIR 1.1.1 ou une version ultérieure**. La version 1.0.0 du CRAN ne propose pas ces fonctions. Installez le package une fois en ligne dans une nouvelle session R. Les exemples fonctionnent ensuite hors ligne.
 

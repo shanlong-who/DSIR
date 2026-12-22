@@ -13,6 +13,7 @@ DSIR 是面向全球卫生数据工作的轻量级 R 包，提供 WHO 会员国�
 ## 安装与准备
 
 运行 `install.packages("DSIR")` 从 CRAN 安装 DSIR 1.0.0 或更高版本。分步示例见[第一张图教程](function-guide.html)。
+要在 GHO 和 SDG 查询中[指定年份](#select-years)，请使用 [GitHub 上的 DSIR 1.1.2](https://github.com/shanlong-who/DSIR/releases) 或更高版本。
 
 本教程还使用 `dplyr` 和 `ggplot2`。如未安装，请先运行 `install.packages(c("dplyr", "ggplot2"))`。
 
@@ -225,6 +226,26 @@ GHO 可以直接显示各位置维度的类型。以下经济困难指标代码�
 <!-- chunk:31 -->
 
 DSIR 未为 SDG 提供与 `gho_has_data()` 和 `gho_count()` 对应的函数。现有设计优先通过 `sdg_coverage()` 回答“有哪些序列及其覆盖范围”，而非增加下载前的简单可用性检查。
+
+## 在 GHO 和 SDG 查询中指定年份 {#select-years}
+
+假设报告需要菲律宾 2024 年的疫苗接种率，还要比较 2015、2020 和 2024 年的数据。在 DSIR 1.1.2 中，用 `gho_data()` 获取单个指标，用 `gho_download()` 跟踪批量下载。批次内各指标共用同一组年份。使用合并数据前，先查看各指标的下载状态。
+
+<!-- chunk:32 -->
+
+比较结果只会包含指定的三个年份中的可用记录。画图前请核对实际返回的年份和人群分组。要获取 2020 至 2024 年的全部年份，可用 `year = 2020:2024` 或 `year_from = 2020, year_to = 2024`，也可以像以前一样单独设置起始年或截止年。`year` 与任一范围参数同时使用会报错。请填写数值年份，暂不支持 `"latest"`。
+
+请写出参数名 `year`。旧版 GHO 和 SDG 调用中按位置传入的起始年份仍表示 `year_from`。
+
+## 按代码跟踪 GHE 和 SDG 批量下载 {#batch-downloads}
+
+单次查询可用 `ghe_data()` 或 `sdg_data()`。从 DSIR 1.1.2 起，用 `ghe_download()` 分别跟踪各个死因，用 `sdg_download()` 分别跟踪各项指标。第一个参数传入代码向量，同一批次的所有代码共用筛选条件。
+
+<!-- chunk:33 -->
+
+使用 `$data` 中的合并表前，先查看 `$status`。用 `$items` 和 `$metadata` 按代码查看结果和元数据。全死因代码 0 已经包括代码 10 的死亡人数，两者相加会重复计数。同一 SDG 序列可能出现在多个指标下，汇总前要检查是否重叠。
+
+把已有批次传回原函数即可在内存中重试失败项。要在关闭 R 后续传，请在首次调用时用 `checkpoint` 指定新的本地目录。重新运行时保留原代码、筛选条件和目录，并加上 `resume = TRUE`。这两种批量下载都不使用 GHO 观测缓存。
 
 ## 下一步
 

@@ -2,6 +2,18 @@
 
 For full source, see <https://github.com/shanlong-who/DSIR>.
 
+# DSIR 1.1.2 (2026-12-22)
+
+* Choose one year or several exact years in GHO and SDG queries with
+  `year = 2024` or `year = c(2015, 2024)`. Use the argument by name.
+  Existing positional calls keep their original interpretation.
+  Use `year_from` and/or `year_to` separately for inclusive ranges.
+* Download one result per cause with `ghe_download()` and one per indicator
+  with `sdg_download()`. Inspect `status` before combining results, retry
+  failures in memory or use `checkpoint` and `resume` to continue a saved job.
+* Equivalent GHO year selections reuse existing cache and checkpoint keys.
+  Non-consecutive years remain distinct in stored queries and citations.
+
 # DSIR 1.1.1 (2026-12-21)
 
 * Check annual data before fitting with `dsir_preflight()`. Review missing

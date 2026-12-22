@@ -1,4 +1,26 @@
 id|zh|fr
+gho_data.year|用 year = 2024 指定一年，用 year = c(2015, 2024) 只选这两年。不能与 year_from 或 year_to 混用。|Utilisez year = 2024 pour une année ou year = c(2015, 2024) pour ces deux années uniquement. Ne combinez pas year avec year_from ou year_to.
+gho_count.year|用 year = 2024 指定一年，用 year = c(2015, 2024) 只选这两年。不能与 year_from 或 year_to 混用。|Utilisez year = 2024 pour une année ou year = c(2015, 2024) pour ces deux années uniquement. Ne combinez pas year avec year_from ou year_to.
+gho_has_data.year|用 year = 2024 指定一年，用 year = c(2015, 2024) 只选这两年。不能与 year_from 或 year_to 混用。|Utilisez year = 2024 pour une année ou year = c(2015, 2024) pour ces deux années uniquement. Ne combinez pas year avec year_from ou year_to.
+gho_coverage.year|用 year = 2024 指定一年，用 year = c(2015, 2024) 只选这两年。不能与 year_from 或 year_to 混用。|Utilisez year = 2024 pour une année ou year = c(2015, 2024) pour ces deux années uniquement. Ne combinez pas year avec year_from ou year_to.
+gho_info.year|用 year = 2024 指定一年，用 year = c(2015, 2024) 只选这两年。不能与 year_from 或 year_to 混用。|Utilisez year = 2024 pour une année ou year = c(2015, 2024) pour ces deux années uniquement. Ne combinez pas year avec year_from ou year_to.
+gho_download.year|用 year = 2024 指定一年，用 year = c(2015, 2024) 只选这两年。不能与 year_from 或 year_to 混用。|Utilisez year = 2024 pour une année ou year = c(2015, 2024) pour ces deux années uniquement. Ne combinez pas year avec year_from ou year_to.
+sdg_data.year|用 year = 2024 指定一年，用 year = c(2015, 2024) 只选这两年。不能与 year_from 或 year_to 混用。|Utilisez year = 2024 pour une année ou year = c(2015, 2024) pour ces deux années uniquement. Ne combinez pas year avec year_from ou year_to.
+sdg_coverage.year|用 year = 2024 指定一年，用 year = c(2015, 2024) 只选这两年。不能与 year_from 或 year_to 混用。|Utilisez year = 2024 pour une année ou year = c(2015, 2024) pour ces deux années uniquement. Ne combinez pas year avec year_from ou year_to.
+ghe_download.year|用 year = 2024 指定一年，用 year = c(2015, 2024) 只选这两年。不能与 year_from 或 year_to 混用。|Utilisez year = 2024 pour une année ou year = c(2015, 2024) pour ces deux années uniquement. Ne combinez pas year avec year_from ou year_to.
+sdg_download.year|用 year = 2024 指定一年，用 year = c(2015, 2024) 只选这两年。不能与 year_from 或 year_to 混用。|Utilisez year = 2024 pour une année ou year = c(2015, 2024) pour ces deux années uniquement. Ne combinez pas year avec year_from ou year_to.
+gho_data....|兼容旧脚本的位置参数。指定年份时请写出参数名 year。|Les arguments positionnels des anciens scripts conservent leur sens. Indiquez explicitement le nom year.
+gho_count....|兼容旧脚本的位置参数。指定年份时请写出参数名 year。|Les arguments positionnels des anciens scripts conservent leur sens. Indiquez explicitement le nom year.
+gho_has_data....|兼容旧脚本的位置参数。指定年份时请写出参数名 year。|Les arguments positionnels des anciens scripts conservent leur sens. Indiquez explicitement le nom year.
+gho_coverage....|兼容旧脚本的位置参数。指定年份时请写出参数名 year。|Les arguments positionnels des anciens scripts conservent leur sens. Indiquez explicitement le nom year.
+gho_info....|兼容旧脚本的位置参数。指定年份时请写出参数名 year。|Les arguments positionnels des anciens scripts conservent leur sens. Indiquez explicitement le nom year.
+gho_download....|兼容旧脚本的位置参数。指定年份时请写出参数名 year。|Les arguments positionnels des anciens scripts conservent leur sens. Indiquez explicitement le nom year.
+sdg_data....|兼容旧脚本的位置参数。指定年份时请写出参数名 year。|Les arguments positionnels des anciens scripts conservent leur sens. Indiquez explicitement le nom year.
+sdg_coverage....|兼容旧脚本的位置参数。指定年份时请写出参数名 year。|Les arguments positionnels des anciens scripts conservent leur sens. Indiquez explicitement le nom year.
+ghe_download.cause|死因代码向量、含 cause_code、cause 或 code 列的表，或要重试的 ghe_batch。自动排除空值和重复代码。|Codes de cause, table avec cause_code, cause ou code, ou lot ghe_batch à relancer. Les codes vides ou répétés sont ignorés.
+sdg_download.indicator|指标代码向量、含 indicator、indicator_code、IndicatorCode 或 code 列的表，或要重试的 sdg_batch。自动排除空值和重复代码。|Codes d’indicateur, table avec indicator, indicator_code, IndicatorCode ou code, ou lot sdg_batch à relancer. Les codes vides ou répétés sont ignorés.
+ghe_download.progress|逐项显示死因下载进度。|Afficher la progression par cause.
+ghe_download.resume|设为 TRUE 并使用原目录、同一顺序的死因清单和相同筛选条件，继续下载。|Pour reprendre, utilisez TRUE avec le dossier initial, les causes dans le même ordre et les mêmes filtres.
 dsir_preflight.data|每组每年一行的年度数据表。保留拟合期以前可能用到的基线年份。|Table annuelle avec une ligne par groupe et par an. Conservez les années de référence antérieures à la période étudiée.
 dsir_preflight.method|按拟采用的 regression、endpoint 或 constant 情景检查。constant 允许边界值。|Choisissez le scénario prévu, regression, endpoint ou constant. Le dernier accepte les valeurs aux bornes.
 dsir_preflight.target|可选的 dsir_target 定义。提供匹配的单位，修订基线时保留相应年份。|Cible facultative définie par dsir_target. Indiquez la même unité et conservez l’année de référence en cas de révision.

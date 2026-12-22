@@ -55,17 +55,22 @@ le code de l’indicateur, puis choisissez les pays, les années et les
 sous-groupes souhaités. Le premier téléchargement exige une connexion.
 Voir aussi [le mode hors ligne et la reprise des lots](data-snapshots.html#offline-gho).
 
+Les exemples GHO et ODD avec `year` nécessitent DSIR 1.1.2 ou une version ultérieure.
+Pour [choisir des années précises](DSIR.html#select-years), utilisez
+`year = 2024` ou `year = c(2015, 2020, 2024)`. Pour une période
+incluant les deux bornes, indiquez `year_from` et `year_to` sans `year`.
+
 | Fonction | À quoi elle sert et comment l’utiliser |
 | --- | --- |
 | `gho_indicators()` | Cherche des indicateurs par mot-clé. Essayez `gho_indicators(search = "measles")` et relevez le code de l’indicateur. Utilisez `gho_indicators("SDGSUICIDE", backend = "both")` pour consulter les deux répertoires. Un code partagé apparaît pour chaque source, xMart en premier. Pour télécharger les données, utilisez la source de la ligne choisie. |
-| `gho_info()` | Comparez les deux sources pour un code exact. Précisez le territoire pour connaître la couverture. Avec `details = TRUE`, téléchargez les observations et vérifiez les années utilisables. |
-| `gho_download()` | Passez des codes ou une table avec `indicator_code`. Vérifiez `batch$status` avant d’utiliser `batch$data`. Relancez les échecs avec `gho_download(batch)`. Pour reprendre après un redémarrage, choisissez un dossier `checkpoint` au départ puis répétez la requête avec `resume = TRUE`. |
+| `gho_info()` | Comparez les deux sources pour un code exact. Précisez `area` ou `year` pour connaître la couverture. Avec `details = TRUE`, téléchargez les observations et vérifiez les années utilisables. |
+| `gho_download()` | Passez des codes ou une table avec `indicator_code`. Le paramètre `year` vaut pour tout le lot. Vérifiez `batch$status` avant d’utiliser `batch$data`. Relancez les échecs avec `gho_download(batch)`. Pour reprendre après un redémarrage, choisissez un dossier `checkpoint` au départ puis répétez la requête avec `resume = TRUE`. |
 | `gho_dimensions()` | Liste les valeurs d’une dimension. Essayez `gho_dimensions("MCV2", dimension = "SpatialDimType")`. |
-| `gho_data()` | Précisez le code, `area` et les années. Utilisez `clean = FALSE` pour les champs d’origine. Fixez la source et utilisez `cache = "prefer"` pour réutiliser les observations ou `"only"` pour les relire hors ligne. Pour l’incidence de la tuberculose, le MCV2 et le DTP3, comparez les données avec `check_freshness = TRUE` ou consultez les [publications officielles](ghe-xmart.html) directement avec `backend = "release"` et `release`. |
+| `gho_data()` | Téléchargez un indicateur en précisant `area` et `year`. Utilisez `clean = FALSE` pour les champs d’origine. Fixez la source et utilisez `cache = "prefer"` pour réutiliser les observations ou `"only"` pour les relire hors ligne. Pour l’incidence de la tuberculose, le MCV2 et le DTP3, comparez les données avec `check_freshness = TRUE` ou consultez les [publications officielles](ghe-xmart.html) directement avec `backend = "release"` et `release`. |
 | `gho_clean()` | Met une table GHO existante au format DSIR. Utilisez `gho_clean(raw, keep_dimensions = TRUE, keep_metadata = TRUE)` pour garder les détails. |
-| `gho_has_data()` | Vérifie si la sélection contient des observations. Essayez `gho_has_data("MCV2", area = "PHL", year_from = 2024)`. Une requête échouée renvoie `NA`. |
-| `gho_count()` | Compte les observations. Essayez `gho_count("MCV2", area = "PHL")`. Plusieurs sous-groupes peuvent être comptés pour une même année. |
-| `gho_coverage()` | Indique la période, le nombre d’années distinctes et le nombre d’observations par zone. Un téléchargement incomplet ne produit aucun résumé. Essayez `gho_coverage("MCV2", area = c("PHL", "LAO"))`. |
+| `gho_has_data()` | Vérifie si la sélection contient des observations. Essayez `gho_has_data("MCV2", area = "PHL", year = 2024)`. Une requête échouée renvoie `NA`. |
+| `gho_count()` | Compte les observations. Essayez `gho_count("MCV2", area = "PHL", year = 2024)`. Plusieurs sous-groupes peuvent être comptés pour une même année. |
+| `gho_coverage()` | Indique la période, le nombre d’années distinctes et le nombre d’observations par zone. Un téléchargement incomplet ne produit aucun résumé. Essayez `gho_coverage("MCV2", area = c("PHL", "LAO"), year = 2020:2024)`. |
 | `gho_last_updated()` | Consulte la date de mise à jour indiquée par la source. Essayez `gho_last_updated("MCV2", diagnostics = TRUE)` pour voir aussi le statut de la requête. |
 
 ## Rechercher les estimations de mortalité et de morbidité de l’OMS
@@ -78,6 +83,7 @@ comparer, précisez la cause, la mesure, le sexe, l’âge, l’année et le pay
 | `ghe_causes()` | Cherche des causes. Essayez `ghe_causes(search = "diabetes")` et relevez le code de la cause. |
 | `ghe_dimensions()` | Liste les choix d’une dimension. Essayez `ghe_dimensions("measure")` pour voir les mesures disponibles. |
 | `ghe_data()` | Télécharge la table GHE. Utilisez `clean = TRUE` pour une table DSIR et ajoutez `keep_dimensions = TRUE` pour conserver les unités et la population. Essayez `ghe_data("PHL", year = 2021, sex = "TOTAL", age = "TOTAL", cause = 0, measure = "deaths")`. Le code 0 désigne toutes les causes. |
+| `ghe_download()` | Depuis DSIR 1.1.2, suivez un [lot par cause](DSIR.html#batch-downloads). Passez les codes des causes en premier argument. Vérifiez `batch$status` et relancez les échecs avec `ghe_download(batch)`. Évitez de cumuler les totaux et leurs composantes. |
 | `ghe_coverage()` | Indique les années disponibles pour la cause et la population choisies. Essayez `ghe_coverage("PHL", sex = "TOTAL", age = "TOTAL", cause = 0)`. |
 | `ghe_clean()` | Met les estimations au format DSIR. Utilisez `ghe_clean(estimates, keep_dimensions = TRUE)` pour garder le sexe, l’âge et l’unité, entre autres. |
 
@@ -94,8 +100,9 @@ quelles observations télécharger.
 | `sdg_indicators()` | Cherche des indicateurs. Essayez `sdg_indicators(search = "mortality")`. |
 | `sdg_areas()` | Liste les codes géographiques reconnus par l’ONU. Appelez la fonction sans argument. |
 | `sdg_dimensions()` | Donne les codes et libellés des dimensions. Avec `sdg_dimensions("3.6.1", include_attributes = TRUE)`, vous voyez aussi les codes des attributs. |
-| `sdg_coverage()` | Affiche les années et les nombres d’observations par zone et série. Essayez `sdg_coverage("3.6.1", area = "PHL")` pour choisir une série. |
-| `sdg_data()` | Télécharge les observations. Essayez `sdg_data("3.6.1", area = "PHL", series = "SH_STA_TRAF")` pour le taux de mortalité routière. Utilisez un seul type de code géographique par requête, ISO3 ou M49. |
+| `sdg_coverage()` | Affiche les années et les nombres d’observations par zone et série. Essayez `sdg_coverage("3.6.1", area = "PHL", year = c(2015, 2020))` pour choisir une série. |
+| `sdg_data()` | Télécharge les observations. Essayez `sdg_data("3.6.1", area = "PHL", series = "SH_STA_TRAF", year = 2020)` pour le taux de mortalité routière. Utilisez un seul type de code géographique par requête, ISO3 ou M49. |
+| `sdg_download()` | Depuis DSIR 1.1.2, suivez un [lot par indicateur](DSIR.html#batch-downloads). Vérifiez `batch$status` et repérez les séries communes dans `batch$items`. Relancez les échecs avec `sdg_download(batch)`. |
 | `sdg_clean()` | Met une table ODD brute au format DSIR. Utilisez `keep_dimensions = TRUE` et `keep_metadata = TRUE` pour conserver les sous-groupes et les attributs. |
 | `sdg_last_updated()` | Consulte la date de mise à jour de la base entière. Appelez la fonction sans argument. Une série peut avoir son propre calendrier de mise à jour. |
 
@@ -135,7 +142,7 @@ les noms et codes des pays. `wpro_cty`, `afro_cty`, `amro_cty`, `emro_cty`,
 DSIR 1.1.0 a introduit les six fonctions de base. La version 1.1.1 ajoute
 `dsir_preflight()`, `dsir_sensitivity()` et les options de présentation
 ci-dessous. Suivez le [tutoriel de projection](projections.html) pour
-installer la version 1.1.1 depuis GitHub, examiner la révision de taux de
+installer la version 1.1.2 depuis GitHub, examiner la révision de taux de
 mortalité fictifs et comparer deux périodes pour la couverture vaccinale.
 
 | Fonction | À quoi elle sert et comment l’utiliser |
