@@ -56,6 +56,8 @@
     area = codes(args$area), year_from = as.integer(args$year_from),
     year_to = as.integer(args$year_to), dim1 = codes(args$dim1),
     dim2 = codes(args$dim2), dim3 = codes(args$dim3), dimensions = dims)
+  # Keep existing range keys intact. Only non-contiguous sets need another field.
+  if (!is.null(args[["year"]])) key$year <- sort(unique(as.integer(args[["year"]])))
   if (backend == "release" && args$release %in% names(.gho_release_pins))
     key$sha256 <- .gho_release_pins[[args$release]]
   key

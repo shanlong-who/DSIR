@@ -7,9 +7,11 @@
 gho_info(
   indicator,
   area = NULL,
+  ...,
+  year = NULL,
   year_from = NULL,
   year_to = NULL,
-  coverage = !is.null(area) || !is.null(year_from) || !is.null(year_to),
+  coverage = !is.null(area) || !is.null(year_from) || !is.null(year_to) || !is.null(year),
   details = FALSE
 )
 }
@@ -18,6 +20,15 @@ gho_info(
 
 \item{area, year_from, year_to}{Country selection and inclusive years as in
 \code{\link[=gho_data]{gho_data()}}. Supplying a filter requests coverage by default.}
+
+\item{...}{Older positional arguments retain their original meaning. Use
+named arguments such as \code{year = 2024} for exact years.}
+
+\item{year}{Exact calendar year or numeric vector of integer years, for
+example \code{2024} or \code{c(2015, 2020, 2024)}. Only the specified years
+are selected. Order and duplicates do not matter. Use either \code{year}
+or the inclusive bounds \code{year_from} and \code{year_to}. Single years and
+consecutive sets use the equivalent range in query records and caches.}
 
 \item{coverage}{Request \code{\link[=gho_coverage]{gho_coverage()}} for listed providers. Without
 filters the default only checks the directories.}

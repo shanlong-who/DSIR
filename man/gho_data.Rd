@@ -8,6 +8,8 @@ gho_data(
   indicator,
   spatial_type = NULL,
   area = NULL,
+  ...,
+  year = NULL,
   year_from = NULL,
   year_to = NULL,
   dim1 = NULL,
@@ -37,6 +39,15 @@ levels, the default).}
 
 \item{area}{Character vector of country or region codes
 (e.g. \code{c("FRA", "DEU")}). Default \code{NULL} returns all areas.}
+
+\item{...}{Older positional arguments retain their original meaning. Use
+named arguments such as \code{year = 2024} for exact years.}
+
+\item{year}{Exact calendar year or numeric vector of integer years, for
+example \code{2024} or \code{c(2015, 2020, 2024)}. Only the specified years
+are selected. Order and duplicates do not matter. Use either \code{year}
+or the inclusive bounds \code{year_from} and \code{year_to}. Single years and
+consecutive sets use the equivalent range in query records and caches.}
 
 \item{year_from}{Numeric. Start year filter (inclusive).
 Default \code{NULL}.}
@@ -287,6 +298,8 @@ gho_catalog[gho_catalog$IndicatorCode == "NCDMORT3070",
 # Compare two countries over three years.
 gho_data("WHOSIS_000001", area = c("FRA", "DEU"),
          year_from = 2018, year_to = 2020)
+gho_data("MCV2", area = "PHL", year = 2024, backend = "xmart")
+gho_data("MCV2", area = "PHL", year = c(2015, 2020, 2024))
 
 # Keep only the both-sexes breakdown, filtered server-side
 gho_data("NCDMORT3070", area = "PHL", year_from = 2020, year_to = 2021,

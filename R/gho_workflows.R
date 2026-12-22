@@ -4,6 +4,7 @@
 #' estimates. Each directory is queried separately through [gho_indicators()].
 #'
 #' @param indicator One exact, case-sensitive GHO code.
+#' @inheritParams gho_data
 #' @param area,year_from,year_to Country selection and inclusive years as in
 #'   [gho_data()]. Supplying a filter requests coverage by default.
 #' @param coverage Request [gho_coverage()] for listed providers. Without
@@ -28,9 +29,11 @@
 #' gho_info("MH_6")
 #' gho_info("SDGSUICIDE", area = c("PHL", "VNM"),
 #'          year_from = 2019, year_to = 2020, details = TRUE)
-gho_info <- function(indicator, area = NULL, year_from = NULL, year_to = NULL,
-                     coverage = !is.null(area) || !is.null(year_from) || !is.null(year_to),
+gho_info <- function(indicator, area = NULL, ..., year = NULL, year_from = NULL, year_to = NULL,
+                     coverage = !is.null(area) || !is.null(year_from) ||
+                       !is.null(year_to) || !is.null(year),
                      details = FALSE) {
+  if (...length()) return(.dsi_legacy_year_call(sys.function(), match.call(), parent.frame()))
   .dsi_check_flag(coverage, "coverage")
   .dsi_check_flag(details, "details")
   if (!rlang::is_string(indicator) || !nzchar(trimws(indicator))) {
@@ -39,11 +42,11 @@ gho_info <- function(indicator, area = NULL, year_from = NULL, year_to = NULL,
   .who_codes(area, "area")
   .who_year(year_from, "year_from")
   .who_year(year_to, "year_to")
-  catalog <- gho_indicators(indicator, backend = "both")
-  sources <- dsir_metadata(catalog)$sources
   selection <- list(indicator = indicator, spatial_type = "country", area = area,
                     year_from = year_from, year_to = year_to)
-  selection <- Filter(Negate(is.null), selection)
+  selection <- Filter(Negate(is.null), .gho_year_args(selection, year))
+  catalog <- gho_indicators(indicator, backend = "both")
+  sources <- dsir_metadata(catalog)$sources
   inspect <- function(provider) {
     origin <- sources$retrieval_status[match(provider, sources$backend)]
     hit <- which(catalog$IndicatorCode == indicator & catalog$backend == provider)
@@ -161,11 +164,12 @@ gho_info <- function(indicator, area = NULL, year_from = NULL, year_to = NULL,
 #' gho_download(codes, area = "PHL", backend = "xmart", checkpoint = job, resume = TRUE)
 #' }
 gho_download <- function(indicator, spatial_type = "country", area = NULL,
-                         year_from = NULL, year_to = NULL, dim1 = NULL, dim2 = NULL,
+                         ..., year = NULL, year_from = NULL, year_to = NULL, dim1 = NULL, dim2 = NULL,
                          dim3 = NULL, dimensions = NULL, backend = NULL, progress = interactive(),
                          cache = "off", cache_dir = NULL, max_age = 7, on_failure = "fail",
                          max_stale = 30, check_freshness = FALSE, checkpoint = NULL, resume = FALSE,
                          release = NULL) {
+  if (...length()) return(.dsi_legacy_year_call(sys.function(), match.call(), parent.frame()))
   .dsi_check_flag(progress, "progress")
   .dsi_check_flag(resume, "resume")
   .dsi_check_flag(check_freshness, "check_freshness")
@@ -193,6 +197,7 @@ gho_download <- function(indicator, spatial_type = "country", area = NULL,
       backend = config$backend, keep_dimensions = TRUE, keep_metadata = TRUE,
       cache = cache, cache_dir = cache_dir, max_age = max_age, on_failure = on_failure,
       max_stale = max_stale, check_freshness = check_freshness)
+    selection <- .gho_year_args(selection, year)
     if (!is.null(release) || config$backend == "release") {
       for (code in codes)
         .gho_release_validate(c(list(indicator = code), selection), config$backend,
@@ -215,12 +220,17 @@ gho_download <- function(indicator, spatial_type = "country", area = NULL,
       cp$records <- NULL
     }
   }
+  .dsi_run_batch("gho", indicator, codes, selection, records, cp, progress)
+}
+
+# Share the retry and durable-write rules across all three data sources.
+.dsi_run_batch <- function(source, previous, codes, selection, records, cp, progress) {
   needs_request <- function(record) {
     is.null(record) || identical(record$status$status, "failed") ||
       (identical(record$status$refresh, "failed") && !identical(selection$cache, "only"))
   }
   todo <- which(vapply(records, needs_request, logical(1)))
-  if (inherits(indicator, "gho_batch") && !length(todo)) return(indicator)
+  if (!length(todo) && inherits(previous, paste0(source, "_batch"))) return(previous)
   if (isTRUE(selection$check_freshness) || identical(selection$backend, "release")) {
     cleanup <- .dsi_gho_batch_references()
     on.exit(cleanup(), add = TRUE)
@@ -232,7 +242,7 @@ gho_download <- function(indicator, spatial_type = "country", area = NULL,
     # A failure to persist progress must not silently allow later requests.
     ok <- tryCatch({
       if (!is.null(cp)) cp <- .gho_checkpoint_save(cp, i)
-      records[[i]] <- .gho_download_one(code, selection)
+      records[[i]] <- .dsi_download_one(source, code, selection)
       if (!is.null(cp)) cp <- .gho_checkpoint_save(cp, i, records[[i]])
       TRUE
     }, error = function(e) {
@@ -255,16 +265,18 @@ gho_download <- function(indicator, spatial_type = "country", area = NULL,
     saved <- list(id = cp$job$id, started_at = cp$job$started_at, durable = durable,
                   saved_codes = codes[cp$job$state == "completed"])
   }
-  .gho_batch_result(records, selection, saved)
+  .gho_batch_result(records, selection, saved, source)
 }
 
-.gho_batch_result <- function(records, selection, saved) {
+.gho_batch_result <- function(records, selection, saved, source = "gho") {
   status <- do.call(vctrs::vec_rbind, unname(lapply(records, `[[`, "status")))
   items <- lapply(records, `[[`, "item")
   metadata <- lapply(records, `[[`, "metadata")
   data <- do.call(bind_indicators, unname(items[status$status != "failed"]))
   if (any(status$status == "failed")) {
-    cli::cli_warn("Some GHO requests failed. Inspect the status table and retry with {.fn gho_download}.")
+    label <- toupper(source)
+    retry <- paste0(source, "_download")
+    cli::cli_warn("Some {label} requests failed. Inspect the status table and retry with {.fn {retry}}.")
   }
   if (any(status$delivery %in% "fallback")) {
     cli::cli_warn("Some GHO results used fallback data. Review retrieval times and refresh outcomes.")
@@ -285,13 +297,15 @@ gho_download <- function(indicator, spatial_type = "country", area = NULL,
   structure(list(data = data, status = status, items = items, metadata = metadata,
                  selection = selection, records = records, checkpoint = saved,
                  retrieval_range = if (length(times)) range(times) else rep(NA_character_, 2L)),
-            class = "gho_batch")
+            class = paste0(source, "_batch"))
 }
 
-.gho_download_one <- function(code, selection) {
+.dsi_download_one <- function(source, code, selection) {
+  fetch <- switch(source, gho = gho_data, ghe = ghe_data, sdg = sdg_data)
+  key <- if (source == "ghe") list(cause = code) else list(indicator = code)
   diagnostics <- character()
   item <- tryCatch(withCallingHandlers(
-    do.call(gho_data, c(list(indicator = code), selection)),
+    do.call(fetch, c(key, selection)),
     warning = function(w) {
       diagnostics <<- c(diagnostics, conditionMessage(w))
       invokeRestart("muffleWarning")
@@ -316,7 +330,8 @@ gho_download <- function(indicator, spatial_type = "country", area = NULL,
   } else {
     "success"
   }
-  row <- tibble::tibble(code = code, backend = metadata$query$actual_backend %||% NA_character_,
+  row <- tibble::tibble(code = code,
+    backend = metadata$query$actual_backend %||% metadata$sources$backend[1L] %||% NA_character_,
     status = status, rows = if (complete) nrow(item) else NA_integer_,
     latest_year = if (complete && any(!is.na(item$year))) max(item$year, na.rm = TRUE) else NA_integer_,
     latest_usable = if (complete) .dsi_last_usable(item) else NA_integer_,

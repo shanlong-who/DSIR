@@ -158,10 +158,12 @@
     if (!isTRUE(metadata$result$complete)) stop("The GHO retrieval is incomplete.", call. = FALSE)
     from <- query$year_from %||% -Inf
     to <- query$year_to %||% Inf
+    requested <- query[["year"]]
     observed <- .dsi_gho_freshness_observations(data, query$indicator)
     observed.keys <- .dsi_gho_freshness_keys(observed)
     in_scope <- function(x) {
-      (is.null(query$area) | x$iso3 %in% query$area) & x$year >= from & x$year <= to
+      (is.null(query$area) | x$iso3 %in% query$area) & x$year >= from & x$year <= to &
+        (is.null(requested) | x$year %in% requested)
     }
     if (!all(in_scope(observed))) stop("GHO returned rows outside the requested scope.", call. = FALSE)
 
@@ -183,15 +185,17 @@
     if (!nrow(expected) || length(setdiff(query$area, expected$iso3))) {
       stop("The official release does not cover all requested countries in the selected years.", call. = FALSE)
     }
-    if (is.finite(from) || is.finite(to)) {
+    if (!is.null(requested) || is.finite(from) || is.finite(to)) {
       complete <- vapply(split(expected$year, expected$iso3), function(years) {
+        if (!is.null(requested)) return(setequal(years, requested))
         lower <- if (is.finite(from)) as.double(from) else min(years)
         upper <- if (is.finite(to)) as.double(to) else max(years)
         length(years) == upper - lower + 1
       }, logical(1))
       if (!all(complete)) {
         absent <- paste(utils::head(names(complete)[!complete], 6L), collapse = ", ")
-        stop("The official release does not cover the full requested year range for ", absent, ".", call. = FALSE)
+        scope <- if (is.null(requested)) "the full requested year range" else "all requested years"
+        stop("The official release does not cover ", scope, " for ", absent, ".", call. = FALSE)
       }
     }
     measures <- mapping$measures

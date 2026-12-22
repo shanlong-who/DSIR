@@ -7,6 +7,8 @@
 sdg_coverage(
   indicator,
   area = NULL,
+  ...,
+  year = NULL,
   year_from = NULL,
   year_to = NULL,
   series = NULL,
@@ -23,6 +25,15 @@ ISO3 codes (e.g. \code{c("PHL", "FRA")}) — converted automatically via
 as returned by \code{\link[=sdg_areas]{sdg_areas()}}. Do not mix the two formats in a
 single call. Default \code{NULL} returns all areas. Unknown ISO3 codes
 are dropped with a warning before the network call.}
+
+\item{...}{Older positional arguments retain their original meaning. Use
+named arguments such as \code{year = 2024} for exact years.}
+
+\item{year}{Exact calendar year or numeric vector of years. Use
+\code{year = c(2015, 2024)} for just those two years. Supply either
+\code{year} or the bounds \code{year_from} and/or \code{year_to}. Filtering uses
+\code{timePeriodStart} after pagination checks. If the column is absent,
+an explicit \code{year} selection warns and returns no rows.}
 
 \item{year_from}{Numeric. Start year filter (inclusive).
 Default \code{NULL}.}
@@ -86,6 +97,9 @@ sdg_coverage("3.4.1", area = c("156", "076"))
 
 # Filter to a year range
 sdg_coverage("3.4.1", area = "156", year_from = 2015)
+
+# Inspect coverage for a single calendar year
+sdg_coverage("3.2.1", area = "PHL", year = 2024)
 \dontshow{\}) # examplesIf}
 }
 \seealso{

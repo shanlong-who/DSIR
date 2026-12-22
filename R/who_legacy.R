@@ -44,7 +44,7 @@
 }
 
 .legacy_gho_data <- function(indicator, spatial_type = NULL, area = NULL, year_from = NULL, year_to = NULL,
-    dim1 = NULL, dim2 = NULL, dim3 = NULL, dimensions = NULL) {
+    dim1 = NULL, dim2 = NULL, dim3 = NULL, dimensions = NULL, year = NULL) {
     if (!is.null(dimensions)) cli::cli_abort("Named dimensions require the xMart backend.")
     year_from <- .who_year(year_from, 'year_from')
     year_to <- .who_year(year_to, 'year_to')
@@ -53,7 +53,7 @@
       cli::cli_abort('Supply an ordered, scalar year range.')
     }
     url <- .gho_build_url(indicator, spatial_type = spatial_type, area = area, year_from = year_from,
-        year_to = year_to, dim1 = dim1, dim2 = dim2, dim3 = dim3, count = TRUE)
+        year_to = year_to, dim1 = dim1, dim2 = dim2, dim3 = dim3, count = TRUE, year = year)
     res <- .gho_get(url, indicator = indicator, observations = TRUE)
     if (!nrow(res)) {
       if (identical(attr(res, 'dsir_metadata')$result$status, 'empty')) .gho_inform_empty('legacy')
@@ -62,7 +62,7 @@
     if (is.null(spatial_type) && !is.null(area)) spatial_type <- 'country'
     filters <- list(IndicatorCode = indicator, SpatialDim = area,
       SpatialDimType = if (!is.null(spatial_type)) toupper(spatial_type),
-      Dim1 = dim1, Dim2 = dim2, Dim3 = dim3)
+      Dim1 = dim1, Dim2 = dim2, Dim3 = dim3, TimeDim = year)
     if (!.gho_valid_facts(res, 'Id', 'SpatialDim', 'TimeDim', filters, year_from, year_to) ||
         !any(c('Value', 'NumericValue') %in% names(res))) {
       cli::cli_warn('Invalid legacy GHO observation identifiers, filters or measure schema; download discarded.')
@@ -72,10 +72,10 @@
 }
 
 .legacy_gho_has_data <- function(indicator, spatial_type = NULL, area = NULL, year_from = NULL, year_to = NULL,
-    dim1 = NULL, dim2 = NULL, dim3 = NULL, dimensions = NULL) {
+    dim1 = NULL, dim2 = NULL, dim3 = NULL, dimensions = NULL, year = NULL) {
     if (!is.null(dimensions)) cli::cli_abort("Named dimensions require the xMart backend.")
     url <- .gho_build_url(indicator, spatial_type = spatial_type, area = area, year_from = year_from,
-        year_to = year_to, dim1 = dim1, dim2 = dim2, dim3 = dim3, top = 1, select = "Id")
+        year_to = year_to, dim1 = dim1, dim2 = dim2, dim3 = dim3, top = 1, select = "Id", year = year)
     res <- .gho_get(url, indicator = indicator)
     if (is.null(res))
         return(NA)
@@ -84,10 +84,10 @@
 }
 
 .legacy_gho_count <- function(indicator, spatial_type = NULL, area = NULL, year_from = NULL, year_to = NULL,
-    dim1 = NULL, dim2 = NULL, dim3 = NULL, dimensions = NULL) {
+    dim1 = NULL, dim2 = NULL, dim3 = NULL, dimensions = NULL, year = NULL) {
     if (!is.null(dimensions)) cli::cli_abort("Named dimensions require the xMart backend.")
     url <- .gho_build_url(indicator, spatial_type = spatial_type, area = area, year_from = year_from,
-        year_to = year_to, dim1 = dim1, dim2 = dim2, dim3 = dim3, top = 0, count = TRUE)
+        year_to = year_to, dim1 = dim1, dim2 = dim2, dim3 = dim3, top = 0, count = TRUE, year = year)
     resp <- .legacy_gho_request(url, indicator)
     if (is.null(resp))
         return(NA_integer_)
@@ -109,11 +109,17 @@
 }
 
 .legacy_gho_coverage <- function(indicator, spatial_type = "country", area = NULL, year_from = NULL,
-    year_to = NULL, dim1 = NULL, dim2 = NULL, dim3 = NULL, dimensions = NULL) {
+    year_to = NULL, dim1 = NULL, dim2 = NULL, dim3 = NULL, dimensions = NULL, year = NULL) {
     if (!is.null(dimensions)) cli::cli_abort("Named dimensions require the xMart backend.")
     url <- .gho_build_url(indicator, spatial_type = spatial_type, area = area, year_from = year_from,
-        year_to = year_to, dim1 = dim1, dim2 = dim2, dim3 = dim3, select = c("SpatialDim", "TimeDim"))
+        year_to = year_to, dim1 = dim1, dim2 = dim2, dim3 = dim3, select = c("SpatialDim", "TimeDim"),
+        year = year)
     res <- .gho_get(url, indicator = indicator, record_failure = TRUE)
+    if (!is.null(year) && nrow(res) && (!.gho_valid_codes(res$TimeDim, nrow(res)) ||
+                                       !all(res$TimeDim %in% year))) {
+      cli::cli_warn('Invalid legacy GHO coverage years. Coverage download discarded.')
+      res <- .dsi_result(tibble::tibble(), 'gho', 'coverage', origin = res, status = 'invalid')
+    }
     if (identical(attr(res, 'dsir_metadata')$result$status, 'empty')) .gho_inform_empty('legacy')
     .dsi_coverage(res, 'gho', 'legacy', list(), 'SpatialDim', 'TimeDim')
 }
@@ -163,7 +169,7 @@
 .gho_build_url <- function(indicator, spatial_type = NULL, area = NULL,
                            year_from = NULL, year_to = NULL,
                            dim1 = NULL, dim2 = NULL, dim3 = NULL,
-                           top = NULL, select = NULL, count = FALSE) {
+                           top = NULL, select = NULL, count = FALSE, year = NULL) {
   stopifnot(is.character(indicator), length(indicator) == 1L, nzchar(indicator))
   base_url <- paste0("https://ghoapi.azureedge.net/api/", indicator)
 
@@ -208,6 +214,9 @@
   }
   if (!is.null(year_to)) {
     filters <- c(filters, paste0("TimeDim le ", year_to))
+  }
+  if (!is.null(year)) {
+    filters <- c(filters, .who_in("TimeDim", .who_year(year, "year"), numeric = TRUE))
   }
 
   dim_args <- list(Dim1 = dim1, Dim2 = dim2, Dim3 = dim3)

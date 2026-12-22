@@ -8,7 +8,8 @@ dsir_citation(x, format = c("text", "table"))
 }
 \arguments{
 \item{x}{Raw or cleaned observations from \code{\link[=gho_data]{gho_data()}}, \code{\link[=ghe_data]{ghe_data()}} or
-\code{\link[=sdg_data]{sdg_data()}} with acquisition metadata, a \code{\link[=gho_download]{gho_download()}} batch,
+\code{\link[=sdg_data]{sdg_data()}} with acquisition metadata, a batch from \code{\link[=gho_download]{gho_download()}},
+\code{\link[=ghe_download]{ghe_download()}} or \code{\link[=sdg_download]{sdg_download()}},
 or a \code{\link[=data_snapshot]{data_snapshot()}} object or trusted local snapshot file.}
 
 \item{format}{Return one English string per acquisition (\code{"text"}) or a

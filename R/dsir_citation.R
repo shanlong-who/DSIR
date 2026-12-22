@@ -4,7 +4,8 @@
 #' records. Use `citation("DSIR")` separately to cite the software.
 #'
 #' @param x Raw or cleaned observations from [gho_data()], [ghe_data()] or
-#'   [sdg_data()] with acquisition metadata, a [gho_download()] batch,
+#'   [sdg_data()] with acquisition metadata, a batch from [gho_download()],
+#'   [ghe_download()] or [sdg_download()],
 #'   or a [data_snapshot()] object or trusted local snapshot file.
 #' @param format Return one English string per acquisition (`"text"`) or a
 #'   tibble suitable for a source table (`"table"`).
@@ -40,7 +41,7 @@
 #' }
 dsir_citation <- function(x, format = c("text", "table")) {
   format <- match.arg(format)
-  if (inherits(x, "gho_batch")) {
+  if (inherits(x, c("gho_batch", "ghe_batch", "sdg_batch"))) {
     ok <- x$status$status %in% c("success", "empty", "status_only")
     if (!any(ok)) cli::cli_abort("The batch has no completed acquisitions to cite.")
     if (!all(ok)) cli::cli_warn("Omitting failed or unfinished batch items from the citations.")

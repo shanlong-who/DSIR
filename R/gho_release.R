@@ -55,6 +55,7 @@
     label <- if (mapping$series == "IM_MCV2") "MCV2 immunization coverage" else "DTP3 immunization coverage"
   }
   keep <- data$year >= (args$year_from %||% -Inf) & data$year <= (args$year_to %||% Inf)
+  if (!is.null(args[["year"]])) keep <- keep & data$year %in% args[["year"]]
   if (!is.null(args$area)) keep <- keep & data$iso3 %in% args$area
   d <- data[keep, , drop = FALSE]
   tibble::tibble(SpatialDim = d$iso3, SpatialDimType = "COUNTRY",

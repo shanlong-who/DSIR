@@ -216,10 +216,18 @@ sdg_areas <- function() {
 #'   [who_areas] — or UN M49 numeric codes (e.g. `c("608", "250")`)
 #'   as returned by [sdg_areas()]. Do not mix the two formats in a
 #'   single call. Default `NULL` returns all areas.
+#' @param ... Older positional arguments retain their original meaning. Use
+#'   named arguments such as `year = 2024` for exact years.
+#'
 #' @param year_from Numeric. Start year filter (inclusive).
 #'   Default `NULL`.
 #' @param year_to Numeric. End year filter (inclusive).
 #'   Default `NULL`.
+#' @param year Exact calendar year or numeric vector of years. Use
+#'   `year = c(2015, 2024)` for just those two years. Supply either
+#'   `year` or the bounds `year_from` and/or `year_to`. Filtering uses
+#'   `timePeriodStart` after pagination checks. If the column is absent,
+#'   an explicit `year` selection warns and returns no rows.
 #' @param page_size Integer. Number of records per page.
 #'   Default `1000`, maximum `10000`.
 #' @param series Optional character vector of series codes to keep.
@@ -258,6 +266,10 @@ sdg_areas <- function() {
 #' # One indicator, one country — the typical entry point
 #' sdg_data("1.1.1", area = "PHL", year_from = 2018, year_to = 2022)
 #'
+#' # Keep two observation years from the same series
+#' sdg_data("3.2.1", area = "PHL", series = "SH_DYN_MORT",
+#'          year = c(2015, 2024), keep_dimensions = TRUE)
+#'
 #' # Specific area and year range (M49 code)
 #' sdg_data("3.2.1", area = "156", year_from = 2015, year_to = 2023)
 #'
@@ -266,9 +278,15 @@ sdg_areas <- function() {
 #'          year_from = 2019, year_to = 2020)
 #' @inheritSection dsir_metadata Retrieval metadata
 sdg_data <- function(indicator, area = NULL,
-                     year_from = NULL, year_to = NULL,
+                     ..., year = NULL, year_from = NULL, year_to = NULL,
                      page_size = 1000L, series = NULL, dimensions = NULL,
                      clean = TRUE, keep_dimensions = FALSE, keep_metadata = FALSE) {
+  if (...length()) return(.dsi_legacy_year_call(sys.function(), match.call(), parent.frame()))
+  exact <- !is.null(year)
+  years <- .dsi_year_selection(year, year_from, year_to)
+  year <- years[["year"]]
+  year_from <- years$year_from
+  year_to <- years$year_to
   .dsi_check_clean_options(clean, keep_dimensions, keep_metadata)
   stopifnot(is.character(indicator), length(indicator) >= 1L)
   .sdg_validate_filters(series, dimensions)
@@ -285,7 +303,7 @@ sdg_data <- function(indicator, area = NULL,
   )
   if (!is.null(area))      parts <- c(parts, paste0("areaCode=", area))
 
-  # Year filtering (`year_from` / `year_to`) is applied client-side,
+  # Year filtering is applied client-side,
   # not as `timePeriodStart` / `timePeriodEnd` server-side parameters.
   # The UN SDG API returns HTTP 500 and stalls (~30x slower) when
   # those parameters are sent for some indicator/area combinations.
@@ -299,6 +317,7 @@ sdg_data <- function(indicator, area = NULL,
     year_from = year_from, year_to = year_to, series = series,
     dimensions = dimensions, page_size = page_size,
     local_filters = c("year", "series", "dimensions"))
+  if (!is.null(year)) query$year <- year
   finish <- function(data, status = NULL) {
     data <- .dsi_result(data, "sdg", "observations", query = query, origin = origin,
       backend = "unsdg", endpoint = base_url, status = status)
@@ -309,16 +328,19 @@ sdg_data <- function(indicator, area = NULL,
 
   # Client-side year filter — workaround for UN SDG API bug where
   # timePeriodStart / timePeriodEnd cause HTTP 500 server-side.
-  if (!is.null(year_from) || !is.null(year_to)) {
+  if (!is.null(year) || !is.null(year_from) || !is.null(year_to)) {
     if (!"timePeriodStart" %in% names(out)) {
+      # Preserve the original diagnostic rows for range-only calls.
       cli::cli_warn(c(
         "Cannot apply year filter: {.field timePeriodStart} column missing.",
-        "i" = "Returning unfiltered data."
+        "i" = if (exact) "Returning no rows." else "Returning unfiltered data."
       ))
+      if (exact) return(finish(out[0L, , drop = FALSE], status = "invalid"))
       status <- "invalid"
     } else {
-      yr <- suppressWarnings(as.integer(out$timePeriodStart))
-      keep <- !is.na(yr)
+      yr <- suppressWarnings(if (exact) as.numeric(out$timePeriodStart) else as.integer(out$timePeriodStart))
+      keep <- is.finite(yr) & yr == trunc(yr)
+      if (!is.null(year))      keep <- keep & yr %in% year
       if (!is.null(year_from)) keep <- keep & yr >= as.integer(year_from)
       if (!is.null(year_to))   keep <- keep & yr <= as.integer(year_to)
       out <- out[keep, , drop = FALSE]

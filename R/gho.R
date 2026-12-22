@@ -142,6 +142,14 @@ gho_indicators <- function(search = NULL, backend = NULL) {
 #'   levels, the default).
 #' @param area Character vector of country or region codes
 #'   (e.g. `c("FRA", "DEU")`). Default `NULL` returns all areas.
+#' @param ... Older positional arguments retain their original meaning. Use
+#'   named arguments such as `year = 2024` for exact years.
+#'
+#' @param year Exact calendar year or numeric vector of integer years, for
+#'   example `2024` or `c(2015, 2020, 2024)`. Only the specified years
+#'   are selected. Order and duplicates do not matter. Use either `year`
+#'   or the inclusive bounds `year_from` and `year_to`. Single years and
+#'   consecutive sets use the equivalent range in query records and caches.
 #' @param year_from Numeric. Start year filter (inclusive).
 #'   Default `NULL`.
 #' @param year_to Numeric. End year filter (inclusive).
@@ -295,6 +303,8 @@ gho_indicators <- function(search = NULL, backend = NULL) {
 #' # Compare two countries over three years.
 #' gho_data("WHOSIS_000001", area = c("FRA", "DEU"),
 #'          year_from = 2018, year_to = 2020)
+#' gho_data("MCV2", area = "PHL", year = 2024, backend = "xmart")
+#' gho_data("MCV2", area = "PHL", year = c(2015, 2020, 2024))
 #'
 #' # Keep only the both-sexes breakdown, filtered server-side
 #' gho_data("NCDMORT3070", area = "PHL", year_from = 2020, year_to = 2021,
@@ -313,18 +323,20 @@ gho_indicators <- function(search = NULL, backend = NULL) {
 #' dsir_metadata(vaccine)$release
 #' }
 #' @inheritSection dsir_metadata Retrieval metadata
-gho_data <- function(indicator, spatial_type = NULL, area = NULL, year_from = NULL,
+gho_data <- function(indicator, spatial_type = NULL, area = NULL, ..., year = NULL, year_from = NULL,
                      year_to = NULL, dim1 = NULL, dim2 = NULL, dim3 = NULL,
                      dimensions = NULL, backend = NULL, clean = TRUE,
                      keep_dimensions = FALSE, keep_metadata = FALSE, check_freshness = FALSE,
                      cache = "off", cache_dir = NULL, max_age = 7,
                      on_failure = "fail", max_stale = 30, release = NULL) {
+  if (...length()) return(.dsi_legacy_year_call(sys.function(), match.call(), parent.frame()))
   .dsi_check_clean_options(clean, keep_dimensions, keep_metadata)
   .dsi_check_flag(check_freshness, "check_freshness")
   config <- .gho_cache_config(cache, cache_dir, max_age, on_failure, max_stale, backend)
   args <- list(indicator = indicator, spatial_type = spatial_type,
     area = area, year_from = year_from, year_to = year_to, dim1 = dim1,
     dim2 = dim2, dim3 = dim3, dimensions = dimensions)
+  args <- .gho_year_args(args, year)
   .gho_release_validate(args, config$backend, release, check_freshness)
   if (config$backend == "release") {
     args$release <- release
@@ -370,8 +382,15 @@ gho_data <- function(indicator, spatial_type = NULL, area = NULL, year_from = NU
 #' # Quickly screen a list of indicators before downloading any data
 #' inds <- c("WHOSIS_000001", "NCDMORT3070")
 #' vapply(inds, gho_has_data, logical(1), area = "FRA")
-gho_has_data <- function(indicator, spatial_type = NULL, area = NULL, year_from = NULL, year_to = NULL, dim1 = NULL, dim2 = NULL, dim3 = NULL, dimensions = NULL, backend = NULL) {
-  .who_gho("has_data", indicator = indicator, spatial_type = spatial_type, area = area, year_from = year_from, year_to = year_to, dim1 = dim1, dim2 = dim2, dim3 = dim3, dimensions = dimensions, backend = backend)
+gho_has_data <- function(indicator, spatial_type = NULL, area = NULL,
+                         ..., year = NULL, year_from = NULL, year_to = NULL, dim1 = NULL,
+                         dim2 = NULL, dim3 = NULL, dimensions = NULL,
+                         backend = NULL) {
+  if (...length()) return(.dsi_legacy_year_call(sys.function(), match.call(), parent.frame()))
+  args <- list(indicator = indicator, spatial_type = spatial_type, area = area,
+    year_from = year_from, year_to = year_to, dim1 = dim1, dim2 = dim2,
+    dim3 = dim3, dimensions = dimensions, backend = backend)
+  do.call(.who_gho, c(list(operation = "has_data"), .gho_year_args(args, year)))
 }
 
 
@@ -398,8 +417,15 @@ gho_has_data <- function(indicator, spatial_type = NULL, area = NULL, year_from 
 #' # Compare coverage across regions
 #' gho_count("NCDMORT3070", spatial_type = "country")
 #' gho_count("NCDMORT3070", spatial_type = "region")
-gho_count <- function(indicator, spatial_type = NULL, area = NULL, year_from = NULL, year_to = NULL, dim1 = NULL, dim2 = NULL, dim3 = NULL, dimensions = NULL, backend = NULL) {
-  .who_gho("count", indicator = indicator, spatial_type = spatial_type, area = area, year_from = year_from, year_to = year_to, dim1 = dim1, dim2 = dim2, dim3 = dim3, dimensions = dimensions, backend = backend)
+gho_count <- function(indicator, spatial_type = NULL, area = NULL,
+                      ..., year = NULL, year_from = NULL, year_to = NULL, dim1 = NULL,
+                      dim2 = NULL, dim3 = NULL, dimensions = NULL,
+                      backend = NULL) {
+  if (...length()) return(.dsi_legacy_year_call(sys.function(), match.call(), parent.frame()))
+  args <- list(indicator = indicator, spatial_type = spatial_type, area = area,
+    year_from = year_from, year_to = year_to, dim1 = dim1, dim2 = dim2,
+    dim3 = dim3, dimensions = dimensions, backend = backend)
+  do.call(.who_gho, c(list(operation = "count"), .gho_year_args(args, year)))
 }
 
 
@@ -448,8 +474,15 @@ gho_count <- function(indicator, spatial_type = NULL, area = NULL, year_from = N
 #' # Inspect coverage for three countries before downloading the series.
 #' gho_coverage("WHOSIS_000001", area = c("FRA", "DEU", "JPN"),
 #'              year_from = 2018, year_to = 2020)
-gho_coverage <- function(indicator, spatial_type = "country", area = NULL, year_from = NULL, year_to = NULL, dim1 = NULL, dim2 = NULL, dim3 = NULL, dimensions = NULL, backend = NULL) {
-  .who_gho("coverage", indicator = indicator, spatial_type = spatial_type, area = area, year_from = year_from, year_to = year_to, dim1 = dim1, dim2 = dim2, dim3 = dim3, dimensions = dimensions, backend = backend)
+gho_coverage <- function(indicator, spatial_type = "country", area = NULL,
+                         ..., year = NULL, year_from = NULL, year_to = NULL, dim1 = NULL,
+                         dim2 = NULL, dim3 = NULL, dimensions = NULL,
+                         backend = NULL) {
+  if (...length()) return(.dsi_legacy_year_call(sys.function(), match.call(), parent.frame()))
+  args <- list(indicator = indicator, spatial_type = spatial_type, area = area,
+    year_from = year_from, year_to = year_to, dim1 = dim1, dim2 = dim2,
+    dim3 = dim3, dimensions = dimensions, backend = backend)
+  do.call(.who_gho, c(list(operation = "coverage"), .gho_year_args(args, year)))
 }
 
 

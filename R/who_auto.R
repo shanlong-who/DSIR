@@ -147,6 +147,10 @@
   .who_codes(args$area, 'area')
   from <- .who_year(args$year_from, 'year_from')
   to <- .who_year(args$year_to, 'year_to')
+  year <- .who_year(args[['year']], 'year')
+  if (!is.null(year) && (!is.null(from) || !is.null(to))) {
+    cli::cli_abort('Supply either {.arg year} or a year range.')
+  }
   if (length(from) > 1L || length(to) > 1L ||
       (!is.null(from) && !is.null(to) && from > to)) {
     cli::cli_abort('Supply an ordered, scalar year range.')

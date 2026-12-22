@@ -29,6 +29,7 @@
 #'   Default `NULL`.
 #' @param year_to Numeric. End year filter (inclusive).
 #'   Default `NULL`.
+#' @inheritParams sdg_data
 #' @param series,dimensions Optional series codes and named dimension
 #'   filters, passed to [sdg_data()]. Coverage is calculated after filtering.
 #'   Without these filters, `n_obs` counts all strata together, not distinct
@@ -56,12 +57,16 @@
 #'
 #' # Filter to a year range
 #' sdg_coverage("3.4.1", area = "156", year_from = 2015)
+#'
+#' # Inspect coverage for a single calendar year
+#' sdg_coverage("3.2.1", area = "PHL", year = 2024)
 sdg_coverage <- function(indicator, area = NULL,
-                         year_from = NULL, year_to = NULL,
+                         ..., year = NULL, year_from = NULL, year_to = NULL,
                          series = NULL, dimensions = NULL) {
+  if (...length()) return(.dsi_legacy_year_call(sys.function(), match.call(), parent.frame()))
   df <- withCallingHandlers(sdg_data(
     indicator, area = area, year_from = year_from, year_to = year_to,
-    series = series, dimensions = dimensions, clean = FALSE
+    series = series, dimensions = dimensions, clean = FALSE, year = year
   ), dsir_empty_sdg = function(w) tryInvokeRestart("muffleWarning"))
   .dsi_coverage(df, "sdg", "unsdg", attr(df, "dsir_metadata")$query,
                 "geoAreaCode", "timePeriodStart")

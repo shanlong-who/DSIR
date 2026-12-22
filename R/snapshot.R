@@ -21,7 +21,8 @@
 #' A failed, incomplete or fallback-dependent DSIR refresh returns the
 #' attempted result with a warning and leaves the file unchanged. Inspect
 #' [dsir_metadata()] or the batch status before using it. Pass the entire
-#' [gho_download()] batch so that pending and failed items can be detected.
+#' batch from [gho_download()], [ghe_download()] or [sdg_download()] so
+#' that pending and failed items can be detected.
 #' The combined table alone has no record of omitted indicators.
 #'
 #' `snapshot()` deliberately does **not** invent file names, manage a
@@ -102,7 +103,7 @@ snapshot <- function(expr, file, refresh = FALSE, max_age = Inf) {
   # Preserve failed attempts for diagnosis without publishing them as fresh.
   metadata <- attr(obj, "dsir_metadata", exact = TRUE)
   if (.dsi_snapshot_blocked(metadata) ||
-      (inherits(obj, "gho_batch") && !.dsi_snapshot_batch_ready(obj))) {
+      (inherits(obj, c("gho_batch", "ghe_batch", "sdg_batch")) && !.dsi_snapshot_batch_ready(obj))) {
     cli::cli_warn(c(
       "Incomplete DSIR result or unsuccessful refresh; snapshot not updated.",
       "i" = "Returning the attempted result. Inspect its metadata or batch status."

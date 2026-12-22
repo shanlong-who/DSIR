@@ -48,7 +48,8 @@ otherwise the empty result is returned. No file is written.
 A failed, incomplete or fallback-dependent DSIR refresh returns the
 attempted result with a warning and leaves the file unchanged. Inspect
 \code{\link[=dsir_metadata]{dsir_metadata()}} or the batch status before using it. Pass the entire
-\code{\link[=gho_download]{gho_download()}} batch so that pending and failed items can be detected.
+batch from \code{\link[=gho_download]{gho_download()}}, \code{\link[=ghe_download]{ghe_download()}} or \code{\link[=sdg_download]{sdg_download()}} so
+that pending and failed items can be detected.
 The combined table alone has no record of omitted indicators.
 
 \code{snapshot()} deliberately does \strong{not} invent file names, manage a

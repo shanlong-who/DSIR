@@ -311,12 +311,13 @@
 .xmart_gho_context <- function(indicator, spatial_type = NULL, area = NULL,
                                year_from = NULL, year_to = NULL,
                                dim1 = NULL, dim2 = NULL, dim3 = NULL,
-                               dimensions = NULL) {
+                               dimensions = NULL, year = NULL) {
   indicator <- .who_codes(indicator, 'indicator')
   if (length(indicator) != 1L) cli::cli_abort('{.arg indicator} must be a single code.')
   area <- .who_codes(area, 'area')
   year_from <- .who_year(year_from, 'year_from')
   year_to <- .who_year(year_to, 'year_to')
+  year <- .who_year(year, 'year')
   if (length(year_from) > 1 || length(year_to) > 1 ||
       (!is.null(year_from) && !is.null(year_to) && year_from > year_to)) {
     cli::cli_abort('Supply an ordered, scalar year range.')
@@ -363,6 +364,10 @@
   }
   if (!is.null(year_from)) filters <- c(filters, paste0("DIM_TIME ge '", year_from, "'"))
   if (!is.null(year_to)) filters <- c(filters, paste0("DIM_TIME le '", year_to, "'"))
+  if (!is.null(year)) {
+    filters <- c(filters, .who_in('DIM_TIME', year))
+    checks$DIM_TIME <- year
+  }
   named_fields <- .xmart_dimension_fields(fields)
   # Positional long tables carry explicit DIM_n_CODE / DIM_MEMBER_n_CODE.
   long <- 'DIM_1_CODE' %in% fields
@@ -640,6 +645,11 @@
   if (identical(attr(df, 'dsir_metadata')$result$status, 'empty')) .gho_inform_empty('xmart')
   if (!is.null(df) && nrow(df) && !.xmart_publication_valid(df, context$fields)) {
     cli::cli_warn('Invalid xMart publication state. Coverage download discarded.')
+    df <- .dsi_result(tibble::tibble(), 'gho', 'coverage', origin = df, status = 'invalid')
+  } else if (!is.null(df) && nrow(df) && !is.null(context$checks$DIM_TIME) &&
+             (!.gho_valid_codes(df$DIM_TIME, nrow(df)) ||
+              !all(df$DIM_TIME %in% context$checks$DIM_TIME))) {
+    cli::cli_warn('Invalid xMart coverage years. Coverage download discarded.')
     df <- .dsi_result(tibble::tibble(), 'gho', 'coverage', origin = df, status = 'invalid')
   }
   out <- .dsi_coverage(df, 'gho', 'xmart', list(), 'DIM_GEO_CODE_M49', 'DIM_TIME',

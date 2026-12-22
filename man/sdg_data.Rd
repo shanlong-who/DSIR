@@ -7,6 +7,8 @@
 sdg_data(
   indicator,
   area = NULL,
+  ...,
+  year = NULL,
   year_from = NULL,
   year_to = NULL,
   page_size = 1000L,
@@ -28,6 +30,15 @@ ISO3 codes (e.g. \code{c("PHL", "FRA")}) — converted automatically via
 \link{who_areas} — or UN M49 numeric codes (e.g. \code{c("608", "250")})
 as returned by \code{\link[=sdg_areas]{sdg_areas()}}. Do not mix the two formats in a
 single call. Default \code{NULL} returns all areas.}
+
+\item{...}{Older positional arguments retain their original meaning. Use
+named arguments such as \code{year = 2024} for exact years.}
+
+\item{year}{Exact calendar year or numeric vector of years. Use
+\code{year = c(2015, 2024)} for just those two years. Supply either
+\code{year} or the bounds \code{year_from} and/or \code{year_to}. Filtering uses
+\code{timePeriodStart} after pagination checks. If the column is absent,
+an explicit \code{year} selection warns and returns no rows.}
 
 \item{year_from}{Numeric. Start year filter (inclusive).
 Default \code{NULL}.}
@@ -144,6 +155,10 @@ sdg_catalog[sdg_catalog$code == "3.2.1", c("description", "series")]
 \dontshow{if (interactive() || identical(Sys.getenv("DSIR_RUN_LIVE_TESTS"), "true")) withAutoprint(\{ # examplesIf}
 # One indicator, one country — the typical entry point
 sdg_data("1.1.1", area = "PHL", year_from = 2018, year_to = 2022)
+
+# Keep two observation years from the same series
+sdg_data("3.2.1", area = "PHL", series = "SH_DYN_MORT",
+         year = c(2015, 2024), keep_dimensions = TRUE)
 
 # Specific area and year range (M49 code)
 sdg_data("3.2.1", area = "156", year_from = 2015, year_to = 2023)
