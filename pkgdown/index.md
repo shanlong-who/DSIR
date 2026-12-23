@@ -41,6 +41,13 @@
 </figure>
 </section>
 
+<nav class="dsi-kit" aria-label="DSIR resources">
+<a href="https://shanlong-who.github.io/kit/"><strong>DSIR Field Kit <span aria-hidden="true">→</span></strong><small>Explore examples and download the kit.</small></a>
+<a href="https://shanlong-who.github.io/atlas/"><strong>194-country atlas <span aria-hidden="true">→</span></strong><small>Choose a country to view its health indicators.</small></a>
+<a href="https://shanlong-who.github.io/teach/"><strong>Teaching materials <span aria-hidden="true">→</span></strong><small>Get the slides, workbook and teaching guide.</small></a>
+<a href="https://shanlong-who.github.io/ai/"><strong>AI guide <span aria-hidden="true">→</span></strong><small>Check AI answers against the original data.</small></a>
+</nav>
+
 <section class="dsi-section dsi-getting-started" aria-labelledby="getting-started">
 <div class="dsi-install">
 <p class="dsi-eyebrow">01 / Installation</p>

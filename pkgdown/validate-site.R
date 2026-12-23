@@ -198,6 +198,10 @@ validate_multilingual_site <- function(destination = "docs") {
         check(all(c(paste0(project, prefix), download, credits) %in% links),
               paste("Missing localized project, ZIP or data attribution link:", relative))
         if (page == "index.html") {
+          kit <- paste0("https://shanlong-who.github.io/", c("kit/", "atlas/", "teach/", "ai/"), prefix)
+          shortcuts <- xml_find_all(document, "//main//nav[@class='dsi-kit']//a")
+          check(identical(xml_attr(shortcuts, "href"), kit),
+                paste("Check localized Field Kit links:", relative))
           check("articles/country-profile.html" %in% links, paste("Missing project tutorial:", relative))
           check(all(c("https://data.unicef.org/resources/dataset/immunization/",
                       paste0(project, "reports/PHL.html")) %in% links),

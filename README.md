@@ -11,6 +11,13 @@ Find WHO and UN indicators in R, check which countries and years have comparable
 
 **Start here** · [English](https://shanlong-who.github.io/DSIR/articles/function-guide.html) · [简体中文](https://shanlong-who.github.io/DSIR/zh/articles/function-guide.html) · [Français](https://shanlong-who.github.io/DSIR/fr/articles/function-guide.html) · [Reference](https://shanlong-who.github.io/DSIR/reference/index.html) · [Changelog](https://shanlong-who.github.io/DSIR/news/index.html)
 
+| English | 简体中文 | Français |
+| --- | --- | --- |
+| [DSIR Field Kit](https://shanlong-who.github.io/kit/) | [DSIR 实用工具包](https://shanlong-who.github.io/kit/zh/) | [Guide pratique DSIR](https://shanlong-who.github.io/kit/fr/) |
+| [194-country atlas](https://shanlong-who.github.io/atlas/) | [194 国卫生指标手册](https://shanlong-who.github.io/atlas/zh/) | [Atlas de 194 pays](https://shanlong-who.github.io/atlas/fr/) |
+| [Teaching materials](https://shanlong-who.github.io/teach/) | [教学资料](https://shanlong-who.github.io/teach/zh/) | [Ressources pédagogiques](https://shanlong-who.github.io/teach/fr/) |
+| [AI guide](https://shanlong-who.github.io/ai/) | [AI 使用指南](https://shanlong-who.github.io/ai/zh/) | [Guide de l’IA](https://shanlong-who.github.io/ai/fr/) |
+
 ![Second-dose measles vaccine coverage in Lao PDR, the Philippines and Viet Nam from 2022 through 2024. In 2024 the respective values were 54%, 71% and 95%.](https://raw.githubusercontent.com/shanlong-who/DSIR/465ae414042dc98334699148341324ea8b15a48e/pkgdown/mcv2-preview.png)
 
 Chart adapted from WHO/UNICEF WUENIC, 2025 revision, via the [UNICEF Data Warehouse](https://data.unicef.org/resources/dataset/immunization/) on 19 December 2026 ([CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/)). The example below queries WHO GHO via xMart. Its estimates may differ.
