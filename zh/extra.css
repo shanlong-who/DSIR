@@ -61,6 +61,22 @@
   background: #f3f8fc;
 }
 
+.dsi-kit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.dsi-kit a {
+  padding: 1rem;
+  border: 1px solid var(--dsi-rule);
+  border-radius: 8px;
+  text-decoration: none;
+}
+.dsi-kit a:hover, .dsi-kit a:focus-visible { background: #f3f8fc; border-color: var(--dsi-link); }
+.dsi-kit strong { text-decoration: underline; }
+.dsi-kit small { display: block; margin-top: 0.4rem; color: var(--dsi-muted); }
+
 .dsi-brand { font-size: 1.35rem; font-weight: 750; letter-spacing: 0.08em; }
 .dsi-brand-lockup { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.8rem; }
 .dsi-logo { display: block; flex: 0 0 auto; width: 88px; height: 88px; border-radius: 6px; }

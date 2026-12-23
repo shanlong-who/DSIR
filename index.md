@@ -47,6 +47,14 @@ Reusable tools for each stage of your analysis.
 
 A consistent R workflow
 
+[**DSIR Field Kit →**Explore examples and download the
+kit.](https://shanlong-who.github.io/kit/) [**194-country atlas
+→**Choose a country to view its health
+indicators.](https://shanlong-who.github.io/atlas/) [**Teaching
+materials →**Get the slides, workbook and teaching
+guide.](https://shanlong-who.github.io/teach/) [**AI guide →**Check AI
+answers against the original data.](https://shanlong-who.github.io/ai/)
+
 01 / Installation
 
 ## Install DSIR
